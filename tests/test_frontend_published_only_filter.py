@@ -52,20 +52,20 @@ class FrontendPublishedOnlyFilterTests(unittest.TestCase):
         self.assertIn(".filter-grid select,", self.css)
 
     def test_canonical_dataset_has_only_resolved_publication_types(self):
+        from tests.baseline_expectations import PUBLICATION_TYPE_TOTALS
         counts = {}
         for paper in self.public_papers:
             publication_type = paper.get("publication_type", "")
             counts[publication_type] = counts.get(publication_type, 0) + 1
         self.assertEqual(
             counts,
-            # Current corpus after Batch C Wave 1 excludes the text-only R188 record.
-            {"conference": 389, "journal": 141, "preprint": 108, "book": 1},
+            PUBLICATION_TYPE_TOTALS,
         )
-        self.assertEqual(counts["preprint"], 108)
+        self.assertEqual(counts["preprint"], PUBLICATION_TYPE_TOTALS["preprint"])
         published_only_count = sum(
             counts[key] for key in ("conference", "journal", "book")
         )
-        self.assertEqual(published_only_count, 531)
+        self.assertEqual(published_only_count, sum(PUBLICATION_TYPE_TOTALS[k] for k in ("conference", "journal", "book")))
 
     def test_predicate_semantics_and_filter_composition(self):
         helper = self.app[

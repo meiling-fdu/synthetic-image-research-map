@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 import subprocess
 
-from scripts.validate_corpus_quality_audit import load_context
+from tests.literature51_predecessor import load_context
 
 
 ROOT = Path(__file__).resolve().parents[1]

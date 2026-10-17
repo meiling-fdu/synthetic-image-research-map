@@ -73,15 +73,17 @@ class PaperMetadataConsistencyAuditTests(unittest.TestCase):
     def test_full_corpus_has_no_unexplained_metadata_inconsistency(self):
         rows, summary = audit()
 
-        self.assertEqual(summary["papers_audited"], 639)
+        from tests.baseline_expectations import CURRENT_REPOSITORY_BASELINE, PUBLICATION_TYPE_TOTALS
+        paper_count = CURRENT_REPOSITORY_BASELINE["public_unique_papers"]
+        self.assertEqual(summary["papers_audited"], paper_count)
         self.assertEqual(summary["fields_per_paper"], 18)
-        self.assertEqual(len(rows), 639 * 18)
+        self.assertEqual(len(rows), paper_count * 18)
         self.assertEqual(summary["true_inconsistencies"], 0)
         self.assertEqual(summary["legacy_fallback_risks"], 0)
         # Current-state assertions; dated audit receipts retain predecessor bytes.
         self.assertEqual(summary["public_paper_institution_relationships"], 1421)
         self.assertEqual(summary["map_markers"], 1421)
-        self.assertEqual(summary["published_only_papers"], 531)
+        self.assertEqual(summary["published_only_papers"], sum(n for kind,n in PUBLICATION_TYPE_TOTALS.items() if kind != 'preprint'))
         self.assertEqual(summary["affiliation_audit_mismatches"], 0)
         self.assertEqual(summary["retired_institution_affiliation_leaks"], 0)
 

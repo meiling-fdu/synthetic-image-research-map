@@ -10,7 +10,7 @@ import subprocess
 
 import pytest
 
-from scripts.validate_corpus_quality_audit import load_context
+from tests.literature51_predecessor import load_context, predecessor_bytes
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,7 +36,7 @@ def previous(path):
 
 
 def read_json(path):
-    return json.loads((ROOT / path).read_text())
+    return json.loads(predecessor_bytes(path))
 
 
 def rows(raw):
@@ -49,7 +49,7 @@ def manifest():
 
 @pytest.mark.parametrize("path", ["data/curated/papers.csv", "data/curated/paper_taxonomy.csv"])
 def test_only_t611_task_fields_change_and_other_csv_bytes_are_preserved(path):
-    old_bytes, new_bytes = previous(path), (ROOT / path).read_bytes()
+    old_bytes, new_bytes = previous(path), predecessor_bytes(path)
     before = {r["paper_id"]: r for r in rows(old_bytes)}
     after = {r["paper_id"]: r for r in rows(new_bytes)}
     assert before.keys() == after.keys()
