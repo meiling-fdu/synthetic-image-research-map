@@ -1,0 +1,1081 @@
+[
+  {
+    "venue": "CVPR",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://openaccess.thecvf.com/CVPR2026?day=all",
+        "source_access_date": "2026-09-10",
+        "screened_on": "2026-11-28",
+        "raw_capture": "data/raw/systematic_literature_2026_09/2b1991ff8fad866075c9.gz"
+      }
+    ],
+    "enumerated_titles": 4041,
+    "limits": [
+      "Archived 2026 full return screened on cutoff; changes after capture and workshops outside this list are unenumerated."
+    ],
+    "candidates": 37,
+    "dispositions": {
+      "ALREADY_PRESENT_NO_CHANGE": 20,
+      "EXCLUDE_OUT_OF_SCOPE": 5,
+      "HOLD_INSUFFICIENT_EVIDENCE": 12
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "WACV",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://openaccess.thecvf.com/WACV2026?day=all",
+        "source_access_date": "2026-09-10",
+        "screened_on": "2026-11-28",
+        "raw_capture": "data/raw/systematic_literature_2026_09/8e634c3400e6deb1107e.gz"
+      }
+    ],
+    "enumerated_titles": 831,
+    "limits": [
+      "Archived 2026 full return screened on cutoff; changes after capture and workshops outside this list are unenumerated."
+    ],
+    "candidates": 7,
+    "dispositions": {
+      "HOLD_INSUFFICIENT_EVIDENCE": 3,
+      "EXCLUDE_OUT_OF_SCOPE": 4
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "NTIRE",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://openaccess.thecvf.com/CVPR2026_workshops/NTIRE",
+        "source_access_date": "2026-09-12",
+        "screened_on": "2026-11-28",
+        "raw_capture": "data/raw/systematic_literature_2026_09/2323856dab20613472cb.gz"
+      }
+    ],
+    "enumerated_titles": 106,
+    "limits": [
+      "Archived 2026 full return screened on cutoff; changes after capture and workshops outside this list are unenumerated."
+    ],
+    "candidates": 7,
+    "dispositions": {
+      "HOLD_INSUFFICIENT_EVIDENCE": 2,
+      "ALREADY_PRESENT_NO_CHANGE": 3,
+      "EXCLUDE_OUT_OF_SCOPE": 2
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "ICLR",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2026",
+        "source_access_date": "2026-09-12",
+        "screened_on": "2026-11-28",
+        "raw_capture": "data/raw/systematic_literature_2026_09/344d18597161c6190c65.gz"
+      }
+    ],
+    "enumerated_titles": 5350,
+    "limits": [
+      "Archived 2026 full return screened on cutoff; changes after capture and workshops outside this list are unenumerated."
+    ],
+    "candidates": 16,
+    "dispositions": {
+      "HOLD_INSUFFICIENT_EVIDENCE": 4,
+      "ALREADY_PRESENT_NO_CHANGE": 11,
+      "EXCLUDE_OUT_OF_SCOPE": 1
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "ICML",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://proceedings.mlr.press/v306/",
+        "source_access_date": "2026-10-02",
+        "screened_on": "2026-11-28",
+        "raw_capture": "data/raw/systematic_gap_audit_2026_10_02/sources/701210428e9ea6004049.gz"
+      }
+    ],
+    "enumerated_titles": 6552,
+    "limits": [
+      "Archived 2026 full return screened on cutoff; changes after capture and workshops outside this list are unenumerated."
+    ],
+    "candidates": 28,
+    "dispositions": {
+      "HOLD_INSUFFICIENT_EVIDENCE": 12,
+      "ALREADY_PRESENT_NO_CHANGE": 13,
+      "EXCLUDE_OUT_OF_SCOPE": 3
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "ECCV",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://eccv.ecva.net/Conferences/2026/AcceptedPapers",
+        "source_access_date": "2026-10-02",
+        "screened_on": "2026-11-28",
+        "raw_capture": "data/raw/systematic_gap_audit_2026_10_02/sources/cae1a49b2fbbde2c360e.gz"
+      }
+    ],
+    "enumerated_titles": 2834,
+    "limits": [
+      "Archived 2026 full return screened on cutoff; changes after capture and workshops outside this list are unenumerated."
+    ],
+    "candidates": 21,
+    "dispositions": {
+      "HOLD_INSUFFICIENT_EVIDENCE": 13,
+      "ALREADY_PRESENT_NO_CHANGE": 7,
+      "EXCLUDE_OUT_OF_SCOPE": 1
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "NeurIPS",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://neurips.cc/Downloads/2026",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "40b33d688a845b36b44f.gz"
+      }
+    ],
+    "enumerated_titles": 9248,
+    "limits": [
+      "Official index inspected; coverage restricted to displayed program or identified proceedings volume. Workshops outside named lists and accepted manuscripts absent from the source are unenumerated."
+    ],
+    "candidates": 29,
+    "dispositions": {
+      "HOLD_INSUFFICIENT_EVIDENCE": 23,
+      "EXCLUDE_OUT_OF_SCOPE": 1,
+      "ADD_NEW": 5
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "ACM Multimedia",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://2026.acmmm.org/site/technical-programme.html",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "6f4ed920edcc40867457.gz"
+      },
+      {
+        "url": "https://api.crossref.org/works/10.1145/3767308",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "8a9b76e6244ee832a015.gz"
+      },
+      {
+        "url": "https://api.crossref.org/works?query.container-title=Proceedings+of+the+34th+ACM+International+Conference+on+Multimedia&filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27%2Ctype%3Aproceedings-article&rows=5&select=DOI%2Ccontainer-title%2Ctitle",
+        "source_access_date": "2026-11-28",
+        "screened_on": "2026-11-28",
+        "raw_capture": "945e15b492db1f88485a.gz"
+      },
+      {
+        "url": "https://api.crossref.org/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27%2Ctype%3Aproceedings-article%2Ccontainer-title%3AProceedings+of+the+34th+ACM+International+Conference+on+Multimedia&rows=1000&offset=0&select=DOI%2Ccontainer-title%2Ctitle",
+        "source_access_date": "2026-11-28",
+        "screened_on": "2026-11-28",
+        "raw_capture": "67d6b13fcfb8f43fa9f2.gz"
+      },
+      {
+        "url": "https://api.crossref.org/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27%2Ctype%3Aproceedings-article%2Ccontainer-title%3AProceedings+of+the+34th+ACM+International+Conference+on+Multimedia&rows=1000&offset=1000&select=DOI%2Ccontainer-title%2Ctitle",
+        "source_access_date": "2026-11-28",
+        "screened_on": "2026-11-28",
+        "raw_capture": "c5211d0341d3ab636f77.gz"
+      }
+    ],
+    "enumerated_titles": 1919,
+    "limits": [
+      "Official index inspected; coverage restricted to displayed program or identified proceedings volume. Workshops outside named lists and accepted manuscripts absent from the source are unenumerated.",
+      "Publisher-deposited Crossref titles; records without deposits and articles with dates outside the publication-date filter were not enumerated."
+    ],
+    "candidates": 56,
+    "dispositions": {
+      "HOLD_INSUFFICIENT_EVIDENCE": 49,
+      "EXCLUDE_OUT_OF_SCOPE": 2,
+      "ALREADY_PRESENT_NO_CHANGE": 5
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "AAAI",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://ojs.aaai.org/index.php/AAAI/issue/archive",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "578637c56197a3c15534.gz"
+      },
+      {
+        "url": "https://api.crossref.org/journals/2374-3468/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27&rows=1000&select=title%2CDOI&sort=published&offset=0",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "aa61d35cb55a48b971ee.gz"
+      },
+      {
+        "url": "https://api.crossref.org/journals/2374-3468/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27&rows=1000&select=title%2CDOI&sort=published&offset=1000",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "757aa1542c70930596b0.gz"
+      },
+      {
+        "url": "https://api.crossref.org/journals/2374-3468/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27&rows=1000&select=title%2CDOI&sort=published&offset=2000",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "88565d14c365547c2ed6.gz"
+      },
+      {
+        "url": "https://api.crossref.org/journals/2374-3468/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27&rows=1000&select=title%2CDOI&sort=published&offset=3000",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "0895d312c35f8c0a10f4.gz"
+      },
+      {
+        "url": "https://api.crossref.org/journals/2374-3468/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27&rows=1000&select=title%2CDOI&sort=published&offset=4000",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "842907b904bfbbcf0b07.gz"
+      }
+    ],
+    "enumerated_titles": 4894,
+    "limits": [
+      "Official index inspected; coverage restricted to displayed program or identified proceedings volume. Workshops outside named lists and accepted manuscripts absent from the source are unenumerated.",
+      "Publisher-deposited Crossref titles; records without deposits and articles with dates outside the publication-date filter were not enumerated."
+    ],
+    "candidates": 37,
+    "dispositions": {
+      "ALREADY_PRESENT_NO_CHANGE": 14,
+      "HOLD_INSUFFICIENT_EVIDENCE": 23
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "IJCAI",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://www.ijcai.org/proceedings/2026/",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "1e2e5b2ed6c8309e3309.gz"
+      }
+    ],
+    "enumerated_titles": 974,
+    "limits": [
+      "Official index inspected; coverage restricted to displayed program or identified proceedings volume. Workshops outside named lists and accepted manuscripts absent from the source are unenumerated."
+    ],
+    "candidates": 6,
+    "dispositions": {
+      "HOLD_INSUFFICIENT_EVIDENCE": 4,
+      "ALREADY_PRESENT_NO_CHANGE": 2
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "CIKM",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://www.sigweb.org/toc/cikm26.html",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "8b51c84d1fde8930f113.gz"
+      },
+      {
+        "url": "https://api.crossref.org/works/10.1145/3799682",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "5667d9217d7f4c4920e6.gz"
+      },
+      {
+        "url": "https://api.crossref.org/works?query.container-title=Proceedings+of+the+35th+ACM+International+Conference+on+Information+and+Knowledge+Management&filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27%2Ctype%3Aproceedings-article&rows=5&select=DOI%2Ccontainer-title%2Ctitle",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "9b330450cceba8cf2751.gz"
+      },
+      {
+        "url": "https://api.crossref.org/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27%2Ctype%3Aproceedings-article%2Ccontainer-title%3AProceedings+of+the+35th+ACM+International+Conference+on+Information+and+Knowledge+Management&rows=1000&offset=0&select=DOI%2Ccontainer-title%2Ctitle",
+        "source_access_date": "2026-11-28",
+        "screened_on": "2026-11-28",
+        "raw_capture": "e9159c98a51b28a6ad83.gz"
+      },
+      {
+        "url": "https://api.crossref.org/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27%2Ctype%3Aproceedings-article%2Ccontainer-title%3AProceedings+of+the+35th+ACM+International+Conference+on+Information+and+Knowledge+Management&rows=1000&offset=1000&select=DOI%2Ccontainer-title%2Ctitle",
+        "source_access_date": "2026-11-28",
+        "screened_on": "2026-11-28",
+        "raw_capture": "d664475d20943a4c2d55.gz"
+      }
+    ],
+    "enumerated_titles": 1078,
+    "limits": [
+      "Official index inspected; coverage restricted to displayed program or identified proceedings volume. Workshops outside named lists and accepted manuscripts absent from the source are unenumerated.",
+      "Publisher-deposited Crossref titles; records without deposits and articles with dates outside the publication-date filter were not enumerated."
+    ],
+    "candidates": 5,
+    "dispositions": {
+      "HOLD_INSUFFICIENT_EVIDENCE": 5
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "ACM CCS",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://www.sigsac.org/ccs/CCS2026/program/accepted-papers.html",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "5f0dc035a82ddc060007.gz"
+      },
+      {
+        "url": "https://api.crossref.org/works/10.1145/3830454",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "326d0fa748d492da1d78.gz"
+      },
+      {
+        "url": "https://api.crossref.org/works?query.container-title=Proceedings+of+the+2026+ACM+SIGSAC+Conference+on+Computer+and+Communications+Security&filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27%2Ctype%3Aproceedings-article&rows=5&select=DOI%2Ccontainer-title%2Ctitle",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "168d116c8dd596bdfaf3.gz"
+      },
+      {
+        "url": "https://api.crossref.org/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27%2Ctype%3Aproceedings-article%2Ccontainer-title%3AProceedings+of+the+2026+ACM+SIGSAC+Conference+on+Computer+and+Communications+Security&rows=1000&offset=0&select=DOI%2Ccontainer-title%2Ctitle",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "03aa786f6223cdf8404a.gz"
+      }
+    ],
+    "enumerated_titles": 588,
+    "limits": [
+      "Official index inspected; coverage restricted to displayed program or identified proceedings volume. Workshops outside named lists and accepted manuscripts absent from the source are unenumerated.",
+      "Publisher-deposited Crossref titles; records without deposits and articles with dates outside the publication-date filter were not enumerated."
+    ],
+    "candidates": 5,
+    "dispositions": {
+      "HOLD_INSUFFICIENT_EVIDENCE": 5
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "IEEE S&P",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://sp2026.ieee-security.org/accepted-papers.html",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "f7607639a99b13f106a3.gz"
+      }
+    ],
+    "enumerated_titles": 254,
+    "limits": [
+      "Official index inspected; coverage restricted to displayed program or identified proceedings volume. Workshops outside named lists and accepted manuscripts absent from the source are unenumerated."
+    ],
+    "candidates": 0,
+    "dispositions": {},
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "USENIX Security",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://www.usenix.org/conference/usenixsecurity26/technical-sessions",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "195c8ac5d4f380bf5f19.gz"
+      }
+    ],
+    "enumerated_titles": 378,
+    "limits": [
+      "Official index inspected; coverage restricted to displayed program or identified proceedings volume. Workshops outside named lists and accepted manuscripts absent from the source are unenumerated."
+    ],
+    "candidates": 2,
+    "dispositions": {
+      "HOLD_INSUFFICIENT_EVIDENCE": 2
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "NDSS",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://www.ndss-symposium.org/ndss2026/accepted-papers/",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "38addd67388b628d9517.gz"
+      }
+    ],
+    "enumerated_titles": 265,
+    "limits": [
+      "Official index inspected; coverage restricted to displayed program or identified proceedings volume. Workshops outside named lists and accepted manuscripts absent from the source are unenumerated."
+    ],
+    "candidates": 2,
+    "dispositions": {
+      "ALREADY_PRESENT_NO_CHANGE": 2
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "WIFS",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://wifs2026.utt.fr/technical-program",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "dc886863b7eac4b9fdc9.gz"
+      }
+    ],
+    "enumerated_titles": 44,
+    "limits": [
+      "Official index inspected; coverage restricted to displayed program or identified proceedings volume. Workshops outside named lists and accepted manuscripts absent from the source are unenumerated."
+    ],
+    "candidates": 11,
+    "dispositions": {
+      "HOLD_INSUFFICIENT_EVIDENCE": 11
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "ICIP",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://2026.ieeeicip.org/ieee-icip-2026-daily-program/",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "381bc4af52f423bbd94f.gz"
+      }
+    ],
+    "enumerated_titles": 998,
+    "limits": [
+      "Official index inspected; coverage restricted to displayed program or identified proceedings volume. Workshops outside named lists and accepted manuscripts absent from the source are unenumerated."
+    ],
+    "candidates": 18,
+    "dispositions": {
+      "HOLD_INSUFFICIENT_EVIDENCE": 18
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "ICASSP",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://cmsworkshops.com/ICASSP2026/papers/accepted_papers.php",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "cc70a1abdb48320fc826.gz"
+      }
+    ],
+    "enumerated_titles": 4588,
+    "limits": [
+      "Official index inspected; coverage restricted to displayed program or identified proceedings volume. Workshops outside named lists and accepted manuscripts absent from the source are unenumerated."
+    ],
+    "candidates": 65,
+    "dispositions": {
+      "HOLD_INSUFFICIENT_EVIDENCE": 60,
+      "ALREADY_PRESENT_NO_CHANGE": 5
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "ICME",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://2026.ieeeicme.org/",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "d2b3d76bd7b27d9e1cc0.gz"
+      },
+      {
+        "url": "https://api.crossref.org/works?query.container-title=2026+IEEE+International+Conference+on+Multimedia+and+Expo+%28ICME%29&filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27%2Ctype%3Aproceedings-article&rows=5&select=DOI%2Ccontainer-title%2Ctitle",
+        "source_access_date": "2026-11-28",
+        "screened_on": "2026-11-28",
+        "raw_capture": "65d9c78a519179b5c94b.gz"
+      },
+      {
+        "url": "https://api.crossref.org/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27%2Ctype%3Aproceedings-article%2Ccontainer-title%3A2026+IEEE+International+Conference+on+Multimedia+and+Expo+Workshops+%28ICMEW%29&rows=1000&offset=0&select=DOI%2Ccontainer-title%2Ctitle",
+        "source_access_date": "2026-11-28",
+        "screened_on": "2026-11-28",
+        "raw_capture": "df9eca5c9124c551d79a.gz"
+      }
+    ],
+    "enumerated_titles": 139,
+    "limits": [
+      "Official index inspected; coverage restricted to displayed program or identified proceedings volume. Workshops outside named lists and accepted manuscripts absent from the source are unenumerated.",
+      "Publisher-deposited Crossref titles; records without deposits and articles with dates outside the publication-date filter were not enumerated."
+    ],
+    "candidates": 9,
+    "dispositions": {
+      "HOLD_INSUFFICIENT_EVIDENCE": 9
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "ICPR",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://icpr2026.org/acceptedPapers.html",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "38d1021c39f79fed1494.gz"
+      }
+    ],
+    "enumerated_titles": 715,
+    "limits": [
+      "Official index inspected; coverage restricted to displayed program or identified proceedings volume. Workshops outside named lists and accepted manuscripts absent from the source are unenumerated."
+    ],
+    "candidates": 12,
+    "dispositions": {
+      "ALREADY_PRESENT_NO_CHANGE": 5,
+      "HOLD_INSUFFICIENT_EVIDENCE": 6,
+      "EXCLUDE_OUT_OF_SCOPE": 1
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "BMVC",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://bmvc2026.bmva.org/proceedings/",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "ce92f7b06f4f9cb4453e.gz"
+      }
+    ],
+    "enumerated_titles": 405,
+    "limits": [
+      "Official index inspected; coverage restricted to displayed program or identified proceedings volume. Workshops outside named lists and accepted manuscripts absent from the source are unenumerated."
+    ],
+    "candidates": 8,
+    "dispositions": {
+      "HOLD_INSUFFICIENT_EVIDENCE": 8
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "IH&MMSec",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://www.ihmmsec.org/",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "cad95b5df717697d6245.gz"
+      },
+      {
+        "url": "https://api.crossref.org/works/10.1145/3785353",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "f80281f9e650823f6ff4.gz"
+      },
+      {
+        "url": "https://api.crossref.org/works?query.container-title=Proceedings+of+the+2026+ACM+Workshop+on+Information+Hiding+and+Multimedia+Security&filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27%2Ctype%3Aproceedings-article&rows=5&select=DOI%2Ccontainer-title%2Ctitle",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "99db7b97a68a84be8eaf.gz"
+      },
+      {
+        "url": "https://api.crossref.org/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27%2Ctype%3Aproceedings-article%2Ccontainer-title%3AProceedings+of+the+2026+ACM+Workshop+on+Information+Hiding+and+Multimedia+Security&rows=1000&offset=0&select=DOI%2Ccontainer-title%2Ctitle",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "ac0eafd42b0fa8f54e4b.gz"
+      }
+    ],
+    "enumerated_titles": 29,
+    "limits": [
+      "Official index inspected; coverage restricted to displayed program or identified proceedings volume. Workshops outside named lists and accepted manuscripts absent from the source are unenumerated.",
+      "Publisher-deposited Crossref titles; records without deposits and articles with dates outside the publication-date filter were not enumerated."
+    ],
+    "candidates": 8,
+    "dispositions": {
+      "HOLD_INSUFFICIENT_EVIDENCE": 5,
+      "ALREADY_PRESENT_NO_CHANGE": 3
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "AI4MFDD",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://warwick.ac.uk/fac/sci/dcs/research/siplab/ai4mfdd2026/",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "f7c32b6dd2bcd97b0726.gz"
+      },
+      {
+        "url": "https://warwick.ac.uk/fac/sci/dcs/research/siplab/AI4MFDD2026/program",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "3fc8b1d124801f50b8e7.gz"
+      }
+    ],
+    "enumerated_titles": 17,
+    "limits": [
+      "Official index inspected; coverage restricted to displayed program or identified proceedings volume. Workshops outside named lists and accepted manuscripts absent from the source are unenumerated."
+    ],
+    "candidates": 13,
+    "dispositions": {
+      "ALREADY_PRESENT_NO_CHANGE": 4,
+      "HOLD_INSUFFICIENT_EVIDENCE": 9
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "DFF",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://dl.acm.org/doi/proceedings/10.1145/3840473",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "e6447440c3b06349e034.gz"
+      },
+      {
+        "url": "https://api.crossref.org/works/10.1145/3840473",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "485ed215512c79d361b6.gz"
+      },
+      {
+        "url": "https://api.crossref.org/works?query.container-title=Proceedings+of+the+2nd+Deepfake+Forensics+Workshop%3A+Detection%2C+Attribution%2C+Recognition%2C+and+Adversarial+Challenges+in+the+Era+of+AI-Generated+Media&filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27%2Ctype%3Aproceedings-article&rows=5&select=DOI%2Ccontainer-title%2Ctitle",
+        "source_access_date": "2026-11-28",
+        "screened_on": "2026-11-28",
+        "raw_capture": "657a9bca95eae72f79a4.gz"
+      },
+      {
+        "url": "https://api.crossref.org/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27%2Ctype%3Aproceedings-article%2Ccontainer-title%3AProceedings+of+the+2nd+Deepfake+Forensics+Workshop%3A+Detection%2C+Attribution%2C+Recognition%2C+and+Adversarial+Challenges+in+the+Era+of+AI-Generated+Media&rows=1000&offset=0&select=DOI%2Ccontainer-title%2Ctitle",
+        "source_access_date": "2026-11-28",
+        "screened_on": "2026-11-28",
+        "raw_capture": "f9e9a3150f8623a6e552.gz"
+      }
+    ],
+    "enumerated_titles": 0,
+    "limits": [
+      "Official index inspected; coverage restricted to displayed program or identified proceedings volume. Workshops outside named lists and accepted manuscripts absent from the source are unenumerated.",
+      "Publisher-deposited Crossref titles; records without deposits and articles with dates outside the publication-date filter were not enumerated.",
+      "Fetched 0 rows of None reported by Crossref."
+    ],
+    "candidates": 0,
+    "dispositions": {},
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "Pattern Recognition",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://api.crossref.org/journals/0031-3203/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27&rows=1000&select=title%2CDOI&sort=published&offset=0",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "7391f71f2b675d506f4a.gz"
+      },
+      {
+        "url": "https://api.crossref.org/journals/0031-3203/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27&rows=1000&select=title%2CDOI&sort=published&offset=1000",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "2852eb5fd7a069398b38.gz"
+      }
+    ],
+    "enumerated_titles": 1964,
+    "limits": [
+      "Publisher-deposited Crossref titles; records without deposits and articles with dates outside the publication-date filter were not enumerated."
+    ],
+    "candidates": 12,
+    "dispositions": {
+      "HOLD_INSUFFICIENT_EVIDENCE": 11,
+      "ALREADY_PRESENT_NO_CHANGE": 1
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "TPAMI",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://api.crossref.org/journals/0162-8828/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27&rows=1000&select=title%2CDOI&sort=published&offset=0",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "55d8aefc3349414fe56a.gz"
+      },
+      {
+        "url": "https://api.crossref.org/journals/0162-8828/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27&rows=1000&select=title%2CDOI&sort=published&offset=1000",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "4881a2ebbbb6e1b34954.gz"
+      }
+    ],
+    "enumerated_titles": 1197,
+    "limits": [
+      "Publisher-deposited Crossref titles; records without deposits and articles with dates outside the publication-date filter were not enumerated."
+    ],
+    "candidates": 12,
+    "dispositions": {
+      "HOLD_INSUFFICIENT_EVIDENCE": 9,
+      "EXCLUDE_OUT_OF_SCOPE": 1,
+      "ALREADY_PRESENT_NO_CHANGE": 2
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "Pattern Recognition Letters",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://api.crossref.org/journals/0167-8655/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27&rows=1000&select=title%2CDOI&sort=published&offset=0",
+        "source_access_date": "2026-11-28",
+        "screened_on": "2026-11-28",
+        "raw_capture": "ac25c061a85514eb20fe.gz"
+      }
+    ],
+    "enumerated_titles": 350,
+    "limits": [
+      "Publisher-deposited Crossref titles; records without deposits and articles with dates outside the publication-date filter were not enumerated."
+    ],
+    "candidates": 5,
+    "dispositions": {
+      "HOLD_INSUFFICIENT_EVIDENCE": 4,
+      "ALREADY_PRESENT_NO_CHANGE": 1
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "IJCV",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://api.crossref.org/journals/0920-5691/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27&rows=1000&select=title%2CDOI&sort=published&offset=0",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "f44b7364cac55bbf3124.gz"
+      }
+    ],
+    "enumerated_titles": 511,
+    "limits": [
+      "Publisher-deposited Crossref titles; records without deposits and articles with dates outside the publication-date filter were not enumerated."
+    ],
+    "candidates": 3,
+    "dispositions": {
+      "HOLD_INSUFFICIENT_EVIDENCE": 3
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "Neurocomputing",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://api.crossref.org/journals/0925-2312/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27&rows=1000&select=title%2CDOI&sort=published&offset=0",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "eb7f8e975fc4aa82c14f.gz"
+      },
+      {
+        "url": "https://api.crossref.org/journals/0925-2312/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27&rows=1000&select=title%2CDOI&sort=published&offset=1000",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "c16cab22f36315d07d1b.gz"
+      },
+      {
+        "url": "https://api.crossref.org/journals/0925-2312/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27&rows=1000&select=title%2CDOI&sort=published&offset=2000",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "ffb07aeaf491f9a38686.gz"
+      }
+    ],
+    "enumerated_titles": 2706,
+    "limits": [
+      "Publisher-deposited Crossref titles; records without deposits and articles with dates outside the publication-date filter were not enumerated."
+    ],
+    "candidates": 16,
+    "dispositions": {
+      "HOLD_INSUFFICIENT_EVIDENCE": 13,
+      "ALREADY_PRESENT_NO_CHANGE": 3
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "Expert Systems with Applications",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://api.crossref.org/journals/0957-4174/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27&rows=1000&select=title%2CDOI&sort=published&offset=0",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "c25414ce4e0fe85f215c.gz"
+      },
+      {
+        "url": "https://api.crossref.org/journals/0957-4174/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27&rows=1000&select=title%2CDOI&sort=published&offset=1000",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "b2a58bb123d54a81890f.gz"
+      },
+      {
+        "url": "https://api.crossref.org/journals/0957-4174/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27&rows=1000&select=title%2CDOI&sort=published&offset=2000",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "67f6c656edfeca44e906.gz"
+      },
+      {
+        "url": "https://api.crossref.org/journals/0957-4174/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27&rows=1000&select=title%2CDOI&sort=published&offset=3000",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "2b001e0a24f106bac51a.gz"
+      }
+    ],
+    "enumerated_titles": 3829,
+    "limits": [
+      "Publisher-deposited Crossref titles; records without deposits and articles with dates outside the publication-date filter were not enumerated."
+    ],
+    "candidates": 19,
+    "dispositions": {
+      "HOLD_INSUFFICIENT_EVIDENCE": 17,
+      "ALREADY_PRESENT_NO_CHANGE": 2
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "TCSVT",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://api.crossref.org/journals/1051-8215/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27&rows=1000&select=title%2CDOI&sort=published&offset=0",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "9e9f550df3485e8379af.gz"
+      },
+      {
+        "url": "https://api.crossref.org/journals/1051-8215/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27&rows=1000&select=title%2CDOI&sort=published&offset=1000",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "cec3c2991ea6db2678fe.gz"
+      }
+    ],
+    "enumerated_titles": 1657,
+    "limits": [
+      "Publisher-deposited Crossref titles; records without deposits and articles with dates outside the publication-date filter were not enumerated."
+    ],
+    "candidates": 25,
+    "dispositions": {
+      "HOLD_INSUFFICIENT_EVIDENCE": 23,
+      "ALREADY_PRESENT_NO_CHANGE": 1,
+      "EXCLUDE_OUT_OF_SCOPE": 1
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "TIP",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://api.crossref.org/journals/1057-7149/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27&rows=1000&select=title%2CDOI&sort=published&offset=0",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "5d8676ecc7e1c4daae16.gz"
+      }
+    ],
+    "enumerated_titles": 861,
+    "limits": [
+      "Publisher-deposited Crossref titles; records without deposits and articles with dates outside the publication-date filter were not enumerated."
+    ],
+    "candidates": 9,
+    "dispositions": {
+      "ALREADY_PRESENT_NO_CHANGE": 2,
+      "HOLD_INSUFFICIENT_EVIDENCE": 7
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "CVIU",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://api.crossref.org/journals/1077-3142/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27&rows=1000&select=title%2CDOI&sort=published&offset=0",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "476cf7af549a3d53cd5b.gz"
+      }
+    ],
+    "enumerated_titles": 326,
+    "limits": [
+      "Publisher-deposited Crossref titles; records without deposits and articles with dates outside the publication-date filter were not enumerated."
+    ],
+    "candidates": 17,
+    "dispositions": {
+      "HOLD_INSUFFICIENT_EVIDENCE": 12,
+      "ALREADY_PRESENT_NO_CHANGE": 5
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "TMM",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://api.crossref.org/journals/1520-9210/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27&rows=1000&select=title%2CDOI&sort=published&offset=0",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "b456aabc250479420743.gz"
+      },
+      {
+        "url": "https://api.crossref.org/journals/1520-9210/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27&rows=1000&select=title%2CDOI&sort=published&offset=1000",
+        "source_access_date": "2026-11-28",
+        "screened_on": "2026-11-28",
+        "raw_capture": "c2ec2d6f082d0fb03b3b.gz"
+      }
+    ],
+    "enumerated_titles": 1591,
+    "limits": [
+      "Publisher-deposited Crossref titles; records without deposits and articles with dates outside the publication-date filter were not enumerated."
+    ],
+    "candidates": 24,
+    "dispositions": {
+      "HOLD_INSUFFICIENT_EVIDENCE": 19,
+      "ALREADY_PRESENT_NO_CHANGE": 5
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "TOMM",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://api.crossref.org/journals/1551-6857/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27&rows=1000&select=title%2CDOI&sort=published&offset=0",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "2b447dbc53d91c616f48.gz"
+      }
+    ],
+    "enumerated_titles": 385,
+    "limits": [
+      "Publisher-deposited Crossref titles; records without deposits and articles with dates outside the publication-date filter were not enumerated."
+    ],
+    "candidates": 10,
+    "dispositions": {
+      "HOLD_INSUFFICIENT_EVIDENCE": 10
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "TIFS",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://api.crossref.org/journals/1556-6013/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27&rows=1000&select=title%2CDOI&sort=published&offset=0",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "cb3280ef752852a49775.gz"
+      }
+    ],
+    "enumerated_titles": 762,
+    "limits": [
+      "Publisher-deposited Crossref titles; records without deposits and articles with dates outside the publication-date filter were not enumerated."
+    ],
+    "candidates": 26,
+    "dispositions": {
+      "HOLD_INSUFFICIENT_EVIDENCE": 20,
+      "ALREADY_PRESENT_NO_CHANGE": 6
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "Information Fusion",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://api.crossref.org/journals/1566-2535/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27&rows=1000&select=title%2CDOI&sort=published&offset=0",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "474dcfdd77a7e277045f.gz"
+      }
+    ],
+    "enumerated_titles": 931,
+    "limits": [
+      "Publisher-deposited Crossref titles; records without deposits and articles with dates outside the publication-date filter were not enumerated."
+    ],
+    "candidates": 5,
+    "dispositions": {
+      "HOLD_INSUFFICIENT_EVIDENCE": 5
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  },
+  {
+    "venue": "OJSP",
+    "year": 2026,
+    "sources": [
+      {
+        "url": "https://api.crossref.org/journals/2644-1322/works?filter=from-pub-date%3A2026-01-01%2Cuntil-pub-date%3A2026-11-27&rows=1000&select=title%2CDOI&sort=published&offset=0",
+        "source_access_date": "2026-11-27",
+        "screened_on": "2026-11-28",
+        "raw_capture": "d713a9281a15e40a94ac.gz"
+      }
+    ],
+    "enumerated_titles": 96,
+    "limits": [
+      "Publisher-deposited Crossref titles; records without deposits and articles with dates outside the publication-date filter were not enumerated."
+    ],
+    "candidates": 2,
+    "dispositions": {
+      "HOLD_INSUFFICIENT_EVIDENCE": 1,
+      "ALREADY_PRESENT_NO_CHANGE": 1
+    },
+    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
+  }
+]
