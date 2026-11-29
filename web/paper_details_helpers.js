@@ -93,7 +93,9 @@
     const year = yearValue === null || yearValue === undefined
       ? ""
       : String(yearValue).trim();
-    return { typeLabel, venue, year };
+    const displayType = record?.publication_status === "accepted" ? `Accepted · ${typeLabel}` : typeLabel;
+    const trackDetail = String(record?.venue_track_detail || "").trim();
+    return { typeLabel: displayType, venue: trackDetail ? [venue, trackDetail].filter(Boolean).join(" · ") : venue, year };
   }
 
   const PUBLIC_METADATA_STATUSES = new Set([

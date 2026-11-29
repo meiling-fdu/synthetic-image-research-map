@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Sequence, Tuple
 
 
-COVERAGE_REPORT = Path("data/manual/key_paper_coverage_report.csv")
+COVERAGE_REPORT = Path("data/processed/key_paper_coverage_report.csv")
 OPENALEX_PAPERS = Path("data/processed/openalex_candidate_papers.csv")
 IN_SCOPE_PAPERS = Path("data/processed/openalex_candidate_papers_in_scope.csv")
 AFFILIATIONS = Path("data/processed/openalex_candidate_affiliations.csv")

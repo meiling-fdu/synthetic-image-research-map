@@ -31,7 +31,7 @@ CANDIDATE_MAP_PATH = (
 )
 BLOCKER_PATH = REPOSITORY_ROOT / "data" / "manual" / "paper_marker_blocker_report.csv"
 KEY_COVERAGE_PATH = (
-    REPOSITORY_ROOT / "data" / "manual" / "key_paper_coverage_report.csv"
+    REPOSITORY_ROOT / "data" / "processed" / "key_paper_coverage_report.csv"
 )
 
 COLUMNS = (

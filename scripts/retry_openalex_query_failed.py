@@ -26,7 +26,7 @@ from openalex_utils import (
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_INPUT = ROOT / "data/manual/key_papers_openalex_problem_review.csv"
 DEFAULT_OUTPUT_PREFIX = ROOT / "data/manual/key_papers_query_failed_retry"
-DEFAULT_COVERAGE_REPORT = ROOT / "data/manual/key_paper_coverage_report.csv"
+DEFAULT_COVERAGE_REPORT = ROOT / "data/processed/key_paper_coverage_report.csv"
 DEFAULT_DELAY_SECONDS = 5.0
 DEFAULT_MAX_RETRIES = 5
 RESULTS_PER_QUERY = 10

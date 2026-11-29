@@ -169,7 +169,7 @@
       arxivUrl || record.preprint_url || record.arxiv_url,
     );
     return deduplicatePaperLinks([
-      { label: "Published", url: publishedVersionUrl(record) },
+      { label: record.publication_status === "accepted" ? "Accepted" : "Published", url: publishedVersionUrl(record) },
       { label: "Preprint", url: preprintUrl },
     ]);
   }

@@ -24,7 +24,7 @@ from openalex_utils import (
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_COVERAGE_REPORT = ROOT / "data/manual/key_paper_coverage_report.csv"
+DEFAULT_COVERAGE_REPORT = ROOT / "data/processed/key_paper_coverage_report.csv"
 PROCESSED_FILES = (
     ROOT / "data/manual/key_papers_missing_top50_openalex_matches.csv",
     ROOT / "data/manual/key_papers_missing_top50_import_ready.csv",

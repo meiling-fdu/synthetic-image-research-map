@@ -11,7 +11,7 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 | --- | --- |
 | dataset_type | mixed_candidate_and_curated_public_preview |
 | generated_from | OpenAlex candidate metadata and maintainer-confirmed curated mappings |
-| public_preview_generated_at | 2026-11-11T08:22:35Z |
+| public_preview_generated_at | 2026-11-29T11:28:54Z |
 | venue_type_order | ["conference", "journal", "preprint", "book"] |
 | warning | Contains automatically generated candidate records plus explicitly identified maintainer-confirmed curated markers. |
 
@@ -19,13 +19,13 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 
 | Metric | Count |
 | --- | ---: |
-| Map records | 1414 |
-| Unique mapped papers | 614 |
-| Unique institutions | 560 |
+| Map records | 1431 |
+| Unique mapped papers | 625 |
+| Unique institutions | 563 |
 | Countries | 47 |
-| arXiv/preprint records | 775 |
-| Records with DOI | 1090 |
-| Records with venue | 1410 |
+| arXiv/preprint records | 790 |
+| Records with DOI | 1138 |
+| Records with venue | 1427 |
 | Records missing venue | 4 |
 | Records missing paper URL | 0 |
 | Records missing institution | 0 |
@@ -36,18 +36,18 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 
 | Task | Records |
 | --- | ---: |
-| detection | 568 |
-| source_attribution | 77 |
+| detection | 576 |
+| source_attribution | 80 |
 | localization | 38 |
 
 ## Records by Year
 
 | Year | Records |
 | --- | ---: |
-| 2027 | 1 |
-| 2026 | 230 |
-| 2025 | 182 |
-| 2024 | 102 |
+| 2027 | 4 |
+| 2026 | 247 |
+| 2025 | 175 |
+| 2024 | 100 |
 | 2023 | 42 |
 | 2022 | 15 |
 | 2021 | 19 |
@@ -61,28 +61,28 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 | --- | ---: |
 | IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) | 52 |
 | International Conference on Machine Learning (ICML) | 28 |
+| Advances in Neural Information Processing Systems (NeurIPS) | 27 |
 | AAAI Conference on Artificial Intelligence (AAAI) | 24 |
-| Advances in Neural Information Processing Systems (NeurIPS) | 23 |
-| European Conference on Computer Vision (ECCV) | 17 |
+| European Conference on Computer Vision (ECCV) | 19 |
+| ACM International Conference on Multimedia (ACM MM) | 18 |
 | International Conference on Learning Representations (ICLR) | 17 |
 | IEEE/CVF International Conference on Computer Vision (ICCV) | 16 |
 | IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) · Workshop | 14 |
-| ACM International Conference on Multimedia (ACM MM) | 12 |
-| IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP) | 12 |
+| IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP) | 13 |
 
 ## Top Countries
 
 | Country | Records |
 | --- | ---: |
-| China | 744 |
-| United States | 188 |
+| China | 751 |
+| United States | 190 |
 | Italy | 91 |
-| India | 55 |
-| Germany | 41 |
+| India | 56 |
+| Germany | 43 |
 | South Korea | 39 |
 | Singapore | 32 |
+| United Kingdom | 30 |
 | France | 28 |
-| United Kingdom | 28 |
 | Australia | 25 |
 
 ## Top Institutions
@@ -92,19 +92,19 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 | Shanghai Jiao Tong University | 30 |
 | Institute of Automation, Chinese Academy of Sciences | 23 |
 | University of Chinese Academy of Sciences | 23 |
+| Shenzhen University | 22 |
+| Zhejiang University | 22 |
 | Beijing Jiaotong University | 21 |
-| Shenzhen University | 21 |
 | University of Naples Federico II | 21 |
-| Zhejiang University | 21 |
+| Tsinghua University | 20 |
 | University of Science and Technology of China | 20 |
-| Tsinghua University | 19 |
-| Fudan University | 17 |
+| Fudan University | 18 |
 
 ## Records by Resolution Confidence
 
 | Confidence | Records |
 | --- | ---: |
-| high | 1328 |
+| high | 1345 |
 | medium | 86 |
 
 ## Potential quality issues

@@ -47,7 +47,7 @@ DEFAULT_DECISIONS_PATH = CURATED_DIR / "review_decisions.csv"
 QUEUE_PATHS = {
     "high_risk_marker": MANUAL_DIR / "high_risk_marker_review.csv",
     "marker_blocker": MANUAL_DIR / "paper_marker_blocker_report.csv",
-    "key_paper_coverage": MANUAL_DIR / "key_paper_coverage_report.csv",
+    "key_paper_coverage": MANUAL_DIR.parent / "processed" / "key_paper_coverage_report.csv",
 }
 
 # A category's count, endpoint and Review destination describe the same objects.

@@ -23,7 +23,7 @@ QUALITY_REPORT = Path("docs/public_preview_report.md")
 MAPPING_REPORT = Path("docs/missing_author_mappings_report.md")
 MAPPING_REPORT_CSV = Path("data/manual/missing_author_mappings_report.csv")
 KEY_REPORT = Path("docs/key_paper_coverage_report.md")
-KEY_REPORT_CSV = Path("data/manual/key_paper_coverage_report.csv")
+KEY_REPORT_CSV = Path("data/processed/key_paper_coverage_report.csv")
 PAPER_PREVIEW_JSON = Path("web/data/public_preview_papers.json")
 CONFIDENCE_LEVELS = ("unresolved", "low", "medium", "high")
 

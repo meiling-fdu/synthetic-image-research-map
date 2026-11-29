@@ -14,7 +14,7 @@ from openalex_utils import normalize_openalex_id, normalize_title
 
 ROOT = Path(__file__).resolve().parents[1]
 MANUAL_DIR = ROOT / "data/manual"
-DEFAULT_COVERAGE = MANUAL_DIR / "key_paper_coverage_report.csv"
+DEFAULT_COVERAGE = MANUAL_DIR.parent / "processed" / "key_paper_coverage_report.csv"
 DEFAULT_PROBLEMS = MANUAL_DIR / "key_papers_openalex_problem_review.csv"
 DEFAULT_READY = MANUAL_DIR / "key_papers_openalex_ready_all_batches.csv"
 DEFAULT_UNCOVERED = (

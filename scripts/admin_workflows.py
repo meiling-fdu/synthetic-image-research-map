@@ -47,7 +47,7 @@ KNOWN_WORKFLOW_OUTPUTS = (
     Path("web/data/public_preview_map_data.json"),
     Path("web/data/public_preview_papers.json"),
     Path("data/curated/institution_location_review.csv"),
-    Path("data/manual/key_paper_coverage_report.csv"),
+    Path("data/processed/key_paper_coverage_report.csv"),
     Path("docs/key_paper_coverage_report.md"),
     Path("data/manual/paper_marker_blocker_report.csv"),
     Path("data/manual/high_risk_marker_review.csv"),

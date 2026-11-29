@@ -18,7 +18,7 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 PAPER_PREVIEW_PATH = Path("web/data/public_preview_papers.json")
 MAP_PREVIEW_PATH = Path("web/data/public_preview_map_data.json")
-KEY_PAPER_REPORT_PATH = Path("data/manual/key_paper_coverage_report.csv")
+KEY_PAPER_REPORT_PATH = Path("data/processed/key_paper_coverage_report.csv")
 AFFILIATION_PATHS = (
     Path("data/processed/openalex_candidate_affiliations_geocoded.csv"),
     Path("data/processed/openalex_candidate_affiliations_resolved.csv"),

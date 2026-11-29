@@ -1,0 +1,57 @@
+"""Project reviewed version facts onto the bibliography and its map records."""
+import json
+from pathlib import Path
+
+try:
+    from .curated_export import PaperIdentityCache, PaperIdentityIndex
+    from .paper_links import normalize_doi
+    from .venues import display_venue
+except ImportError:
+    from curated_export import PaperIdentityCache, PaperIdentityIndex
+    from paper_links import normalize_doi
+    from venues import display_venue
+
+
+VERSION_FIELDS = {
+    'title', 'year', 'publication_type', 'doi', 'arxiv_id', 'paper_url',
+    'venue_id', 'venue', 'venue_name', 'venue_acronym', 'venue_type', 'venue_track',
+    'publication_status', 'publication_date', 'preprint_date', 'venue_track_detail',
+}
+
+
+def apply_publication_details(papers, markers, path):
+    """Match by strong identities. A marker inherits the version of its paper."""
+    if not Path(path).exists():
+        return
+    details = json.loads(Path(path).read_text(encoding='utf-8'))
+    cache = PaperIdentityCache()
+    paper_index = PaperIdentityIndex(papers, cache)
+    marker_index = PaperIdentityIndex(markers, cache)
+    seen = set()
+    for entry in details:
+        identity = entry['identity']
+        if not any(identity.get(k) for k in ('paper_id', 'doi', 'arxiv_id', 'openalex_url')):
+            raise ValueError('Publication facts require a stable paper identity')
+        matches = paper_index.matches(identity)
+        if not matches:
+            continue  # An independent fixture or a subsequently excluded paper.
+        if len(matches) != 1 or id(matches[0]) in seen:
+            raise ValueError(f'Conflicting publication identities for {identity}')
+        paper = matches[0]
+        seen.add(id(paper))
+        fields = entry['fields']
+        if set(fields) - VERSION_FIELDS or fields.get('publication_status') not in {'accepted', 'published', 'preprint'}:
+            raise ValueError(f'Invalid publication fields for {identity}')
+        if not entry['sources']:
+            raise ValueError(f'Missing publication source for {identity}')
+        if 'doi' in fields and normalize_doi(paper.get('doi')) not in entry['known_dois']:
+            raise ValueError(f'Unreviewed change of publication DOI for {identity}')
+        # Each marker key is looked up before a DOI or title could change.
+        for record in [paper, *marker_index.matches(paper)]:
+            record.update(fields)
+            if 'year' in fields:
+                record['publication_year'] = fields['year']
+            if 'venue_id' in fields:
+                record['venue_label'] = display_venue(record)
+            if 'doi' in fields and 'doi_url' in record:
+                record['doi_url'] = 'https://doi.org/' + fields['doi'] if fields['doi'] else ''

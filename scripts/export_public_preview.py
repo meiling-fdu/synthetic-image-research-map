@@ -100,6 +100,7 @@ try:
         filter_preserved_records,
         format_shrinkage_report,
     )
+    from .publication_details import apply_publication_details
     from .public_export_metadata import (
         add_export_timestamp,
         atomic_write_json_files,
@@ -215,6 +216,7 @@ except ImportError:  # Direct execution from the scripts directory.
         filter_preserved_records,
         format_shrinkage_report,
     )
+    from publication_details import apply_publication_details
     from public_export_metadata import (
         add_export_timestamp,
         atomic_write_json_files,
@@ -4911,6 +4913,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                     for row in arxiv_conflicts
                 )
             )
+        apply_publication_details(integrated_papers, integrated_maps,
+                                  args.curated_papers.with_name("publication_details.json"))
         synchronize_public_authors(integrated_papers, integrated_maps)
         normalize_exported_paper_identifiers(integrated_papers)
         normalize_exported_paper_identifiers(integrated_maps)

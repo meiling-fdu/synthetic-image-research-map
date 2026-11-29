@@ -1829,6 +1829,7 @@ function recordVenueType(record) {
 }
 
 function isFormallyPublished(paper) {
+  if (paper?.publication_status === "accepted") return false;
   const publicationType = String(paper?.publication_type || "").trim().toLocaleLowerCase();
   return publicationType === "conference" || publicationType === "journal"
     || publicationType === "book";
