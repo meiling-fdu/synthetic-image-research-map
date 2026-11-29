@@ -5284,8 +5284,8 @@
       "public_preprint",
       "public_missing_paper_url"
     ],
-    "outcome": "NEEDS_EVIDENCE",
-    "reason": "An author-reported publication or acceptance needs corroborating organizer or publisher evidence.",
+    "outcome": "PROPOSE_ACCEPTED",
+    "reason": "The organizer lists the paper in its accepted program. The arXiv author comment independently confirms acceptance.",
     "previous": {
       "title": "Representation and Reference Selection in Training-Free Synthetic Image Attribution",
       "year": "2026",
@@ -5311,6 +5311,7 @@
     ],
     "failed_queries": [],
     "evidence_urls": [
+      "https://wifs2026.utt.fr/technical-program",
       "https://arxiv.org/abs/2607.12052"
     ],
     "primary_findings": [
@@ -5322,7 +5323,13 @@
       }
     ],
     "other_openreview_matches": [],
-    "proposed_fields": {},
+    "proposed_fields": {
+      "venue": "IEEE International Workshop on Information Forensics and Security",
+      "year": 2026,
+      "publication_type": "conference",
+      "venue_track": "Workshop",
+      "paper_url": "https://wifs2026.utt.fr/technical-program"
+    },
     "remaining_uncertainties": [
       "6 pages, 5 figures, 4 tables. Accepted at the 2026 IEEE International Workshop on Information Forensics and Security (WIFS 2026)"
     ],
@@ -11723,8 +11730,8 @@
       "public_missing_doi",
       "public_missing_paper_url"
     ],
-    "outcome": "PROPOSE_ACCEPTED",
-    "reason": "Official organizer-controlled OpenReview venue assignment and publication timestamp establish acceptance. The named proceedings DOI was not established.",
+    "outcome": "PROPOSE_PUBLISHED",
+    "reason": "The organizer lists the paper in its published proceedings.",
     "previous": {
       "title": "Explainable AI-Generated Image Detection RewardBench",
       "year": "2025",
@@ -11750,8 +11757,7 @@
     ],
     "failed_queries": [],
     "evidence_urls": [
-      "https://openreview.net/forum?id=uWg7fooGxY",
-      "https://api2.openreview.net/notes/search?term=Explainable+AI-Generated+Image+Detection+RewardBench&content=title&limit=5",
+      "https://proceedings.colm.cc/paper_files/paper/2026/hash/25c0fe7b157821dd3140727dc07461da-Abstract-Conference.html",
       "https://arxiv.org/abs/2511.12363"
     ],
     "primary_findings": [
@@ -11793,14 +11799,10 @@
     ],
     "proposed_fields": {
       "venue": "Conference on Language Modeling",
-      "venue_name": "Conference on Language Modeling",
-      "venue_acronym": "COLM",
-      "venue_id": "venue:conference-on-language-modeling",
-      "venue_track": "Main",
-      "venue_type": "conference",
+      "year": 2026,
       "publication_type": "conference",
-      "year": "2026",
-      "paper_url": "https://openreview.net/forum?id=uWg7fooGxY"
+      "venue_track": "Main",
+      "paper_url": "https://proceedings.colm.cc/paper_files/paper/2026/hash/25c0fe7b157821dd3140727dc07461da-Abstract-Conference.html"
     },
     "remaining_uncertainties": [],
     "review_bindings": []
@@ -15094,8 +15096,8 @@
       "public_preprint",
       "public_missing_paper_url"
     ],
-    "outcome": "NEEDS_EVIDENCE",
-    "reason": "An author-reported publication or acceptance needs corroborating organizer or publisher evidence.",
+    "outcome": "PROPOSE_ACCEPTED",
+    "reason": "The organizer lists the paper in its accepted program. The arXiv author comment independently confirms acceptance.",
     "previous": {
       "title": "Scalable Black-Box Model Attribution for Images",
       "year": "2026",
@@ -15121,6 +15123,7 @@
     ],
     "failed_queries": [],
     "evidence_urls": [
+      "https://wacv.thecvf.com/Conferences/2027/AcceptedPapers",
       "https://arxiv.org/abs/2608.15652"
     ],
     "primary_findings": [
@@ -15139,7 +15142,13 @@
         "title": "Scalable Black-Box Model Attribution for Images"
       }
     ],
-    "proposed_fields": {},
+    "proposed_fields": {
+      "venue": "IEEE/CVF Winter Conference on Applications of Computer Vision",
+      "year": 2027,
+      "publication_type": "conference",
+      "venue_track": "Main",
+      "paper_url": "https://wacv.thecvf.com/Conferences/2027/AcceptedPapers"
+    },
     "remaining_uncertainties": [
       "Accepted to WACV 2027. Project page: https://asaf-livne.github.io/RPA/"
     ],

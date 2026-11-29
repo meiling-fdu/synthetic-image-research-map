@@ -1340,7 +1340,7 @@
     "record_id": "curated:1012fdcf30878b31225c",
     "source": "curated",
     "public": true,
-    "outcome": "PROPOSE_ACCEPTED",
+    "outcome": "PROPOSE_PUBLISHED",
     "previous": {
       "title": "Explainable AI-Generated Image Detection RewardBench",
       "year": "2025",
@@ -1356,24 +1356,19 @@
     },
     "fields": {
       "venue": "Conference on Language Modeling",
-      "venue_name": "Conference on Language Modeling",
-      "venue_acronym": "COLM",
-      "venue_id": "venue:conference-on-language-modeling",
-      "venue_track": "Main",
-      "venue_type": "conference",
+      "year": 2026,
       "publication_type": "conference",
-      "year": "2026",
-      "paper_url": "https://openreview.net/forum?id=uWg7fooGxY"
+      "venue_track": "Main",
+      "paper_url": "https://proceedings.colm.cc/paper_files/paper/2026/hash/25c0fe7b157821dd3140727dc07461da-Abstract-Conference.html"
     },
     "arxiv_id": "2511.12363",
     "first_preprint_date": "2025-11-15",
     "old_titles": [
       "Explainable AI-Generated Image Detection RewardBench"
     ],
-    "verified_status": "accepted",
+    "verified_status": "published",
     "evidence_urls": [
-      "https://openreview.net/forum?id=uWg7fooGxY",
-      "https://api2.openreview.net/notes/search?term=Explainable+AI-Generated+Image+Detection+RewardBench&content=title&limit=5",
+      "https://proceedings.colm.cc/paper_files/paper/2026/hash/25c0fe7b157821dd3140727dc07461da-Abstract-Conference.html",
       "https://arxiv.org/abs/2511.12363"
     ],
     "evidence": [
@@ -3098,5 +3093,79 @@
       "The publisher author rendering or roster differs from the stored version. Preserve verified mappings; compare the paper PDFs before any independent author edits."
     ],
     "review_bindings": []
+  },
+  {
+    "record_id": "curated:b14247b031eff3671d2b",
+    "source": "curated",
+    "public": true,
+    "previous": {
+      "title": "Scalable Black-Box Model Attribution for Images",
+      "year": "2026",
+      "venue": "arXiv",
+      "venue_name": "arXiv",
+      "venue_acronym": "",
+      "venue_id": "venue:arxiv",
+      "venue_track": "",
+      "venue_type": "preprint",
+      "publication_type": "preprint",
+      "paper_url": "https://arxiv.org/abs/2608.15652",
+      "doi": "10.48550/arXiv.2608.15652"
+    },
+    "arxiv_id": "2608.15652",
+    "first_preprint_date": "2026-08-16",
+    "review_bindings": [
+      {
+        "decision_id": "review:1ff094ea59c1089d2ca7",
+        "action": "unresolved",
+        "queue": "marker_blocker"
+      }
+    ],
+    "fields": {
+      "venue": "IEEE/CVF Winter Conference on Applications of Computer Vision",
+      "year": 2027,
+      "publication_type": "conference",
+      "venue_track": "Main",
+      "paper_url": "https://wacv.thecvf.com/Conferences/2027/AcceptedPapers"
+    },
+    "outcome": "PROPOSE_ACCEPTED",
+    "verified_status": "accepted",
+    "evidence_urls": [
+      "https://wacv.thecvf.com/Conferences/2027/AcceptedPapers",
+      "https://arxiv.org/abs/2608.15652"
+    ]
+  },
+  {
+    "record_id": "curated:c84b04cb8e921be753db",
+    "source": "curated",
+    "public": true,
+    "previous": {
+      "title": "Representation and Reference Selection in Training-Free Synthetic Image Attribution",
+      "year": "2026",
+      "venue": "arXiv",
+      "venue_name": "arXiv",
+      "venue_acronym": "",
+      "venue_id": "venue:arxiv",
+      "venue_track": "",
+      "venue_type": "preprint",
+      "publication_type": "preprint",
+      "paper_url": "https://arxiv.org/abs/2607.12052v1",
+      "doi": "10.48550/arXiv.2607.12052"
+    },
+    "arxiv_id": "2607.12052",
+    "first_preprint_date": "2026-07-13",
+    "review_bindings": [],
+    "fields": {
+      "venue": "IEEE International Workshop on Information Forensics and Security",
+      "year": 2026,
+      "publication_type": "conference",
+      "venue_track": "Workshop",
+      "paper_url": "https://wifs2026.utt.fr/technical-program"
+    },
+    "outcome": "PROPOSE_ACCEPTED",
+    "verified_status": "accepted",
+    "evidence_urls": [
+      "https://wifs2026.utt.fr/technical-program",
+      "https://arxiv.org/abs/2607.12052"
+    ]
   }
 ]

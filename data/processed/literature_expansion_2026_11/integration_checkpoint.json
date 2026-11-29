@@ -1,7 +1,7 @@
 {
   "named": 42,
   "added": 26,
-  "updated": 48,
+  "updated": 50,
   "lost_baseline_papers": 0,
   "lost_baseline_marker_ids": 0,
   "new_duplicate_identifiers": 0,
@@ -18,5 +18,20 @@
       "Warnings: 309",
       "Duplicate candidates: 0"
     ]
+  },
+  "organizer_batch": {
+    "receipts": "additional_organizer_checks.json",
+    "curated_validation_errors": 0,
+    "public_validation_errors": 0,
+    "added_since_previous": 0,
+    "distinct_works_updated_since_previous": 3
+  },
+  "first_batch_full_pytest": {
+    "tested_commit": "e15a93b",
+    "passed": 276,
+    "failed": 2,
+    "subtests_passed": 260,
+    "status": "aborted by historical B5-04 papers.csv byte guard",
+    "log": "sirm-nov27-root/final.log"
   }
 }
