@@ -1,0 +1,981 @@
+{
+  "data_cutoff": "2026-11-27",
+  "diagnostic_commits": [
+    "7e79e72",
+    "460b960"
+  ],
+  "cases": {
+    "tests/test_corpus_quality_batch_a.py::test_formal_version_same_identity_and_author_order[P018]": {
+      "first_observed": "release-suite.log",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "P018 gained its publisher DOI after Batch A established a conference version. The earlier empty DOI and the current DOI both have independent checks.",
+      "bindings": [
+        "aegis"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [
+        "curated:b4cb4110cc81eb9be1d7"
+      ],
+      "validation": {
+        "result": "passed",
+        "report": "review-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b1a.py::test_live_b1a_exclusions_and_original_pending_questions_survive_successors": {
+      "first_observed": "release-suite.log",
+      "category": "stale live expectation",
+      "resolution": "The assertion recomputes the live corpus. The 30 reviewed additions, 26 preprint transitions and 19 new pairs change its expected population.",
+      "bindings": [
+        "live_counts"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [],
+      "validation": {
+        "result": "passed",
+        "report": "review-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b1b.py::test_live_b1b_adjudications_survive_successor_scope_decisions": {
+      "first_observed": "release-suite.log",
+      "category": "stale live expectation",
+      "resolution": "The assertion recomputes the live corpus. The 30 reviewed additions, 26 preprint transitions and 19 new pairs change its expected population. The 30 added papers have independently assigned task and research roles; the historical taxonomy transfer remains independently checked.",
+      "bindings": [
+        "live_counts",
+        "live_taxonomy"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [],
+      "validation": {
+        "result": "passed",
+        "report": "review-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b1c.py::test_live_p490_exclusion_and_separate_decisions_survive_successor_taxonomy_review": {
+      "first_observed": "release-suite.log",
+      "category": "stale live expectation",
+      "resolution": "The assertion recomputes the live corpus. The 30 reviewed additions, 26 preprint transitions and 19 new pairs change its expected population. The 30 added papers have independently assigned task and research roles; the historical taxonomy transfer remains independently checked.",
+      "bindings": [
+        "live_counts",
+        "live_taxonomy"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [],
+      "validation": {
+        "result": "passed",
+        "report": "review-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b1c.py::test_live_approved_literature_csv_additions_survive_the_separate_t579_adjudication": {
+      "first_observed": "release-suite.log",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "Check the six reviewed current import rows against their release before replaying their earlier CSV identities.",
+      "bindings": [
+        "import_csv"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [
+        "curated:df9e69d937b77f07a093",
+        "curated:d00a291c223534af3390",
+        "curated:ab5d8660f748ca81dcc8",
+        "curated:a116171fee8869392bc0",
+        "curated:5ad3a29da317a2763b68",
+        "curated:fa41c2810887fb216f5d"
+      ],
+      "validation": {
+        "result": "passed",
+        "report": "review-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b1e.py::test_separate_39_paper_import_inventory_and_thirteen_batch_c_debts_are_unchanged": {
+      "first_observed": "release-suite.log",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "Six papers in the original 39-paper import acquired reviewed bibliographic metadata. Authenticate all six live rows and compare their predecessors to the protected import.",
+      "bindings": [
+        "import_context"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [
+        "curated:df9e69d937b77f07a093",
+        "curated:d00a291c223534af3390",
+        "curated:ab5d8660f748ca81dcc8",
+        "curated:a116171fee8869392bc0",
+        "curated:5ad3a29da317a2763b68",
+        "curated:fa41c2810887fb216f5d"
+      ],
+      "validation": {
+        "result": "passed",
+        "report": "review-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b1h.py::test_corpus_and_taxonomy_totals_recompute_the_exact_single_paper_transfer": {
+      "first_observed": "release-suite.log",
+      "category": "stale live expectation",
+      "resolution": "The assertion recomputes the live corpus. The 30 reviewed additions, 26 preprint transitions and 19 new pairs change its expected population. The 30 added papers have independently assigned task and research roles; the historical taxonomy transfer remains independently checked.",
+      "bindings": [
+        "live_counts",
+        "live_taxonomy"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [],
+      "validation": {
+        "result": "passed",
+        "report": "review-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b1i.py::test_49_NeurIPS_artifacts_C13_and_separate_39_inventory_are_not_reopened": {
+      "first_observed": "release-suite.log",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "Six papers in the original 39-paper import acquired reviewed bibliographic metadata. Authenticate all six live rows and compare their predecessors to the protected import.",
+      "bindings": [
+        "import_context"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [
+        "curated:df9e69d937b77f07a093",
+        "curated:d00a291c223534af3390",
+        "curated:ab5d8660f748ca81dcc8",
+        "curated:a116171fee8869392bc0",
+        "curated:5ad3a29da317a2763b68",
+        "curated:fa41c2810887fb216f5d"
+      ],
+      "validation": {
+        "result": "passed",
+        "report": "review-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b1j.py::test_49_NeurIPS_artifacts_C13_and_separate_39_inventory_are_preserved": {
+      "first_observed": "release-suite.log",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "Six papers in the original 39-paper import acquired reviewed bibliographic metadata. Authenticate all six live rows and compare their predecessors to the protected import.",
+      "bindings": [
+        "import_context"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [
+        "curated:df9e69d937b77f07a093",
+        "curated:d00a291c223534af3390",
+        "curated:ab5d8660f748ca81dcc8",
+        "curated:a116171fee8869392bc0",
+        "curated:5ad3a29da317a2763b68",
+        "curated:fa41c2810887fb216f5d"
+      ],
+      "validation": {
+        "result": "passed",
+        "report": "review-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b1k.py::test_frozen_NeurIPS_C13_and_separate_39_inventory_are_untouched": {
+      "first_observed": "release-suite.log",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "Six papers in the original 39-paper import acquired reviewed bibliographic metadata. Authenticate all six live rows and compare their predecessors to the protected import.",
+      "bindings": [
+        "import_context"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [
+        "curated:df9e69d937b77f07a093",
+        "curated:d00a291c223534af3390",
+        "curated:ab5d8660f748ca81dcc8",
+        "curated:a116171fee8869392bc0",
+        "curated:5ad3a29da317a2763b68",
+        "curated:fa41c2810887fb216f5d"
+      ],
+      "validation": {
+        "result": "passed",
+        "report": "review-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b1l.py::test_all49_NeurIPS_artifacts_C13_and_separate39_inventory_are_preserved": {
+      "first_observed": "release-suite.log",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "Six papers in the original 39-paper import acquired reviewed bibliographic metadata. Authenticate all six live rows and compare their predecessors to the protected import.",
+      "bindings": [
+        "import_context"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [
+        "curated:df9e69d937b77f07a093",
+        "curated:d00a291c223534af3390",
+        "curated:ab5d8660f748ca81dcc8",
+        "curated:a116171fee8869392bc0",
+        "curated:5ad3a29da317a2763b68",
+        "curated:fa41c2810887fb216f5d"
+      ],
+      "validation": {
+        "result": "passed",
+        "report": "review-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b1m.py::test_previous_24_packets_fixtures_frozen49_C13_and_separate39_are_immutable": {
+      "first_observed": "release-suite.log",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "Six papers in the original 39-paper import acquired reviewed bibliographic metadata. Authenticate all six live rows and compare their predecessors to the protected import.",
+      "bindings": [
+        "import_context"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [
+        "curated:df9e69d937b77f07a093",
+        "curated:d00a291c223534af3390",
+        "curated:ab5d8660f748ca81dcc8",
+        "curated:a116171fee8869392bc0",
+        "curated:5ad3a29da317a2763b68",
+        "curated:fa41c2810887fb216f5d"
+      ],
+      "validation": {
+        "result": "passed",
+        "report": "review-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b1m.py::test_current_corpus_and_taxonomy_totals_still_have_independent_live_guards": {
+      "first_observed": "release-suite.log",
+      "category": "stale live expectation",
+      "resolution": "The assertion recomputes the live corpus. The 30 reviewed additions, 26 preprint transitions and 19 new pairs change its expected population. The 30 added papers have independently assigned task and research roles; the historical taxonomy transfer remains independently checked.",
+      "bindings": [
+        "live_counts",
+        "live_taxonomy"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [],
+      "validation": {
+        "result": "passed",
+        "report": "review-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b1n.py::test_recomputed_corpus_tasks_scopes_and_types_add_exactly_one_benchmark": {
+      "first_observed": "release-suite.log",
+      "category": "stale live expectation",
+      "resolution": "The 30 added papers have independently assigned task and research roles; the historical taxonomy transfer remains independently checked.",
+      "bindings": [
+        "live_taxonomy"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [],
+      "validation": {
+        "result": "passed",
+        "report": "review-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b1n.py::test_prior_26_packets_fixtures_frozen49_C13_and_separate39_remain_immutable": {
+      "first_observed": "release-suite.log",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "Six papers in the original 39-paper import acquired reviewed bibliographic metadata. Authenticate all six live rows and compare their predecessors to the protected import.",
+      "bindings": [
+        "import_context"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [
+        "curated:df9e69d937b77f07a093",
+        "curated:d00a291c223534af3390",
+        "curated:ab5d8660f748ca81dcc8",
+        "curated:a116171fee8869392bc0",
+        "curated:5ad3a29da317a2763b68",
+        "curated:fa41c2810887fb216f5d"
+      ],
+      "validation": {
+        "result": "passed",
+        "report": "review-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b1o.py::test_prior_packets_historical_fixtures_C13_and_separate_39_inventory_remain_unchanged": {
+      "first_observed": "release-suite.log",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "Six papers in the original 39-paper import acquired reviewed bibliographic metadata. Authenticate all six live rows and compare their predecessors to the protected import.",
+      "bindings": [
+        "import_context"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [
+        "curated:df9e69d937b77f07a093",
+        "curated:d00a291c223534af3390",
+        "curated:ab5d8660f748ca81dcc8",
+        "curated:a116171fee8869392bc0",
+        "curated:5ad3a29da317a2763b68",
+        "curated:fa41c2810887fb216f5d"
+      ],
+      "validation": {
+        "result": "passed",
+        "report": "review-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b1p.py::test_counts_recompute_from_public_rows_with_only_benchmark_and_analysis_additions": {
+      "first_observed": "release-suite.log",
+      "category": "stale live expectation",
+      "resolution": "The 30 added papers have independently assigned task and research roles; the historical taxonomy transfer remains independently checked.",
+      "bindings": [
+        "live_taxonomy"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [],
+      "validation": {
+        "result": "passed",
+        "report": "review-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b1p.py::test_prior_30_packets_C13_import39_and_historical_fixture_bytes_survive": {
+      "first_observed": "release-suite.log",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "Six papers in the original 39-paper import acquired reviewed bibliographic metadata. Authenticate all six live rows and compare their predecessors to the protected import.",
+      "bindings": [
+        "import_context"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [
+        "curated:df9e69d937b77f07a093",
+        "curated:d00a291c223534af3390",
+        "curated:ab5d8660f748ca81dcc8",
+        "curated:a116171fee8869392bc0",
+        "curated:5ad3a29da317a2763b68",
+        "curated:fa41c2810887fb216f5d"
+      ],
+      "validation": {
+        "result": "passed",
+        "report": "review-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b1s.py::test_public_frontend_assets_are_unchanged_and_only_paired_data_files_change_under_web": {
+      "first_observed": "release-suite.log",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "The B1S frontend inventory freezes the older transaction. Verify the current three changed frontend assets and paired exports before replay.",
+      "bindings": [
+        "web_inventory"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [],
+      "validation": {
+        "result": "passed",
+        "report": "web-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b4_01.py::test_all_nine_formal_decisions_satisfy_url_specific_acceptance[P105]": {
+      "first_observed": "release-suite.log",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "P105 and P150 acquired publisher DOIs. Check each reviewed live source row before testing its earlier URL-only decision.",
+      "bindings": [
+        "url_source"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [
+        "curated:be2900947b322f9eb905",
+        "curated:7a5ce57b121b69752867"
+      ],
+      "validation": {
+        "result": "passed",
+        "report": "review-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b4_01.py::test_all_nine_formal_decisions_satisfy_url_specific_acceptance[P150]": {
+      "first_observed": "release-suite.log",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "P105 and P150 acquired publisher DOIs. Check each reviewed live source row before testing its earlier URL-only decision.",
+      "bindings": [
+        "url_source"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [
+        "curated:be2900947b322f9eb905",
+        "curated:7a5ce57b121b69752867"
+      ],
+      "validation": {
+        "result": "passed",
+        "report": "review-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b4_01.py::test_current_authoritative_url_and_identity_fields_match_acceptance[P105]": {
+      "first_observed": "release-suite.log",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "P105 and P150 acquired publisher DOIs. Check each reviewed live source row before testing its earlier URL-only decision.",
+      "bindings": [
+        "url_source"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [
+        "curated:be2900947b322f9eb905",
+        "curated:7a5ce57b121b69752867"
+      ],
+      "validation": {
+        "result": "passed",
+        "report": "review-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b4_01.py::test_current_authoritative_url_and_identity_fields_match_acceptance[P150]": {
+      "first_observed": "release-suite.log",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "P105 and P150 acquired publisher DOIs. Check each reviewed live source row before testing its earlier URL-only decision.",
+      "bindings": [
+        "url_source"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [
+        "curated:be2900947b322f9eb905",
+        "curated:7a5ce57b121b69752867"
+      ],
+      "validation": {
+        "result": "passed",
+        "report": "review-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b4_01.py::test_targeted_merge_is_only_public_link_state_in_memory[P105]": {
+      "first_observed": "release-suite.log",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "P105 and P150 acquired publisher DOIs. Check each reviewed live source row before testing its earlier URL-only decision.",
+      "bindings": [
+        "url_source"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [
+        "curated:be2900947b322f9eb905",
+        "curated:7a5ce57b121b69752867"
+      ],
+      "validation": {
+        "result": "passed",
+        "report": "review-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b4_01.py::test_targeted_merge_is_only_public_link_state_in_memory[P150]": {
+      "first_observed": "release-suite.log",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "P105 and P150 acquired publisher DOIs. Check each reviewed live source row before testing its earlier URL-only decision.",
+      "bindings": [
+        "url_source"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [
+        "curated:be2900947b322f9eb905",
+        "curated:7a5ce57b121b69752867"
+      ],
+      "validation": {
+        "result": "passed",
+        "report": "review-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b4_01.py::test_downstream_detail_restores_exact_structured_authors_and_markers[P105]": {
+      "first_observed": "release-suite.log",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "P105 and P150 acquired publisher DOIs. Check each reviewed live source row before testing its earlier URL-only decision.",
+      "bindings": [
+        "url_source"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [
+        "curated:be2900947b322f9eb905",
+        "curated:7a5ce57b121b69752867"
+      ],
+      "validation": {
+        "result": "passed",
+        "report": "review-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b4_01.py::test_eight_resolved_and_hold_at_immutable_b4_registry_endpoint": {
+      "first_observed": "release-suite.log",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "P105 and P150 acquired publisher DOIs. Check each reviewed live source row before testing its earlier URL-only decision.",
+      "bindings": [
+        "url_source"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [
+        "curated:be2900947b322f9eb905",
+        "curated:7a5ce57b121b69752867"
+      ],
+      "validation": {
+        "result": "passed",
+        "report": "review-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b4_02.py::test_live_formal_decision_is_unique_native_and_evidence_bound[U014]": {
+      "first_observed": "release-suite.log",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "U014 retains its marker hold. The publication review supplied new bibliographic metadata on the same paper.",
+      "bindings": [
+        "held_source"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [
+        "curated:b14247b031eff3671d2b"
+      ],
+      "validation": {
+        "result": "passed",
+        "report": "review-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b5_01.py::test_url_override_and_alias_appends_are_exact_without_changing_prior_rows": {
+      "first_observed": "release-suite.log",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "The November release added two venue aliases after the exact B5-01 journal append.",
+      "bindings": [
+        "journal_aliases"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [],
+      "validation": {
+        "result": "passed",
+        "report": "web-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b5_01.py::test_all_eight_live_publication_urls_match_the_authorized_paper_identities": {
+      "first_observed": "release-suite.log",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "The two newly verified publisher DOIs change the canonical links for P105 and P150.",
+      "bindings": [
+        "url_context"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [
+        "curated:be2900947b322f9eb905",
+        "curated:7a5ce57b121b69752867"
+      ],
+      "validation": {
+        "result": "passed",
+        "report": "review-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b5_01.py::test_generated_mapping_report_changes_only_eight_authorized_url_cells": {
+      "first_observed": "release-suite.log",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "The protected B5-01 report has 674 papers. Its original eight URL changes survive the later 30-paper addition.",
+      "bindings": [
+        "mapping_report"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [],
+      "validation": {
+        "result": "passed",
+        "report": "web-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b5_02.py::test_no_website_or_institution_source_changes_outside_paired_exports": {
+      "first_observed": "release-suite.log",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "Three frontend files implement accepted-paper display. Check their exact release bytes before the historical website equality test.",
+      "bindings": [
+        "web_assets"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [],
+      "validation": {
+        "result": "passed",
+        "report": "web-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b5_04.py::test_authoritative_changes_and_nine_native_decisions": {
+      "first_observed": "release-suite.log",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "The B5-04 source guard predates 30 additions, approved updates and 21 mapping rows. Retain its checks and verify current bytes first.",
+      "bindings": [
+        "b504_sources"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [],
+      "validation": {
+        "result": "passed",
+        "report": "transaction-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b5_04.py::test_exact_public_relationship_set_and_paper_projection": {
+      "first_observed": "release-suite.log",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "The B5-04 projection predates the 30 papers and 19 map relationships. The later release is independently checked.",
+      "bindings": [
+        "b504_projection"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [],
+      "validation": {
+        "result": "passed",
+        "report": "transaction-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b5_05.py::test_exact_preservation_of_authoritative_and_generated_paths[data/curated/author_institution_mappings.csv]": {
+      "first_observed": "release-suite.log",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "B5-05 intentionally freezes this path at its parent. The November release authenticates the later file before evaluating the original equality.",
+      "bindings": [
+        "b505_operand"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [],
+      "validation": {
+        "result": "passed",
+        "report": "transaction-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b5_05.py::test_exact_preservation_of_authoritative_and_generated_paths[data/curated/papers.csv]": {
+      "first_observed": "release-suite.log",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "B5-05 intentionally freezes this path at its parent. The November release authenticates the later file before evaluating the original equality.",
+      "bindings": [
+        "b505_operand"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [],
+      "validation": {
+        "result": "passed",
+        "report": "transaction-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_c_closeout.py::test_corpus_and_overlapping_taxonomy_counts_are_recomputed": {
+      "first_observed": "phase-c-review.xml",
+      "assertion": "tests/test_corpus_quality_batch_c_closeout.py:167: in test_corpus_and_overlapping_taxonomy_counts_are_recomputed\n    assert context[\"counts\"] == CURRENT_CORPUS_COUNTS\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError",
+      "category": "stale live expectation",
+      "resolution": "The assertion recomputes the live corpus. The 30 reviewed additions, 26 preprint transitions and 19 new pairs change its expected population. The 30 added papers have independently assigned task and research roles; the historical taxonomy transfer remains independently checked.",
+      "bindings": [
+        "live_counts",
+        "live_taxonomy"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [],
+      "validation": {
+        "result": "passed",
+        "report": "review-final-c.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_c_wave1.py::test_exact_corpus_and_taxonomy_impact": {
+      "first_observed": "phase-c-review.xml",
+      "assertion": "tests/test_corpus_quality_batch_c_wave1.py:190: in test_exact_corpus_and_taxonomy_impact\n    assert context[\"counts\"] == CURRENT_CORPUS_COUNTS\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError",
+      "category": "stale live expectation",
+      "resolution": "The assertion recomputes the live corpus. The 30 reviewed additions, 26 preprint transitions and 19 new pairs change its expected population.",
+      "bindings": [
+        "live_counts",
+        "live_dimensions"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [],
+      "validation": {
+        "result": "passed",
+        "report": "review-final-c.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_c_wave2.py::test_exact_corpus_and_unchanged_taxonomy_counts": {
+      "first_observed": "phase-c-review.xml",
+      "assertion": "tests/test_corpus_quality_batch_c_wave2.py:159: in test_exact_corpus_and_unchanged_taxonomy_counts\n    assert context[\"counts\"] == CURRENT_CORPUS_COUNTS\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError",
+      "category": "stale live expectation",
+      "resolution": "The assertion recomputes the live corpus. The 30 reviewed additions, 26 preprint transitions and 19 new pairs change its expected population.",
+      "bindings": [
+        "live_counts",
+        "live_dimensions"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [],
+      "validation": {
+        "result": "passed",
+        "report": "review-final-c.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_c_wave3a.py::test_exact_corpus_and_taxonomy_effect": {
+      "first_observed": "phase-c-review.xml",
+      "assertion": "tests/test_corpus_quality_batch_c_wave3a.py:163: in test_exact_corpus_and_taxonomy_effect\n    assert context[\"counts\"] == CURRENT_CORPUS_COUNTS\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError",
+      "category": "stale live expectation",
+      "resolution": "The assertion recomputes the live corpus. The 30 reviewed additions, 26 preprint transitions and 19 new pairs change its expected population.",
+      "bindings": [
+        "live_counts",
+        "live_dimensions"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [],
+      "validation": {
+        "result": "passed",
+        "report": "review-final-c.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_c_wave3b2.py::test_exact_corpus_and_taxonomy_effect": {
+      "first_observed": "phase-c-review.xml",
+      "assertion": "tests/test_corpus_quality_batch_c_wave3b2.py:189: in test_exact_corpus_and_taxonomy_effect\n    assert context[\"counts\"] == CURRENT_CORPUS_COUNTS\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError",
+      "category": "stale live expectation",
+      "resolution": "The assertion recomputes the live corpus. The 30 reviewed additions, 26 preprint transitions and 19 new pairs change its expected population.",
+      "bindings": [
+        "live_counts",
+        "live_dimensions"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [],
+      "validation": {
+        "result": "passed",
+        "report": "review-final-c.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_c_wave4a.py::test_r176_r190_and_r455_authoritative_rows_remain_unchanged": {
+      "first_observed": "phase-c-review.xml",
+      "assertion": "tests/test_corpus_quality_batch_c_wave4a.py:91: in test_r176_r190_and_r455_authoritative_rows_remain_unchanged\n    assert {paper_id: after[paper_id] for paper_id in FROZEN} == {\nE   AssertionError",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "PRADA and Representation and Reference Selection received verified publication updates. Their prior scientific roles remain protected.",
+      "bindings": [
+        "c4_bibliography"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [
+        "curated:f6ad15b01df18aadfe1a",
+        "curated:c84b04cb8e921be753db"
+      ],
+      "validation": {
+        "result": "passed",
+        "report": "review-final-c.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_c_wave4a.py::test_public_exports_change_only_r099_research_type_evidence": {
+      "first_observed": "phase-c-review.xml",
+      "assertion": "tests/test_corpus_quality_batch_c_wave4a.py:104: in test_public_exports_change_only_r099_research_type_evidence\n    assert [r for r in records(path) if r.get(\"paper_id\") == R099] == [\nE   AssertionError",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "Fake-HR1 gained its ICASSP publication. Check its authenticated paper and markers before the historical research-type projection.",
+      "bindings": [
+        "c4_paper_markers"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [
+        "curated:9c39067ac73e7354c2f3"
+      ],
+      "validation": {
+        "result": "passed",
+        "report": "review-final-c.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_c_wave4a.py::test_exact_corpus_and_taxonomy_effect": {
+      "first_observed": "phase-c-review.xml",
+      "assertion": "tests/test_corpus_quality_batch_c_wave4a.py:195: in test_exact_corpus_and_taxonomy_effect\n    assert context[\"counts\"] == CURRENT_CORPUS_COUNTS\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError",
+      "category": "stale live expectation",
+      "resolution": "The assertion recomputes the live corpus. The 30 reviewed additions, 26 preprint transitions and 19 new pairs change its expected population.",
+      "bindings": [
+        "live_counts",
+        "live_dimensions"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [],
+      "validation": {
+        "result": "passed",
+        "report": "review-final-c.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_c_wave5a.py::test_recomputed_corpus_and_taxonomy_change_only_detection_by_one": {
+      "first_observed": "phase-c-review.xml",
+      "assertion": "tests/test_corpus_quality_batch_c_wave5a.py:223: in test_recomputed_corpus_and_taxonomy_change_only_detection_by_one\n    assert context[\"counts\"] == CURRENT_CORPUS_COUNTS\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError",
+      "category": "stale live expectation",
+      "resolution": "The assertion recomputes the live corpus. The 30 reviewed additions, 26 preprint transitions and 19 new pairs change its expected population. The 30 added papers have independently assigned task and research roles; the historical taxonomy transfer remains independently checked.",
+      "bindings": [
+        "live_counts",
+        "live_taxonomy"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [],
+      "validation": {
+        "result": "passed",
+        "report": "review-final-c.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_c_wave5b.py::test_corpus_and_taxonomy_counts_recompute_from_current_export": {
+      "first_observed": "phase-c-review.xml",
+      "assertion": "tests/test_corpus_quality_batch_c_wave5b.py:177: in test_corpus_and_taxonomy_counts_recompute_from_current_export\n    assert context[\"counts\"] == CURRENT_CORPUS_COUNTS\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError",
+      "category": "stale live expectation",
+      "resolution": "The assertion recomputes the live corpus. The 30 reviewed additions, 26 preprint transitions and 19 new pairs change its expected population. The 30 added papers have independently assigned task and research roles; the historical taxonomy transfer remains independently checked.",
+      "bindings": [
+        "live_counts",
+        "live_taxonomy"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [],
+      "validation": {
+        "result": "passed",
+        "report": "review-final-c.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_c_wave5c.py::test_counts_debt_and_historical_receipts": {
+      "first_observed": "phase-c-review.xml",
+      "assertion": "tests/test_corpus_quality_batch_c_wave5c.py:132: in test_counts_debt_and_historical_receipts\n    assert context[\"counts\"] == CURRENT_CORPUS_COUNTS\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError",
+      "category": "stale live expectation",
+      "resolution": "The assertion recomputes the live corpus. The 30 reviewed additions, 26 preprint transitions and 19 new pairs change its expected population. The 30 added papers have independently assigned task and research roles; the historical taxonomy transfer remains independently checked.",
+      "bindings": [
+        "live_counts",
+        "live_taxonomy"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [],
+      "validation": {
+        "result": "passed",
+        "report": "review-final-c.xml"
+      }
+    },
+    "tests/test_historical_integrity_successors.py::test_exact_reviewed_successor_is_accepted": {
+      "first_observed": "downstream.xml",
+      "assertion": "tests/test_historical_integrity_successors.py:29: in test_exact_reviewed_successor_is_accepted\n    history.assert_historical_integrity_with_public_refinement(lambda: result, baseline)\ntests/public_refinement_snapshot.py:159: in assert_historical_integrity_with_public_refinement\n    expected = {**assert_public_refinement_snapshot(), **assert_b1a_test_successor()}\n                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/public_refinement_snapshot.py:154: in assert_b1a_test_successor\n    assert actual == entry[\"reviewed_sha256\"], \"Unreviewed B1A test successor: \" + relative\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError: Unreviewed B1A test successor: tests/test_institution_type_audit.py",
+      "validation": {
+        "result": "passed",
+        "report": "review-final-c.xml"
+      }
+    },
+    "tests/test_institution_hierarchy.py::InstitutionHierarchyTests::test_public_hkust_search_metadata_covers_root_alias_and_specific_branch": {
+      "first_observed": "downstream.xml",
+      "assertion": "tests/test_institution_hierarchy.py:432: in test_public_hkust_search_metadata_covers_root_alias_and_specific_branch\n    self.assertEqual(\nE   AssertionError: Lists differ: ['Learning to Falsify: Hierarchical Multipl[335 chars]es?'] != ['RealNet: Efficient and Unsupervised Detec[222 chars]es?']\nE   \nE   First differing element 0:\nE   'Learning to Falsify: Hierarchical Multipl[64 chars]tion'\nE   'RealNet: Efficient and Unsupervised Detec[61 chars]ning'\nE   \nE   First list contains 1 additional elements.\nE   First extra element 3:\nE   'Can VLMs Detect and Localize Fine-Grained AI-Edited Images?'\nE   \nE   - ['Learning to Falsify: Hierarchical Multiple Instance Learning for High '\nE   -  'Resolution AI-Generated Image Detection',\nE   -  'RealNet: Efficient and Unsupervised Detection of AI-Generated Images via '\nE   ? ^\nE   \nE   + ['RealNet: Efficient and Unsupervised Detection of AI-Generated Images via '\nE   ? ^\nE   \nE      'Real-Only Representation Learning',\nE      'SynerDetect: Hierarchical Synergistic Learning for Generalizable '\nE      'AI-Generated Image Detection',\nE      'Can VLMs Detect and Localize Fine-Grained AI-Edited Images?']",
+      "validation": {
+        "result": "passed",
+        "report": "review-final-c.xml"
+      }
+    },
+    "tests/test_manual_location_audit_20260827.py::test_prior_supported_records_and_current_review_candidates_preserved": {
+      "first_observed": "downstream.xml",
+      "assertion": "tests/test_manual_location_audit_20260827.py:141: in test_prior_supported_records_and_current_review_candidates_preserved\n    assert payload[\"summary\"][\"pending_review\"] == 58\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError",
+      "validation": {
+        "result": "awaiting targeted check"
+      }
+    },
+    "tests/test_primary_paper_curation.py::test_current_reconciliation_counts_existing_exclusions_instead_of_missing_papers": {
+      "first_observed": "downstream.xml",
+      "assertion": "tests/test_primary_paper_curation.py:64: in test_current_reconciliation_counts_existing_exclusions_instead_of_missing_papers\n    assert totals['bibliography_covered'] == 283\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError",
+      "validation": {
+        "result": "awaiting targeted check"
+      }
+    },
+    "tests/test_public_refinement_successors.py::test_exact_published_sri_transition_and_snapshot_are_accepted": {
+      "first_observed": "downstream.xml",
+      "assertion": "tests/test_public_refinement_successors.py:11: in test_exact_published_sri_transition_and_snapshot_are_accepted\n    expected = history.assert_public_refinement_snapshot()\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/public_refinement_snapshot.py:127: in assert_public_refinement_snapshot\n    assert actual == expected, \"Public refinement differs from its reviewed snapshot\"\n           ^^^^^^^^^^^^^^^^^^\nE   AssertionError: Public refinement differs from its reviewed snapshot",
+      "validation": {
+        "result": "awaiting targeted check"
+      }
+    },
+    "tests/test_systematic_tier2_application.py::test_pre_application_baseline_includes_and_preserves_previous_policy_pass": {
+      "first_observed": "downstream.xml",
+      "assertion": "tests/test_systematic_tier2_application.py:174: in test_pre_application_baseline_includes_and_preserves_previous_policy_pass\n    assert_historical_integrity_with_public_refinement(p.integrity, baseline)\ntests/public_refinement_snapshot.py:159: in assert_historical_integrity_with_public_refinement\n    expected = {**assert_public_refinement_snapshot(), **assert_b1a_test_successor()}\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/public_refinement_snapshot.py:127: in assert_public_refinement_snapshot\n    assert actual == expected, \"Public refinement differs from its reviewed snapshot\"\n           ^^^^^^^^^^^^^^^^^^\nE   AssertionError: Public refinement differs from its reviewed snapshot",
+      "validation": {
+        "result": "awaiting targeted check"
+      }
+    },
+    "tests/test_systematic_tier2_normal_priority_evidence.py::test_authoritative_append_is_exact_and_preserves_existing_rows": {
+      "first_observed": "downstream.xml",
+      "assertion": "tests/test_systematic_tier2_normal_priority_evidence.py:105: in test_authoritative_append_is_exact_and_preserves_existing_rows\n    diff = historical_normal_priority_diff(tmp_path, monkeypatch)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/public_refinement_snapshot.py:179: in historical_normal_priority_diff\n    expected = assert_public_refinement_snapshot()\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/public_refinement_snapshot.py:127: in assert_public_refinement_snapshot\n    assert actual == expected, \"Public refinement differs from its reviewed snapshot\"\n           ^^^^^^^^^^^^^^^^^^\nE   AssertionError: Public refinement differs from its reviewed snapshot",
+      "validation": {
+        "result": "awaiting targeted check"
+      }
+    },
+    "tests/test_systematic_tier2_normal_priority_evidence.py::test_report_reproduces_byte_for_byte": {
+      "first_observed": "downstream.xml",
+      "assertion": "tests/test_systematic_tier2_normal_priority_evidence.py:196: in test_report_reproduces_byte_for_byte\n    rows, corpus_stats(), historical_normal_priority_diff(tmp_path, monkeypatch)\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/public_refinement_snapshot.py:179: in historical_normal_priority_diff\n    expected = assert_public_refinement_snapshot()\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/public_refinement_snapshot.py:127: in assert_public_refinement_snapshot\n    assert actual == expected, \"Public refinement differs from its reviewed snapshot\"\n           ^^^^^^^^^^^^^^^^^^\nE   AssertionError: Public refinement differs from its reviewed snapshot",
+      "validation": {
+        "result": "awaiting targeted check"
+      }
+    },
+    "tests/test_systematic_tier2_policy.py::test_pre_task_repository_files_are_byte_identical": {
+      "first_observed": "downstream.xml",
+      "assertion": "tests/test_systematic_tier2_policy.py:92: in test_pre_task_repository_files_are_byte_identical\n    assert_historical_integrity_with_public_refinement(policy.integrity, baseline)\ntests/public_refinement_snapshot.py:159: in assert_historical_integrity_with_public_refinement\n    expected = {**assert_public_refinement_snapshot(), **assert_b1a_test_successor()}\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/public_refinement_snapshot.py:127: in assert_public_refinement_snapshot\n    assert actual == expected, \"Public refinement differs from its reviewed snapshot\"\n           ^^^^^^^^^^^^^^^^^^\nE   AssertionError: Public refinement differs from its reviewed snapshot",
+      "validation": {
+        "result": "awaiting targeted check"
+      }
+    },
+    "tests/test_title_normalization.py::TitleNormalizationTests::test_all_current_admin_records_are_canonical": {
+      "first_observed": "downstream.xml",
+      "assertion": "tests/test_title_normalization.py:243: in test_all_current_admin_records_are_canonical\n    self.assertEqual(\nE   AssertionError: Lists differ: ['RAID: A benchmark dataset for testing th[941 chars]ing'] != []\nE   \nE   First list contains 10 additional elements.\nE   First extra element 0:\nE   'RAID: A benchmark dataset for testing the adversarial robustness of AI-generated image detectors'\nE   \nE   Diff is 1071 characters long. Set self.maxDiff to None to see it.",
+      "validation": {
+        "result": "awaiting targeted check"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b5_05.py::test_public_relationship_and_paper_projection": {
+      "first_observed": "targeted comparison of predecessor and authenticated successor",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "The B5-05 projection predates the November bibliography. Authenticate both current exports and retain live decision ledger and coverage checks.",
+      "bindings": [
+        "b505_projection"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [],
+      "validation": {
+        "result": "passed",
+        "report": "transaction-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b5_05.py::test_exact_preservation_of_authoritative_and_generated_paths[data/curated/paper_taxonomy.csv]": {
+      "first_observed": "targeted comparison of predecessor and authenticated successor",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "B5-05 intentionally freezes this path at its parent. The November release authenticates the later file before evaluating the original equality.",
+      "bindings": [
+        "b505_operand"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [],
+      "validation": {
+        "result": "passed",
+        "report": "transaction-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b5_05.py::test_exact_preservation_of_authoritative_and_generated_paths[data/curated/venue_aliases.csv]": {
+      "first_observed": "targeted comparison of predecessor and authenticated successor",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "B5-05 intentionally freezes this path at its parent. The November release authenticates the later file before evaluating the original equality.",
+      "bindings": [
+        "b505_operand"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [],
+      "validation": {
+        "result": "passed",
+        "report": "transaction-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b5_05.py::test_exact_preservation_of_authoritative_and_generated_paths[web/data/public_preview_papers.json]": {
+      "first_observed": "targeted comparison of predecessor and authenticated successor",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "B5-05 intentionally freezes this path at its parent. The November release authenticates the later file before evaluating the original equality.",
+      "bindings": [
+        "b505_operand"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [],
+      "validation": {
+        "result": "passed",
+        "report": "transaction-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b5_05.py::test_exact_preservation_of_authoritative_and_generated_paths[web/data/public_preview_map_data.json]": {
+      "first_observed": "targeted comparison of predecessor and authenticated successor",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "B5-05 intentionally freezes this path at its parent. The November release authenticates the later file before evaluating the original equality.",
+      "bindings": [
+        "b505_operand"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [],
+      "validation": {
+        "result": "passed",
+        "report": "transaction-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b5_05.py::test_exact_preservation_of_authoritative_and_generated_paths[docs/public_preview_report.md]": {
+      "first_observed": "targeted comparison of predecessor and authenticated successor",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "B5-05 intentionally freezes this path at its parent. The November release authenticates the later file before evaluating the original equality.",
+      "bindings": [
+        "b505_operand"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [],
+      "validation": {
+        "result": "passed",
+        "report": "transaction-routes.xml"
+      }
+    },
+    "tests/test_corpus_quality_batch_b_wave_b5_05.py::test_exact_preservation_of_authoritative_and_generated_paths[docs/key_paper_coverage_report.md]": {
+      "first_observed": "targeted comparison of predecessor and authenticated successor",
+      "category": "immutable historical requirement with authenticated successor",
+      "resolution": "B5-05 intentionally freezes this path at its parent. The November release authenticates the later file before evaluating the original equality.",
+      "bindings": [
+        "b505_operand"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [],
+      "validation": {
+        "result": "passed",
+        "report": "transaction-routes.xml"
+      }
+    },
+    "tests/test_institution_type_audit.py::InstitutionTypeAuditTests::test_public_outputs_share_corrected_types_and_filter_counts": {
+      "first_observed": "targeted comparison of predecessor and authenticated successor",
+      "category": "stale live expectation",
+      "resolution": "The map additions changed university, company and research-unit paper counts. Preserve the original B1A-pinned test bytes.",
+      "bindings": [
+        "institution_type_totals"
+      ],
+      "evidence": "release_audit.json / batches, preservation and corpus delta",
+      "reviewed_record_ids": [],
+      "validation": {
+        "result": "passed",
+        "report": "current-regressions.xml"
+      }
+    }
+  }
+}

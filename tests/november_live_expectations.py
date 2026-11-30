@@ -40,3 +40,11 @@ BIBLIOGRAPHY_ONLY_PENDING_AFFILIATIONS = previous.BIBLIOGRAPHY_ONLY_PENDING_AFFI
 CURATED_PAPERS_AWAITING_COORDINATES = previous.CURATED_PAPERS_AWAITING_COORDINATES | {
     'From Detection to Localization: A Unified Forensics Framework for Fully Synthetic and Tampered Images',
 }
+
+# The 30 reviewed additions contribute 24 methods, three datasets, four
+# benchmarks and five analysis studies. All original taxonomy roles survived.
+RESEARCH_TYPE_TOTALS = {
+    "method": 602, "dataset": 149, "benchmark": 106,
+    "analysis_study": 95, "survey": 21,
+}
+CURRENT_TAXONOMY_TOTALS = {**TASK_TOTALS, **RESEARCH_TYPE_TOTALS}

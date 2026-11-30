@@ -432,6 +432,8 @@ class InstitutionHierarchyTests(unittest.TestCase):
         self.assertEqual(
             [row["title"] for row in guangzhou_papers],
             [
+                "Learning to Falsify: Hierarchical Multiple Instance Learning for "
+                "High Resolution AI-Generated Image Detection",
                 "RealNet: Efficient and Unsupervised Detection of "
                 "AI-Generated Images via Real-Only Representation Learning",
                 "SynerDetect: Hierarchical Synergistic Learning for "
