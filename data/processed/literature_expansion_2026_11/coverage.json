@@ -701,17 +701,25 @@
         "source_access_date": "2026-11-28",
         "screened_on": "2026-11-28",
         "raw_capture": "f9e9a3150f8623a6e552.gz"
+      },
+      {
+        "url": "https://api.crossref.org/works?query.container-title=Proceedings+of+the+2nd+Deepfake+Forensics+Workshop%3A+Detection%2C+Attribution%2C+Recognition%2C+and+Adversarial+Challenges+in+the+Era+of+AI-Generated+Media&filter=until-pub-date%3A2026-11-27%2Cfrom-pub-date%3A2026-01-01%2Ctype%3Aproceedings-article&rows=100",
+        "source_access_date": "2026-11-30",
+        "screened_on": "2026-11-30",
+        "raw_capture": "data/raw/literature_expansion_2026_11/dff-volume-query.json.gz"
       }
     ],
-    "enumerated_titles": 0,
+    "enumerated_titles": 12,
     "limits": [
-      "Official index inspected; coverage restricted to displayed program or identified proceedings volume. Workshops outside named lists and accepted manuscripts absent from the source are unenumerated.",
-      "Publisher-deposited Crossref titles; records without deposits and articles with dates outside the publication-date filter were not enumerated.",
-      "Fetched 0 rows of None reported by Crossref."
+      "12 unique child chapters were identifiable. The ISBN lookup returned zero; the exact total volume size was not independently certified."
     ],
-    "candidates": 0,
-    "dispositions": {},
-    "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
+    "candidates": 12,
+    "dispositions": {
+      "HOLD_INSUFFICIENT_EVIDENCE": 9,
+      "ADD_NEW": 2,
+      "UPDATE_EXISTING": 1
+    },
+    "search_method": "Screened every exact parent DOI-prefix and container-title match within the first 100 publisher registrations returned by the dated workshop title query.",
     "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
   },
   {

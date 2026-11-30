@@ -9,7 +9,7 @@
       "preprint",
       "book"
     ],
-    "public_preview_generated_at": "2026-11-29T11:39:08Z"
+    "public_preview_generated_at": "2026-11-30T01:05:56Z"
   },
   "records": [
     {
@@ -596813,6 +596813,265 @@
             "status": "Verified",
             "source": "arXiv"
           },
+          "affiliations": {
+            "status": "Curated",
+            "source": "Manual curation"
+          }
+        },
+        "source": "Manual curation"
+      }
+    },
+    {
+      "id": "curated-map:e926ba275065e196875b",
+      "paper_id": "curated:e2b4f048935527463992",
+      "title": "Recovering Forensic Traces Through JPEG Artifact Removal for Synthetic Image Detection",
+      "in_scope": true,
+      "year": 2026,
+      "publication_year": 2026,
+      "publication_date": "2026-11-09",
+      "tasks": [
+        "detection"
+      ],
+      "image_scopes": [
+        "fully_generated"
+      ],
+      "research_types": [
+        "analysis_study"
+      ],
+      "venue": "ACM International Conference on Multimedia",
+      "venue_name": "ACM International Conference on Multimedia",
+      "venue_id": "venue:acm-mm",
+      "venue_acronym": "ACM MM",
+      "venue_type": "conference",
+      "venue_track": "Workshop",
+      "raw_venue": "ACM International Conference on Multimedia",
+      "publication_type": "conference",
+      "abstract": "",
+      "abstract_source": "Primary-source review 2026-11-30: https://doi.org/10.1145/3840473.3840515",
+      "doi": "10.1145/3840473.3840515",
+      "has_arxiv_version": false,
+      "paper_url": "https://doi.org/10.1145/3840473.3840515",
+      "formal_url": "https://doi.org/10.1145/3840473.3840515",
+      "primary_url": "https://doi.org/10.1145/3840473.3840515",
+      "openalex_url": "",
+      "url": "https://doi.org/10.1145/3840473.3840515",
+      "authors": [
+        {
+          "name": "Juan Carlos Pérez-Novoa",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": true,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "David Vázquez-Padín",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": true,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Fernando Pérez-González",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": true,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        }
+      ],
+      "institution": "University of Vigo",
+      "institution_id": "institution:fa6fe2ba45fc5db7ab77",
+      "location_id": "location:893007c746637dddf95c",
+      "institution_authors": [
+        "Juan Carlos Pérez-Novoa",
+        "David Vázquez-Padín",
+        "Fernando Pérez-González"
+      ],
+      "country": "Spain",
+      "country_code": "ES",
+      "region": "",
+      "region_code": "",
+      "raw_country": "",
+      "raw_country_code": "",
+      "city": "Vigo",
+      "latitude": 42.1697632,
+      "longitude": -8.6845784,
+      "lat": 42.1697632,
+      "lon": -8.6845784,
+      "source_database": "curated",
+      "metadata_source": "Primary-source review 2026-11-30: https://doi.org/10.1145/3840473.3840515",
+      "curation_status": "confirmed",
+      "mapping_id": "mapping:dd381280fcc1deec3a86",
+      "affiliation_order": 1,
+      "raw_affiliation": "University of Vigo",
+      "resolution_method": "curated_confirmed_location",
+      "resolution_confidence": "high",
+      "needs_review": false,
+      "notes": "Raw affiliation: University of Vigo",
+      "location_display": "Spain",
+      "affiliation_review_state": "curated",
+      "institution_source": "curated",
+      "preliminary_affiliations": false,
+      "author_institution_affiliations": [
+        {
+          "index": 1,
+          "institution_id": "institution:fa6fe2ba45fc5db7ab77",
+          "institution": "University of Vigo",
+          "institution_type": "university",
+          "authors": [
+            "Juan Carlos Pérez-Novoa",
+            "David Vázquez-Padín",
+            "Fernando Pérez-González"
+          ],
+          "mapping_source": "curated_admin",
+          "mapping_fallback": false
+        }
+      ],
+      "author_institution_indices": [
+        {
+          "author": "Juan Carlos Pérez-Novoa",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:fa6fe2ba45fc5db7ab77"
+          ]
+        },
+        {
+          "author": "David Vázquez-Padín",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:fa6fe2ba45fc5db7ab77"
+          ]
+        },
+        {
+          "author": "Fernando Pérez-González",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:fa6fe2ba45fc5db7ab77"
+          ]
+        }
+      ],
+      "venue_label": "ACM International Conference on Multimedia (ACM MM) · Workshop",
+      "venue_aliases": [
+        "ACM International Conference on Multimedia",
+        "ACM Multimedia",
+        "ACM MM",
+        "Proceedings of the 1st on Deepfake Forensics Workshop: Detection, Attribution, Recognition, and Adversarial Challenges in the Era of AI-Generated Media",
+        "MM"
+      ],
+      "ambiguity_status": "resolved",
+      "venue_review_required": false,
+      "institution_type": "university",
+      "canonical_name": "University of Vigo",
+      "canonical_institution_name": "University of Vigo",
+      "mapping_lineage_ids": [
+        "mapping:dd381280fcc1deec3a86"
+      ],
+      "author_affiliation_counts": {
+        "mapped": 3,
+        "non_institutional": 0,
+        "unresolved": 0
+      },
+      "affiliation_complete": true,
+      "affiliations": [
+        {
+          "index": 1,
+          "name": "University of Vigo",
+          "canonical_name": "University of Vigo",
+          "institution_id": "institution:fa6fe2ba45fc5db7ab77",
+          "institution_type": "university",
+          "country": "Spain",
+          "country_code": "",
+          "region": "",
+          "location_display": "Spain"
+        }
+      ],
+      "current_institution": {
+        "index": 1,
+        "name": "University of Vigo",
+        "canonical_name": "University of Vigo",
+        "institution_id": "institution:fa6fe2ba45fc5db7ab77",
+        "institution_type": "university",
+        "country": "Spain",
+        "country_code": "",
+        "region": "",
+        "location_display": "Spain"
+      },
+      "author_affiliation_indices": [
+        {
+          "author": "Juan Carlos Pérez-Novoa",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:fa6fe2ba45fc5db7ab77"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "David Vázquez-Padín",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:fa6fe2ba45fc5db7ab77"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Fernando Pérez-González",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:fa6fe2ba45fc5db7ab77"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        }
+      ],
+      "aggregated_institution_types": [
+        "university"
+      ],
+      "publication_status": "published",
+      "venue_track_detail": "2nd Deepfake Forensics Workshop: Detection, Attribution, Recognition, and Adversarial Challenges in the Era of AI-Generated Media",
+      "arxiv_id": "",
+      "arxiv_url": "",
+      "is_arxiv_preprint": false,
+      "taxonomy_status": "reviewed",
+      "taxonomy_review": {
+        "tasks": {
+          "status": "reviewed",
+          "reason": "November primary-source review"
+        },
+        "image_scopes": {
+          "status": "reviewed",
+          "reason": "November primary-source review"
+        },
+        "research_types": {
+          "status": "reviewed",
+          "reason": "November primary-source review"
+        }
+      },
+      "metadata_status": {
+        "overall": "Verified",
+        "default_field_status": "Verified",
+        "field_overrides": {
           "affiliations": {
             "status": "Curated",
             "source": "Manual curation"

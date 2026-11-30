@@ -69,6 +69,7 @@ def apply():
     venue_aliases = read_venue_aliases()
     for review in json.loads((AUDIT/'reviewed_changes.json').read_bytes()):
         pid = review.get('record_id','')
+        reviewed_at = review.get('reviewed_at', STAMP)
         old = papers.get(pid, {})
         ident = {'paper_id':pid, 'openalex_url':review.get('openalex_url',''), 'arxiv_id':review.get('arxiv_id','')}
         fields = dict(review['fields'])
@@ -96,18 +97,18 @@ def apply():
             row = dict(old)
         if old or new:
             row.update({k:str(v) for k,v in fields.items() if k in PAPERS_COLUMNS})
-            row.update(paper_id=pid,updated_at=STAMP)
-            if new: row['created_at']=STAMP
+            row.update(paper_id=pid,updated_at=reviewed_at)
+            if new: row['created_at']=reviewed_at
             if review.get('arxiv_id'): row['arxiv_id']=review['arxiv_id']
             prior = old.get('metadata_source','')
-            row['metadata_source']='Primary-source review 2026-11-28: '+review['sources'][0]+('. Prior provenance: '+prior if prior else '')
+            row['metadata_source']='Primary-source review '+reviewed_at[:10]+': '+review['sources'][0]+('. Prior provenance: '+prior if prior else '')
             if new: adds[papers_file].append(row)
             else: edits[papers_file].append(dict(key='paper_id',identity=pid,before=old,after=row))
         tax = tax_index.matches(before or ident)
         if new:
             if tax: raise ValueError('Existing historical taxonomy identity: '+pid)
             t = {k:row.get(k,'') for k in PAPER_TAXONOMY_COLUMNS}
-            t.update(taxonomy_id='paper_id:'+pid,taxonomy_status='reviewed',audited_at=STAMP)
+            t.update(taxonomy_id='paper_id:'+pid,taxonomy_status='reviewed',audited_at=reviewed_at)
             for dim in ('tasks','image_scopes','research_types'):
                 t.update({dim+'_status':'reviewed',dim+'_evidence_source':'; '.join(review['sources']),dim+'_evidence_tier':review.get('evidence_tier','abstract'),dim+'_review_reason':'November primary-source review',dim+'_evidence_excerpt':review['scope_reason']})
             adds[tax_file].append(t)
@@ -127,7 +128,7 @@ def apply():
                     if name not in item['raw']: item['raw'].append(name)
             for order,(iid,item) in enumerate(mapped.items(),1):
                 m=dict.fromkeys(AUTHOR_INSTITUTION_MAPPING_COLUMNS,'')
-                m.update(mapping_id='mapping:'+hashlib.sha256((pid+'|'+iid).encode()).hexdigest()[:20],paper_id=pid,title=row['title'],year=row['year'],doi=row['doi'],institution=active[iid]['canonical_name'],institution_id=iid,institution_authors='; '.join(item['authors']),affiliation_order=str(order),raw_affiliation='; '.join(item['raw']),provenance_source='curated_import',mapping_status='active',created_at=STAMP,updated_at=STAMP)
+                m.update(mapping_id='mapping:'+hashlib.sha256((pid+'|'+iid).encode()).hexdigest()[:20],paper_id=pid,title=row['title'],year=row['year'],doi=row['doi'],institution=active[iid]['canonical_name'],institution_id=iid,institution_authors='; '.join(item['authors']),affiliation_order=str(order),raw_affiliation='; '.join(item['raw']),provenance_source='curated_import',mapping_status='active',created_at=reviewed_at,updated_at=reviewed_at)
                 adds[mappings_file].append(m)
         version_fields = {**fields,'publication_status':review['status']}
         if review.get('arxiv_id'): version_fields['arxiv_id']=review['arxiv_id']

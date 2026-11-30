@@ -11,7 +11,7 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 | --- | --- |
 | dataset_type | mixed_candidate_and_curated_public_preview |
 | generated_from | OpenAlex candidate metadata and maintainer-confirmed curated mappings |
-| public_preview_generated_at | 2026-11-29T11:39:08Z |
+| public_preview_generated_at | 2026-11-30T01:05:56Z |
 | venue_type_order | ["conference", "journal", "preprint", "book"] |
 | warning | Contains automatically generated candidate records plus explicitly identified maintainer-confirmed curated markers. |
 
@@ -19,13 +19,13 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 
 | Metric | Count |
 | --- | ---: |
-| Map records | 1432 |
-| Unique mapped papers | 626 |
+| Map records | 1433 |
+| Unique mapped papers | 627 |
 | Unique institutions | 563 |
 | Countries | 47 |
 | arXiv/preprint records | 791 |
-| Records with DOI | 1139 |
-| Records with venue | 1428 |
+| Records with DOI | 1140 |
+| Records with venue | 1429 |
 | Records missing venue | 4 |
 | Records missing paper URL | 0 |
 | Records missing institution | 0 |
@@ -36,7 +36,7 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 
 | Task | Records |
 | --- | ---: |
-| detection | 577 |
+| detection | 578 |
 | source_attribution | 80 |
 | localization | 38 |
 
@@ -45,7 +45,7 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 | Year | Records |
 | --- | ---: |
 | 2027 | 4 |
-| 2026 | 248 |
+| 2026 | 249 |
 | 2025 | 175 |
 | 2024 | 100 |
 | 2023 | 42 |
@@ -104,7 +104,7 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 
 | Confidence | Records |
 | --- | ---: |
-| high | 1346 |
+| high | 1347 |
 | medium | 86 |
 
 ## Potential quality issues

@@ -9,7 +9,7 @@
       "preprint",
       "book"
     ],
-    "public_preview_generated_at": "2026-11-29T11:39:08Z"
+    "public_preview_generated_at": "2026-11-30T01:05:56Z"
   },
   "records": [
     {
@@ -55617,6 +55617,340 @@
       }
     },
     {
+      "paper_id": "curated:f61eebe4b68c1e731e8c",
+      "title": "From Detection to Localization: A Unified Forensics Framework for Fully Synthetic and Tampered Images",
+      "in_scope": true,
+      "year": 2026,
+      "publication_year": 2026,
+      "publication_date": "2026-11-09",
+      "tasks": [
+        "detection",
+        "localization"
+      ],
+      "image_scopes": [
+        "fully_generated",
+        "generative_editing"
+      ],
+      "research_types": [
+        "method"
+      ],
+      "venue": "ACM International Conference on Multimedia",
+      "venue_name": "ACM International Conference on Multimedia",
+      "venue_id": "venue:acm-mm",
+      "venue_acronym": "ACM MM",
+      "venue_type": "conference",
+      "venue_track": "Workshop",
+      "raw_venue": "ACM International Conference on Multimedia",
+      "publisher": "",
+      "publication_type": "conference",
+      "venue_review_required": false,
+      "abstract": "The rapid advancement of generative models has significantly worsened the problem of manipulated image detection, as these methods are capable of producing highly realistic forgeries, reinforcing the importance of multimedia forensics. Conventional approaches typically frame image manipulation detection as a binary classification task (real vs. generated), which limits the capability to distinguish and localize different forms of manipulation. To address these constraints, this work extends an existing detector by introducing a unified multiclass framework (real vs. fully generated vs. tampered). In addition to classifying image authenticity, the framework incorporates a segmentation branch to enable pixel-level localization of tampered regions. The proposed approach outperforms selected recent benchmarks, offering an efficient solution with improved classification accuracy and higher IoU scores for the localization task. Find the code at https://github.com/anngal01/From-Detection-to-Localization-A-Unified-Forensics-Framework-for-Fully-Synthetic-and-Tampered-Images.git",
+      "abstract_source": "Primary-source review 2026-11-30: https://doi.org/10.1145/3840473.3840510",
+      "ai_summary": "",
+      "doi": "10.1145/3840473.3840510",
+      "arxiv_id": "2609.02640",
+      "arxiv_url": "https://arxiv.org/abs/2609.02640",
+      "arxiv_year": null,
+      "has_arxiv_version": true,
+      "paper_url": "https://doi.org/10.1145/3840473.3840510",
+      "formal_url": "https://doi.org/10.1145/3840473.3840510",
+      "primary_url": "https://doi.org/10.1145/3840473.3840510",
+      "landing_page_url": "",
+      "openalex_url": "",
+      "is_arxiv_preprint": false,
+      "url": "https://doi.org/10.1145/3840473.3840510",
+      "authors": [
+        {
+          "name": "Annalisa Gallina",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Marco Fiorucci",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Marco Brigo",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Federica Battisti",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Lamberto Ballan",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        }
+      ],
+      "source_database": "manual",
+      "metadata_source": "Primary-source review 2026-11-30: https://doi.org/10.1145/3840473.3840510",
+      "curation_status": "confirmed",
+      "review_status": "reviewed",
+      "needs_review": true,
+      "has_map_location": false,
+      "map_record_count": 0,
+      "missing_affiliation": false,
+      "missing_coordinates": true,
+      "coverage_status": "missing_coordinates",
+      "aggregated_institutions": [
+        "University of Padua"
+      ],
+      "aggregated_country_names": [],
+      "aggregated_country_codes": [],
+      "aggregated_regions": [],
+      "aggregated_region_codes": [],
+      "affiliation_review_state": "curated",
+      "curated_mappings": [
+        {
+          "mapping_id": "mapping:90fb87f905f59a848135",
+          "institution_id": "institution:ac88e2afb065388b",
+          "location_id": "",
+          "institution": "University of Padua",
+          "institution_authors": [
+            "Annalisa Gallina",
+            "Marco Fiorucci",
+            "Marco Brigo",
+            "Federica Battisti",
+            "Lamberto Ballan"
+          ],
+          "raw_affiliation": "University of Padua",
+          "mapping_status": "active",
+          "affiliation_order": 1
+        }
+      ],
+      "author_institution_affiliations": [
+        {
+          "index": 1,
+          "institution_id": "institution:ac88e2afb065388b",
+          "institution": "University of Padua",
+          "institution_type": "university",
+          "authors": [
+            "Annalisa Gallina",
+            "Marco Fiorucci",
+            "Marco Brigo",
+            "Federica Battisti",
+            "Lamberto Ballan"
+          ],
+          "mapping_source": "curated_admin",
+          "mapping_fallback": false
+        }
+      ],
+      "author_institution_indices": [
+        {
+          "author": "Annalisa Gallina",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:ac88e2afb065388b"
+          ]
+        },
+        {
+          "author": "Marco Fiorucci",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:ac88e2afb065388b"
+          ]
+        },
+        {
+          "author": "Marco Brigo",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:ac88e2afb065388b"
+          ]
+        },
+        {
+          "author": "Federica Battisti",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:ac88e2afb065388b"
+          ]
+        },
+        {
+          "author": "Lamberto Ballan",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:ac88e2afb065388b"
+          ]
+        }
+      ],
+      "institution_source": "curated",
+      "preliminary_affiliations": false,
+      "venue_label": "ACM International Conference on Multimedia (ACM MM) · Workshop",
+      "venue_aliases": [
+        "ACM International Conference on Multimedia",
+        "ACM Multimedia",
+        "ACM MM",
+        "Proceedings of the 1st on Deepfake Forensics Workshop: Detection, Attribution, Recognition, and Adversarial Challenges in the Era of AI-Generated Media",
+        "MM"
+      ],
+      "ambiguity_status": "resolved",
+      "aggregated_locations": [
+        {
+          "institution_name": "University of Padua",
+          "institution_id": "institution:ac88e2afb065388b",
+          "institution_type": "other",
+          "country": "",
+          "country_code": "",
+          "region": "",
+          "region_code": "",
+          "location_display": ""
+        }
+      ],
+      "aggregated_institution_types": [
+        "university"
+      ],
+      "author_affiliation_counts": {
+        "mapped": 5,
+        "non_institutional": 0,
+        "unresolved": 0
+      },
+      "affiliation_complete": true,
+      "affiliations": [
+        {
+          "index": 1,
+          "name": "University of Padua",
+          "canonical_name": "University of Padua",
+          "institution_id": "institution:ac88e2afb065388b",
+          "institution_type": "university",
+          "country": "",
+          "country_code": "",
+          "region": "",
+          "location_display": ""
+        }
+      ],
+      "current_institution": null,
+      "author_affiliation_indices": [
+        {
+          "author": "Annalisa Gallina",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:ac88e2afb065388b"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Marco Fiorucci",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:ac88e2afb065388b"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Marco Brigo",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:ac88e2afb065388b"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Federica Battisti",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:ac88e2afb065388b"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Lamberto Ballan",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:ac88e2afb065388b"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        }
+      ],
+      "publication_status": "published",
+      "preprint_date": "2026-09-02",
+      "venue_track_detail": "2nd Deepfake Forensics Workshop: Detection, Attribution, Recognition, and Adversarial Challenges in the Era of AI-Generated Media",
+      "taxonomy_status": "reviewed",
+      "taxonomy_review": {
+        "tasks": {
+          "status": "reviewed",
+          "reason": "November primary-source review"
+        },
+        "image_scopes": {
+          "status": "reviewed",
+          "reason": "November primary-source review"
+        },
+        "research_types": {
+          "status": "reviewed",
+          "reason": "November primary-source review"
+        }
+      },
+      "search_institution_ids": [
+        "institution:ac88e2afb065388b"
+      ],
+      "metadata_status": {
+        "overall": "Verified",
+        "default_field_status": "Verified",
+        "field_overrides": {
+          "arxiv": {
+            "status": "Verified",
+            "source": "arXiv"
+          },
+          "affiliations": {
+            "status": "Needs review"
+          }
+        },
+        "source": "Manual curation"
+      }
+    },
+    {
       "paper_id": "curated:86e3ccb675e46cee7d66",
       "title": "Frozen DINO Localizes Image Edits Without a Localizer",
       "in_scope": true,
@@ -92231,6 +92565,274 @@
         "research_types": {
           "status": "reviewed"
         }
+      }
+    },
+    {
+      "paper_id": "curated:e2b4f048935527463992",
+      "title": "Recovering Forensic Traces Through JPEG Artifact Removal for Synthetic Image Detection",
+      "in_scope": true,
+      "year": 2026,
+      "publication_year": 2026,
+      "publication_date": "2026-11-09",
+      "tasks": [
+        "detection"
+      ],
+      "image_scopes": [
+        "fully_generated"
+      ],
+      "research_types": [
+        "analysis_study"
+      ],
+      "venue": "ACM International Conference on Multimedia",
+      "venue_name": "ACM International Conference on Multimedia",
+      "venue_id": "venue:acm-mm",
+      "venue_acronym": "ACM MM",
+      "venue_type": "conference",
+      "venue_track": "Workshop",
+      "raw_venue": "ACM International Conference on Multimedia",
+      "publisher": "",
+      "publication_type": "conference",
+      "venue_review_required": false,
+      "abstract": "",
+      "abstract_source": "Primary-source review 2026-11-30: https://doi.org/10.1145/3840473.3840515",
+      "ai_summary": "",
+      "doi": "10.1145/3840473.3840515",
+      "arxiv_id": "",
+      "arxiv_url": "",
+      "arxiv_year": null,
+      "has_arxiv_version": false,
+      "paper_url": "https://doi.org/10.1145/3840473.3840515",
+      "formal_url": "https://doi.org/10.1145/3840473.3840515",
+      "primary_url": "https://doi.org/10.1145/3840473.3840515",
+      "landing_page_url": "",
+      "openalex_url": "",
+      "is_arxiv_preprint": false,
+      "url": "https://doi.org/10.1145/3840473.3840515",
+      "authors": [
+        {
+          "name": "Juan Carlos Pérez-Novoa",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "David Vázquez-Padín",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Fernando Pérez-González",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        }
+      ],
+      "source_database": "manual",
+      "metadata_source": "Primary-source review 2026-11-30: https://doi.org/10.1145/3840473.3840515",
+      "curation_status": "confirmed",
+      "review_status": "reviewed",
+      "needs_review": false,
+      "has_map_location": true,
+      "map_record_count": 1,
+      "missing_affiliation": false,
+      "missing_coordinates": false,
+      "coverage_status": "map_ready",
+      "aggregated_institutions": [
+        "University of Vigo"
+      ],
+      "aggregated_country_names": [
+        "Spain"
+      ],
+      "aggregated_country_codes": [
+        "ES"
+      ],
+      "aggregated_regions": [],
+      "aggregated_region_codes": [],
+      "affiliation_review_state": "curated",
+      "curated_mappings": [
+        {
+          "mapping_id": "mapping:dd381280fcc1deec3a86",
+          "institution_id": "institution:fa6fe2ba45fc5db7ab77",
+          "location_id": "",
+          "institution": "University of Vigo",
+          "institution_authors": [
+            "Juan Carlos Pérez-Novoa",
+            "David Vázquez-Padín",
+            "Fernando Pérez-González"
+          ],
+          "raw_affiliation": "University of Vigo",
+          "mapping_status": "active",
+          "affiliation_order": 1
+        }
+      ],
+      "author_institution_affiliations": [
+        {
+          "index": 1,
+          "institution_id": "institution:fa6fe2ba45fc5db7ab77",
+          "institution": "University of Vigo",
+          "institution_type": "university",
+          "authors": [
+            "Juan Carlos Pérez-Novoa",
+            "David Vázquez-Padín",
+            "Fernando Pérez-González"
+          ],
+          "mapping_source": "curated_admin",
+          "mapping_fallback": false
+        }
+      ],
+      "author_institution_indices": [
+        {
+          "author": "Juan Carlos Pérez-Novoa",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:fa6fe2ba45fc5db7ab77"
+          ]
+        },
+        {
+          "author": "David Vázquez-Padín",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:fa6fe2ba45fc5db7ab77"
+          ]
+        },
+        {
+          "author": "Fernando Pérez-González",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:fa6fe2ba45fc5db7ab77"
+          ]
+        }
+      ],
+      "institution_source": "curated",
+      "preliminary_affiliations": false,
+      "venue_label": "ACM International Conference on Multimedia (ACM MM) · Workshop",
+      "venue_aliases": [
+        "ACM International Conference on Multimedia",
+        "ACM Multimedia",
+        "ACM MM",
+        "Proceedings of the 1st on Deepfake Forensics Workshop: Detection, Attribution, Recognition, and Adversarial Challenges in the Era of AI-Generated Media",
+        "MM"
+      ],
+      "ambiguity_status": "resolved",
+      "aggregated_locations": [
+        {
+          "institution_name": "University of Vigo",
+          "institution_id": "institution:fa6fe2ba45fc5db7ab77",
+          "institution_type": "university",
+          "country": "Spain",
+          "country_code": "ES",
+          "region": "",
+          "region_code": "",
+          "location_display": "Spain"
+        }
+      ],
+      "aggregated_institution_types": [
+        "university"
+      ],
+      "author_affiliation_counts": {
+        "mapped": 3,
+        "non_institutional": 0,
+        "unresolved": 0
+      },
+      "affiliation_complete": true,
+      "affiliations": [
+        {
+          "index": 1,
+          "name": "University of Vigo",
+          "canonical_name": "University of Vigo",
+          "institution_id": "institution:fa6fe2ba45fc5db7ab77",
+          "institution_type": "university",
+          "country": "Spain",
+          "country_code": "",
+          "region": "",
+          "location_display": "Spain"
+        }
+      ],
+      "current_institution": null,
+      "author_affiliation_indices": [
+        {
+          "author": "Juan Carlos Pérez-Novoa",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:fa6fe2ba45fc5db7ab77"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "David Vázquez-Padín",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:fa6fe2ba45fc5db7ab77"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Fernando Pérez-González",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:fa6fe2ba45fc5db7ab77"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        }
+      ],
+      "publication_status": "published",
+      "venue_track_detail": "2nd Deepfake Forensics Workshop: Detection, Attribution, Recognition, and Adversarial Challenges in the Era of AI-Generated Media",
+      "taxonomy_status": "reviewed",
+      "taxonomy_review": {
+        "tasks": {
+          "status": "reviewed",
+          "reason": "November primary-source review"
+        },
+        "image_scopes": {
+          "status": "reviewed",
+          "reason": "November primary-source review"
+        },
+        "research_types": {
+          "status": "reviewed",
+          "reason": "November primary-source review"
+        }
+      },
+      "search_institution_ids": [
+        "institution:fa6fe2ba45fc5db7ab77"
+      ],
+      "metadata_status": {
+        "overall": "Verified",
+        "default_field_status": "Verified",
+        "field_overrides": {
+          "affiliations": {
+            "status": "Curated",
+            "source": "Manual curation"
+          }
+        },
+        "source": "Manual curation"
       }
     },
     {
