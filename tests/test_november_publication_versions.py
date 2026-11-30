@@ -90,7 +90,7 @@ def test_public_export_agrees_with_version_receipts_and_reported_totals():
         assert len(matches) == 1
         paper = matches[0]
         for record in [paper, *mi.matches(paper)]:
-            for field in ('publication_status', 'year', 'venue_track', 'venue_track_detail', 'arxiv_id'):
+            for field in ('publication_status', 'year', 'publication_date', 'preprint_date', 'venue_track', 'venue_track_detail', 'doi', 'arxiv_id'):
                 if field in entry['fields']:
                     assert record[field] == entry['fields'][field]
             if entry['fields']['publication_status'] == 'accepted':
@@ -103,3 +103,20 @@ def test_public_export_agrees_with_version_receipts_and_reported_totals():
     assert states == {'accepted': stats['accepted_without_proceedings'],
                       'published': stats['published'], 'preprint': stats['preprint']}
     assert sum(states.values()) == stats['public_papers']
+
+
+def test_online_journal_date_and_later_issue_year_match_independent_evidence():
+    from scripts.audit_paper_metadata_consistency import audit, INTENTIONAL_TRANSFORMATION
+    from scripts.publication_details import is_formally_published
+
+    release = ROOT / 'data/processed/literature_expansion_2026_11/format_and_coverage_validation.json'
+    evidence = json.loads(release.read_text())['online_publication']
+    paper, = [p for p in json.loads((ROOT / 'web/data/public_preview_papers.json').read_text())['records']
+              if p.get('doi') == evidence['doi']]
+    assert is_formally_published(paper)
+    assert paper['publication_date'] == evidence['publisher_online_date']
+    assert paper['year'] == evidence['issue']['published-print']['date-parts'][0][0]
+    rows, stats = audit()
+    row, = [r for r in rows if r['paper_id'] == evidence['record_id'] and r['field'] == 'publication_date']
+    assert row['classification'] == INTENTIONAL_TRANSFORMATION
+    assert stats['published_only_papers'] == 584

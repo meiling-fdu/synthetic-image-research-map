@@ -39,3 +39,20 @@ def test_historical_website_gate_rejects_live_asset_tampering(tmp_path, monkeypa
     path.write_bytes(expected + b' changed')
     with pytest.raises(AssertionError, match='Changed November file'):
         versions.historical_bytes(relative)
+
+
+def test_november_source_authorization_rejects_edited_consumer(tmp_path, monkeypatch):
+    import public_refinement_snapshot as history
+
+    relative = 'scripts/admin_review_queues.py'
+    path = tmp_path / relative
+    path.parent.mkdir(parents=True)
+    source = versions.published_bytes(history.NOVEMBER_SOURCE_SUCCESSOR, relative)
+    path.write_bytes(source + b' unreviewed')
+    monkeypatch.setattr(history, 'ROOT', tmp_path)
+    monkeypatch.setattr(history, 'committed_bytes', versions.published_bytes)
+    monkeypatch.setattr(history, 'assert_public_refinement_snapshot', lambda: {})
+    monkeypatch.setattr(history, 'assert_b1a_test_successor', lambda: {})
+    baseline = {relative: history.committed_digest(PREDECESSOR, relative)}
+    with pytest.raises(AssertionError, match='admin_review_queues'):
+        history.assert_historical_integrity_with_public_refinement(lambda: {}, baseline)

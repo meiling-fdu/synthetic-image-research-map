@@ -64,6 +64,10 @@ PUBLISHED_FRONTEND_SUCCESSORS = (
     )),
     # Only the published, byte-verified Leaflet stylesheet integrity correction.
     (LEAFLET_SRI_SUCCESSOR, ("web/index.html",)),
+    # Source-backed November acceptance labels, links and filter.
+    ("e15a93b54f7012520c558b788b0b15f7fefbd134", (
+        "web/app.js", "web/paper_details_helpers.js", "web/paper_link_helpers.js",
+    )),
 )
 
 
@@ -155,8 +159,33 @@ def assert_b1a_test_successor():
     return {relative: actual}
 
 
+# Additional source operands in the two pre-September integrity manifests.
+# These checked-in November edits move coverage consumers to processed data,
+# distinguish acceptance in the auditor, and preserve source-backed identities.
+NOVEMBER_SOURCE_SUCCESSOR = '7e725538954d79f20a2512ed210199325207c622'
+NOVEMBER_SOURCE_PATHS = (
+    "scripts/admin_review_queues.py",
+    "scripts/admin_workflows.py",
+    "scripts/audit_paper_metadata_consistency.py",
+    "scripts/consolidate_openalex_workflow_outputs.py",
+    "scripts/diagnose_key_paper_exports.py",
+    "scripts/diagnose_paper_marker_blockers.py",
+    "scripts/match_missing_key_papers_openalex.py",
+    "scripts/refresh_public_preview.py",
+    "scripts/report_high_risk_markers.py",
+    "scripts/retry_openalex_query_failed.py",
+    "tests/test_arxiv_published_merges.py",
+    "tests/test_institution_hierarchy.py",
+)
+
+
 def assert_historical_integrity_with_public_refinement(integrity, baseline):
     expected = {**assert_public_refinement_snapshot(), **assert_b1a_test_successor()}
+    for path in NOVEMBER_SOURCE_PATHS:
+        if path in baseline:
+            assert committed_digest("fb650d87280571f7fcfd1986cb4d58bb20b5294f", path) == baseline[path], path
+            expected[path] = committed_digest(NOVEMBER_SOURCE_SUCCESSOR, path)
+            assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == expected[path], path
     result = integrity()
     # The original audit still verifies every protected path and its prior
     # data-migration receipts. Only these byte-checked UI/test changes are new.

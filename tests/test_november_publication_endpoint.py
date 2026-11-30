@@ -37,3 +37,15 @@ def test_reader_cannot_hide_a_live_edit(monkeypatch):
     guard = endpoint.versioned_guard(lambda root, read: read(path), ROOT)
     with pytest.raises(AssertionError, match='Changed actual B5-04 operand'):
         guard(ROOT, lambda operand: current)
+
+
+def test_prior_integration_cannot_stand_in_for_the_formatted_release():
+    from tests.corpus_quality_test_helpers import published_bytes
+
+    relative = 'data/curated/papers.csv'
+    path = ROOT / relative
+    earlier = published_bytes(endpoint.INITIAL_RELEASE, relative)
+    assert earlier != path.read_bytes()
+    guard = endpoint.versioned_guard(lambda root, read: read(path), ROOT)
+    with pytest.raises(AssertionError, match='Changed actual B5-04 operand'):
+        guard(ROOT, lambda operand: earlier)

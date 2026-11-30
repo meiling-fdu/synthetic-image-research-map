@@ -67,7 +67,7 @@
     "missing_coordinate_institution": "University of Padua"
   },
   "latest_validation": {
-    "data_commit": "420cb057131e0675036601d93f3634f66fb364e7",
+    "data_commit": "4eb486028ef3897bfa56315a362dc67071f70d01",
     "guard_commit": "7e79e72",
     "curated": {
       "errors": 0,
@@ -85,10 +85,16 @@
     "targeted_checksum_publication_and_coverage_cases": 41,
     "chrome_default_and_preview": "passed",
     "complete_suite": {
-      "status": "running",
-      "log": "sirm-nov27-root/release-suite.log",
-      "junit": "sirm-nov27-root/release-suite.xml",
-      "clone": "/private/tmp/sirm-nov27-successor-suite"
-    }
+      "status": "pending exact candidate run",
+      "log": "sirm-nov27-root/rc-exact-suite.log",
+      "junit": "sirm-nov27-root/rc-exact-suite.xml",
+      "clone": "/private/tmp/sirm-nov27-final-candidate",
+      "prior_complete_runs": {
+        "7e79e72": "70 failed, 2990 passed, 390 subtests passed",
+        "460b960": "64 failed, 2996 passed, 390 subtests passed"
+      }
+    },
+    "verified_final_candidate_targeted_tests": 65,
+    "coverage_rows_preserved": 299
   }
 }

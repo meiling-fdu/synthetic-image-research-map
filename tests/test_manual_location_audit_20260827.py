@@ -138,7 +138,12 @@ def test_prior_supported_records_and_current_review_candidates_preserved():
     # institutions plus two reused institutions that still lack coordinates.
     # Gap additions add five institution review cases (six paper relations):
     # Peng Cheng, QCRI, Ghent, imec, and China Southern Power Grid EPRI.
-    assert payload["summary"]["pending_review"] == 58
+    # The November papers add two distinct pending paper–institution reviews.
+    pending = {(row['institution_id'], row['related_paper_id']) for row in payload['records']
+               if row['review_status'] == 'pending_review'}
+    assert {('institution:bee736a063ba04b8', 'curated:15bf88ecaf61cad7b226'),
+            ('institution:ac88e2afb065388b', 'curated:f61eebe4b68c1e731e8c')} <= pending
+    assert payload["summary"]["pending_review"] == 60
     for iid in ("institution:ea7b31bae9ab636d", "institution:251314027de80424"):
         assert any(r["institution_id"] == iid and r["review_status"] == "pending_review"
                    for r in payload["records"])

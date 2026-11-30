@@ -9,7 +9,8 @@ from tests import b5_04_historical_fixtures as b504
 
 
 PREDECESSOR = 'fb650d87280571f7fcfd1986cb4d58bb20b5294f'
-RELEASE = '420cb057131e0675036601d93f3634f66fb364e7'
+INITIAL_RELEASE = '420cb057131e0675036601d93f3634f66fb364e7'
+RELEASE = '4eb486028ef3897bfa56315a362dc67071f70d01'
 VERSIONED = (
     'data/curated/papers.csv',
     'data/curated/author_institution_mappings.csv',
@@ -26,7 +27,8 @@ def operands(root):
     def git(*args):
         return subprocess.check_output(['git', '--no-optional-locks', *args], cwd=root)
 
-    git('merge-base', '--is-ancestor', PREDECESSOR, RELEASE)
+    git('merge-base', '--is-ancestor', PREDECESSOR, INITIAL_RELEASE)
+    git('merge-base', '--is-ancestor', INITIAL_RELEASE, RELEASE)
     git('merge-base', '--is-ancestor', RELEASE, 'HEAD')
     historical_hashes = b504.authenticated_manifest()['successor_sha256']
     versions = {}
