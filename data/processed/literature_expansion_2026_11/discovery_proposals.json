@@ -204,5 +204,139 @@
       "https://neurips.cc/Downloads/2026"
     ],
     "deduplication_reason": "No exact title, registered alias, or DOI match in baseline curated records or exclusions. Current closest curated titles manually compared and represent different works."
+  },
+  {
+    "candidate_id": "Dbcce4cca506",
+    "canonical_title": "Towards Sustainable Universal Deepfake Detection with Frequency-Domain Masking",
+    "authors": [
+      "Chandler Timm C. Doloriel",
+      "Habib Ullah",
+      "Kristian Hovde Liland",
+      "Fadi Al Machot",
+      "Ngai-Man Cheung"
+    ],
+    "year": 2026,
+    "venue": "ACM Transactions on Multimedia Computing, Communications, and Applications",
+    "venue_track": "",
+    "publication_status": "published",
+    "publication_type": "journal",
+    "official_url": "https://doi.org/10.1145/3797266",
+    "doi": "10.1145/3797266",
+    "arxiv_id": "2512.08042",
+    "abstract": "Universal deepfake detection aims to identify AI-generated images across a broad range of generative models, including unseen ones. This requires robust generalization to new and unseen deepfakes—which emerge frequently—while minimizing computational overhead to enable large-scale deepfake screening, a critical objective in the era of Green AI. In this work, we explore frequency-domain masking as a training strategy for deepfake detectors. Unlike traditional methods that rely heavily on spatial features or large-scale pretrained models, our approach introduces random masking and geometric transformations, with a focus on frequency masking due to its superior generalization properties. We demonstrate that frequency masking not only enhances detection accuracy across diverse generators but also maintains performance under significant model pruning, offering a scalable and resource-conscious solution. Our method achieves state-of-the-art generalization on GAN- and diffusion-generated image datasets and exhibits consistent robustness under structured pruning. These results highlight the potential of frequency-based masking as a practical step toward sustainable and generalizable deepfake detection. Code and models are available at https://github.com/chandlerbing65nm/FakeImageDetection .",
+    "tasks": [
+      "detection"
+    ],
+    "image_scopes": [
+      "fully_generated"
+    ],
+    "research_types": [
+      "method"
+    ],
+    "scope_reason": "Frequency-domain masking is independently evaluated for binary detection on GAN and diffusion images under structured pruning.",
+    "affiliations": [
+      {
+        "author": "Chandler Timm C. Doloriel",
+        "institution": "Singapore University of Technology and Design"
+      },
+      {
+        "author": "Chandler Timm C. Doloriel",
+        "institution": "Norwegian University of Life Sciences"
+      },
+      {
+        "author": "Habib Ullah",
+        "institution": "Norwegian University of Life Sciences"
+      },
+      {
+        "author": "Kristian Hovde Liland",
+        "institution": "Norwegian University of Life Sciences"
+      },
+      {
+        "author": "Fadi Al Machot",
+        "institution": "Norwegian University of Life Sciences"
+      },
+      {
+        "author": "Ngai-Man Cheung",
+        "institution": "Singapore University of Technology and Design"
+      }
+    ],
+    "affiliation_status": "Source-verified; mapping requires an existing active institution.",
+    "code_url": "https://github.com/chandlerbing65nm/FakeImageDetection",
+    "source_urls": [
+      "https://doi.org/10.1145/3797266",
+      "https://api.crossref.org/works/10.1145/3797266",
+      "https://arxiv.org/abs/2512.08042",
+      "https://github.com/chandlerbing65nm/FakeImageDetection"
+    ],
+    "deduplication_reason": "The journal study reports pruning experiments and has a different author roster, arXiv ID and DOI from the ICASSP 2024 study curated:c9485f4d5346304272f2. The authors list both papers separately."
+  },
+  {
+    "candidate_id": "D49af04681fd",
+    "canonical_title": "Controllable Western Blot Image Synthesis for Scientific-Image Forensic Robustness Evaluation",
+    "authors": [
+      "Da-Jhong Chen",
+      "Fong-Yi Lin",
+      "Zih-Min Huang",
+      "Te-An Chien",
+      "Yu-Cheng Chen",
+      "TianYu Chen",
+      "Hao-Chiang Shao"
+    ],
+    "year": 2026,
+    "venue": "IEEE International Conference on Image Processing",
+    "venue_track": "Workshop",
+    "publication_status": "accepted",
+    "publication_type": "conference",
+    "official_url": "https://2026.ieeeicip.org/ieee-icip-2026-daily-program/#paper-4148",
+    "doi": "",
+    "arxiv_id": "",
+    "abstract": "Western blot (WB) images are frequently implicated in sci- entific misconduct, while existing forensic methods primarily focus on copy-move and splicing-based manipulations. The lack of controllable synthesis frameworks and benchmarking datasets hinders the development of robust detectors against synthetic forgeries. To investigate vulnerabilities in current forensic screening pipelines, we employ GAN-Blot, a con- trollable WB image synthesis framework that disentangles structural content and visual appearance through a dual-path autoencoding design. GAN-Blot generates structurally con- sistent and visually realistic WB images without requiring semantic annotations, while enabling independent control of band geometry and visual appearance. Artifact-based de- tectors, general-purpose AI-image classifiers, and commer- cial integrity-screening platforms all fail to reliably identify GAN-Blot-generated images, revealing critical vulnerabili- ties in current WB forensic pipelines.",
+    "tasks": [
+      "detection"
+    ],
+    "image_scopes": [
+      "fully_generated"
+    ],
+    "research_types": [
+      "analysis_study"
+    ],
+    "scope_reason": "The scientific image forensics workshop study independently evaluates artifact detectors, binary AI-image classifiers and screening platforms on generated western blots.",
+    "affiliations": [
+      {
+        "author": "Da-Jhong Chen",
+        "institution": "National Chung Hsing University"
+      },
+      {
+        "author": "Fong-Yi Lin",
+        "institution": "National Chung Hsing University"
+      },
+      {
+        "author": "Zih-Min Huang",
+        "institution": "National Chung Hsing University"
+      },
+      {
+        "author": "Te-An Chien",
+        "institution": "National Chung Hsing University"
+      },
+      {
+        "author": "Yu-Cheng Chen",
+        "institution": "National Chung Hsing University"
+      },
+      {
+        "author": "TianYu Chen",
+        "institution": "National Taipei University of Technology"
+      },
+      {
+        "author": "Hao-Chiang Shao",
+        "institution": "National Chung Hsing University"
+      }
+    ],
+    "affiliation_status": "Source-verified; mapping requires an existing active institution.",
+    "code_url": "",
+    "source_urls": [
+      "https://2026.ieeeicip.org/ieee-icip-2026-daily-program/#paper-4148",
+      "https://2026.ieeeicip.org/ieee-icip-2026-daily-program/"
+    ],
+    "deduplication_reason": "ICIP workshop paper 4148 has seven authors. Related GAN-Blot preprint 2609.06619 has five authors, a different lead author and an additional dataset contribution. No version identity asserted."
   }
 ]

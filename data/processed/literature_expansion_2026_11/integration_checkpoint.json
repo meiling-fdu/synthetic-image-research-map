@@ -1,6 +1,6 @@
 {
   "named": 42,
-  "added": 26,
+  "added": 28,
   "updated": 50,
   "lost_baseline_papers": 0,
   "lost_baseline_marker_ids": 0,
@@ -33,5 +33,27 @@
     "subtests_passed": 260,
     "status": "aborted by historical B5-04 papers.csv byte guard",
     "log": "sirm-nov27-root/final.log"
+  },
+  "cross_venue": {
+    "added": [
+      "Dbcce4cca506",
+      "D49af04681fd"
+    ],
+    "additional_formal_retentions": 51,
+    "eccv_program_aliases": [
+      "D9229ca67b06",
+      "D5bf26578dd4"
+    ],
+    "distinct_version_ids": [
+      "curated:2488ec329f6e0d99d28f",
+      "curated:8aa00584c346440e0c41"
+    ],
+    "curated_errors": 0,
+    "public_errors": 0,
+    "curated_warnings": 310,
+    "public_warnings": 97,
+    "targeted_pytest_passed": 11,
+    "pending_discovery": 382,
+    "rechecked_main": "fb650d87280571f7fcfd1986cb4d58bb20b5294f"
   }
 }

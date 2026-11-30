@@ -1,5 +1,6 @@
 import csv
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -26,7 +27,7 @@ class ArxivPublishedMergeTests(unittest.TestCase):
         wildfake = [
             record
             for record in records(PAPERS_PATH)
-            if "wildfake" in record.get("title", "").casefold()
+            if re.search(r"\bwildfake\b", record.get("title", ""), re.IGNORECASE)
         ]
 
         self.assertEqual(len(wildfake), 1)
@@ -48,7 +49,7 @@ class ArxivPublishedMergeTests(unittest.TestCase):
         wildfake = [
             record
             for record in records(MAP_PATH)
-            if "wildfake" in record.get("title", "").casefold()
+            if re.search(r"\bwildfake\b", record.get("title", ""), re.IGNORECASE)
         ]
 
         self.assertEqual(len(wildfake), 2)

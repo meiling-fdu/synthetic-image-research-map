@@ -40,8 +40,8 @@
     ],
     "candidates": 7,
     "dispositions": {
-      "HOLD_INSUFFICIENT_EVIDENCE": 3,
-      "EXCLUDE_OUT_OF_SCOPE": 4
+      "HOLD_INSUFFICIENT_EVIDENCE": 2,
+      "EXCLUDE_OUT_OF_SCOPE": 5
     },
     "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
     "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
@@ -88,8 +88,9 @@
     "candidates": 16,
     "dispositions": {
       "HOLD_INSUFFICIENT_EVIDENCE": 4,
-      "ALREADY_PRESENT_NO_CHANGE": 11,
-      "EXCLUDE_OUT_OF_SCOPE": 1
+      "ALREADY_PRESENT_NO_CHANGE": 10,
+      "EXCLUDE_OUT_OF_SCOPE": 1,
+      "UPDATE_EXISTING": 1
     },
     "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
     "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
@@ -111,9 +112,9 @@
     ],
     "candidates": 28,
     "dispositions": {
-      "HOLD_INSUFFICIENT_EVIDENCE": 12,
+      "EXCLUDE_OUT_OF_SCOPE": 12,
       "ALREADY_PRESENT_NO_CHANGE": 13,
-      "EXCLUDE_OUT_OF_SCOPE": 3
+      "HOLD_INSUFFICIENT_EVIDENCE": 3
     },
     "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
     "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
@@ -135,9 +136,10 @@
     ],
     "candidates": 21,
     "dispositions": {
-      "HOLD_INSUFFICIENT_EVIDENCE": 13,
-      "ALREADY_PRESENT_NO_CHANGE": 7,
-      "EXCLUDE_OUT_OF_SCOPE": 1
+      "ALREADY_PRESENT_NO_CHANGE": 5,
+      "HOLD_INSUFFICIENT_EVIDENCE": 9,
+      "UPDATE_EXISTING": 5,
+      "EXCLUDE_OUT_OF_SCOPE": 2
     },
     "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
     "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
@@ -159,9 +161,10 @@
     ],
     "candidates": 29,
     "dispositions": {
-      "HOLD_INSUFFICIENT_EVIDENCE": 23,
-      "EXCLUDE_OUT_OF_SCOPE": 1,
-      "ADD_NEW": 5
+      "EXCLUDE_OUT_OF_SCOPE": 7,
+      "HOLD_INSUFFICIENT_EVIDENCE": 7,
+      "ADD_NEW": 14,
+      "UPDATE_EXISTING": 1
     },
     "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
     "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
@@ -208,9 +211,11 @@
     ],
     "candidates": 56,
     "dispositions": {
-      "HOLD_INSUFFICIENT_EVIDENCE": 49,
+      "HOLD_INSUFFICIENT_EVIDENCE": 45,
       "EXCLUDE_OUT_OF_SCOPE": 2,
-      "ALREADY_PRESENT_NO_CHANGE": 5
+      "UPDATE_EXISTING": 5,
+      "ADD_NEW": 3,
+      "ALREADY_PRESENT_NO_CHANGE": 1
     },
     "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
     "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
@@ -263,8 +268,9 @@
     ],
     "candidates": 37,
     "dispositions": {
-      "ALREADY_PRESENT_NO_CHANGE": 14,
-      "HOLD_INSUFFICIENT_EVIDENCE": 23
+      "ALREADY_PRESENT_NO_CHANGE": 16,
+      "HOLD_INSUFFICIENT_EVIDENCE": 17,
+      "EXCLUDE_OUT_OF_SCOPE": 4
     },
     "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
     "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
@@ -287,7 +293,8 @@
     "candidates": 6,
     "dispositions": {
       "HOLD_INSUFFICIENT_EVIDENCE": 4,
-      "ALREADY_PRESENT_NO_CHANGE": 2
+      "ALREADY_PRESENT_NO_CHANGE": 1,
+      "UPDATE_EXISTING": 1
     },
     "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
     "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
@@ -334,7 +341,8 @@
     ],
     "candidates": 5,
     "dispositions": {
-      "HOLD_INSUFFICIENT_EVIDENCE": 5
+      "HOLD_INSUFFICIENT_EVIDENCE": 4,
+      "ADD_NEW": 1
     },
     "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
     "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
@@ -483,7 +491,9 @@
     ],
     "candidates": 18,
     "dispositions": {
-      "HOLD_INSUFFICIENT_EVIDENCE": 18
+      "HOLD_INSUFFICIENT_EVIDENCE": 15,
+      "ADD_NEW": 1,
+      "EXCLUDE_OUT_OF_SCOPE": 2
     },
     "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
     "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
@@ -506,7 +516,8 @@
     "candidates": 65,
     "dispositions": {
       "HOLD_INSUFFICIENT_EVIDENCE": 60,
-      "ALREADY_PRESENT_NO_CHANGE": 5
+      "UPDATE_EXISTING": 1,
+      "ALREADY_PRESENT_NO_CHANGE": 4
     },
     "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
     "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
@@ -657,7 +668,7 @@
     ],
     "candidates": 13,
     "dispositions": {
-      "ALREADY_PRESENT_NO_CHANGE": 4,
+      "UPDATE_EXISTING": 4,
       "HOLD_INSUFFICIENT_EVIDENCE": 9
     },
     "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
@@ -755,9 +766,9 @@
     ],
     "candidates": 12,
     "dispositions": {
-      "HOLD_INSUFFICIENT_EVIDENCE": 9,
+      "HOLD_INSUFFICIENT_EVIDENCE": 8,
       "EXCLUDE_OUT_OF_SCOPE": 1,
-      "ALREADY_PRESENT_NO_CHANGE": 2
+      "ALREADY_PRESENT_NO_CHANGE": 3
     },
     "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
     "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
@@ -779,8 +790,8 @@
     ],
     "candidates": 5,
     "dispositions": {
-      "HOLD_INSUFFICIENT_EVIDENCE": 4,
-      "ALREADY_PRESENT_NO_CHANGE": 1
+      "HOLD_INSUFFICIENT_EVIDENCE": 2,
+      "ALREADY_PRESENT_NO_CHANGE": 3
     },
     "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
     "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
@@ -836,8 +847,8 @@
     ],
     "candidates": 16,
     "dispositions": {
-      "HOLD_INSUFFICIENT_EVIDENCE": 13,
-      "ALREADY_PRESENT_NO_CHANGE": 3
+      "HOLD_INSUFFICIENT_EVIDENCE": 12,
+      "ALREADY_PRESENT_NO_CHANGE": 4
     },
     "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
     "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
@@ -906,8 +917,9 @@
     ],
     "candidates": 25,
     "dispositions": {
-      "HOLD_INSUFFICIENT_EVIDENCE": 23,
-      "ALREADY_PRESENT_NO_CHANGE": 1,
+      "HOLD_INSUFFICIENT_EVIDENCE": 21,
+      "ALREADY_PRESENT_NO_CHANGE": 2,
+      "UPDATE_EXISTING": 1,
       "EXCLUDE_OUT_OF_SCOPE": 1
     },
     "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
@@ -982,8 +994,9 @@
     ],
     "candidates": 24,
     "dispositions": {
-      "HOLD_INSUFFICIENT_EVIDENCE": 19,
-      "ALREADY_PRESENT_NO_CHANGE": 5
+      "HOLD_INSUFFICIENT_EVIDENCE": 17,
+      "ALREADY_PRESENT_NO_CHANGE": 6,
+      "ADD_NEW": 1
     },
     "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
     "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
@@ -1005,7 +1018,8 @@
     ],
     "candidates": 10,
     "dispositions": {
-      "HOLD_INSUFFICIENT_EVIDENCE": 10
+      "HOLD_INSUFFICIENT_EVIDENCE": 9,
+      "ADD_NEW": 1
     },
     "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
     "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"
@@ -1027,8 +1041,10 @@
     ],
     "candidates": 26,
     "dispositions": {
-      "HOLD_INSUFFICIENT_EVIDENCE": 20,
-      "ALREADY_PRESENT_NO_CHANGE": 6
+      "HOLD_INSUFFICIENT_EVIDENCE": 18,
+      "ALREADY_PRESENT_NO_CHANGE": 6,
+      "ADD_NEW": 1,
+      "EXCLUDE_OUT_OF_SCOPE": 1
     },
     "search_method": "All distinct enumerated titles screened with the versioned case-insensitive forensic and modality phrase combinations in screen.py; paper-level source verification recorded separately.",
     "title_gate": "deep[\\s-]?fak|image (?:forens|provenance|authentic|forger|tamper)|(?:visual|multimedia|generative|photographic) (?:forens|provenance|authentic)|(?:generator|generative model|source model|synthetic image|generated image) (?:identif|verif|attribut|fingerprint|lineage)|(?:image|diffusion|generator|generative model) fingerprint|(?:forensic|fake pattern|forgery) (?:reason|evidence|align|represent|analys|detect|localiz)|(?:synthetic|generated|generative|fake|forged|manipulated|inpaint(?:ed|ing)|diffusion) (?:.{0,35} )?(?:image|visual) (?:.{0,35} )?(?:detect|discriminat|recogn|attribut|localiz|localis|spot|authent)|(?:detect|identify|attribut|distinguish|recogniz|localiz|spotting|tracing|identify)\\w* (?:.{0,35} )?(?:fake|synthesi[sz]ed|generative|(?:ai|gan|diffusion|machine|computer|model)[ -]generated|synthetic) (?:.{0,25} )?(?:imag|generator|media|content|visual)|(?:source attribution|real or fake|real vs.? fake|catching bait.and.switch|model lineage|passive provenance|aigc detect|aigi detect|attribution as retrieval|aigc image|ai[ -]generated content detect|forensic cue|detector evasion|image manipulation (?:localiz|detect))"

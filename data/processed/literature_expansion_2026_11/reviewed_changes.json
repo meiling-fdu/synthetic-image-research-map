@@ -2849,11 +2849,12 @@
     "status": "accepted",
     "sources": [
       "https://neurips.cc/virtual/2026/poster/154460",
-      "https://neurips.cc/Downloads/2026"
+      "https://neurips.cc/Downloads/2026",
+      "https://openreview.net/group?id=NeurIPS.cc/2026/Conference"
     ],
     "arxiv_id": "",
     "preprint_date": "",
-    "track_detail": "https://openreview.net/group?id=NeurIPS.cc/2026/Conference",
+    "track_detail": "Main conference",
     "scope_reason": "Analysis derives distributional limits for passive provenance and tests real/diffusion verification by CLIP and ResNet. No independently tested source-attribution classifier is asserted.",
     "abstract": "Passive image provenance asks whether pixels alone can reveal where an image came from: a human, an aggregate AI class, or a particular generator. This becomes a robustness problem once a source image can be edited before the verifier sees it. We study the problem as source–target verification under adversarial distribution shift. Our first result gives the exact best-case limit for any image-only verifier: the largest robust target-acceptance gap equals the minimum total-variation distance between the target distribution and the set of attacked source distributions. This quantity depends on the source, target, and edit class, not on the verifier architecture. Our second result explains why deployed public verifiers can fail before this statistical limit is reached. If the verifier can be emulated on the attack region to error $\\varepsilon$, then a surrogate black-box attack reaches target acceptance within $2\\varepsilon$ plus optimization error of the white-box optimum; score-revealing logistic and softmax heads over public features are identifiable, and approximate score access gives stable recovery bounds. A finite-state experiment checks the minimax identity where both sides are computable. On same-prompt real/diffusion benchmarks, the evaluated public CLIP verifiers fail under targeted pixel attacks, while a ResNet-18 victim exhibits partial fake-to-real transfer. Binary feedback with abstention reduces measured attack success, but positive empirical gap upper bounds do not establish robustness. These results motivate separate evaluation of the source–target statistical ceiling and the information released by a deployed verifier.",
     "authors": [
@@ -2888,11 +2889,12 @@
     "status": "accepted",
     "sources": [
       "https://neurips.cc/virtual/2026/poster/150053",
-      "https://neurips.cc/Downloads/2026"
+      "https://neurips.cc/Downloads/2026",
+      "https://openreview.net/group?id=NeurIPS.cc/2026/Conference"
     ],
     "arxiv_id": "",
     "preprint_date": "",
-    "track_detail": "https://openreview.net/group?id=NeurIPS.cc/2026/Conference",
+    "track_detail": "Main conference",
     "scope_reason": "The AID-- detector pruning framework was evaluated on six benchmarks including GenImages; its central experiment measures image detection generalization.",
     "abstract": "AI-Generated Image (AIGI) Detection is becoming critical as generative models proliferate, yet existing detectors often generalize poorly by relying on narrow, dataset-specific artifacts. Many prior works improve generalization through additions, such as introducing extra artifact cues, pretraining models, training constraints, or test-time operations, which may increase inference cost and model complexity. In this paper, we take the opposite route and study generalization through subtractions and propose AID--, a plug-and-play framework that improves transformer-based AIGI detectors from both feature and parameter perspectives. At the feature level, we introduce high-order dependency ranking to identify and prune redundant or potentially misleading tokens for progressive token reduction; and at the parameter level, we design relative-advantage head supervision and a class-asymmetric exit rule to train depth-specific early-exit heads. AID-- can be seamlessly integrated into transformer-based AIGI detectors to improve both efficiency and out-of-distribution generalizability, which is experimentally validated across six benchmarks. For example, on GenImages, integrating AID-- into Effort yields a 2.15 times inference speedup and improves generalization accuracy by 3.6%.",
     "authors": [
@@ -2932,11 +2934,12 @@
     "status": "accepted",
     "sources": [
       "https://neurips.cc/virtual/2026/poster/148836",
-      "https://neurips.cc/Downloads/2026"
+      "https://neurips.cc/Downloads/2026",
+      "https://openreview.net/group?id=NeurIPS.cc/2026/Conference"
     ],
     "arxiv_id": "",
     "preprint_date": "",
-    "track_detail": "https://openreview.net/group?id=NeurIPS.cc/2026/Conference",
+    "track_detail": "Main conference",
     "scope_reason": "ManipBench tests image-level detection and pixel-level localization of AI-edited images. A new model is evaluated alongside the released benchmark.",
     "abstract": "With the rapid advancement of generative models, powerful image editing methods now enable diverse and highly realistic image manipulations that far surpass traditional deepfake techniques, posing new challenges for manipulation detection. Existing image manipulation detection and localization (IMDL) benchmarks suffer from limited content diversity, narrow generative-model coverage, and insufficient interpretability, which hinders the generalization and explanation capabilities of current manipulation detection methods. To address these limitations, we introduce ManipBench, a large-scale benchmark for image manipulation detection and localization focusing on AI-edited images. ManipBench contains over 450K manipulated images produced by 25 state-of-the-art image editing models across 12 manipulation categories, among which 100K images are further annotated with bounding boxes, judgment cues, and textual explanations to support interpretable detection. Building upon ManipBench, we propose ManipShield, an all-in-one model based on a Multimodal Large Language Model (MLLM) that leverages contrastive LoRA fine-tuning and task-specific decoders to achieve unified image manipulation detection, localization, and explanation. Extensive experiments on ManipBench and several public datasets demonstrate that ManipShield achieves state-of-the-art performance and exhibits strong generality to unseen manipulation models. The project is available at https://github.com/IntMeGroup/ManipShield.",
     "authors": [
@@ -2980,11 +2983,12 @@
     "status": "accepted",
     "sources": [
       "https://neurips.cc/virtual/2026/poster/139518",
-      "https://neurips.cc/Downloads/2026"
+      "https://neurips.cc/Downloads/2026",
+      "https://openreview.net/group?id=NeurIPS.cc/2026/Evaluations_and_Datasets_Track"
     ],
     "arxiv_id": "",
     "preprint_date": "",
-    "track_detail": "https://openreview.net/group?id=NeurIPS.cc/2026/Evaluations_and_Datasets_Track",
+    "track_detail": "Evaluations and Datasets Track",
     "scope_reason": "Four evaluation protocols compare image authenticity and pixel masks across conventional, generated, and MLLM-edited images.",
     "abstract": "Multimodal large language models (MLLMs) enable prompt-driven image editing, introducing a new challenge for image forgery detection and localization (IFDL). Unlike traditional or mask-guided editing, MLLM-based editing may re-synthesize both tampered and non-tampered regions, weakening the correspondence between tampering regions and pixel-level forensic discrepancies. To study this emerging paradigm, we introduce MLLM-Edit, a large-scale benchmark comprising over 240k tampered images with image-level and pixel-level annotations. MLLM-Edit is constructed through a structured pipeline that combines diverse real-image collection, human-like prompt design, multi-source MLLM-based editing, and semi-automatic mask annotation. Specifically, we collect natural and text images from 30 sources, formulate prompts with target content, tampering type, and consistency constraints, generate forgeries using 18 representative open-source and closed-source MLLM-based editors, and obtain pixel-level tampering masks through a semi-automatic annotation pipeline. We further establish four evaluation protocols covering traditional editing, mask-guided editing, fully synthetic generation, and MLLM-based editing. Experiments show that existing IFDL methods degrade substantially on MLLM-based forgeries, especially in pixel-level localization, highlighting the need for dedicated benchmarks and methods. The project page is available at \\url{https://github.com/ZeqinYu/MLLM-Edit}.",
     "authors": [
@@ -3028,11 +3032,12 @@
     "status": "accepted",
     "sources": [
       "https://neurips.cc/virtual/2026/poster/151764",
-      "https://neurips.cc/Downloads/2026"
+      "https://neurips.cc/Downloads/2026",
+      "https://openreview.net/group?id=NeurIPS.cc/2026/Conference"
     ],
     "arxiv_id": "",
     "preprint_date": "",
-    "track_detail": "https://openreview.net/group?id=NeurIPS.cc/2026/Conference",
+    "track_detail": "Main conference",
     "scope_reason": "SIGMA generates pixel masks for diffusion-based edits and measures mask F1 and IoU on five benchmarks, including downstream localization.",
     "abstract": "Text-driven image editing has advanced rapidly, but reliably localizing these manipulations requires image manipulation localization (IML) models trained on large pixel-annotated datasets, and there is still no low-cost way to obtain such training data at scale. We observe that these data already exist in disguise: public editing datasets contain millions of structurally identical $\\textit{(original, edited)}$ pairs to IML training samples, lacking only pixel-level masks. Recovering these masks automatically is non-trivial: pixel differencing is overwhelmed by diffusion-induced perturbations across all pixels, and instruction-only grounding localizes only what the prompt describes, missing unintended editor side-effects. We propose $\\textbf{SIGMA}$ ($\\textbf{S}$emantic-difference $\\textbf{I}$nstruction-$\\textbf{G}$rounding $\\textbf{M}$ask $\\textbf{A}$nnotator), which performs semantic-feature differencing in a vision foundation backbone and injects an instruction-derived spatial prior into this visual stream via bidirectional cross-modal refinement, amplifying the difference signal at intended-edit regions when the editor faithfully realizes user intent. SIGMA is trained in two complementary stages: Stage I supervises on inpainting masks and Stage II closes the diffusion-domain shift via VAE-roundtrip noise calibration, EMA self-training, and an edit-noise disentanglement loss. SIGMA outperforms existing automatic mask generators on five benchmarks ($\\textbf{+12.20\\%}$ F1, $\\textbf{+11.16\\%}$ IoU). When applied to public editing corpora, it produces a $\\sim$1.1M IML training set that improves four diverse detectors by $\\textbf{+20.98\\%}$ F1 across five datasets, turning previously unused editing data into a model-agnostic supervisory resource for IML. For reproducibility, our project page is available at https://zhuangpeiyu.github.io/projects/SIGMA/.",
     "authors": [
@@ -3093,5 +3098,148 @@
     ],
     "arxiv_id": "2607.12052",
     "preprint_date": "2026-07-13"
+  },
+  {
+    "candidate_id": "Dbcce4cca506",
+    "record_id": "",
+    "fields": {
+      "title": "Towards Sustainable Universal Deepfake Detection with Frequency-Domain Masking",
+      "year": 2026,
+      "doi": "10.1145/3797266",
+      "venue": "ACM Transactions on Multimedia Computing, Communications, and Applications",
+      "paper_url": "https://doi.org/10.1145/3797266",
+      "venue_track": "",
+      "publication_type": "journal"
+    },
+    "status": "published",
+    "sources": [
+      "https://doi.org/10.1145/3797266",
+      "https://api.crossref.org/works/10.1145/3797266",
+      "https://arxiv.org/abs/2512.08042",
+      "https://github.com/chandlerbing65nm/FakeImageDetection"
+    ],
+    "arxiv_id": "2512.08042",
+    "preprint_date": "2025-12-08",
+    "publication_date": "2026-03-17",
+    "authors": [
+      "Chandler Timm C. Doloriel",
+      "Habib Ullah",
+      "Kristian Hovde Liland",
+      "Fadi Al Machot",
+      "Ngai-Man Cheung"
+    ],
+    "abstract": "Universal deepfake detection aims to identify AI-generated images across a broad range of generative models, including unseen ones. This requires robust generalization to new and unseen deepfakes—which emerge frequently—while minimizing computational overhead to enable large-scale deepfake screening, a critical objective in the era of Green AI. In this work, we explore frequency-domain masking as a training strategy for deepfake detectors. Unlike traditional methods that rely heavily on spatial features or large-scale pretrained models, our approach introduces random masking and geometric transformations, with a focus on frequency masking due to its superior generalization properties. We demonstrate that frequency masking not only enhances detection accuracy across diverse generators but also maintains performance under significant model pruning, offering a scalable and resource-conscious solution. Our method achieves state-of-the-art generalization on GAN- and diffusion-generated image datasets and exhibits consistent robustness under structured pruning. These results highlight the potential of frequency-based masking as a practical step toward sustainable and generalizable deepfake detection. Code and models are available at https://github.com/chandlerbing65nm/FakeImageDetection .",
+    "taxonomy": {
+      "tasks": [
+        "detection"
+      ],
+      "image_scopes": [
+        "fully_generated"
+      ],
+      "research_types": [
+        "method"
+      ]
+    },
+    "scope_reason": "Frequency-domain masking is independently evaluated for binary detection on GAN and diffusion images under structured pruning.",
+    "affiliations": [
+      {
+        "author": "Chandler Timm C. Doloriel",
+        "institution": "Singapore University of Technology and Design"
+      },
+      {
+        "author": "Chandler Timm C. Doloriel",
+        "institution": "Norwegian University of Life Sciences"
+      },
+      {
+        "author": "Habib Ullah",
+        "institution": "Norwegian University of Life Sciences"
+      },
+      {
+        "author": "Kristian Hovde Liland",
+        "institution": "Norwegian University of Life Sciences"
+      },
+      {
+        "author": "Fadi Al Machot",
+        "institution": "Norwegian University of Life Sciences"
+      },
+      {
+        "author": "Ngai-Man Cheung",
+        "institution": "Singapore University of Technology and Design"
+      }
+    ]
+  },
+  {
+    "candidate_id": "D49af04681fd",
+    "record_id": "",
+    "fields": {
+      "title": "Controllable Western Blot Image Synthesis for Scientific-Image Forensic Robustness Evaluation",
+      "year": 2026,
+      "doi": "",
+      "venue": "IEEE International Conference on Image Processing",
+      "paper_url": "https://2026.ieeeicip.org/ieee-icip-2026-daily-program/#paper-4148",
+      "venue_track": "Workshop",
+      "publication_type": "conference"
+    },
+    "status": "accepted",
+    "sources": [
+      "https://2026.ieeeicip.org/ieee-icip-2026-daily-program/#paper-4148",
+      "https://2026.ieeeicip.org/ieee-icip-2026-daily-program/"
+    ],
+    "arxiv_id": "",
+    "preprint_date": "",
+    "publication_date": "",
+    "authors": [
+      "Da-Jhong Chen",
+      "Fong-Yi Lin",
+      "Zih-Min Huang",
+      "Te-An Chien",
+      "Yu-Cheng Chen",
+      "TianYu Chen",
+      "Hao-Chiang Shao"
+    ],
+    "abstract": "Western blot (WB) images are frequently implicated in sci- entific misconduct, while existing forensic methods primarily focus on copy-move and splicing-based manipulations. The lack of controllable synthesis frameworks and benchmarking datasets hinders the development of robust detectors against synthetic forgeries. To investigate vulnerabilities in current forensic screening pipelines, we employ GAN-Blot, a con- trollable WB image synthesis framework that disentangles structural content and visual appearance through a dual-path autoencoding design. GAN-Blot generates structurally con- sistent and visually realistic WB images without requiring semantic annotations, while enabling independent control of band geometry and visual appearance. Artifact-based de- tectors, general-purpose AI-image classifiers, and commer- cial integrity-screening platforms all fail to reliably identify GAN-Blot-generated images, revealing critical vulnerabili- ties in current WB forensic pipelines.",
+    "taxonomy": {
+      "tasks": [
+        "detection"
+      ],
+      "image_scopes": [
+        "fully_generated"
+      ],
+      "research_types": [
+        "analysis_study"
+      ]
+    },
+    "scope_reason": "The scientific image forensics workshop study independently evaluates artifact detectors, binary AI-image classifiers and screening platforms on generated western blots.",
+    "affiliations": [
+      {
+        "author": "Da-Jhong Chen",
+        "institution": "National Chung Hsing University"
+      },
+      {
+        "author": "Fong-Yi Lin",
+        "institution": "National Chung Hsing University"
+      },
+      {
+        "author": "Zih-Min Huang",
+        "institution": "National Chung Hsing University"
+      },
+      {
+        "author": "Te-An Chien",
+        "institution": "National Chung Hsing University"
+      },
+      {
+        "author": "Yu-Cheng Chen",
+        "institution": "National Chung Hsing University"
+      },
+      {
+        "author": "TianYu Chen",
+        "institution": "National Taipei University of Technology"
+      },
+      {
+        "author": "Hao-Chiang Shao",
+        "institution": "National Chung Hsing University"
+      }
+    ],
+    "track_detail": "Scientific Image Forensics Workshop"
   }
 ]

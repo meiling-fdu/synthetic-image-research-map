@@ -9,7 +9,7 @@
       "preprint",
       "book"
     ],
-    "public_preview_generated_at": "2026-11-29T11:32:40Z"
+    "public_preview_generated_at": "2026-11-29T11:39:08Z"
   },
   "records": [
     {
@@ -596516,6 +596516,279 @@
       "publication_status": "accepted",
       "preprint_date": "2026-11-07",
       "venue_track_detail": "Conference / Accept (poster)",
+      "is_arxiv_preprint": false,
+      "taxonomy_status": "reviewed",
+      "taxonomy_review": {
+        "tasks": {
+          "status": "reviewed",
+          "reason": "November primary-source review"
+        },
+        "image_scopes": {
+          "status": "reviewed",
+          "reason": "November primary-source review"
+        },
+        "research_types": {
+          "status": "reviewed",
+          "reason": "November primary-source review"
+        }
+      },
+      "metadata_status": {
+        "overall": "Verified",
+        "default_field_status": "Verified",
+        "field_overrides": {
+          "arxiv": {
+            "status": "Verified",
+            "source": "arXiv"
+          },
+          "affiliations": {
+            "status": "Curated",
+            "source": "Manual curation"
+          }
+        },
+        "source": "Manual curation"
+      }
+    },
+    {
+      "id": "curated-map:0412e6081d4f68794e96",
+      "paper_id": "curated:25ea49e3caf356713866",
+      "title": "Towards Sustainable Universal Deepfake Detection with Frequency-Domain Masking",
+      "in_scope": true,
+      "year": 2026,
+      "publication_year": 2026,
+      "publication_date": "2026-03-17",
+      "tasks": [
+        "detection"
+      ],
+      "image_scopes": [
+        "fully_generated"
+      ],
+      "research_types": [
+        "method"
+      ],
+      "venue": "ACM Transactions on Multimedia Computing, Communications, and Applications",
+      "venue_name": "ACM Transactions on Multimedia Computing, Communications, and Applications",
+      "venue_id": "venue:acm-transactions-on-multimedia-computing-communications-and-applications",
+      "venue_acronym": "TOMM",
+      "venue_type": "journal",
+      "venue_track": "",
+      "raw_venue": "ACM Transactions on Multimedia Computing, Communications, and Applications",
+      "publication_type": "journal",
+      "abstract": "Universal deepfake detection aims to identify AI-generated images across a broad range of generative models, including unseen ones. This requires robust generalization to new and unseen deepfakes—which emerge frequently—while minimizing computational overhead to enable large-scale deepfake screening, a critical objective in the era of Green AI. In this work, we explore frequency-domain masking as a training strategy for deepfake detectors. Unlike traditional methods that rely heavily on spatial features or large-scale pretrained models, our approach introduces random masking and geometric transformations, with a focus on frequency masking due to its superior generalization properties. We demonstrate that frequency masking not only enhances detection accuracy across diverse generators but also maintains performance under significant model pruning, offering a scalable and resource-conscious solution. Our method achieves state-of-the-art generalization on GAN- and diffusion-generated image datasets and exhibits consistent robustness under structured pruning. These results highlight the potential of frequency-based masking as a practical step toward sustainable and generalizable deepfake detection. Code and models are available at https://github.com/chandlerbing65nm/FakeImageDetection .",
+      "abstract_source": "Primary-source review 2026-11-28: https://doi.org/10.1145/3797266",
+      "doi": "10.1145/3797266",
+      "arxiv_id": "2512.08042",
+      "arxiv_url": "https://arxiv.org/abs/2512.08042",
+      "has_arxiv_version": true,
+      "paper_url": "https://doi.org/10.1145/3797266",
+      "formal_url": "https://doi.org/10.1145/3797266",
+      "primary_url": "https://doi.org/10.1145/3797266",
+      "openalex_url": "",
+      "url": "https://doi.org/10.1145/3797266",
+      "authors": [
+        {
+          "name": "Chandler Timm C. Doloriel",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": true,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Habib Ullah",
+          "affiliation_indices": [],
+          "is_current_marker_author": false,
+          "affiliation_source": "unmapped",
+          "affiliation_fallback": false,
+          "affiliation_status": "unresolved"
+        },
+        {
+          "name": "Kristian Hovde Liland",
+          "affiliation_indices": [],
+          "is_current_marker_author": false,
+          "affiliation_source": "unmapped",
+          "affiliation_fallback": false,
+          "affiliation_status": "unresolved"
+        },
+        {
+          "name": "Fadi Al Machot",
+          "affiliation_indices": [],
+          "is_current_marker_author": false,
+          "affiliation_source": "unmapped",
+          "affiliation_fallback": false,
+          "affiliation_status": "unresolved"
+        },
+        {
+          "name": "Ngai-Man Cheung",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": true,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        }
+      ],
+      "institution": "Singapore University of Technology and Design",
+      "institution_id": "institution:6dd3ce9e0d5fd1ab",
+      "location_id": "location:6dd3ce9e0d5fd1abf889",
+      "institution_authors": [
+        "Chandler Timm C. Doloriel",
+        "Ngai-Man Cheung"
+      ],
+      "country": "Singapore",
+      "country_code": "SG",
+      "region": "Singapore",
+      "region_code": "",
+      "raw_country": "",
+      "raw_country_code": "",
+      "city": "Singapore",
+      "latitude": 1.3414,
+      "longitude": 103.9638,
+      "lat": 1.3414,
+      "lon": 103.9638,
+      "source_database": "curated",
+      "metadata_source": "Primary-source review 2026-11-28: https://doi.org/10.1145/3797266",
+      "curation_status": "confirmed",
+      "mapping_id": "mapping:eac7480278d0e04c12a8",
+      "affiliation_order": 1,
+      "raw_affiliation": "Singapore University of Technology and Design",
+      "resolution_method": "curated_confirmed_location",
+      "resolution_confidence": "high",
+      "needs_review": false,
+      "notes": "Raw affiliation: Singapore University of Technology and Design",
+      "location_display": "Singapore",
+      "affiliation_review_state": "curated",
+      "institution_source": "curated",
+      "preliminary_affiliations": false,
+      "author_institution_affiliations": [
+        {
+          "index": 1,
+          "institution_id": "institution:6dd3ce9e0d5fd1ab",
+          "institution": "Singapore University of Technology and Design",
+          "institution_type": "university",
+          "authors": [
+            "Chandler Timm C. Doloriel",
+            "Ngai-Man Cheung"
+          ],
+          "mapping_source": "curated_admin",
+          "mapping_fallback": false
+        }
+      ],
+      "author_institution_indices": [
+        {
+          "author": "Chandler Timm C. Doloriel",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:6dd3ce9e0d5fd1ab"
+          ]
+        },
+        {
+          "author": "Ngai-Man Cheung",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:6dd3ce9e0d5fd1ab"
+          ]
+        }
+      ],
+      "venue_label": "ACM Transactions on Multimedia Computing, Communications, and Applications (TOMM)",
+      "venue_aliases": [
+        "ACM Transactions on Multimedia Computing, Communications, and Applications",
+        "TOMM"
+      ],
+      "ambiguity_status": "resolved",
+      "venue_review_required": false,
+      "institution_type": "university",
+      "canonical_name": "Singapore University of Technology and Design",
+      "canonical_institution_name": "Singapore University of Technology and Design",
+      "mapping_lineage_ids": [
+        "mapping:eac7480278d0e04c12a8"
+      ],
+      "author_affiliation_counts": {
+        "mapped": 2,
+        "non_institutional": 0,
+        "unresolved": 3
+      },
+      "affiliation_complete": false,
+      "affiliations": [
+        {
+          "index": 1,
+          "name": "Singapore University of Technology and Design",
+          "canonical_name": "Singapore University of Technology and Design",
+          "institution_id": "institution:6dd3ce9e0d5fd1ab",
+          "institution_type": "university",
+          "country": "Singapore",
+          "country_code": "",
+          "region": "Singapore",
+          "location_display": "Singapore"
+        }
+      ],
+      "current_institution": {
+        "index": 1,
+        "name": "Singapore University of Technology and Design",
+        "canonical_name": "Singapore University of Technology and Design",
+        "institution_id": "institution:6dd3ce9e0d5fd1ab",
+        "institution_type": "university",
+        "country": "Singapore",
+        "country_code": "",
+        "region": "Singapore",
+        "location_display": "Singapore"
+      },
+      "author_affiliation_indices": [
+        {
+          "author": "Chandler Timm C. Doloriel",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:6dd3ce9e0d5fd1ab"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Habib Ullah",
+          "indices": [],
+          "institution_ids": [],
+          "source": "unmapped",
+          "fallback": false
+        },
+        {
+          "author": "Kristian Hovde Liland",
+          "indices": [],
+          "institution_ids": [],
+          "source": "unmapped",
+          "fallback": false
+        },
+        {
+          "author": "Fadi Al Machot",
+          "indices": [],
+          "institution_ids": [],
+          "source": "unmapped",
+          "fallback": false
+        },
+        {
+          "author": "Ngai-Man Cheung",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:6dd3ce9e0d5fd1ab"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        }
+      ],
+      "aggregated_institution_types": [
+        "university"
+      ],
+      "publication_status": "published",
+      "preprint_date": "2025-12-08",
       "is_arxiv_preprint": false,
       "taxonomy_status": "reviewed",
       "taxonomy_review": {

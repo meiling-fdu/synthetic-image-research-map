@@ -51,3 +51,55 @@ assert.deepEqual(links.paperVersionLinks(accepted).map(x=>x.label),['Accepted','
 assert.deepEqual(details.publicationMetadata(accepted,'WACV',2027),
                  {typeLabel:'Accepted · Conference', venue:'WACV',year:'2027'});
 """], cwd=ROOT, check=True)
+
+
+@pytest.mark.parametrize('current', [
+    {'doi': '10.1234/later-proceedings'},
+    {'publication_status': 'published', 'paper_url': 'https://proceedings.mlr.press/example'},
+])
+def test_stale_acceptance_cannot_replace_new_publication_evidence(tmp_path, current):
+    paper = {'paper_id': 'curated:example', **current}
+    path = tmp_path / 'publication_details.json'
+    path.write_text(json.dumps([{
+        'identity': {'paper_id': paper['paper_id']},
+        'fields': {'publication_status': 'accepted'},
+        'known_dois': [''], 'sources': ['https://wacv.thecvf.com/'],
+    }]))
+    with pytest.raises(ValueError, match='New publication evidence'):
+        apply_publication_details([paper], [], path)
+    assert paper == {'paper_id': 'curated:example', **current}
+
+
+def test_public_export_agrees_with_version_receipts_and_reported_totals():
+    from collections import Counter
+    from scripts.curated_export import PaperIdentityCache, PaperIdentityIndex
+
+    papers = json.loads((ROOT / 'web/data/public_preview_papers.json').read_text())['records']
+    markers = json.loads((ROOT / 'web/data/public_preview_map_data.json').read_text())['records']
+    facts = json.loads((ROOT / 'data/curated/publication_details.json').read_text())
+    stats = json.loads((ROOT / 'data/processed/literature_expansion_2026_11/final_statistics.json').read_text())
+    cache = PaperIdentityCache()
+    pi, mi = PaperIdentityIndex(papers, cache), PaperIdentityIndex(markers, cache)
+    inventory = json.loads((ROOT / 'data/processed/literature_expansion_2026_11/reconciliation.json').read_text())
+    nonpublic = {r['record_id'] for r in inventory if not r['public']}
+    for entry in facts:
+        matches = pi.matches(entry['identity'])
+        if entry['identity'].get('paper_id') in nonpublic:
+            assert matches == []
+            continue
+        assert len(matches) == 1
+        paper = matches[0]
+        for record in [paper, *mi.matches(paper)]:
+            for field in ('publication_status', 'year', 'venue_track', 'venue_track_detail', 'arxiv_id'):
+                if field in entry['fields']:
+                    assert record[field] == entry['fields'][field]
+            if entry['fields']['publication_status'] == 'accepted':
+                assert record['paper_url'] in entry['sources']
+            if record.get('arxiv_id'):
+                assert record['arxiv_url'].endswith('/' + record['arxiv_id'])
+    states = Counter(p.get('publication_status') or (
+        'preprint' if p['publication_type'] == 'preprint' else 'published'
+    ) for p in papers)
+    assert states == {'accepted': stats['accepted_without_proceedings'],
+                      'published': stats['published'], 'preprint': stats['preprint']}
+    assert sum(states.values()) == stats['public_papers']

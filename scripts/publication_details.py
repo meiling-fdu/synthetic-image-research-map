@@ -4,11 +4,11 @@ from pathlib import Path
 
 try:
     from .curated_export import PaperIdentityCache, PaperIdentityIndex
-    from .paper_links import normalize_doi
+    from .paper_links import is_arxiv_doi, normalize_doi
     from .venues import display_venue
 except ImportError:
     from curated_export import PaperIdentityCache, PaperIdentityIndex
-    from paper_links import normalize_doi
+    from paper_links import is_arxiv_doi, normalize_doi
     from venues import display_venue
 
 
@@ -44,7 +44,13 @@ def apply_publication_details(papers, markers, path):
             raise ValueError(f'Invalid publication fields for {identity}')
         if not entry['sources']:
             raise ValueError(f'Missing publication source for {identity}')
-        if 'doi' in fields and normalize_doi(paper.get('doi')) not in entry['known_dois']:
+        current_doi = normalize_doi(paper.get('doi'))
+        if fields['publication_status'] != 'published' and (
+            paper.get('publication_status') == 'published'
+            or (current_doi and not is_arxiv_doi(current_doi) and current_doi not in entry.get('known_dois', ()))
+        ):
+            raise ValueError(f'New publication evidence requires review for {identity}')
+        if 'doi' in fields and current_doi not in entry['known_dois']:
             raise ValueError(f'Unreviewed change of publication DOI for {identity}')
         # Each marker key is looked up before a DOI or title could change.
         for record in [paper, *marker_index.matches(paper)]:
