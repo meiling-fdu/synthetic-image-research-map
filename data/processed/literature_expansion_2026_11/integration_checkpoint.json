@@ -65,5 +65,30 @@
     "targeted_passes": 11,
     "missing_abstract": "Db5723a8750c",
     "missing_coordinate_institution": "University of Padua"
+  },
+  "latest_validation": {
+    "data_commit": "420cb057131e0675036601d93f3634f66fb364e7",
+    "guard_commit": "7e79e72",
+    "curated": {
+      "errors": 0,
+      "warnings": 310
+    },
+    "public_markers": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "public_papers": {
+      "errors": 0,
+      "warnings": 97
+    },
+    "coverage_check": "passed",
+    "targeted_checksum_publication_and_coverage_cases": 41,
+    "chrome_default_and_preview": "passed",
+    "complete_suite": {
+      "status": "running",
+      "log": "sirm-nov27-root/release-suite.log",
+      "junit": "sirm-nov27-root/release-suite.xml",
+      "clone": "/private/tmp/sirm-nov27-successor-suite"
+    }
   }
 }
