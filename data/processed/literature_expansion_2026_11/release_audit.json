@@ -282,7 +282,19 @@
       "tests/fixtures",
       "data/raw/corpus_quality_audit_2026_10_04"
     ],
-    "unreceipted_public_bibliographic_differences": []
+    "unreceipted_public_bibliographic_differences": [],
+    "old_marker_ids_with_unchanged_paper_and_institution": 1414,
+    "new_marker_ids": 19,
+    "baseline_mapping_rows_preserved_field_for_field": 1359,
+    "new_mapping_rows": 21,
+    "baseline_duplicate_identifiers": {
+      "doi": {},
+      "arxiv": {}
+    },
+    "final_duplicate_identifiers": {
+      "doi": {},
+      "arxiv": {}
+    }
   },
   "guard": {
     "case": "tests/test_b4_04_regression_boundaries.py::test_immutable_138_and_actual_151_are_independently_valid",
@@ -9338,5 +9350,25 @@
     "web/data/public_preview_papers.json",
     "web/paper_details_helpers.js",
     "web/paper_link_helpers.js"
-  ]
+  ],
+  "source_verification": {
+    "matched": 1252,
+    "digest_mismatches": [],
+    "declared_digest_missing_body": [],
+    "total_receipts": 1459
+  },
+  "canonical_export_replay": {
+    "public_preview_papers.json": {
+      "changed_record_fields": {},
+      "changed_metadata_fields": [],
+      "record_count": 704,
+      "byte_equal": true
+    },
+    "public_preview_map_data.json": {
+      "changed_record_fields": {},
+      "changed_metadata_fields": [],
+      "record_count": 1433,
+      "byte_equal": true
+    }
+  }
 }

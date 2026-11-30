@@ -13,8 +13,10 @@ import json
 from pathlib import Path
 
 try:
+    from .publication_details import is_formally_published
     from .curated_export import PaperIdentityCache, PaperIdentityIndex
 except ImportError:
+    from publication_details import is_formally_published
     from curated_export import PaperIdentityCache, PaperIdentityIndex
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -80,7 +82,7 @@ def load_context(root=ROOT):
     frozen_arxiv = {r.get('arxiv_id') for r in frozen_records if r.get('arxiv_id')}
     frozen_ids.update(pid for pid, p in by_id.items() if p.get('arxiv_id') in frozen_arxiv)
     mapped = {pid for pid, _ in pairs}
-    formal = {pid for pid, p in by_id.items() if p['publication_type'] != 'preprint'}
+    formal = {pid for pid, p in by_id.items() if is_formally_published(p)}
     return dict(papers=by_id, taxonomy=taxonomy_by_id, institutions=institutions,
                 frozen=frozen_ids - {None}, formal=formal, pairs=pairs,
                 unmapped=set(by_id) - mapped,

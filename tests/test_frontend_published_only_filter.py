@@ -1,4 +1,4 @@
-from tests.baseline_expectations import (
+from tests.november_live_expectations import (
     CURRENT_CORPUS_COUNTS,
     PUBLICATION_TYPE_TOTALS,
 )
@@ -63,12 +63,12 @@ class FrontendPublishedOnlyFilterTests(unittest.TestCase):
             counts[publication_type] = counts.get(publication_type, 0) + 1
         self.assertEqual(
             counts,
-            # Current reviewed scope includes the B1A L015/P562 exclusions.
             PUBLICATION_TYPE_TOTALS,
         )
         self.assertEqual(counts["preprint"], PUBLICATION_TYPE_TOTALS["preprint"])
         published_only_count = sum(
-            counts[key] for key in ("conference", "journal", "book")
+            p["publication_type"] in {"conference", "journal", "book"} and p.get("publication_status") != "accepted"
+            for p in self.public_papers
         )
         self.assertEqual(published_only_count, CURRENT_CORPUS_COUNTS["formal"])
 

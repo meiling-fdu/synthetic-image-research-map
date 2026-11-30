@@ -205,7 +205,7 @@ The DFF volume yielded twelve program identities, each checked against the integ
 
 ## Publication reconciliation and corpus statistics
 
-The combined curated and public screen contains 699 distinct records. The original 326 and additional 51 flagged records are disjoint. All additional 51 retained verified formal status. The remaining 322 had no review trigger. Of the 123 preprints inspected, 117 were public. Of those, 17 became published, nine became accepted, and 91 remained preprints. The additional papers contributed ten published works, 17 accepted works and three preprints. Two unresolved author-reported publication claims remain open.
+The combined curated and public screen contains 699 distinct records. The original 326 and additional 51 flagged records are disjoint. All additional 51 retained verified formal status. The remaining 322 had no review trigger. Of the 123 preprints inspected, 117 were public. Of those, 17 became published, nine became accepted, and 91 remained preprints. The additional papers contributed ten published works, 17 accepted works and three preprints. Seven public titles changed. The reconciliation ledger records the title aliases and the evidence for each version. Two unresolved author-reported publication claims remain open.
 
 | Unresolved record | Evidence still needed |
 | --- | --- |
@@ -244,6 +244,8 @@ The 30 additions account for the curated and public growth. Seventeen existing p
 The full historical byte comparison is in `release_audit.json`. Before the correction, the complete suite reached 278 passes and 260 passing subtests, then stopped in the B5-04 protocol hook. The baseline probe passed. The original checksum was `6ac7c17fbdb0a21d4f61c789e5c3973d2ea1c773fa38fb0df9d366bbd6ebee13`. The DFF release SHA-256 is `e8279ca903490162ed2491252b0a3aea9b3f001998ea628e1a1fa8f4a4829d0e`. The seven-path versioned correction authenticates the release and the prior bytes independently. Historical checksums, assertions, review CSVs and manual evidence are preserved.
 
 The curated validator reported zero errors and 310 warnings. Public validation reported zero errors, zero marker warnings and 97 paper warnings. The generated key-paper report passed its freshness check. All 11 publication and arXiv-merge regressions passed. All 41 targeted endpoint, negative-control, publication-version and coverage cases passed after the correction. Headless Chrome loaded the default and explicit preview entry points, counted 704 papers, returned 584 under Published only, and displayed the WACV acceptance and original arXiv links.
+
+The canonical replay reproduced all 704 public paper records and 1,433 map records byte for byte, including export metadata. Each of the 1,414 original marker IDs still points to the same paper and institution. All 1,359 original author–institution mapping rows retained every field. The institution consistency audit found zero mismatches across 704 papers. Of 1,459 original source receipts, 1,252 declared a digest. Every declared digest matched its cached body.
 
 ### Reproduction
 

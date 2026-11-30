@@ -9,6 +9,8 @@ from pathlib import Path
 
 from tests.baseline_expectations import (
     CANONICAL_INSTITUTION_TYPE_TOTALS,
+)
+from tests.november_live_expectations import (
     CURRENT_REPOSITORY_BASELINE,
     PUBLIC_PAPER_INSTITUTION_TYPE_TOTALS,
 )

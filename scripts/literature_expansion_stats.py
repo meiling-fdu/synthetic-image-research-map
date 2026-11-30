@@ -28,7 +28,7 @@ def counts(root):
     accepted = sum(p.get('publication_status') == 'accepted' for p in papers.values())
     return {
         'curated_papers': len(csv_rows(root / 'data/curated/papers.csv')),
-        'public_papers': len(papers), 'published': len(context['formal']) - accepted,
+        'public_papers': len(papers), 'published': len(context['formal']),
         'accepted_without_proceedings': accepted, 'preprint': types['preprint'],
         'conference_including_accepted': types['conference'], 'journal': types['journal'], 'book': types['book'],
         'workshop': sum(p.get('venue_track') == 'Workshop' for p in papers.values()),

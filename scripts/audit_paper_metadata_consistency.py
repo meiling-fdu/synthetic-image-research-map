@@ -15,12 +15,14 @@ from typing import Any, Callable, Dict, Iterable, Mapping, Optional, Sequence
 
 try:
     from .audit_public_institution_consistency import audit_consistency
+    from .publication_details import is_formally_published
     from .curated_export import load_curated_mappings
     from .export_public_preview import identity_key, normalize_title, paper_record_from_candidate
     from .paper_links import normalize_arxiv_id, normalize_doi
     from .serve_admin import identity_keys, load_admin_data, read_csv_rows
 except ImportError:
     from audit_public_institution_consistency import audit_consistency
+    from publication_details import is_formally_published
     from curated_export import load_curated_mappings
     from export_public_preview import identity_key, normalize_title, paper_record_from_candidate
     from paper_links import normalize_arxiv_id, normalize_doi
@@ -231,6 +233,15 @@ def audit(
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     papers = payload_records(papers_path)
     markers = payload_records(map_path)
+    version_path = ROOT / "data/curated/publication_details.json"
+    versions = json.loads(version_path.read_text()) if version_path.is_file() else []
+    reviewed_journal_dates = {
+        (entry["identity"].get("paper_id"), fields.get("doi"), str(fields["year"]), fields["publication_date"])
+        for entry in versions
+        for fields in [entry["fields"]]
+        if entry["sources"] and fields.get("publication_status") == "published"
+        and fields.get("publication_type") == "journal" and fields.get("year") and fields.get("publication_date")
+    }
     admin_papers, _ = load_admin_data(apply_venue_audit=True)
     admin_index = index_records(admin_papers)
     marker_index = index_records(markers)
@@ -332,11 +343,12 @@ def audit(
                 layer = "public papers JSON"
                 detail = "year and publication_year disagree."
             elif spec.name == "publication_date" and actual and actual[:4].isdigit() and actual[:4] != integer(paper.get("publication_year")):
-                classification = (
-                    LEGACY_FALLBACK_RISK if is_curated else INTENTIONAL_TRANSFORMATION
-                )
+                reviewed_issue = (public_id, paper.get("doi"), integer(paper.get("publication_year")), actual) in reviewed_journal_dates
+                classification = LEGACY_FALLBACK_RISK if is_curated and not reviewed_issue else INTENTIONAL_TRANSFORMATION
                 layer = "source→public publication chronology"
                 detail = (
+                    "The reviewed journal record supplies both the online publication date and its issue year."
+                    if reviewed_issue else
                     "A source publication date conflicts with a confirmed curated bibliographic year."
                     if is_curated else
                     "Source metadata independently supplies the issued date and bibliographic year; no curated correction supersedes either."
@@ -417,7 +429,7 @@ def audit(
         for marker in markers
     }
     published_only = sum(
-        scalar(paper.get("publication_type")) in {"conference", "journal", "book"}
+        is_formally_published(paper)
         for paper in papers
     )
     classifications = Counter(row["classification"] for row in rows)

@@ -19,6 +19,12 @@ VERSION_FIELDS = {
 }
 
 
+def is_formally_published(record):
+    """Match the public Published only filter, including legacy records."""
+    return (record.get('publication_status') != 'accepted'
+            and str(record.get('publication_type') or '').strip().lower() in {'conference', 'journal', 'book'})
+
+
 def apply_publication_details(papers, markers, path):
     """Match by strong identities. A marker inherits the version of its paper."""
     if not Path(path).exists():
