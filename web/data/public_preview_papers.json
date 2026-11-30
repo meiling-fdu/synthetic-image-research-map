@@ -9,7 +9,7 @@
       "preprint",
       "book"
     ],
-    "public_preview_generated_at": "2026-11-30T01:05:56Z"
+    "public_preview_generated_at": "2026-11-30T06:54:52Z"
   },
   "records": [
     {
@@ -1063,7 +1063,7 @@
     },
     {
       "paper_id": "curated:79adf19ca6991c1d85f8",
-      "title": "RAID: A benchmark dataset for testing the adversarial robustness of AI-generated image detectors",
+      "title": "RAID: A Benchmark Dataset for Testing the Adversarial Robustness of AI-Generated Image Detectors",
       "in_scope": true,
       "year": 2027,
       "publication_year": 2027,
@@ -1754,6 +1754,8 @@
           "reason": "Approved Batch A R388: RAID supplies transferable adversarial examples and released evaluation code to estimate detector robustness."
         }
       },
+      "publication_status": "published",
+      "preprint_date": "2025-06-04",
       "affiliations": [
         {
           "index": 1,
@@ -1824,9 +1826,7 @@
           "abbreviation": "CINI"
         }
       ],
-      "current_institution": null,
-      "publication_status": "published",
-      "preprint_date": "2025-06-04"
+      "current_institution": null
     },
     {
       "paper_id": "curated:b14247b031eff3671d2b",
@@ -12177,7 +12177,7 @@
     },
     {
       "paper_id": "curated:d92aa7577ebf2b3a6dc3",
-      "title": "Align, Don't Blend: Orthogonal Supervision Disentanglement As the Key to Generalizable AI-Generated Image Detection",
+      "title": "Align, Don't Blend: Orthogonal Supervision Disentanglement as the Key to Generalizable AI-Generated Image Detection",
       "in_scope": true,
       "year": 2026,
       "publication_year": 2026,
@@ -12694,6 +12694,8 @@
         },
         "source": "Manual curation"
       },
+      "publication_status": "published",
+      "preprint_date": "2025-12-07",
       "affiliations": [
         {
           "index": 1,
@@ -12740,9 +12742,7 @@
           "location_display": "Hong Kong, China"
         }
       ],
-      "current_institution": null,
-      "publication_status": "published",
-      "preprint_date": "2025-12-07"
+      "current_institution": null
     },
     {
       "paper_id": "curated:2b5013b99aa5e4de2621",
@@ -33048,7 +33048,7 @@
     },
     {
       "paper_id": "curated:c56aa9d0fd065450538a",
-      "title": "Deviating from Real and Aligning with Fake: An Asymmetric Evidence Comparison for RAG-based AI-Generated Image Detection",
+      "title": "Deviating from Real and Aligning with Fake: An Asymmetric Evidence Comparison for RAG-Based AI-Generated Image Detection",
       "in_scope": true,
       "year": 2026,
       "publication_year": 2026,
@@ -65401,7 +65401,7 @@
     },
     {
       "paper_id": "curated:fd3ae88a7161e56b90cb",
-      "title": "Intermediate Representations are Strong AI-Generated Image Detectors",
+      "title": "Intermediate Representations Are Strong AI-Generated Image Detectors",
       "in_scope": true,
       "year": 2026,
       "publication_year": 2026,
@@ -65581,20 +65581,6 @@
         "unresolved": 2
       },
       "affiliation_complete": false,
-      "affiliations": [
-        {
-          "index": 1,
-          "name": "Rensselaer Polytechnic Institute",
-          "canonical_name": "Rensselaer Polytechnic Institute",
-          "institution_id": "institution:50c86a6fc102a2c1",
-          "institution_type": "university",
-          "country": "United States",
-          "country_code": "",
-          "region": "New York",
-          "location_display": "New York, United States"
-        }
-      ],
-      "current_institution": null,
       "author_affiliation_indices": [
         {
           "author": "Zhenhan Huang",
@@ -65663,7 +65649,21 @@
           }
         },
         "source": "arXiv"
-      }
+      },
+      "affiliations": [
+        {
+          "index": 1,
+          "name": "Rensselaer Polytechnic Institute",
+          "canonical_name": "Rensselaer Polytechnic Institute",
+          "institution_id": "institution:50c86a6fc102a2c1",
+          "institution_type": "university",
+          "country": "United States",
+          "country_code": "",
+          "region": "New York",
+          "location_display": "New York, United States"
+        }
+      ],
+      "current_institution": null
     },
     {
       "title": "Interpol Review of Detection of AI-Generated Image and Video Deepfakes, 2022-2025",
@@ -69124,7 +69124,7 @@
     },
     {
       "paper_id": "curated:d06fe6201719885db0a8",
-      "title": "Less is More: Fewer Tokens and Blocks Make AIGI Detection Faster and More Generalizable",
+      "title": "Less Is More: Fewer Tokens and Blocks Make AIGI Detection Faster and More Generalizable",
       "in_scope": true,
       "year": 2026,
       "publication_year": 2026,
@@ -75605,7 +75605,7 @@
     },
     {
       "paper_id": "curated:994e4ce4713139ee998a",
-      "title": "MLLM-Edit: Benchmarking Image Forgery Detection and Localization under MLLM-based Editing",
+      "title": "MLLM-Edit: Benchmarking Image Forgery Detection and Localization Under MLLM-Based Editing",
       "in_scope": true,
       "year": 2026,
       "publication_year": 2026,
@@ -77795,7 +77795,7 @@
     },
     {
       "paper_id": "curated:93835fdda36ec3f4421e",
-      "title": "Must You See Fakes to Catch Fakes? Language Says What to Look For, Real Images What to Ignore",
+      "title": "Must You See Fakes to Catch Fakes? Language Says What to Look for, Real Images What to Ignore",
       "in_scope": true,
       "year": 2026,
       "publication_year": 2026,
@@ -78109,42 +78109,6 @@
         "unresolved": 0
       },
       "affiliation_complete": true,
-      "affiliations": [
-        {
-          "index": 1,
-          "name": "Tsinghua University",
-          "canonical_name": "Tsinghua University",
-          "institution_id": "institution:4ae45b121fe12e9c",
-          "institution_type": "university",
-          "country": "China",
-          "country_code": "",
-          "region": "Beijing",
-          "location_display": "Beijing, China"
-        },
-        {
-          "index": 2,
-          "name": "Nankai University",
-          "canonical_name": "Nankai University",
-          "institution_id": "institution:70f74652d14cacde",
-          "institution_type": "university",
-          "country": "China",
-          "country_code": "",
-          "region": "Tianjin",
-          "location_display": "Tianjin, China"
-        },
-        {
-          "index": 3,
-          "name": "Shenzhen University",
-          "canonical_name": "Shenzhen University",
-          "institution_id": "institution:ad9c8964d01f80d8",
-          "institution_type": "university",
-          "country": "China",
-          "country_code": "",
-          "region": "Guangdong",
-          "location_display": "Guangdong, China"
-        }
-      ],
-      "current_institution": null,
       "author_affiliation_indices": [
         {
           "author": "Tianchi Xu",
@@ -78245,7 +78209,43 @@
           }
         },
         "source": "arXiv"
-      }
+      },
+      "affiliations": [
+        {
+          "index": 1,
+          "name": "Tsinghua University",
+          "canonical_name": "Tsinghua University",
+          "institution_id": "institution:4ae45b121fe12e9c",
+          "institution_type": "university",
+          "country": "China",
+          "country_code": "",
+          "region": "Beijing",
+          "location_display": "Beijing, China"
+        },
+        {
+          "index": 2,
+          "name": "Nankai University",
+          "canonical_name": "Nankai University",
+          "institution_id": "institution:70f74652d14cacde",
+          "institution_type": "university",
+          "country": "China",
+          "country_code": "",
+          "region": "Tianjin",
+          "location_display": "Tianjin, China"
+        },
+        {
+          "index": 3,
+          "name": "Shenzhen University",
+          "canonical_name": "Shenzhen University",
+          "institution_id": "institution:ad9c8964d01f80d8",
+          "institution_type": "university",
+          "country": "China",
+          "country_code": "",
+          "region": "Guangdong",
+          "location_display": "Guangdong, China"
+        }
+      ],
+      "current_institution": null
     },
     {
       "title": "Navigating the Challenges of AI-Generated Image Detection in the Wild: What Truly Matters?",
@@ -86702,7 +86702,7 @@
     },
     {
       "paper_id": "curated:15bf88ecaf61cad7b226",
-      "title": "Post-hoc Selective Classification for Reliable Synthetic Image Detection",
+      "title": "Post-Hoc Selective Classification for Reliable Synthetic Image Detection",
       "in_scope": true,
       "year": 2026,
       "publication_year": 2026,
@@ -86903,31 +86903,6 @@
         "unresolved": 0
       },
       "affiliation_complete": true,
-      "affiliations": [
-        {
-          "index": 1,
-          "name": "University of Waterloo",
-          "canonical_name": "University of Waterloo",
-          "institution_id": "institution:7417258b2e3d3491",
-          "institution_type": "university",
-          "country": "Canada",
-          "country_code": "",
-          "region": "Ontario",
-          "location_display": "Ontario, Canada"
-        },
-        {
-          "index": 2,
-          "name": "Reality Defender",
-          "canonical_name": "Reality Defender",
-          "institution_id": "institution:bee736a063ba04b8",
-          "institution_type": "company",
-          "country": "",
-          "country_code": "",
-          "region": "",
-          "location_display": ""
-        }
-      ],
-      "current_institution": null,
       "author_affiliation_indices": [
         {
           "author": "Kaixiang Zheng",
@@ -86988,7 +86963,32 @@
           }
         },
         "source": "Manual curation"
-      }
+      },
+      "affiliations": [
+        {
+          "index": 1,
+          "name": "University of Waterloo",
+          "canonical_name": "University of Waterloo",
+          "institution_id": "institution:7417258b2e3d3491",
+          "institution_type": "university",
+          "country": "Canada",
+          "country_code": "",
+          "region": "Ontario",
+          "location_display": "Ontario, Canada"
+        },
+        {
+          "index": 2,
+          "name": "Reality Defender",
+          "canonical_name": "Reality Defender",
+          "institution_id": "institution:bee736a063ba04b8",
+          "institution_type": "company",
+          "country": "",
+          "country_code": "",
+          "region": "",
+          "location_display": ""
+        }
+      ],
+      "current_institution": null
     },
     {
       "paper_id": "curated:985a663b6aa851a89f6c",
@@ -108375,7 +108375,7 @@
     },
     {
       "paper_id": "curated:65b225f1ce4656b47d11",
-      "title": "The road reaches every place, the short cut only one: Self-Adversarial Shortcut Mitigation for AI-Generated Image Detection",
+      "title": "The Road Reaches Every Place, the Short Cut Only One: Self-Adversarial Shortcut Mitigation for AI-Generated Image Detection",
       "in_scope": true,
       "year": 2026,
       "publication_year": 2026,
@@ -110045,7 +110045,7 @@
     },
     {
       "paper_id": "curated:8dae340973a5bbeb34c3",
-      "title": "Too Aligned to be Real: Detecting AI-Generated Images via Cross-modal Alignment Shift",
+      "title": "Too Aligned to Be Real: Detecting AI-Generated Images via Cross-Modal Alignment Shift",
       "in_scope": true,
       "year": 2026,
       "publication_year": 2026,

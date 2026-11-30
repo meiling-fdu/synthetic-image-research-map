@@ -1,0 +1,124 @@
+{
+  "prior_data_commit": "420cb057131e0675036601d93f3634f66fb364e7",
+  "curated_title_corrections": [
+    {
+      "paper_id": "curated:79adf19ca6991c1d85f8",
+      "source_title": "RAID: A benchmark dataset for testing the adversarial robustness of AI-generated image detectors",
+      "normalized_title": "RAID: A Benchmark Dataset for Testing the Adversarial Robustness of AI-Generated Image Detectors"
+    },
+    {
+      "paper_id": "curated:d92aa7577ebf2b3a6dc3",
+      "source_title": "Align, Don't Blend: Orthogonal Supervision Disentanglement As the Key to Generalizable AI-Generated Image Detection",
+      "normalized_title": "Align, Don't Blend: Orthogonal Supervision Disentanglement as the Key to Generalizable AI-Generated Image Detection"
+    },
+    {
+      "paper_id": "curated:93835fdda36ec3f4421e",
+      "source_title": "Must You See Fakes to Catch Fakes? Language Says What to Look For, Real Images What to Ignore",
+      "normalized_title": "Must You See Fakes to Catch Fakes? Language Says What to Look for, Real Images What to Ignore"
+    },
+    {
+      "paper_id": "curated:fd3ae88a7161e56b90cb",
+      "source_title": "Intermediate Representations are Strong AI-Generated Image Detectors",
+      "normalized_title": "Intermediate Representations Are Strong AI-Generated Image Detectors"
+    },
+    {
+      "paper_id": "curated:c56aa9d0fd065450538a",
+      "source_title": "Deviating from Real and Aligning with Fake: An Asymmetric Evidence Comparison for RAG-based AI-Generated Image Detection",
+      "normalized_title": "Deviating from Real and Aligning with Fake: An Asymmetric Evidence Comparison for RAG-Based AI-Generated Image Detection"
+    },
+    {
+      "paper_id": "curated:65b225f1ce4656b47d11",
+      "source_title": "The road reaches every place, the short cut only one: Self-Adversarial Shortcut Mitigation for AI-Generated Image Detection",
+      "normalized_title": "The Road Reaches Every Place, the Short Cut Only One: Self-Adversarial Shortcut Mitigation for AI-Generated Image Detection"
+    },
+    {
+      "paper_id": "curated:8dae340973a5bbeb34c3",
+      "source_title": "Too Aligned to be Real: Detecting AI-Generated Images via Cross-modal Alignment Shift",
+      "normalized_title": "Too Aligned to Be Real: Detecting AI-Generated Images via Cross-Modal Alignment Shift"
+    },
+    {
+      "paper_id": "curated:15bf88ecaf61cad7b226",
+      "source_title": "Post-hoc Selective Classification for Reliable Synthetic Image Detection",
+      "normalized_title": "Post-Hoc Selective Classification for Reliable Synthetic Image Detection"
+    },
+    {
+      "paper_id": "curated:d06fe6201719885db0a8",
+      "source_title": "Less is More: Fewer Tokens and Blocks Make AIGI Detection Faster and More Generalizable",
+      "normalized_title": "Less Is More: Fewer Tokens and Blocks Make AIGI Detection Faster and More Generalizable"
+    },
+    {
+      "paper_id": "curated:994e4ce4713139ee998a",
+      "source_title": "MLLM-Edit: Benchmarking Image Forgery Detection and Localization under MLLM-based Editing",
+      "normalized_title": "MLLM-Edit: Benchmarking Image Forgery Detection and Localization Under MLLM-Based Editing"
+    }
+  ],
+  "identical_curated_identity_sets": true,
+  "changed_existing_curated_fields": [
+    "title"
+  ],
+  "curated_papers_compared": 565,
+  "checklist_rows_compared": 299,
+  "unchanged_checklist_dispositions": 299,
+  "restored_checklist_matches": [
+    {
+      "checklist_row": "40",
+      "title": "FreqCross: A Multi-Modal Frequency-Spatial Fusion Network for Robust Detection of Stable Diffusion 3.5 Generated Images. 20250708",
+      "doi": "10.48550/arxiv.2507.02995",
+      "arxiv_id": "2507.02995",
+      "matched_public_title": "FreqCross: A Multi-Modal Frequency-Spatial Fusion Network for Robust Detection of Stable Diffusion 3.5 Generated Images",
+      "matched_public_paper_id": "curated:0849228c52c5759845c2",
+      "coverage_status": "covered_as_map_marker",
+      "match_method": "doi"
+    },
+    {
+      "checklist_row": "217",
+      "title": "AdaptPrompt: Parameter-Efficient Adaptation of VLMs for Generalizable Deepfake Detection",
+      "doi": "",
+      "arxiv_id": "",
+      "matched_public_title": "AdaptPrompt: Parameter-Efficient Adaptation of Vision-Language Models for Generalizable Deepfake Detection",
+      "matched_public_paper_id": "",
+      "coverage_status": "covered_as_map_marker",
+      "match_method": "title"
+    },
+    {
+      "checklist_row": "261",
+      "title": "RAID: A Dataset for Testing the Adversarial Robustness of AI-Generated Image Detectors",
+      "doi": "",
+      "arxiv_id": "",
+      "matched_public_title": "RAID: A Benchmark Dataset for Testing the Adversarial Robustness of AI-Generated Image Detectors",
+      "matched_public_paper_id": "curated:79adf19ca6991c1d85f8",
+      "coverage_status": "covered_as_map_marker",
+      "match_method": "title"
+    }
+  ],
+  "online_publication": {
+    "record_id": "curated:79adf19ca6991c1d85f8",
+    "doi": "10.1016/j.cviu.2026.105002",
+    "publisher": "https://www.sciencedirect.com/science/article/pii/S1077314226003693",
+    "publisher_online_date": "2026-11-12",
+    "publisher_state": "In Press, Journal Pre-proof",
+    "verification": "Publisher article index confirmed the online date and DOI. Earlier direct publisher HTTP request returned 403.",
+    "issue": {
+      "volume": "274",
+      "published-print": {
+        "date-parts": [
+          [
+            2027,
+            1
+          ]
+        ]
+      },
+      "article-number": "105002"
+    },
+    "deposit_receipt_sha256": "1841a3aeabae28cc99b22921a7716d8d9cad60b4325ed7c13aa5161db2dce5c1"
+  },
+  "validation": {
+    "new_import_and_alias_tests": "5 passed",
+    "coverage_fresh": true,
+    "curated_errors": 0,
+    "public_errors": 0,
+    "curated_warnings": 310,
+    "marker_warnings": 0,
+    "paper_warnings": 97
+  }
+}

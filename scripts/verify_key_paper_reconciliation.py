@@ -11,11 +11,13 @@ try:
     from . import audit_key_paper_coverage as audit
     from .paper_exclusions import active_exclusions, matching_exclusion_rows
     from .key_paper_reconciliation import apply_decisions
+    from .publication_details import is_formally_published
     from .venues import resolve_venue
 except ImportError:
     import audit_key_paper_coverage as audit
     from paper_exclusions import active_exclusions, matching_exclusion_rows
     from key_paper_reconciliation import apply_decisions
+    from publication_details import is_formally_published
     from venues import resolve_venue
 
 ROOT = audit.ROOT
@@ -180,7 +182,7 @@ def verify_current_curation():
     assert len(excluded) == 3
     return {
         'baseline': str(BASELINE), 'baseline_public_papers': 623,
-        'final_audit': totals, 'published_only': sum(p['publication_type'] != 'preprint' for p in current_public),
+        'final_audit': totals, 'published_only': sum(is_formally_published(p) for p in current_public),
         'integrity': primary['integrity'], 'additions': primary['papers'],
         'exclusion_identity_traces': excluded,
         'source_sha256': {str(p): sha(ROOT / p) for p in (*audit.INPUT_PATHS, BASELINE)},

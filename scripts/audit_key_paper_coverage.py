@@ -134,6 +134,28 @@ class PaperIndex:
             if title:
                 self.indices['title'][title].add(i)
 
+    def add_reviewed_publication_aliases(self, versions):
+        by_id = defaultdict(set)
+        for i, row in enumerate(self.rows):
+            if row.get('paper_id'):
+                by_id[row['paper_id']].add(i)
+        for version in versions:
+            previous = version.get('previous_identity', {})
+            if not previous:
+                continue
+            identity = version['identity']
+            hits = set(by_id.get(identity.get('paper_id'), ()))
+            for token in identity_values(identity)['openalex']:
+                hits.update(self.indices['openalex'].get(token, ()))
+            if len(hits) != 1:
+                continue
+            i, = hits
+            if previous.get('title'):
+                self.indices['title'][norm_title(previous['title'])].add(i)
+            for doi in identity_values(previous)['doi']:
+                self.identities[i]['doi'].add(doi)
+                self.indices['doi'][doi].add(i)
+
     def match(self, row):
         values = identity_values(row)
         conflicts = []
@@ -166,6 +188,7 @@ def compute_audit(
     exclusions,
     decisions=(),
     predecessor_papers=(),
+    publication_versions=(),
 ):
     effective_keys = apply_decisions(keys, decisions)
     public = PaperIndex(papers)
@@ -182,6 +205,8 @@ def compute_audit(
             errors.append('Map record absent or ambiguous in bibliography: ' + marker.get('title', '') + ('; ' + ambiguity if ambiguity else ''))
         else:
             marker_counts[match] += 1
+    # Earlier identities are for checklist lookup. Markers above must match current records.
+    public.add_reviewed_publication_aliases(publication_versions)
     active = active_exclusions(exclusions)
     for paper in papers:
         if matching_exclusion_rows(paper, active):
@@ -331,12 +356,18 @@ def expected_artifacts(root=ROOT, *, csv_path=None):
             except ImportError:
                 from frozen_predecessor_666 import predecessor_public_records
             predecessor_papers = predecessor_public_records()
+    versions_path = Path("data/curated/publication_details.json")
+    versions = load_json_records(root / versions_path)
+    if versions:
+        digest.update(str(versions_path).encode())
+        digest.update((root / versions_path).read_bytes())
+        extra_inputs.append(versions_path)
     rows, summary, errors = compute_audit(
         load_csv(root / KEY_PATH), load_csv(root / OA_PATH), load_json_records(root / CANDIDATE_JSON),
         load_json_records(root / PREVIEW_PAPERS_JSON), load_json_records(root / PREVIEW_JSON),
         exclusions_with_curated_identities(read_exclusion_rows(root / EXCLUSIONS_PATH),
                                            load_csv(root / CURATED_PAPERS_PATH)),
-        load_json_records(root / RECONCILIATION_PATH), predecessor_papers)
+        load_json_records(root / RECONCILIATION_PATH), predecessor_papers, versions)
     if csv_path is None:
         legacy_csv = Path("data/manual/key_paper_coverage_report.csv")
         old_layout = ((root / legacy_csv).is_file() and not (root / OUT_PATH).exists()

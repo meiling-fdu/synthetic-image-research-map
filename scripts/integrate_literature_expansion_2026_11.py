@@ -14,6 +14,7 @@ try:
     from .migrate_systematic_gap_2026_10_03 import csv_delta_bytes
     from .paper_exclusions import normalized_title_year_key
     from .paper_links import normalize_doi
+    from .title_normalization import canonical_paper_title
     from .venues import resolve_venue, read_venue_aliases
 except ImportError:
     from curated_export import PaperIdentityCache, PaperIdentityIndex
@@ -22,6 +23,7 @@ except ImportError:
     from migrate_systematic_gap_2026_10_03 import csv_delta_bytes
     from paper_exclusions import normalized_title_year_key
     from paper_links import normalize_doi
+    from title_normalization import canonical_paper_title
     from venues import resolve_venue, read_venue_aliases
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,6 +75,8 @@ def apply():
         old = papers.get(pid, {})
         ident = {'paper_id':pid, 'openalex_url':review.get('openalex_url',''), 'arxiv_id':review.get('arxiv_id','')}
         fields = dict(review['fields'])
+        if fields.get('title'):
+            fields['title'] = canonical_paper_title(fields['title'])
         if pid.startswith('openalex:W'):
             ident['openalex_url'] = 'https://openalex.org/' + pid.split(':')[1]
         if not pid:
@@ -138,6 +142,10 @@ def apply():
         if review.get('track_detail'): version_fields['venue_track_detail']=review['track_detail']
         if 'year' in version_fields: version_fields['year']=int(version_fields['year'])
         fact=dict(identity={k:v for k,v in ident.items() if v},fields=version_fields,sources=review['sources'],known_dois=sorted({normalize_doi(x) for x in (fields.get('doi'),before.get('doi'),old.get('doi'),review.get('previous_doi'),'')}))
+        previous_identity = {k: before[k] for k in ('title', 'doi')
+                             if not new and before.get(k) and k in fields and before[k] != fields[k]}
+        if previous_identity:
+            fact['previous_identity'] = previous_identity
         versions.append(fact)
         receipt.append(dict(record_id=pid,candidate_id=review.get('candidate_id',''),added=new,title=fields.get('title') or before['title'],before={k:before.get(k) for k in version_fields},after=version_fields,mapped_institution_ids=list(mapped)))
     outputs={p:csv_delta_bytes(raw,adds[p],edits[p]) for p,raw in sources.items()}
