@@ -1,0 +1,70 @@
+"""Authenticate the November release before replaying seven B5-04 operands."""
+from functools import lru_cache
+from pathlib import Path
+import subprocess
+
+import pytest
+
+from tests import b5_04_historical_fixtures as b504
+
+
+PREDECESSOR = 'fb650d87280571f7fcfd1986cb4d58bb20b5294f'
+RELEASE = '420cb057131e0675036601d93f3634f66fb364e7'
+VERSIONED = (
+    'data/curated/papers.csv',
+    'data/curated/author_institution_mappings.csv',
+    'data/curated/paper_taxonomy.csv',
+    'web/data/public_preview_papers.json',
+    'web/data/public_preview_map_data.json',
+    'docs/public_preview_report.md',
+    'docs/key_paper_coverage_report.md',
+)
+
+
+@lru_cache(maxsize=None)
+def operands(root):
+    def git(*args):
+        return subprocess.check_output(['git', '--no-optional-locks', *args], cwd=root)
+
+    git('merge-base', '--is-ancestor', PREDECESSOR, RELEASE)
+    git('merge-base', '--is-ancestor', RELEASE, 'HEAD')
+    historical_hashes = b504.authenticated_manifest()['successor_sha256']
+    versions = {}
+    for relative in VERSIONED:
+        historical = git('show', f'{PREDECESSOR}:{relative}')
+        current = git('show', f'{RELEASE}:{relative}')
+        assert b504.sha256(historical) == historical_hashes[relative], relative
+        assert historical != current, relative
+        versions[root / relative] = current, historical
+    return versions
+
+
+def versioned_guard(original, live_root):
+    def verify(root, reader=None):
+        if root != live_root:
+            return original(root, reader)
+        versions = operands(root)
+        read = reader or Path.read_bytes
+
+        def checked(path):
+            observed = read(path)
+            if path not in versions:
+                return observed
+            current, historical = versions[path]
+            # Authenticate the live checkout even when the caller supplies a reader.
+            if observed != current or (reader is not None and path.read_bytes() != current):
+                raise AssertionError('Changed actual B5-04 operand: ' + str(path.relative_to(root)))
+            return historical
+
+        return original(root, checked)
+
+    return verify
+
+
+@pytest.hookimpl(trylast=True)
+def pytest_configure(config):
+    # Only the published B5-04 guard consumes this adapter. Its per-item route
+    # and B5-05's independent review ledger checks retain their original scopes.
+    patch = pytest.MonkeyPatch()
+    patch.setattr(b504, 'verify_actual_endpoint', versioned_guard(b504.verify_actual_endpoint, config.rootpath))
+    config.add_cleanup(patch.undo)

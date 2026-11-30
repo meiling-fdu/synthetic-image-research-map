@@ -307,7 +307,7 @@ def render_markdown(rows, summary, fingerprint, errors, extra_inputs=()):
     return '\n'.join(lines) + '\n'
 
 
-def expected_artifacts(root=ROOT):
+def expected_artifacts(root=ROOT, *, csv_path=None):
     # Required sources fail closed: a missing input must never resemble zero coverage.
     digest = hashlib.sha256()
     for path in INPUT_PATHS:
@@ -337,8 +337,13 @@ def expected_artifacts(root=ROOT):
         exclusions_with_curated_identities(read_exclusion_rows(root / EXCLUSIONS_PATH),
                                            load_csv(root / CURATED_PAPERS_PATH)),
         load_json_records(root / RECONCILIATION_PATH), predecessor_papers)
+    if csv_path is None:
+        legacy_csv = Path("data/manual/key_paper_coverage_report.csv")
+        old_layout = ((root / legacy_csv).is_file() and not (root / OUT_PATH).exists()
+                      and not (root / "data/curated/publication_details.json").exists())
+        csv_path = legacy_csv if old_layout else OUT_PATH
     return {
-        OUT_PATH: render_csv(rows),
+        csv_path: render_csv(rows),
         MARKDOWN_PATH: render_markdown(
             rows, summary, digest.hexdigest(), errors, extra_inputs
         ),
@@ -363,7 +368,7 @@ def main(argv=None):
     if args.check:
         errors = validate_artifacts()
     else:
-        artifacts, summary, errors = expected_artifacts()
+        artifacts, summary, errors = expected_artifacts(csv_path=OUT_PATH)
         if not errors:
             for path, content in artifacts.items():
                 target = ROOT / path
