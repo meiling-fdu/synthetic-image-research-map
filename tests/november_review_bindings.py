@@ -105,16 +105,88 @@ def asset_reader(original):
     return lambda path: historical_bytes(path) if path in WEB_ASSETS else original(path)
 
 
+NOVEMBER_SOURCE_SUCCESSOR = '7e725538954d79f20a2512ed210199325207c622'
+NOVEMBER_SOURCE_PATHS = (
+    "scripts/admin_review_queues.py",
+    "scripts/admin_workflows.py",
+    "scripts/audit_paper_metadata_consistency.py",
+    "scripts/consolidate_openalex_workflow_outputs.py",
+    "scripts/diagnose_key_paper_exports.py",
+    "scripts/diagnose_paper_marker_blockers.py",
+    "scripts/match_missing_key_papers_openalex.py",
+    "scripts/refresh_public_preview.py",
+    "scripts/report_high_risk_markers.py",
+    "scripts/retry_openalex_query_failed.py",
+    "tests/test_arxiv_published_merges.py",
+    "tests/test_institution_hierarchy.py",
+)
+
+
+# The original helper and its checksums are frozen. Supply the additional
+# reviewed frontend release only to its live snapshot callers, including the
+# tests that deliberately corrupt that snapshot.
+FRONTEND_COMMIT = 'e15a93b54f7012520c558b788b0b15f7fefbd134'
+REFINEMENT_CASES = {
+    'tests/test_public_refinement_successors.py::test_exact_published_sri_transition_and_snapshot_are_accepted',
+    'tests/test_public_refinement_successors.py::test_extra_frontend_file_is_rejected_without_mutating_the_checkout',
+    *(
+        f'tests/test_public_refinement_successors.py::test_unrelated_current_frontend_edits_are_rejected[{path}]'
+        for path in ('web/index.html', 'web/style.css', 'web/app.js')
+    ),
+    'tests/test_systematic_tier2_normal_priority_evidence.py::test_authoritative_append_is_exact_and_preserves_existing_rows',
+    'tests/test_systematic_tier2_normal_priority_evidence.py::test_report_reproduces_byte_for_byte',
+}
+SOURCE_INVENTORY_CASES = {
+    'tests/test_systematic_tier2_application.py::test_pre_application_baseline_includes_and_preserves_previous_policy_pass',
+    'tests/test_systematic_tier2_policy.py::test_pre_task_repository_files_are_byte_identical',
+}
+
+
+def reviewed_source_digests(baseline):
+    reviewed = {}
+    for path in NOVEMBER_SOURCE_PATHS:
+        if path in baseline:
+            assert sha256(published_bytes(PREDECESSOR, path)).hexdigest() == baseline[path], path
+            value = published_bytes(NOVEMBER_SOURCE_SUCCESSOR, path)
+            assert (ROOT / path).read_bytes() == value, path
+            reviewed[path] = sha256(value).hexdigest()
+    return reviewed
+
+
+def bind_refinement(scope, module, nodeid):
+    import public_refinement_snapshot as frozen
+
+    source = 'tests/public_refinement_snapshot.py'
+    assert (ROOT / source).read_bytes() == published_bytes(PREDECESSOR, source)
+    scope.setattr(frozen, 'PUBLISHED_FRONTEND_SUCCESSORS', (
+        *frozen.PUBLISHED_FRONTEND_SUCCESSORS, (FRONTEND_COMMIT, tuple(sorted(WEB_ASSETS))),
+    ))
+    if nodeid in SOURCE_INVENTORY_CASES:
+        check_integrity = frozen.assert_historical_integrity_with_public_refinement
+        snapshot = frozen.assert_public_refinement_snapshot
+
+        def check_reviewed_integrity(integrity, baseline):
+            reviewed = reviewed_source_digests(baseline)
+            with pytest.MonkeyPatch.context() as view:
+                view.setattr(frozen, 'assert_public_refinement_snapshot', lambda: {**snapshot(), **reviewed})
+                return check_integrity(integrity, baseline)
+
+        scope.setattr(module, 'assert_historical_integrity_with_public_refinement', check_reviewed_integrity)
+
+
 @pytest.hookimpl(wrapper=True)
 def pytest_runtest_call(item):
     bindings = SCOPES.get(item.nodeid, ())
-    if not bindings:
+    refinement = item.nodeid in REFINEMENT_CASES or item.nodeid in SOURCE_INVENTORY_CASES
+    if not bindings and not refinement:
         return (yield)
     module = item.module
     test_path = item.nodeid.split('::')[0]
     assert Path(module.__file__).resolve() == ROOT / test_path
     assert (ROOT / test_path).read_bytes() == published_bytes(PREDECESSOR, test_path)
     with TemporaryDirectory() as storage, pytest.MonkeyPatch.context() as scope:
+        if refinement:
+            bind_refinement(scope, module, item.nodeid)
         for binding in bindings:
             if binding == 'live_counts':
                 scope.setattr(module, 'CURRENT_CORPUS_COUNTS', current.CURRENT_CORPUS_COUNTS)

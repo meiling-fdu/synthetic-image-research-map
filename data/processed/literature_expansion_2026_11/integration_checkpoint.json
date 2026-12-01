@@ -85,16 +85,29 @@
     "targeted_checksum_publication_and_coverage_cases": 41,
     "chrome_default_and_preview": "passed",
     "complete_suite": {
-      "status": "pending exact candidate run",
+      "status": "completed with three failures on the immutable frontend helper",
       "log": "sirm-nov27-root/rc-exact-suite.log",
       "junit": "sirm-nov27-root/rc-exact-suite.xml",
       "clone": "/private/tmp/sirm-nov27-final-candidate",
       "prior_complete_runs": {
         "7e79e72": "70 failed, 2990 passed, 390 subtests passed",
         "460b960": "64 failed, 2996 passed, 390 subtests passed"
-      }
+      },
+      "result": "3077 passed, 3 failed, 391 subtests passed, 2 warnings",
+      "candidate": "c7eb3f6e50a8c8062b7752825a783f7ebf12563f"
     },
     "verified_final_candidate_targeted_tests": 65,
-    "coverage_rows_preserved": 299
+    "coverage_rows_preserved": 299,
+    "frontend_helper_restoration": {
+      "path": "tests/public_refinement_snapshot.py",
+      "original_sha256": "7d654ae6a8e606172749a4aadea082ed28a8146bd787168873d71a9258719d26",
+      "source": "fb650d8",
+      "authenticated_by": "tests/test_batch_b_historical_endpoints.py, tests/test_corpus_quality_batch_b_wave_b1g.py, tests/test_publish_workflow_fixture_isolation.py",
+      "moved_to": "tests/november_review_bindings.py",
+      "targeted_passed": 29,
+      "junit_sha256": "dfa479e139f548eb7178a98a88c0510f03763500d46b36265f41e4c800677ecc",
+      "log": "sirm-nov27-root/protected-helper.log",
+      "next": "Run protected-object differential, then full release candidate suite."
+    }
   }
 }
