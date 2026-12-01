@@ -90,7 +90,8 @@ PUBLIC_FILES = {'web/data/public_preview_papers.json', 'web/data/public_preview_
 
 def historical_bytes(relative):
     observed = (ROOT / relative).read_bytes()
-    assert observed == published_bytes(RELEASE, relative), f'Changed November file: {relative}'
+    reviewed = OPENREVIEW_LINK_COMMIT if relative == 'web/app.js' else RELEASE
+    assert observed == published_bytes(reviewed, relative), f'Changed November file: {relative}'
     return published_bytes(PREDECESSOR, relative)
 
 
@@ -98,7 +99,8 @@ def verify_web():
     git = ['git', '--no-optional-locks', 'diff', '--name-only']
     declared = subprocess.check_output([*git, PREDECESSOR, RELEASE, '--', 'web'], cwd=ROOT, text=True)
     assert set(declared.splitlines()) == WEB_ASSETS | PUBLIC_FILES
-    assert not subprocess.check_output([*git, RELEASE, '--', 'web'], cwd=ROOT), 'Changed November website'
+    assert subprocess.check_output([*git, RELEASE, OPENREVIEW_LINK_COMMIT, '--', 'web'], cwd=ROOT, text=True).splitlines() == ['web/app.js']
+    assert not subprocess.check_output([*git, OPENREVIEW_LINK_COMMIT, '--', 'web'], cwd=ROOT), 'Changed reviewed website'
 
 
 def asset_reader(original):
@@ -126,6 +128,7 @@ NOVEMBER_SOURCE_PATHS = (
 # reviewed frontend release only to its live snapshot callers, including the
 # tests that deliberately corrupt that snapshot.
 FRONTEND_COMMIT = 'e15a93b54f7012520c558b788b0b15f7fefbd134'
+OPENREVIEW_LINK_COMMIT = '07ea6a525358b569f227100a42d78691e475b0e3'
 REFINEMENT_CASES = {
     'tests/test_public_refinement_successors.py::test_exact_published_sri_transition_and_snapshot_are_accepted',
     'tests/test_public_refinement_successors.py::test_extra_frontend_file_is_rejected_without_mutating_the_checkout',
@@ -160,6 +163,7 @@ def bind_refinement(scope, module, nodeid):
     assert (ROOT / source).read_bytes() == published_bytes(PREDECESSOR, source)
     scope.setattr(frozen, 'PUBLISHED_FRONTEND_SUCCESSORS', (
         *frozen.PUBLISHED_FRONTEND_SUCCESSORS, (FRONTEND_COMMIT, tuple(sorted(WEB_ASSETS))),
+        (OPENREVIEW_LINK_COMMIT, ('web/app.js',)),
     ))
     if nodeid in SOURCE_INVENTORY_CASES:
         check_integrity = frozen.assert_historical_integrity_with_public_refinement

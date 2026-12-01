@@ -2,7 +2,7 @@
   "baseline": "099844a645338c5e265c00f09fb0ee818def715f",
   "data_commit": "9d7236be9c9cd148466aad86ca9ef3c8e5c5134c",
   "baseline_tracked_files": 4919,
-  "unchanged_baseline_files": 4905,
+  "unchanged_baseline_files": 4903,
   "changed_existing_files": {
     "data/curated/author_institution_mappings.csv": {
       "baseline_sha256": "90a52194fe1848c7769583c46f09e31f8fddb604348be1c42665e9733e2cdc92",
@@ -54,6 +54,11 @@
       "current_sha256": "cd1782f86303b90de9c59fffd956b00fef345c66aaa372ae9f153540fa25d6f7",
       "source": "December live-count or version-aware test change"
     },
+    "tests/november_review_bindings.py": {
+      "baseline_sha256": "7ed5e6d26258816eaf3da6178fbf595755cb2e4f81e7e0c2b5529ab1273b58a7",
+      "current_sha256": "4b056145f0ccb712c20cb6408c552647e14828d8b082148787efd79166361bc2",
+      "source": "December live-count or version-aware test change"
+    },
     "tests/test_november_publication_endpoint.py": {
       "baseline_sha256": "4f02a4f66b8c9dae97690922de7d0501f0a6ce4a7c7376416575bb57afad3524",
       "current_sha256": "a6fced1f4d7a7d0d3c03a9a6ea240fe8fb137c4a78f46608fe6dc343769973fb",
@@ -63,6 +68,11 @@
       "baseline_sha256": "742217f775e87c0b11d146309baa52af423aa388b33b3ac18877b9673dc62498",
       "current_sha256": "a323f2fff04acf7df66251d8fda1d95cf34b6c48d3575880d567de8c2beb0846",
       "source": "December live-count or version-aware test change"
+    },
+    "web/app.js": {
+      "baseline_sha256": "8fc1ea4800f48db8f12dd0adf8740368bd036c09c35cdb180c811a6ed023c901",
+      "current_sha256": "e172dfe5e5bdaac9545c71913eab2bae8cf2d994db7fafe787718a9f98fda3e0",
+      "source": "07ea6a525358b569f227100a42d78691e475b0e3"
     },
     "web/data/public_preview_map_data.json": {
       "baseline_sha256": "60e0634d7e05b777bcb185e1a043990bc6621a87127c7389fb35187490e8cb0f",
