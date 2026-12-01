@@ -85,16 +85,12 @@
     "targeted_checksum_publication_and_coverage_cases": 41,
     "chrome_default_and_preview": "passed",
     "complete_suite": {
-      "status": "completed with three failures on the immutable frontend helper",
-      "log": "sirm-nov27-root/rc-exact-suite.log",
-      "junit": "sirm-nov27-root/rc-exact-suite.xml",
-      "clone": "/private/tmp/sirm-nov27-final-candidate",
-      "prior_complete_runs": {
-        "7e79e72": "70 failed, 2990 passed, 390 subtests passed",
-        "460b960": "64 failed, 2996 passed, 390 subtests passed"
-      },
-      "result": "3077 passed, 3 failed, 391 subtests passed, 2 warnings",
-      "candidate": "c7eb3f6e50a8c8062b7752825a783f7ebf12563f"
+      "status": "running",
+      "candidate": "62eef32049aaaacaa458f12059613d5efbb5f38e",
+      "clone": "/private/tmp/sirm-nov27-certified-release",
+      "log": "sirm-nov27-root/certified-suite.log",
+      "junit": "sirm-nov27-root/certified-suite.xml",
+      "recovery": "Check the JUnit and process before launching anything. If the run has finished, close the existing audit using the result."
     },
     "verified_final_candidate_targeted_tests": 65,
     "coverage_rows_preserved": 299,
@@ -118,6 +114,18 @@
       "unresolved": 0,
       "code_candidate": "4ca89b3fd3dc2377cca89ea932f3d101f8fb37ad",
       "next": "Run complete suite in hydrated ordinary clone. Preserve certified-suite.xml and certified-suite.log."
+    },
+    "prior_exact_candidate": {
+      "status": "completed with three failures on the immutable frontend helper",
+      "log": "sirm-nov27-root/rc-exact-suite.log",
+      "junit": "sirm-nov27-root/rc-exact-suite.xml",
+      "clone": "/private/tmp/sirm-nov27-final-candidate",
+      "prior_complete_runs": {
+        "7e79e72": "70 failed, 2990 passed, 390 subtests passed",
+        "460b960": "64 failed, 2996 passed, 390 subtests passed"
+      },
+      "result": "3077 passed, 3 failed, 391 subtests passed, 2 warnings",
+      "candidate": "c7eb3f6e50a8c8062b7752825a783f7ebf12563f"
     }
   }
 }
