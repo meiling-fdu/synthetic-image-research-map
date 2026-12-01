@@ -18886,6 +18886,7 @@
     "data/processed/literature_expansion_2026_11/evidence_checkpoint.json",
     "data/processed/literature_expansion_2026_11/final_statistics.json",
     "data/processed/literature_expansion_2026_11/format_and_coverage_validation.json",
+    "data/processed/literature_expansion_2026_11/full_regression_cases.json.gz",
     "data/processed/literature_expansion_2026_11/integration_checkpoint.json",
     "data/processed/literature_expansion_2026_11/mandatory.json",
     "data/processed/literature_expansion_2026_11/protected_artifact_differential.json.gz",
@@ -19019,11 +19020,32 @@
   },
   "regression_progress": {
     "distinct_failures_in_three_diagnostics": 74,
-    "resolved_before_final_suite": 74,
+    "verified_fixed_in_final_suite": 74,
     "protected_helper_targeted_passes": 29,
-    "exact_candidate_full_suite": "in progress",
-    "log": "sirm-nov27-root/certified-suite.log",
-    "junit": "sirm-nov27-root/certified-suite.xml"
+    "exact_candidate_full_suite": {
+      "result": "passed",
+      "commit": "62eef32049aaaacaa458f12059613d5efbb5f38e",
+      "tests_passed": 3080,
+      "subtests_passed": 391,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "warnings": 2,
+      "warning_cases": [
+        "tests/test_legacy_scope_exclusion_migration.py::test_successor_migration_payload",
+        "tests/test_legacy_scope_exclusion_migration.py::test_successor_migration_text"
+      ],
+      "warning_detail": "The two existing legacy scope-migration helper tests return values. The same warnings appeared in the earlier full run.",
+      "seconds": 1301.98,
+      "command": "python -m pytest -q --tb=short tests --junitxml=/private/tmp/sirm-nov27-root/certified-suite.xml",
+      "fixture_inputs_verified": 117,
+      "junit_sha256": "269f1354b8340b659b5195d08535b5607d32b4bdd64c499f8f3d4175a48932ed",
+      "log_sha256": "5c51fc93f9e7206f5fcfe3a6b00814f5f1613ae3dbcd8b6abeedb5f810982f03",
+      "case_receipt": "full_regression_cases.json.gz",
+      "case_receipt_sha256": "8700e014383cc8a6117db9da2b2526f6f3fb506bcffd59b6a9a21aaebdb5f4e9",
+      "log": "sirm-nov27-root/certified-suite.log",
+      "junit": "sirm-nov27-root/certified-suite.xml"
+    }
   },
   "historical_helper_restoration_commit": "4ca89b3fd3dc2377cca89ea932f3d101f8fb37ad",
   "protected_artifacts": {
@@ -19041,5 +19063,35 @@
     "unresolved": 0,
     "restored_and_verified_fixture_inputs": 117
   },
-  "remote_main_ancestry": "fetched on 2026-12-01; release candidate contains origin/main"
+  "remote_main_ancestry": "fetched on 2026-12-01; release candidate contains origin/main",
+  "publication_status_by_type": {
+    "book": {
+      "published": 1
+    },
+    "conference": {
+      "accepted": 26,
+      "published": 422
+    },
+    "journal": {
+      "published": 161
+    },
+    "preprint": {
+      "preprint": 94
+    }
+  },
+  "publication_status_within_workshops": {
+    "published": 59,
+    "accepted": 8
+  },
+  "release_validation": {
+    "status": "passed",
+    "tested_commit": "62eef32049aaaacaa458f12059613d5efbb5f38e",
+    "post_candidate_changes": "Audit documents and validation receipts only.",
+    "upstream_main": "fb650d87280571f7fcfd1986cb4d58bb20b5294f",
+    "upstream_ancestry_verified": true,
+    "discovery_cutoff": "2026-11-27",
+    "protected_differential": "protected_artifact_summary.json",
+    "unresolved_integrity_conflicts": 0,
+    "unresolved_release_validation_blockers": 0
+  }
 }

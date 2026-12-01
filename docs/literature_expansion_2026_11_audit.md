@@ -237,6 +237,8 @@ The combined curated and public screen contains 699 distinct records. The origin
 | batch b active public unresolved | 93 | 93 | +0 |
 | batch b active public unresolved papers | 88 | 88 | +0 |
 
+Of the 448 conference records, 422 have formal publications and 26 have confirmed acceptance. The 67 workshop records include 59 published papers and 8 acceptances. The 161 journal articles and one book complete the formal-publication total.
+
 The 30 additions account for the curated and public growth. Seventeen existing preprints and ten new papers account for the gain of 27 formally published works. Nine existing preprints and 17 new papers account for the 26 acceptances. Three new preprints bring the retained preprint count from 91 to 94. The venue changes and additions account for 48 more conference records and five more journal records, including 12 additional workshop records within conferences. The releases added 21 author–institution mapping rows, producing 19 new public paper–institution pairs and 13 newly mapped papers. Three existing registry institutions gained public map coverage. All 674 baseline paper identities and 1,414 marker IDs survived. No new DOI or arXiv duplicate was introduced. The final audit found zero unreceipted public bibliographic changes.
 
 ## Release validation
@@ -305,4 +307,8 @@ python -m pytest -q --tb=short tests --junitxml=/private/tmp/sirm-nov27-root/cer
 
 The per-record dispositions cover the November 27 cutoff. The [candidate and publication evidence](../data/processed/literature_expansion_2026_11/) identifies each hold and its missing evidence. Venue-specific coverage and access limits are recorded in [coverage.json](../data/processed/literature_expansion_2026_11/coverage.json). Of 1,459 original source receipts, 1,252 declared a digest. Every declared digest matched the cached body.
 
-The final full suite is running against `62eef32049aaaacaa458f12059613d5efbb5f38e`. Its JUnit receipt is recorded in the regression ledger when the run finishes.
+## Final regression and release status
+
+The complete disposable-clone run at `62eef32049aaaacaa458f12059613d5efbb5f38e` passed **3,080 tests and 391 subtests** in 1,301.98 seconds, with zero failures, errors or skips. All 74 cases that failed during integration passed in this run. The two pytest warnings concern existing legacy scope-migration helpers returning values. The per-case receipt and its source JUnit hash are recorded with the release. [Full regression cases](../data/processed/literature_expansion_2026_11/full_regression_cases.json.gz) · [Run history](../data/processed/literature_expansion_2026_11/regression_accounting.json)
+
+The final fetch confirmed main at `fb650d87280571f7fcfd1986cb4d58bb20b5294f`, an ancestor of the certified release. Subsequent local commits record audit evidence only. The audit found zero unresolved release-validation blockers. The two uncorroborated publication claims and the 367 candidate evidence holds retain their recorded dispositions.

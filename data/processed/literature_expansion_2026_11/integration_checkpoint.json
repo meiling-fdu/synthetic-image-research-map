@@ -85,12 +85,28 @@
     "targeted_checksum_publication_and_coverage_cases": 41,
     "chrome_default_and_preview": "passed",
     "complete_suite": {
-      "status": "running",
-      "candidate": "62eef32049aaaacaa458f12059613d5efbb5f38e",
-      "clone": "/private/tmp/sirm-nov27-certified-release",
+      "result": "passed",
+      "commit": "62eef32049aaaacaa458f12059613d5efbb5f38e",
+      "tests_passed": 3080,
+      "subtests_passed": 391,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "warnings": 2,
+      "warning_cases": [
+        "tests/test_legacy_scope_exclusion_migration.py::test_successor_migration_payload",
+        "tests/test_legacy_scope_exclusion_migration.py::test_successor_migration_text"
+      ],
+      "warning_detail": "The two existing legacy scope-migration helper tests return values. The same warnings appeared in the earlier full run.",
+      "seconds": 1301.98,
+      "command": "python -m pytest -q --tb=short tests --junitxml=/private/tmp/sirm-nov27-root/certified-suite.xml",
+      "fixture_inputs_verified": 117,
+      "junit_sha256": "269f1354b8340b659b5195d08535b5607d32b4bdd64c499f8f3d4175a48932ed",
+      "log_sha256": "5c51fc93f9e7206f5fcfe3a6b00814f5f1613ae3dbcd8b6abeedb5f810982f03",
+      "case_receipt": "full_regression_cases.json.gz",
+      "case_receipt_sha256": "8700e014383cc8a6117db9da2b2526f6f3fb506bcffd59b6a9a21aaebdb5f4e9",
       "log": "sirm-nov27-root/certified-suite.log",
-      "junit": "sirm-nov27-root/certified-suite.xml",
-      "recovery": "Check the JUnit and process before launching anything. If the run has finished, close the existing audit using the result."
+      "junit": "sirm-nov27-root/certified-suite.xml"
     },
     "verified_final_candidate_targeted_tests": 65,
     "coverage_rows_preserved": 299,
@@ -103,7 +119,7 @@
       "targeted_passed": 29,
       "junit_sha256": "dfa479e139f548eb7178a98a88c0510f03763500d46b36265f41e4c800677ecc",
       "log": "sirm-nov27-root/protected-helper.log",
-      "next": "Run protected-object differential, then full release candidate suite."
+      "next": "Completed the protected-object differential and certified full suite."
     },
     "protected_differential": {
       "summary": "protected_artifact_summary.json",
@@ -113,7 +129,7 @@
       "authorized_updates": 32,
       "unresolved": 0,
       "code_candidate": "4ca89b3fd3dc2377cca89ea932f3d101f8fb37ad",
-      "next": "Run complete suite in hydrated ordinary clone. Preserve certified-suite.xml and certified-suite.log."
+      "next": "Complete. All historical tests passed in the certified suite."
     },
     "prior_exact_candidate": {
       "status": "completed with three failures on the immutable frontend helper",
@@ -126,6 +142,7 @@
       },
       "result": "3077 passed, 3 failed, 391 subtests passed, 2 warnings",
       "candidate": "c7eb3f6e50a8c8062b7752825a783f7ebf12563f"
-    }
+    },
+    "release_status": "Final validation complete. All 74 diagnostic failures pass at the certified commit. See release_audit.json and docs/literature_expansion_2026_11_audit.md."
   }
 }

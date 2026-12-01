@@ -55,3 +55,9 @@ The baseline probe passed in an ordinary clone. The original live paper CSV chec
 ## Canonical titles and coverage replay
 
 The ingestion transaction now applies the repository title formatter to the reviewed fields before writing curated rows, taxonomy, mappings and publication facts. Ten titles changed capitalization. Their source titles, stable identity comparison and all three restored checklist matches are in `format_and_coverage_validation.json`. The evidence ledger retains the original publisher wording. Earlier titles and DOIs are indexed only from publication reviews tied to a unique current identity. All 299 checklist rows retained their baseline status and matched paper ID. The five new importer and alias tests passed and both validators reported zero errors.
+
+## Certified release and recovery
+
+The complete suite passed at `62eef32049aaaacaa458f12059613d5efbb5f38e` after the historical frontend helper was restored to its original SHA-256. The final run passed 3,080 tests and 391 subtests. All 117 hydrated fixture inputs passed verification. The [release audit](literature_expansion_2026_11_audit.md) and [machine-readable checkpoint](../data/processed/literature_expansion_2026_11/integration_checkpoint.json) contain the final dispositions and validation receipts.
+
+The complete log and JUnit are `sirm-nov27-root/certified-suite.log` and `sirm-nov27-root/certified-suite.xml` in the durable cache above. The 29 targeted helper checks are in `protected-helper.xml`. The protected-file inventory and per-case regression receipt are committed under `data/processed/literature_expansion_2026_11/`. To verify the certified release, check out the full candidate SHA in a disposable clone, hydrate the fixtures, and use the commands in the release audit. Literature screening and publication reconciliation are complete for this cutoff.
