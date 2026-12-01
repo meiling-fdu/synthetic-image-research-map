@@ -108,6 +108,16 @@
       "junit_sha256": "dfa479e139f548eb7178a98a88c0510f03763500d46b36265f41e4c800677ecc",
       "log": "sirm-nov27-root/protected-helper.log",
       "next": "Run protected-object differential, then full release candidate suite."
+    },
+    "protected_differential": {
+      "summary": "protected_artifact_summary.json",
+      "inventory": "protected_artifact_differential.json.gz",
+      "baseline_files": 4873,
+      "identical": 4841,
+      "authorized_updates": 32,
+      "unresolved": 0,
+      "code_candidate": "4ca89b3fd3dc2377cca89ea932f3d101f8fb37ad",
+      "next": "Run complete suite in hydrated ordinary clone. Preserve certified-suite.xml and certified-suite.log."
     }
   }
 }

@@ -1,0 +1,73 @@
+{
+  "baseline": "fb650d87280571f7fcfd1986cb4d58bb20b5294f",
+  "compared_release": "4ca89b3fd3dc2377cca89ea932f3d101f8fb37ad",
+  "method": "Enumerate every tracked blob in both Git trees with mode, source path and actual SHA-256. Check baseline paths against working bytes. Independently resolve every changed baseline path against its explicitly listed commit. SHA-256 literals inventory preserves source paths. Digests inside historical manifests refer to their own epochs; original guards and tamper tests verify those operands.",
+  "differential": "protected_artifact_differential.json.gz",
+  "differential_sha256": "552b86283b15f22c9456d662d775f86d6d1ef7ec5560ecdf05bc21e530e479e0",
+  "objects_by_disposition": {
+    "unchanged": 4841,
+    "authenticated live update": 32,
+    "release addition": 43
+  },
+  "baseline_objects": 4873,
+  "release_objects": 4916,
+  "inventory_groups": {
+    "test_helpers_and_fixtures": 267,
+    "contains_sha256_literals": 1426,
+    "endpoint_and_authorization": 131,
+    "checksum_manifest_or_inventory": 132,
+    "review_ledger": 8,
+    "historical_evidence": 4327
+  },
+  "sha256_literal_sources": 1426,
+  "baseline_paths_removed": 0,
+  "immutable_differences_at_release": 0,
+  "unresolved_differences": 0,
+  "changed_preexisting_paths": [
+    "conftest.py",
+    "data/curated/author_institution_mappings.csv",
+    "data/curated/paper_taxonomy.csv",
+    "data/curated/papers.csv",
+    "data/curated/venue_aliases.csv",
+    "docs/key_paper_coverage_report.md",
+    "docs/public_preview_report.md",
+    "scripts/admin_review_queues.py",
+    "scripts/admin_workflows.py",
+    "scripts/audit_key_paper_coverage.py",
+    "scripts/audit_paper_metadata_consistency.py",
+    "scripts/consolidate_openalex_workflow_outputs.py",
+    "scripts/diagnose_key_paper_exports.py",
+    "scripts/diagnose_paper_marker_blockers.py",
+    "scripts/export_public_preview.py",
+    "scripts/match_missing_key_papers_openalex.py",
+    "scripts/refresh_public_preview.py",
+    "scripts/report_high_risk_markers.py",
+    "scripts/retry_openalex_query_failed.py",
+    "scripts/validate_corpus_quality_audit.py",
+    "scripts/verify_key_paper_reconciliation.py",
+    "tests/test_arxiv_published_merges.py",
+    "tests/test_frontend_published_only_filter.py",
+    "tests/test_institution_hierarchy.py",
+    "tests/test_manual_location_audit_20260827.py",
+    "tests/test_paper_metadata_consistency_audit.py",
+    "tests/test_repository_baseline.py",
+    "web/app.js",
+    "web/data/public_preview_map_data.json",
+    "web/data/public_preview_papers.json",
+    "web/paper_details_helpers.js",
+    "web/paper_link_helpers.js"
+  ],
+  "restored_helper": {
+    "path": "tests/public_refinement_snapshot.py",
+    "baseline_sha256": "7d654ae6a8e606172749a4aadea082ed28a8146bd787168873d71a9258719d26",
+    "release_sha256": "7d654ae6a8e606172749a4aadea082ed28a8146bd787168873d71a9258719d26",
+    "disposition": "unchanged",
+    "inventory_groups": [
+      "test_helpers_and_fixtures",
+      "contains_sha256_literals"
+    ],
+    "restored_from": "d109c70f6994906ec3d9197baad51cf9d8e51f7c",
+    "rejected_intermediate_sha256": "7b687464891cab48bedf9ad353a14c501efba412b171ac09e12435f615c1877e"
+  },
+  "additional_ignored_fixtures": "Restored and verified separately with scripts/restore_historical_test_fixtures.py --check; the archive files and manifest are included in the baseline blob comparison."
+}
