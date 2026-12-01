@@ -3738,6 +3738,7 @@ function paperExternalLinks(record) {
       label: link.label === "Preprint" && safeArxivUrl ? "arXiv" : link.label,
     }));
   const resourceLinks = [
+    { label: "OpenReview", url: record.openreview_url },
     { label: "Project", url: record.project_url || record.project_page_url },
     { label: "Code", url: record.code_url || record.repository_url },
     { label: "Dataset", url: record.dataset_url },
