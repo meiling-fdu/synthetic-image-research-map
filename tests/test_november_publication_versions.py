@@ -78,6 +78,8 @@ def test_public_export_agrees_with_version_receipts_and_reported_totals():
     markers = json.loads((ROOT / 'web/data/public_preview_map_data.json').read_text())['records']
     facts = json.loads((ROOT / 'data/curated/publication_details.json').read_text())
     stats = json.loads((ROOT / 'data/processed/literature_expansion_2026_11/final_statistics.json').read_text())
+    assert stats['published'] == 584
+    stats = json.loads((ROOT / 'data/processed/targeted_provenance_2026_12/final_statistics.json').read_text())
     cache = PaperIdentityCache()
     pi, mi = PaperIdentityIndex(papers, cache), PaperIdentityIndex(markers, cache)
     inventory = json.loads((ROOT / 'data/processed/literature_expansion_2026_11/reconciliation.json').read_text())
@@ -119,4 +121,4 @@ def test_online_journal_date_and_later_issue_year_match_independent_evidence():
     rows, stats = audit()
     row, = [r for r in rows if r['paper_id'] == evidence['record_id'] and r['field'] == 'publication_date']
     assert row['classification'] == INTENTIONAL_TRANSFORMATION
-    assert stats['published_only_papers'] == 584
+    assert stats['published_only_papers'] == 585

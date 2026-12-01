@@ -1,22 +1,22 @@
-"""Current live expectations for the verified November data release 420cb05."""
+"""Current live expectations after the December two-paper source-verification review."""
 from tests import baseline_expectations as previous
 
 
 CURRENT_REPOSITORY_BASELINE = {
     **previous.CURRENT_REPOSITORY_BASELINE,
-    "public_unique_papers": 704,
-    "public_map_source_papers": 627,
-    "public_papers_with_map": 627,
+    "public_unique_papers": 705,
+    "public_map_source_papers": 628,
+    "public_papers_with_map": 628,
     "public_papers_without_map": 77,
-    "public_paper_institution_relationships": 1433,
+    "public_paper_institution_relationships": 1434,
 }
 CURRENT_CORPUS_COUNTS = {
-    "public": 704, "formal": 584, "mapped": 627, "unmapped": 77,
-    "relationship_rows": 1433, "unique_paper_institution_pairs": 1433,
+    "public": 705, "formal": 585, "mapped": 628, "unmapped": 77,
+    "relationship_rows": 1434, "unique_paper_institution_pairs": 1434,
 }
-PUBLICATION_TYPE_TOTALS = {"conference": 448, "journal": 161, "preprint": 94, "book": 1}
-TASK_TOTALS = {"detection": 647, "source_attribution": 87, "localization": 49}
-PUBLIC_PAPER_INSTITUTION_TYPE_TOTALS = {"university": 616, "research_unit": 138, "company": 129, "other": 27}
+PUBLICATION_TYPE_TOTALS = {"conference": 449, "journal": 161, "preprint": 94, "book": 1}
+TASK_TOTALS = {"detection": 647, "source_attribution": 88, "localization": 49}
+PUBLIC_PAPER_INSTITUTION_TYPE_TOTALS = {"university": 616, "research_unit": 139, "company": 129, "other": 27}
 
 BIBLIOGRAPHY_ONLY_PENDING_AFFILIATIONS = previous.BIBLIOGRAPHY_ONLY_PENDING_AFFILIATIONS | {
     'CLIP-BCP: Generalizable AI-Generated Image Detection via CLIP Mid-Layer Representations and Bright Channel Prior',
@@ -42,9 +42,9 @@ CURATED_PAPERS_AWAITING_COORDINATES = previous.CURATED_PAPERS_AWAITING_COORDINAT
 }
 
 # The 30 reviewed additions contribute 24 methods, three datasets, four
-# benchmarks and five analysis studies. All original taxonomy roles survived.
+# benchmarks and five analysis studies. The scoped ICLR addition contributes one method.
 RESEARCH_TYPE_TOTALS = {
-    "method": 602, "dataset": 149, "benchmark": 106,
+    "method": 603, "dataset": 149, "benchmark": 106,
     "analysis_study": 95, "survey": 21,
 }
 CURRENT_TAXONOMY_TOTALS = {**TASK_TOTALS, **RESEARCH_TYPE_TOTALS}

@@ -49,3 +49,12 @@ def test_prior_integration_cannot_stand_in_for_the_formatted_release():
     guard = endpoint.versioned_guard(lambda root, read: read(path), ROOT)
     with pytest.raises(AssertionError, match='Changed actual B5-04 operand'):
         guard(ROOT, lambda operand: earlier)
+
+def test_prior_november_publication_cannot_replace_current_endpoint():
+    from tests.corpus_quality_test_helpers import published_bytes
+
+    path = ROOT / 'web/data/public_preview_papers.json'
+    previous = published_bytes(endpoint.NOVEMBER_RELEASE, path.relative_to(ROOT).as_posix())
+    control = endpoint.versioned_guard(lambda root, read: read(path), ROOT)
+    with pytest.raises(AssertionError, match='Changed actual B5-04 operand'):
+        control(ROOT, lambda operand: previous)
