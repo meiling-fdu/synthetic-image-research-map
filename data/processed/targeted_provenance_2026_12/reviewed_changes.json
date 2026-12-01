@@ -1,0 +1,115 @@
+[
+  {
+    "record_id": "curated:268336295435cfbbbd5d",
+    "candidate_id": "T141",
+    "reviewed_at": "2026-12-01T00:00:00Z",
+    "fields": {
+      "volume": "43",
+      "issue": "9",
+      "article_number": "e70359"
+    },
+    "status": "published",
+    "publication_date": "2026-07-17",
+    "sources": [
+      "https://doi.org/10.1111/exsy.70359",
+      "https://onlinelibrary.wiley.com/doi/pdf/10.1111/exsy.70359",
+      "https://api.crossref.org/works/10.1111/exsy.70359"
+    ],
+    "task_confirmation": {
+      "tasks": "detection;source_attribution",
+      "reason": "Section 4.4 and Table 2 (p. 11) score genuine photographs versus generated images for five inspected generators using accuracy and AUC. Table 1 separately evaluates generator attribution. Retain both tasks under T1.",
+      "source": "https://onlinelibrary.wiley.com/doi/pdf/10.1111/exsy.70359"
+    },
+    "original_http_result": "Publisher PDF and full HTML returned HTTP 403. The locally held final Wiley article supplies the evaluation evidence.",
+    "manuscript_sha256": "9137d68fe786ce90d25fcb909ce6bc039397de4ae09000b02d7c05e3699b6f0a",
+    "affiliations_verified": {
+      "Macau University of Science and Technology": [
+        "Yuchu Lin",
+        "Xinqi Jiang",
+        "Jinyu Tian"
+      ],
+      "DeepFuture Technology (Hengqin, Guangdong) Co., Ltd.": [
+        "Yuchu Lin"
+      ],
+      "Macao Polytechnic University": [
+        "Wei Wang"
+      ]
+    }
+  },
+  {
+    "candidate_id": "audit:e8a5ef814ebf7686",
+    "reviewed_at": "2026-12-01T00:00:00Z",
+    "fields": {
+      "title": "Data Provenance for Image Auto-Regressive Generation",
+      "year": "2026",
+      "venue": "International Conference on Learning Representations",
+      "publication_type": "conference",
+      "venue_track": "Main",
+      "paper_url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/5a1667459d0cdeb2fe6b2f0dffc5cb9d-Abstract-Conference.html",
+      "openreview_url": "https://openreview.net/forum?id=qYu4wj7O3z",
+      "code_url": "https://github.com/sprintml/DataProvenanceIAR"
+    },
+    "taxonomy": {
+      "tasks": "source_attribution",
+      "image_scopes": "fully_generated",
+      "research_types": "method"
+    },
+    "status": "published",
+    "publication_date": "2026-04-20",
+    "preprint_date": "2026-06-22",
+    "track_detail": "Poster",
+    "arxiv_id": "2606.28386",
+    "authors": [
+      "Bihe Zhao",
+      "Louis Kerner",
+      "Michel Meintz",
+      "Tameem Bakr",
+      "Franziska Boenisch",
+      "Adam Dziedzic"
+    ],
+    "affiliations": [
+      {
+        "institution": "CISPA Helmholtz Center for Information Security",
+        "author": "Bihe Zhao"
+      },
+      {
+        "institution": "CISPA Helmholtz Center for Information Security",
+        "author": "Louis Kerner"
+      },
+      {
+        "institution": "CISPA Helmholtz Center for Information Security",
+        "author": "Michel Meintz"
+      },
+      {
+        "institution": "CISPA Helmholtz Center for Information Security",
+        "author": "Tameem Bakr"
+      },
+      {
+        "institution": "CISPA Helmholtz Center for Information Security",
+        "author": "Franziska Boenisch"
+      },
+      {
+        "institution": "CISPA Helmholtz Center for Information Security",
+        "author": "Adam Dziedzic"
+      }
+    ],
+    "abstract": "Image autoregressive models (IARs) have recently demonstrated remarkable capabilities in visual content generation, achieving photorealistic quality and rapid synthesis through the next-token prediction paradigm adapted from large language models. As these models become widely accessible, robust data provenance is required to reliably trace IAR-generated images to the source model that synthesized them. This is critical to prevent the spread of misinformation, detect fraud, and attribute harmful content. We find that although IAR-generated images often appear visually identical to real images, their generation process introduces characteristic patterns in their outputs, which serves as a reliable provenance signal for the generated images. Leveraging this, we present a post-hoc framework that enables the robust detection of such patterns for provenance tracing. Notably, our framework does not require modifications of the generative process or outputs. Thereby, it is applicable in contexts where prior watermarking methods cannot be used, such as for generated content that is already published without additional marks and for models that do not integrate watermarking.  We demonstrate the effectiveness of our approach across a wide range of IARs, highlighting its high potential for robust data provenance tracing in autoregressive image generation.",
+    "scope_reason": "The decision is membership of an output in a candidate generator’s output distribution. Section 4 and Table 1 use natural images and other generators as non-belonging controls. Appendix V evaluates source attribution across autoregressive models. The independent contribution is passive post-hoc source verification of fully generated images.",
+    "evidence_tier": "full_text",
+    "sources": [
+      "https://proceedings.iclr.cc/paper_files/paper/2026/hash/5a1667459d0cdeb2fe6b2f0dffc5cb9d-Abstract-Conference.html",
+      "https://openreview.net/forum?id=qYu4wj7O3z",
+      "https://arxiv.org/abs/2606.28386",
+      "https://github.com/sprintml/DataProvenanceIAR",
+      "https://cispa.de/en/research/publications/104633-data-provenance-for-image-auto-regressive-generation",
+      "https://proceedings.iclr.cc/paper_files/paper/2026/file/5a1667459d0cdeb2fe6b2f0dffc5cb9d-Paper-Conference.pdf"
+    ],
+    "manuscript_sha256": "62d096f8f219e5c7aa703e594404564f720d9fd5eb3e250a30eb2e47e409a112",
+    "supersedes": {
+      "source": "data/manual/systematic_literature_completeness_candidates_2026_09.csv",
+      "candidate_id": "audit:e8a5ef814ebf7686",
+      "previous": "OUT_OF_SCOPE",
+      "review": "The earlier feature/data attribution interpretation is contradicted by the proceedings task definition. The outcome concerns the source generator of an image."
+    }
+  }
+]

@@ -1,4 +1,5 @@
 """Apply the reviewed November bibliography transaction to its exact baseline."""
+import argparse
 import csv
 import hashlib
 import io
@@ -45,18 +46,30 @@ def encoded(value):
     return (json.dumps(value, indent=2, ensure_ascii=False) + '\n').encode()
 
 
-def apply():
+def apply(*, audit=None, predecessor=None):
+    audit = AUDIT if audit is None else Path(audit)
+    read_baseline = original
+    versions = []
+    version_path = CUR / 'publication_details.json'
+    prior_versions = b''
+    if predecessor is not None:
+        def read_baseline(path):
+            relative = path.relative_to(ROOT).as_posix()
+            return subprocess.check_output(['git', 'show', f'{predecessor}:{relative}'], cwd=ROOT)
+        prior_versions = read_baseline(version_path)
+        versions = json.loads(prior_versions)
+
     papers_file = CUR / 'papers.csv'
     tax_file = CUR / 'paper_taxonomy.csv'
     mappings_file = CUR / 'author_institution_mappings.csv'
-    sources = {p: original(p) for p in (papers_file, tax_file, mappings_file)}
+    sources = {p: read_baseline(p) for p in (papers_file, tax_file, mappings_file)}
     papers = {r['paper_id']: r for r in read_rows(sources[papers_file])}
     tax_rows = read_rows(sources[tax_file])
     tax_index = PaperIdentityIndex(tax_rows, PaperIdentityCache())
-    public = json.loads(original(ROOT / 'web/data/public_preview_papers.json'))['records']
+    public = json.loads(read_baseline(ROOT / 'web/data/public_preview_papers.json'))['records']
     pub_index = PaperIdentityIndex(public, PaperIdentityCache())
-    institutions = read_rows(original(CUR / 'institutions.csv'))
-    aliases = read_rows(original(CUR / 'institution_aliases.csv'))
+    institutions = read_rows(read_baseline(CUR / 'institutions.csv'))
+    aliases = read_rows(read_baseline(CUR / 'institution_aliases.csv'))
     institution_names = {}
     for r in institutions:
         if r['institution_status'] == 'active':
@@ -67,9 +80,19 @@ def apply():
             institution_names.setdefault(r['alias_name'].casefold(),set()).add(r['institution_id'])
     adds = {p: [] for p in sources}
     edits = {p: [] for p in sources}
-    versions, receipt = [], []
+    receipt = []
+    if predecessor is not None:
+        try:
+            from .audit_key_paper_coverage import PaperIndex
+        except ImportError:
+            from audit_key_paper_coverage import PaperIndex
+        alias_indices = []
+        for records in (public, list(papers.values())):
+            index = PaperIndex(records)
+            index.add_reviewed_publication_aliases(versions)
+            alias_indices.append(index)
     venue_aliases = read_venue_aliases()
-    for review in json.loads((AUDIT/'reviewed_changes.json').read_bytes()):
+    for review in json.loads((audit/'reviewed_changes.json').read_bytes()):
         pid = review.get('record_id','')
         reviewed_at = review.get('reviewed_at', STAMP)
         old = papers.get(pid, {})
@@ -85,6 +108,11 @@ def apply():
         new = not pid
         if len(matches)>1 or (new and matches) or (pid and not old and not matches):
             raise ValueError(f"Nonunique or missing paper identity {ident}")
+        if predecessor is not None and new:
+            for index in alias_indices:
+                existing, _, conflict = index.match(ident)
+                if existing is not None or conflict:
+                    raise ValueError(f'Existing or ambiguous reviewed identity {ident}')
         before = matches[0] if matches else old
         if 'venue' in fields:
             venue = resolve_venue(fields['venue'],publication_type=fields['publication_type'],aliases=venue_aliases)
@@ -99,7 +127,7 @@ def apply():
             row = {k:draft.get(k,'') for k in PAPERS_COLUMNS}
         else:
             row = dict(old)
-        if old or new:
+        if new or (old and (predecessor is None or any(k in PAPERS_COLUMNS for k in fields))):
             row.update({k:str(v) for k,v in fields.items() if k in PAPERS_COLUMNS})
             row.update(paper_id=pid,updated_at=reviewed_at)
             if new: row['created_at']=reviewed_at
@@ -114,10 +142,17 @@ def apply():
             t = {k:row.get(k,'') for k in PAPER_TAXONOMY_COLUMNS}
             t.update(taxonomy_id='paper_id:'+pid,taxonomy_status='reviewed',audited_at=reviewed_at)
             for dim in ('tasks','image_scopes','research_types'):
-                t.update({dim+'_status':'reviewed',dim+'_evidence_source':'; '.join(review['sources']),dim+'_evidence_tier':review.get('evidence_tier','abstract'),dim+'_review_reason':'November primary-source review',dim+'_evidence_excerpt':review['scope_reason']})
+                t.update({dim+'_status':'reviewed',dim+'_evidence_source':'; '.join(review['sources']),dim+'_evidence_tier':review.get('evidence_tier','abstract'),dim+'_review_reason':('November primary-source review' if predecessor is None else 'Primary manuscript review'),dim+'_evidence_excerpt':review['scope_reason']})
             adds[tax_file].append(t)
         elif len(tax)==1:
             t=tax[0]; updated={**t,**{k:str(v) for k,v in fields.items() if k in ('title','doi','year')}}
+            confirmation = review.get('task_confirmation')
+            if confirmation:
+                if confirmation['tasks'] != t['tasks'] or t['tasks'] != old['tasks']:
+                    raise ValueError('Confirmation disagrees with existing taxonomy: '+pid)
+                updated.update(tasks_status='reviewed', tasks_evidence_tier='full_text',
+                               tasks_evidence_source=confirmation['source'], tasks_review_reason='T1 full-manuscript review',
+                               tasks_evidence_excerpt=confirmation['reason'], audited_at=reviewed_at)
             if t!=updated: edits[tax_file].append(dict(key='taxonomy_id',identity=t['taxonomy_id'],before=t,after=updated))
         source_aff = review.get('affiliations',[])
         mapped = {}
@@ -149,9 +184,10 @@ def apply():
         versions.append(fact)
         receipt.append(dict(record_id=pid,candidate_id=review.get('candidate_id',''),added=new,title=fields.get('title') or before['title'],before={k:before.get(k) for k in version_fields},after=version_fields,mapped_institution_ids=list(mapped)))
     outputs={p:csv_delta_bytes(raw,adds[p],edits[p]) for p,raw in sources.items()}
-    outputs[CUR/'publication_details.json']=encoded(versions)
+    outputs[version_path] = encoded(versions)
+    sources[version_path] = prior_versions
     if len({r['record_id'] for r in receipt})!=len(receipt): raise ValueError('Duplicate work in reviewed transaction')
-    fingerprints=AUDIT/'applied_hashes.json'
+    fingerprints=audit/'applied_hashes.json'
     prior=json.loads(fingerprints.read_bytes()) if fingerprints.exists() else {}
     for p,content in outputs.items():
         observed=p.read_bytes() if p.exists() else b''
@@ -159,8 +195,14 @@ def apply():
             raise ValueError(f'Independent local edits detected in {p}')
     for p,content in outputs.items(): p.write_bytes(content)
     fingerprints.write_bytes(encoded({p.name:hashlib.sha256(b).hexdigest() for p,b in outputs.items()}))
-    (AUDIT/'applied_changes.json').write_bytes(encoded(receipt))
+    (audit/'applied_changes.json').write_bytes(encoded(receipt))
 
 
 if __name__=='__main__':
-    apply()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--audit', type=Path)
+    parser.add_argument('--predecessor', help='Full commit of a previously reviewed release with publication details')
+    args = parser.parse_args()
+    if bool(args.audit) != bool(args.predecessor):
+        parser.error('--audit and --predecessor must be specified together')
+    apply(audit=args.audit, predecessor=args.predecessor)

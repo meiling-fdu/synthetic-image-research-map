@@ -1,0 +1,78 @@
+{
+  "baseline": "099844a645338c5e265c00f09fb0ee818def715f",
+  "http": {
+    "wiley_pdf": {
+      "url": "https://onlinelibrary.wiley.com/doi/pdf/10.1111/exsy.70359",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    "wiley_full": {
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/exsy.70359",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.1111/exsy.70359",
+      "http": 200,
+      "sha256": "7a4edd2ef1bf53b99145a5176485eb7c54c3eac16f759b19f7fff35c1cf07a18",
+      "bytes": 12086
+    },
+    "openalex": {
+      "url": "https://api.openalex.org/works/https://doi.org/10.1111/exsy.70359",
+      "http": 200,
+      "sha256": "8c7cbf583ade16366893d328b7084884a6ba36cef6c860bde451bd1f5004f893",
+      "bytes": 19432
+    },
+    "iclr": {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/5a1667459d0cdeb2fe6b2f0dffc5cb9d-Abstract-Conference.html",
+      "http": 200,
+      "sha256": "7c2095b3ae9a1a6f83025bfbd9e9bc0c5305b111f3be0b56d22f56d47cdd8214",
+      "bytes": 9739
+    },
+    "pdf": {
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/5a1667459d0cdeb2fe6b2f0dffc5cb9d-Paper-Conference.pdf",
+      "http": 200,
+      "sha256": "62d096f8f219e5c7aa703e594404564f720d9fd5eb3e250a30eb2e47e409a112",
+      "bytes": 1314051
+    },
+    "arxiv": {
+      "url": "https://arxiv.org/abs/2606.28386",
+      "http": 200,
+      "sha256": "06ea4838f28f3495f20233382629cf9ded0f7cab0d41160f97db8d1cccb9e178",
+      "bytes": 42169
+    },
+    "openreview": {
+      "url": "https://api2.openreview.net/notes?id=qYu4wj7O3z",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    "code": {
+      "url": "https://api.github.com/repos/sprintml/DataProvenanceIAR",
+      "error": "HTTP Error 403: rate limit exceeded"
+    },
+    "cispa": {
+      "url": "https://cispa.de/en/research/publications/104633-data-provenance-for-image-auto-regressive-generation",
+      "http": 200,
+      "sha256": "5d9fa9bf29e1b497a76d6511cc1146897094f46bd85150be99921b824272d613",
+      "bytes": 57938
+    },
+    "oen": {
+      "url": "https://api.github.com/repos/ShinkyJ/OEN/contents",
+      "error": "HTTP Error 403: rate limit exceeded"
+    }
+  },
+  "manuscripts": {
+    "iar": {
+      "sha256": "62d096f8f219e5c7aa703e594404564f720d9fd5eb3e250a30eb2e47e409a112",
+      "pages": 37
+    },
+    "oen": {
+      "sha256": "9137d68fe786ce90d25fcb909ce6bc039397de4ae09000b02d7c05e3699b6f0a",
+      "pages": 15
+    },
+    "proceedings": {
+      "sha256": "62d096f8f219e5c7aa703e594404564f720d9fd5eb3e250a30eb2e47e409a112",
+      "pages": 37
+    }
+  },
+  "poster_evidence": "https://openreview.net/search?content=authors&group=all&sort=cdate%3Adesc&source=forum&term=~Bihe_Zhao1",
+  "wiley_version": "Final publisher PDF, 15 pages, matching DOI and byline; Table 2 and section 4.4 separately report generated versus real-image evaluation.",
+  "deduplication": "Curated papers, public bibliography and markers, exclusions, version merges, November decisions and the September candidate registry searched by title, proceedings URL/hash, OpenReview ID, code repository and arXiv ID. Only the September discovery identity exists for the ICLR paper."
+}

@@ -15,6 +15,7 @@ except ImportError:
 VERSION_FIELDS = {
     'title', 'year', 'publication_type', 'doi', 'arxiv_id', 'paper_url',
     'venue_id', 'venue', 'venue_name', 'venue_acronym', 'venue_type', 'venue_track',
+    'volume', 'issue', 'article_number', 'openreview_url', 'code_url',
     'publication_status', 'publication_date', 'preprint_date', 'venue_track_detail',
 }
 

@@ -9,7 +9,7 @@
       "preprint",
       "book"
     ],
-    "public_preview_generated_at": "2026-11-30T06:54:52Z"
+    "public_preview_generated_at": "2026-12-01T08:23:39Z"
   },
   "records": [
     {
@@ -27076,6 +27076,376 @@
         "research_types": {
           "status": "reviewed"
         }
+      }
+    },
+    {
+      "paper_id": "curated:513e11dcbcdd129b31ae",
+      "title": "Data Provenance for Image Auto-Regressive Generation",
+      "in_scope": true,
+      "year": 2026,
+      "publication_year": 2026,
+      "publication_date": "2026-04-20",
+      "tasks": [
+        "source_attribution"
+      ],
+      "image_scopes": [
+        "fully_generated"
+      ],
+      "research_types": [
+        "method"
+      ],
+      "venue": "International Conference on Learning Representations",
+      "venue_name": "International Conference on Learning Representations",
+      "venue_id": "venue:iclr",
+      "venue_acronym": "ICLR",
+      "venue_type": "conference",
+      "venue_track": "Main",
+      "raw_venue": "International Conference on Learning Representations",
+      "publisher": "",
+      "publication_type": "conference",
+      "venue_review_required": false,
+      "abstract": "Image autoregressive models (IARs) have recently demonstrated remarkable capabilities in visual content generation, achieving photorealistic quality and rapid synthesis through the next-token prediction paradigm adapted from large language models. As these models become widely accessible, robust data provenance is required to reliably trace IAR-generated images to the source model that synthesized them. This is critical to prevent the spread of misinformation, detect fraud, and attribute harmful content. We find that although IAR-generated images often appear visually identical to real images, their generation process introduces characteristic patterns in their outputs, which serves as a reliable provenance signal for the generated images. Leveraging this, we present a post-hoc framework that enables the robust detection of such patterns for provenance tracing. Notably, our framework does not require modifications of the generative process or outputs. Thereby, it is applicable in contexts where prior watermarking methods cannot be used, such as for generated content that is already published without additional marks and for models that do not integrate watermarking. We demonstrate the effectiveness of our approach across a wide range of IARs, highlighting its high potential for robust data provenance tracing in autoregressive image generation.",
+      "abstract_source": "Primary-source review 2026-12-01: https://proceedings.iclr.cc/paper_files/paper/2026/hash/5a1667459d0cdeb2fe6b2f0dffc5cb9d-Abstract-Conference.html",
+      "ai_summary": "",
+      "doi": "",
+      "arxiv_id": "2606.28386",
+      "arxiv_url": "https://arxiv.org/abs/2606.28386",
+      "arxiv_year": null,
+      "has_arxiv_version": true,
+      "paper_url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/5a1667459d0cdeb2fe6b2f0dffc5cb9d-Abstract-Conference.html",
+      "formal_url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/5a1667459d0cdeb2fe6b2f0dffc5cb9d-Abstract-Conference.html",
+      "primary_url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/5a1667459d0cdeb2fe6b2f0dffc5cb9d-Abstract-Conference.html",
+      "landing_page_url": "",
+      "openalex_url": "",
+      "is_arxiv_preprint": false,
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/5a1667459d0cdeb2fe6b2f0dffc5cb9d-Abstract-Conference.html",
+      "authors": [
+        {
+          "name": "Bihe Zhao",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Louis Kerner",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Michel Meintz",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Tameem Bakr",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Franziska Boenisch",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Adam Dziedzic",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        }
+      ],
+      "source_database": "manual",
+      "metadata_source": "Primary-source review 2026-12-01: https://proceedings.iclr.cc/paper_files/paper/2026/hash/5a1667459d0cdeb2fe6b2f0dffc5cb9d-Abstract-Conference.html",
+      "curation_status": "confirmed",
+      "review_status": "reviewed",
+      "needs_review": false,
+      "has_map_location": true,
+      "map_record_count": 1,
+      "missing_affiliation": false,
+      "missing_coordinates": false,
+      "coverage_status": "map_ready",
+      "aggregated_institutions": [
+        "CISPA Helmholtz Center for Information Security"
+      ],
+      "aggregated_country_names": [
+        "Germany"
+      ],
+      "aggregated_country_codes": [
+        "DE"
+      ],
+      "aggregated_regions": [
+        "Saarland"
+      ],
+      "aggregated_region_codes": [],
+      "affiliation_review_state": "curated",
+      "curated_mappings": [
+        {
+          "mapping_id": "mapping:86276cf7c542d69fccdd",
+          "institution_id": "institution:aea376936c88135b",
+          "location_id": "",
+          "institution": "CISPA Helmholtz Center for Information Security",
+          "institution_authors": [
+            "Bihe Zhao",
+            "Louis Kerner",
+            "Michel Meintz",
+            "Tameem Bakr",
+            "Franziska Boenisch",
+            "Adam Dziedzic"
+          ],
+          "raw_affiliation": "CISPA Helmholtz Center for Information Security",
+          "mapping_status": "active",
+          "affiliation_order": 1
+        }
+      ],
+      "author_institution_affiliations": [
+        {
+          "index": 1,
+          "institution_id": "institution:aea376936c88135b",
+          "institution": "CISPA Helmholtz Center for Information Security",
+          "institution_type": "research_unit",
+          "authors": [
+            "Bihe Zhao",
+            "Louis Kerner",
+            "Michel Meintz",
+            "Tameem Bakr",
+            "Franziska Boenisch",
+            "Adam Dziedzic"
+          ],
+          "mapping_source": "curated_admin",
+          "mapping_fallback": false
+        }
+      ],
+      "author_institution_indices": [
+        {
+          "author": "Bihe Zhao",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:aea376936c88135b"
+          ]
+        },
+        {
+          "author": "Louis Kerner",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:aea376936c88135b"
+          ]
+        },
+        {
+          "author": "Michel Meintz",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:aea376936c88135b"
+          ]
+        },
+        {
+          "author": "Tameem Bakr",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:aea376936c88135b"
+          ]
+        },
+        {
+          "author": "Franziska Boenisch",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:aea376936c88135b"
+          ]
+        },
+        {
+          "author": "Adam Dziedzic",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:aea376936c88135b"
+          ]
+        }
+      ],
+      "institution_source": "curated",
+      "preliminary_affiliations": false,
+      "venue_label": "International Conference on Learning Representations (ICLR)",
+      "venue_aliases": [
+        "International Conference on Learning Representations",
+        "International Conference on Learning Representations (ICLR)"
+      ],
+      "ambiguity_status": "resolved",
+      "aggregated_locations": [
+        {
+          "institution_name": "CISPA Helmholtz Center for Information Security",
+          "institution_id": "institution:aea376936c88135b",
+          "institution_type": "research_unit",
+          "country": "Germany",
+          "country_code": "DE",
+          "region": "Saarland",
+          "region_code": "",
+          "location_display": "Saarland, Germany"
+        }
+      ],
+      "aggregated_institution_types": [
+        "research_unit"
+      ],
+      "author_affiliation_counts": {
+        "mapped": 6,
+        "non_institutional": 0,
+        "unresolved": 0
+      },
+      "affiliation_complete": true,
+      "affiliations": [
+        {
+          "index": 1,
+          "name": "CISPA Helmholtz Center for Information Security",
+          "canonical_name": "CISPA Helmholtz Center for Information Security",
+          "institution_id": "institution:aea376936c88135b",
+          "institution_type": "research_unit",
+          "country": "Germany",
+          "country_code": "",
+          "region": "Saarland",
+          "location_display": "Saarland, Germany"
+        }
+      ],
+      "current_institution": null,
+      "author_affiliation_indices": [
+        {
+          "author": "Bihe Zhao",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:aea376936c88135b"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Louis Kerner",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:aea376936c88135b"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Michel Meintz",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:aea376936c88135b"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Tameem Bakr",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:aea376936c88135b"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Franziska Boenisch",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:aea376936c88135b"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Adam Dziedzic",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:aea376936c88135b"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        }
+      ],
+      "openreview_url": "https://openreview.net/forum?id=qYu4wj7O3z",
+      "code_url": "https://github.com/sprintml/DataProvenanceIAR",
+      "publication_status": "published",
+      "preprint_date": "2026-06-22",
+      "venue_track_detail": "Poster",
+      "taxonomy_status": "reviewed",
+      "taxonomy_review": {
+        "tasks": {
+          "status": "reviewed",
+          "reason": "Primary manuscript review"
+        },
+        "image_scopes": {
+          "status": "reviewed",
+          "reason": "Primary manuscript review"
+        },
+        "research_types": {
+          "status": "reviewed",
+          "reason": "Primary manuscript review"
+        }
+      },
+      "search_institution_ids": [
+        "institution:aea376936c88135b"
+      ],
+      "metadata_status": {
+        "overall": "Verified",
+        "default_field_status": "Verified",
+        "field_overrides": {
+          "arxiv": {
+            "status": "Verified",
+            "source": "arXiv"
+          },
+          "affiliations": {
+            "status": "Curated",
+            "source": "Manual curation"
+          }
+        },
+        "source": "Manual curation"
       }
     },
     {
@@ -67245,7 +67615,7 @@
       "in_scope": true,
       "year": 2026,
       "publication_year": 2026,
-      "publication_date": "",
+      "publication_date": "2026-07-17",
       "venue": "Expert Systems",
       "raw_venue": "Expert Systems",
       "publisher": "",
@@ -67585,6 +67955,19 @@
       "research_types": [
         "method"
       ],
+      "taxonomy_status": "reviewed",
+      "taxonomy_review": {
+        "tasks": {
+          "status": "reviewed",
+          "reason": "T1 full-manuscript review"
+        },
+        "image_scopes": {
+          "status": "reviewed"
+        },
+        "research_types": {
+          "status": "reviewed"
+        }
+      },
       "affiliations": [
         {
           "index": 1,
@@ -67621,18 +68004,10 @@
         }
       ],
       "current_institution": null,
-      "taxonomy_status": "reviewed",
-      "taxonomy_review": {
-        "tasks": {
-          "status": "reviewed"
-        },
-        "image_scopes": {
-          "status": "reviewed"
-        },
-        "research_types": {
-          "status": "reviewed"
-        }
-      }
+      "volume": "43",
+      "issue": "9",
+      "article_number": "e70359",
+      "publication_status": "published"
     },
     {
       "paper_id": "curated:0ba85114e0f4df6e5759",
