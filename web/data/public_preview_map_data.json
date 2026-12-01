@@ -9,7 +9,7 @@
       "preprint",
       "book"
     ],
-    "public_preview_generated_at": "2026-12-01T08:23:39Z"
+    "public_preview_generated_at": "2026-12-01T14:39:47Z"
   },
   "records": [
     {
@@ -597445,6 +597445,356 @@
           "arxiv": {
             "status": "Verified",
             "source": "arXiv"
+          },
+          "affiliations": {
+            "status": "Curated",
+            "source": "Manual curation"
+          }
+        },
+        "source": "Manual curation"
+      }
+    },
+    {
+      "id": "curated-map:ee54cc3309b4e5a9b927",
+      "paper_id": "curated:2d474221e1ddbead5974",
+      "title": "PiD-Ada: Generalized AI-Generated Image Detection Framework Guided by Pixelwise Decomposition Residuals",
+      "in_scope": true,
+      "year": 2026,
+      "publication_year": 2026,
+      "publication_date": "2026-11-27",
+      "tasks": [
+        "detection"
+      ],
+      "image_scopes": [
+        "fully_generated"
+      ],
+      "research_types": [
+        "method"
+      ],
+      "venue": "International Journal of Computer Vision",
+      "raw_venue": "International Journal of Computer Vision",
+      "publication_type": "journal",
+      "abstract": "Fake images, created by recently advanced generative models, have become increasingly indistinguishable from real ones, making the trustworthy open-world AI-generated image (AIGI) detection challenging. This paper introduces PiD (Pixelwise Decomposition Residuals), a novel detection method that focuses on residual signals within images. Although generative models are primarily optimized for high-level semantic content (principal components), low-level signals (residual components) can still retain discriminative potential for AIGI detection. PiD leverages this observation by disentangling residual components from images in a model-agnostic manner, encouraging the model to uncover more underlying and general forgery clues independent of semantic content. Specifically, PiD operates at the pixel level, mapping the pixel vector to another color space (e.g., YCbCr) and then quantizing the vector. The pixel vector is mapped back to the RGB space and the quantization loss is taken as the residual for AIGI detection. Extending beyond residual feature extraction from PiD, we propose a residual-guided adaptation (PiD-Ada) framework. This framework injects the extracted residual features into frozen pretrained models (e.g., ViT) via parameter-efficient adapters. By fusing residual cues with semantic features through the attention mechanism, PiD-Ada guides the pretrained model to explicitly focus on low-level noise artifacts, enabling the full exploitation of its robust representations for the detection task. This design allows the model to leverage the generalization capabilities of large-scale pretrained models while remaining sensitive to subtle generator artifacts. Our experiments demonstrate that the adaptation framework PiD-Ada achieves new state-of-the-art performance across five widely used benchmarks, achieving over 99% accuracy on two of them and exhibiting superior cross-generator generalization.",
+      "abstract_source": "Primary-source review 2026-12-01: https://link.springer.com/article/10.1007/s11263-026-03116-3",
+      "doi": "10.1007/s11263-026-03116-3",
+      "has_arxiv_version": false,
+      "paper_url": "https://doi.org/10.1007/s11263-026-03116-3",
+      "formal_url": "https://doi.org/10.1007/s11263-026-03116-3",
+      "primary_url": "https://doi.org/10.1007/s11263-026-03116-3",
+      "openalex_url": "",
+      "url": "https://doi.org/10.1007/s11263-026-03116-3",
+      "authors": [
+        {
+          "name": "Xinghe Fu",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": true,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Rui Jiang",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": true,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Zheng Yang",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": true,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Yu Chen",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": true,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Zequn Qin",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": true,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Xi Li",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": true,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        }
+      ],
+      "institution": "Zhejiang University",
+      "institution_id": "institution:e433baf78e80004b",
+      "location_id": "location:e433baf78e80004bdaba",
+      "institution_authors": [
+        "Xinghe Fu",
+        "Rui Jiang",
+        "Zheng Yang",
+        "Yu Chen",
+        "Zequn Qin",
+        "Xi Li"
+      ],
+      "country": "China",
+      "country_code": "CN",
+      "region": "Zhejiang",
+      "region_code": "",
+      "raw_country": "",
+      "raw_country_code": "",
+      "city": "Hangzhou",
+      "latitude": 30.3083,
+      "longitude": 120.0867,
+      "lat": 30.3083,
+      "lon": 120.0867,
+      "source_database": "curated",
+      "metadata_source": "Primary-source review 2026-12-01: https://link.springer.com/article/10.1007/s11263-026-03116-3",
+      "curation_status": "confirmed",
+      "mapping_id": "mapping:6e915fc09f1539a34463",
+      "affiliation_order": 1,
+      "raw_affiliation": "Zhejiang University",
+      "resolution_method": "curated_confirmed_location",
+      "resolution_confidence": "high",
+      "needs_review": false,
+      "notes": "Raw affiliation: Zhejiang University",
+      "location_display": "Zhejiang, China",
+      "affiliation_review_state": "curated",
+      "institution_source": "curated",
+      "preliminary_affiliations": false,
+      "author_institution_affiliations": [
+        {
+          "index": 1,
+          "institution_id": "institution:e433baf78e80004b",
+          "institution": "Zhejiang University",
+          "institution_type": "university",
+          "authors": [
+            "Xinghe Fu",
+            "Rui Jiang",
+            "Zheng Yang",
+            "Yu Chen",
+            "Zequn Qin",
+            "Xi Li"
+          ],
+          "mapping_source": "curated_admin",
+          "mapping_fallback": false
+        }
+      ],
+      "author_institution_indices": [
+        {
+          "author": "Xinghe Fu",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:e433baf78e80004b"
+          ]
+        },
+        {
+          "author": "Rui Jiang",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:e433baf78e80004b"
+          ]
+        },
+        {
+          "author": "Zheng Yang",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:e433baf78e80004b"
+          ]
+        },
+        {
+          "author": "Yu Chen",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:e433baf78e80004b"
+          ]
+        },
+        {
+          "author": "Zequn Qin",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:e433baf78e80004b"
+          ]
+        },
+        {
+          "author": "Xi Li",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:e433baf78e80004b"
+          ]
+        }
+      ],
+      "venue_review_required": true,
+      "venue_review_reason": "Venue identity/type/standard abbreviation is not verified in the registry; check the publisher or proceedings and select/create a canonical venue.",
+      "ambiguity_status": "unresolved",
+      "institution_type": "university",
+      "canonical_name": "Zhejiang University",
+      "canonical_institution_name": "Zhejiang University",
+      "mapping_lineage_ids": [
+        "mapping:6e915fc09f1539a34463"
+      ],
+      "author_affiliation_counts": {
+        "mapped": 6,
+        "non_institutional": 0,
+        "unresolved": 0
+      },
+      "affiliation_complete": true,
+      "affiliations": [
+        {
+          "index": 1,
+          "name": "Zhejiang University",
+          "canonical_name": "Zhejiang University",
+          "institution_id": "institution:e433baf78e80004b",
+          "institution_type": "university",
+          "country": "China",
+          "country_code": "",
+          "region": "Zhejiang",
+          "location_display": "Zhejiang, China"
+        }
+      ],
+      "current_institution": {
+        "index": 1,
+        "name": "Zhejiang University",
+        "canonical_name": "Zhejiang University",
+        "institution_id": "institution:e433baf78e80004b",
+        "institution_type": "university",
+        "country": "China",
+        "country_code": "",
+        "region": "Zhejiang",
+        "location_display": "Zhejiang, China"
+      },
+      "author_affiliation_indices": [
+        {
+          "author": "Xinghe Fu",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:e433baf78e80004b"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Rui Jiang",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:e433baf78e80004b"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Zheng Yang",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:e433baf78e80004b"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Yu Chen",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:e433baf78e80004b"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Zequn Qin",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:e433baf78e80004b"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Xi Li",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:e433baf78e80004b"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        }
+      ],
+      "aggregated_institution_types": [
+        "university"
+      ],
+      "volume": "134",
+      "article_number": "537",
+      "publisher_url": "https://link.springer.com/article/10.1007/s11263-026-03116-3",
+      "venue_track": "",
+      "publication_status": "published",
+      "arxiv_id": "",
+      "arxiv_url": "",
+      "is_arxiv_preprint": false,
+      "taxonomy_status": "reviewed",
+      "taxonomy_review": {
+        "tasks": {
+          "status": "reviewed",
+          "reason": "Primary manuscript review"
+        },
+        "image_scopes": {
+          "status": "reviewed",
+          "reason": "Primary manuscript review"
+        },
+        "research_types": {
+          "status": "reviewed",
+          "reason": "Primary manuscript review"
+        }
+      },
+      "metadata_status": {
+        "overall": "Verified",
+        "default_field_status": "Verified",
+        "field_overrides": {
+          "venue": {
+            "status": "Needs review",
+            "source": "Manual curation"
           },
           "affiliations": {
             "status": "Curated",

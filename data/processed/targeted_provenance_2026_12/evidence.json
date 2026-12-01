@@ -74,5 +74,135 @@
   },
   "poster_evidence": "https://openreview.net/search?content=authors&group=all&sort=cdate%3Adesc&source=forum&term=~Bihe_Zhao1",
   "wiley_version": "Final publisher PDF, 15 pages, matching DOI and byline; Table 2 and section 4.4 separately report generated versus real-image evaluation.",
-  "deduplication": "Curated papers, public bibliography and markers, exclusions, version merges, November decisions and the September candidate registry searched by title, proceedings URL/hash, OpenReview ID, code repository and arXiv ID. Only the September discovery identity exists for the ICLR paper."
+  "deduplication": "Curated papers, public bibliography and markers, exclusions, version merges, November decisions and the September candidate registry searched by title, proceedings URL/hash, OpenReview ID, code repository and arXiv ID. Only the September discovery identity exists for the ICLR paper.",
+  "pid_ada": {
+    "candidate": "Da117d189a98",
+    "captures": {
+      "springer": {
+        "url": "https://link.springer.com/article/10.1007/s11263-026-03116-3",
+        "status": 200,
+        "sha256": "a3cc8e55d07f940f2cf7f2b22f6a56ba1c83f5998b0e56eabe2eb514024fd55f"
+      },
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1007/s11263-026-03116-3",
+        "status": 200,
+        "sha256": "22dbac46813a0e02ce4113b7c18eaf6d45318a0a0bfc81982736c3b87e0df5b1"
+      },
+      "pdf": {
+        "url": "https://link.springer.com/content/pdf/10.1007/s11263-026-03116-3.pdf",
+        "status": 200,
+        "sha256": "ee9b96a6f02d81b98c420d5eed20926dd677935edf37c4abd2796d08f35c8d62"
+      },
+      "repo": {
+        "url": "https://api.github.com/search/repositories?q=%22PiD-Ada%22",
+        "status": 200,
+        "sha256": "b70e47e00059dd7d08a92ca5a6b7a011af27804cfa2c3651253aafbdcc9c5488"
+      },
+      "arxiv": {
+        "url": "https://export.arxiv.org/api/query?search_query=ti:%22PiD-Ada%22&max_results=5",
+        "status": 200,
+        "sha256": "b4b52f770f51b03d9b543d57e1864cbdbf6feecb258e2ec9a824027f3a89ed3e"
+      },
+      "original": {
+        "url": "https://proceedings.mlr.press/v267/fu25i.html",
+        "status": 200,
+        "sha256": "60ecb531caf29c65ac3304eab8b72824b6dc9c03c550fa3511f00e5129d9f431"
+      }
+    },
+    "source": "Springer article HTML and embedded ScholarlyArticle metadata. PDF URL returned article HTML, not a downloadable manuscript.",
+    "code_and_preprint": "No PiD-Ada implementation linked by Springer. The three GitHub links in Data Availability are benchmark resources. GitHub title search found unrelated projects; arXiv title query returned zero entries. No conference code or preprint attached.",
+    "checked_identifiers": [
+      "10.1007/s11263-026-03116-3",
+      "PiD-Ada: Generalized AI-Generated Image Detection Framework Guided by Pixelwise Decomposition Residuals",
+      "curated:95953a73a0e2e1f14ccb"
+    ],
+    "publisher_authors": [
+      {
+        "name": "Xinghe Fu",
+        "affiliation": [
+          {
+            "name": "Zhejiang University",
+            "address": {
+              "name": "Zhejiang University, Hangzhou, China",
+              "@type": "PostalAddress"
+            },
+            "@type": "Organization"
+          }
+        ],
+        "@type": "Person"
+      },
+      {
+        "name": "Rui Jiang",
+        "affiliation": [
+          {
+            "name": "Zhejiang University",
+            "address": {
+              "name": "Zhejiang University, Hangzhou, China",
+              "@type": "PostalAddress"
+            },
+            "@type": "Organization"
+          }
+        ],
+        "@type": "Person"
+      },
+      {
+        "name": "Zheng Yang",
+        "affiliation": [
+          {
+            "name": "Zhejiang University",
+            "address": {
+              "name": "Zhejiang University, Hangzhou, China",
+              "@type": "PostalAddress"
+            },
+            "@type": "Organization"
+          }
+        ],
+        "@type": "Person"
+      },
+      {
+        "name": "Yu Chen",
+        "affiliation": [
+          {
+            "name": "Zhejiang University",
+            "address": {
+              "name": "Zhejiang University, Hangzhou, China",
+              "@type": "PostalAddress"
+            },
+            "@type": "Organization"
+          }
+        ],
+        "@type": "Person"
+      },
+      {
+        "name": "Zequn Qin",
+        "affiliation": [
+          {
+            "name": "Zhejiang University",
+            "address": {
+              "name": "Zhejiang University, Hangzhou, China",
+              "@type": "PostalAddress"
+            },
+            "@type": "Organization"
+          }
+        ],
+        "@type": "Person"
+      },
+      {
+        "name": "Xi Li",
+        "url": "http://orcid.org/0000-0003-3023-1662",
+        "affiliation": [
+          {
+            "name": "Zhejiang University",
+            "address": {
+              "name": "Zhejiang University, Hangzhou, China",
+              "@type": "PostalAddress"
+            },
+            "@type": "Organization"
+          }
+        ],
+        "email": "xilizju@zju.edu.cn",
+        "@type": "Person"
+      }
+    ]
+  }
 }

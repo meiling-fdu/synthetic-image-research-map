@@ -11,7 +11,7 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 | --- | --- |
 | dataset_type | mixed_candidate_and_curated_public_preview |
 | generated_from | OpenAlex candidate metadata and maintainer-confirmed curated mappings |
-| public_preview_generated_at | 2026-12-01T08:23:39Z |
+| public_preview_generated_at | 2026-12-01T14:39:47Z |
 | venue_type_order | ["conference", "journal", "preprint", "book"] |
 | warning | Contains automatically generated candidate records plus explicitly identified maintainer-confirmed curated markers. |
 
@@ -19,13 +19,13 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 
 | Metric | Count |
 | --- | ---: |
-| Map records | 1434 |
-| Unique mapped papers | 628 |
+| Map records | 1435 |
+| Unique mapped papers | 629 |
 | Unique institutions | 563 |
 | Countries | 47 |
 | arXiv/preprint records | 792 |
-| Records with DOI | 1140 |
-| Records with venue | 1430 |
+| Records with DOI | 1141 |
+| Records with venue | 1431 |
 | Records missing venue | 4 |
 | Records missing paper URL | 0 |
 | Records missing institution | 0 |
@@ -36,7 +36,7 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 
 | Task | Records |
 | --- | ---: |
-| detection | 578 |
+| detection | 579 |
 | source_attribution | 81 |
 | localization | 38 |
 
@@ -45,7 +45,7 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 | Year | Records |
 | --- | ---: |
 | 2027 | 4 |
-| 2026 | 250 |
+| 2026 | 251 |
 | 2025 | 175 |
 | 2024 | 100 |
 | 2023 | 42 |
@@ -74,7 +74,7 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 
 | Country | Records |
 | --- | ---: |
-| China | 751 |
+| China | 752 |
 | United States | 190 |
 | Italy | 91 |
 | India | 56 |
@@ -92,8 +92,8 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 | Shanghai Jiao Tong University | 30 |
 | Institute of Automation, Chinese Academy of Sciences | 23 |
 | University of Chinese Academy of Sciences | 23 |
+| Zhejiang University | 23 |
 | Shenzhen University | 22 |
-| Zhejiang University | 22 |
 | Beijing Jiaotong University | 21 |
 | University of Naples Federico II | 21 |
 | Tsinghua University | 20 |
@@ -104,7 +104,7 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 
 | Confidence | Records |
 | --- | ---: |
-| high | 1348 |
+| high | 1349 |
 | medium | 86 |
 
 ## Potential quality issues

@@ -116,9 +116,15 @@ def apply(*, audit=None, predecessor=None):
         before = matches[0] if matches else old
         if 'venue' in fields:
             venue = resolve_venue(fields['venue'],publication_type=fields['publication_type'],aliases=venue_aliases)
-            if venue.ambiguity_status!='resolved':
+            if venue.ambiguity_status == 'resolved':
+                fields.update(venue=venue.venue_name, venue_name=venue.venue_name, venue_id=venue.venue_id,
+                              venue_acronym=venue.venue_acronym, venue_type=venue.venue_type)
+            elif (venue.ambiguity_status == 'unmapped' and fields['publication_type'] == 'journal'
+                  and review.get('verified_raw_journal', {}).get('name') == fields['venue']):
+                # Preserve the publisher's journal text without registering an alias for other papers.
+                fields['raw_venue'] = fields['venue']
+            else:
                 raise ValueError('Unconfirmed venue: '+fields['venue'])
-            fields.update(venue=venue.venue_name,venue_name=venue.venue_name,venue_id=venue.venue_id,venue_acronym=venue.venue_acronym,venue_type=venue.venue_type)
             if venue.venue_type!='conference': fields['venue_track']=''
         if new:
             draft = normalize_paper_draft({**fields,**review['taxonomy'],'authors':review['authors'],'abstract':review['abstract'],'source_database':'arxiv' if fields['publication_type']=='preprint' else 'manual','review_status':'reviewed'})
@@ -169,7 +175,8 @@ def apply(*, audit=None, predecessor=None):
                 m=dict.fromkeys(AUTHOR_INSTITUTION_MAPPING_COLUMNS,'')
                 m.update(mapping_id='mapping:'+hashlib.sha256((pid+'|'+iid).encode()).hexdigest()[:20],paper_id=pid,title=row['title'],year=row['year'],doi=row['doi'],institution=active[iid]['canonical_name'],institution_id=iid,institution_authors='; '.join(item['authors']),affiliation_order=str(order),raw_affiliation='; '.join(item['raw']),provenance_source='curated_import',mapping_status='active',created_at=reviewed_at,updated_at=reviewed_at)
                 adds[mappings_file].append(m)
-        version_fields = {**fields,'publication_status':review['status']}
+        version_fields = {k:v for k,v in fields.items() if k != 'raw_venue'}
+        version_fields['publication_status'] = review['status']
         if review.get('arxiv_id'): version_fields['arxiv_id']=review['arxiv_id']
         if review.get('preprint_date'): version_fields['preprint_date']=review['preprint_date']
         if review.get('publication_date'): version_fields['publication_date']=review['publication_date']
