@@ -121,4 +121,4 @@ def test_online_journal_date_and_later_issue_year_match_independent_evidence():
     rows, stats = audit()
     row, = [r for r in rows if r['paper_id'] == evidence['record_id'] and r['field'] == 'publication_date']
     assert row['classification'] == INTENTIONAL_TRANSFORMATION
-    assert stats['published_only_papers'] == 585
+    assert stats['published_only_papers'] == 586

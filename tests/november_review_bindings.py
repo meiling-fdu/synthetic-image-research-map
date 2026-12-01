@@ -16,7 +16,7 @@ import pytest
 from tests import b5_04_historical_fixtures as history
 from tests import november_live_expectations as current
 from tests.corpus_quality_test_helpers import csv_records, published_bytes, published_context
-from tests.november_publication_endpoint import PREDECESSOR, RELEASE, VERSIONED
+from tests.november_publication_endpoint import PREDECESSOR, RELEASE, TWO_PAPER_RELEASE, VERSIONED
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -99,8 +99,9 @@ def verify_web():
     git = ['git', '--no-optional-locks', 'diff', '--name-only']
     declared = subprocess.check_output([*git, PREDECESSOR, RELEASE, '--', 'web'], cwd=ROOT, text=True)
     assert set(declared.splitlines()) == WEB_ASSETS | PUBLIC_FILES
-    assert subprocess.check_output([*git, RELEASE, OPENREVIEW_LINK_COMMIT, '--', 'web'], cwd=ROOT, text=True).splitlines() == ['web/app.js']
-    assert not subprocess.check_output([*git, OPENREVIEW_LINK_COMMIT, '--', 'web'], cwd=ROOT), 'Changed reviewed website'
+    assert subprocess.check_output([*git, TWO_PAPER_RELEASE, OPENREVIEW_LINK_COMMIT, '--', 'web'], cwd=ROOT, text=True).splitlines() == ['web/app.js']
+    assert set(subprocess.check_output([*git, OPENREVIEW_LINK_COMMIT, RELEASE, '--', 'web'], cwd=ROOT, text=True).splitlines()) == PUBLIC_FILES
+    assert not subprocess.check_output([*git, RELEASE, '--', 'web'], cwd=ROOT), 'Changed reviewed website'
 
 
 def asset_reader(original):

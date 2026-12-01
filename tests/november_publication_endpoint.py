@@ -11,7 +11,8 @@ from tests import b5_04_historical_fixtures as b504
 PREDECESSOR = 'fb650d87280571f7fcfd1986cb4d58bb20b5294f'
 INITIAL_RELEASE = '420cb057131e0675036601d93f3634f66fb364e7'
 NOVEMBER_RELEASE = '4eb486028ef3897bfa56315a362dc67071f70d01'
-RELEASE = '9d7236be9c9cd148466aad86ca9ef3c8e5c5134c'
+TWO_PAPER_RELEASE = '9d7236be9c9cd148466aad86ca9ef3c8e5c5134c'
+RELEASE = 'bb5c544fea9b54ea78c88738631b48b8a68c1402'
 VERSIONED = (
     'data/curated/papers.csv',
     'data/curated/author_institution_mappings.csv',
@@ -30,7 +31,8 @@ def operands(root):
 
     git('merge-base', '--is-ancestor', PREDECESSOR, INITIAL_RELEASE)
     git('merge-base', '--is-ancestor', INITIAL_RELEASE, NOVEMBER_RELEASE)
-    git('merge-base', '--is-ancestor', NOVEMBER_RELEASE, RELEASE)
+    git('merge-base', '--is-ancestor', NOVEMBER_RELEASE, TWO_PAPER_RELEASE)
+    git('merge-base', '--is-ancestor', TWO_PAPER_RELEASE, RELEASE)
     git('merge-base', '--is-ancestor', RELEASE, 'HEAD')
     historical_hashes = b504.authenticated_manifest()['successor_sha256']
     versions = {}
