@@ -1,19 +1,19 @@
 {
   "summary": {
-    "total_papers_audited": 587,
+    "total_papers_audited": 703,
     "automatically_corrected": 275,
     "canonical_names_normalized": 57,
-    "abbreviations_added": 62,
+    "abbreviations_added": 66,
     "publication_types_corrected": 7,
     "canonical_ids_normalized": 56,
     "acronyms_fixed": 0,
-    "venue_tracks_corrected": 235,
+    "venue_tracks_corrected": 231,
     "years_corrected": 0,
     "proceedings_series_resolved": 1,
     "manual_review": 41,
     "duplicate_registry_keys": 0,
-    "public_papers_audited": 582,
-    "non_public_papers_audited": 5
+    "public_papers_audited": 679,
+    "non_public_papers_audited": 24
   },
   "changes": [
     {
@@ -181,6 +181,17 @@
       "paper_id": "curated:27b6ffdee837c7f997f5",
       "title": "AEDR: Training-Free AI-Generated Image Attribution via Autoencoder Double-Reconstruction",
       "source_fingerprint": "54a306ed682c982aed5d7b27247bb0ccfb48d220106faab97a6f6e1b63e63362",
+      "fields": {
+        "venue_track": {
+          "before": "main",
+          "after": "Main"
+        }
+      }
+    },
+    {
+      "paper_id": "curated:b4cb4110cc81eb9be1d7",
+      "title": "AEGIS: A Holistic Benchmark for Evaluating Forensic Analysis of AI-Generated Academic Images",
+      "source_fingerprint": "794dc575335e1c3fab5e316394c99e412598f2eaccaa5563462e904fef396461",
       "fields": {
         "venue_track": {
           "before": "main",
@@ -648,17 +659,6 @@
         "venue_track": {
           "before": "workshops",
           "after": "Workshop"
-        }
-      }
-    },
-    {
-      "paper_id": "curated:7287cadbc4b8408fd16b",
-      "title": "Breaking Manifold Continuity: Vector Quantized Modeling for Real-Centric Deepfake Detection",
-      "source_fingerprint": "538f07e9f15b27e6b80ae4bc5b784cf23fafebb18655e187c4fe5fe567976c2e",
-      "fields": {
-        "venue_track": {
-          "before": "main",
-          "after": "Main"
         }
       }
     },
@@ -1155,17 +1155,6 @@
       }
     },
     {
-      "paper_id": "curated:7ed4e932c4dac57d0136",
-      "title": "DGS-Net: Distillation-Guided Gradient Surgery for CLIP Fine-Tuning in AI-Generated Image Detection",
-      "source_fingerprint": "02a5f4f407e8f010baf44fbb8ceb3d2e076a9b3517837e91c71d09269303d8de",
-      "fields": {
-        "venue_track": {
-          "before": "main",
-          "after": "Main"
-        }
-      }
-    },
-    {
       "paper_id": "curated:19c7b91816312d2877c9",
       "title": "Did You Note My Palette? Unveiling Synthetic Images Through Color Statistics",
       "source_fingerprint": "b61d164b1b7d491fbd1b6271fae73acf1dd647a70c7ef32c94e001dcbf0341a1",
@@ -1235,17 +1224,6 @@
       "paper_id": "curated:a415ec5cd284c6887636",
       "title": "Discovering Transferable Forensic Features for CNN-Generated Images Detection",
       "source_fingerprint": "a5b0073420e274f13264a5c077253c483824ff91ac9d9aa19f61067e7b50db16",
-      "fields": {
-        "venue_track": {
-          "before": "main",
-          "after": "Main"
-        }
-      }
-    },
-    {
-      "paper_id": "curated:c87f234ea256991903e1",
-      "title": "Dissect and Prune: Enhancing Robustness in AI-Generated Image Detection",
-      "source_fingerprint": "dbfb2774d4d4564ac683b53e20c325ae914403d2984b1514dfba0fafe6d518fe",
       "fields": {
         "venue_track": {
           "before": "main",
@@ -1784,17 +1762,6 @@
       }
     },
     {
-      "paper_id": "curated:f380c0d31081fc59f1eb",
-      "title": "FiSeR: Fine-Grained Source Representations for Cross-Domain AI Image Detection",
-      "source_fingerprint": "9989598e282137bd7e2f6ee7f7d1b6cf537be93389d3a9271fd910f0b118e27a",
-      "fields": {
-        "venue_track": {
-          "before": "main",
-          "after": "Main"
-        }
-      }
-    },
-    {
       "paper_id": "curated:1332f5c35b9ac943f349",
       "title": "FLODA: Harnessing Vision-Language Models for Deepfake Assessment",
       "source_fingerprint": "5f2315860c038fdd35921202c83da33ef95590244eedbd9bd4936a3907ca94cc",
@@ -1839,17 +1806,6 @@
       "paper_id": "curated:4a7bded8c311ed9c0540",
       "title": "Forensic-MoE: Exploring Comprehensive Synthetic Image Detection Traces with Mixture of Experts",
       "source_fingerprint": "52da2c0b9061101c7a3b759e7381114fd12e528516f4d9a0e8b4e0531c896885",
-      "fields": {
-        "venue_track": {
-          "before": "main",
-          "after": "Main"
-        }
-      }
-    },
-    {
-      "paper_id": "curated:078ade9edabe304013a7",
-      "title": "ForensicConcept: Transferable Forensic Concepts for AIGI Detection",
-      "source_fingerprint": "ee2ef2ff321f0690af67f02d1507b116e319b09af9d62ffd5839fb484f8627b4",
       "fields": {
         "venue_track": {
           "before": "main",
@@ -2033,17 +1989,6 @@
       }
     },
     {
-      "paper_id": "curated:d6fe2666a64b0c70ff6b",
-      "title": "GenShield: Unified Detection and Artifact Correction for AI-Generated Images",
-      "source_fingerprint": "3bb545ec254ffd6db30c267316c69f2228160e5110550b95e1d4d2bdd81f7b35",
-      "fields": {
-        "venue_track": {
-          "before": "main",
-          "after": "Main"
-        }
-      }
-    },
-    {
       "paper_id": "curated:316fc03d348baa637bb4",
       "title": "Geometric-Semantic Dual-Adaptation for Generalizable AI-Generated Image Detection",
       "source_fingerprint": "c0c167f7370377e3cd9367dc489e6f4787a44c162b6f8d8be67a3e9f8054b466",
@@ -2108,7 +2053,7 @@
     },
     {
       "paper_id": "curated:5fde2c559e029508e0c3",
-      "title": "Human vs. AI: A Novel Benchmark and a Comparative Study on the Detection\\n of Generated Images and the Impact of Prompts",
+      "title": "Human vs. AI: A Novel Benchmark and a Comparative Study on the Detection of Generated Images and the Impact of Prompts",
       "source_fingerprint": "3c926933e01eeb3a5b6d1e9446f6d9fee9a44d166faa4cc02154b156c3227cdf",
       "fields": {
         "venue_track": {
@@ -2322,6 +2267,17 @@
       }
     },
     {
+      "paper_id": "curated:d450c63c3edaefd1f45a",
+      "title": "Lightweight AI-Generated Image Detection Based on Enhanced Common Artifact Features",
+      "source_fingerprint": "02ba451643f127c2605e254ae08c9783084c538a32abb4e0b85e76b724947b78",
+      "fields": {
+        "venue_acronym": {
+          "before": "",
+          "after": "ESWA"
+        }
+      }
+    },
+    {
       "paper_id": "curated:854ae0d692bd69098142",
       "title": "Lightweight Detection of AIGI Based on Multi-Feature Fusion and Phased Optimization",
       "source_fingerprint": "488f92a04389775a9153d26772a55352b044ca1f7272bfaf5f549c641d63dd2b",
@@ -2494,6 +2450,17 @@
       }
     },
     {
+      "paper_id": "curated:0a43754e9c715ea9c33a",
+      "title": "MS-DCL: Multi-Scale Decoupled Contrastive Learning for Universal AI-Generated Image Detection",
+      "source_fingerprint": "6ccce33512ebcb4ea3c7b012372d5b1f7ba234b18df5c8928436cd37f947aeb0",
+      "fields": {
+        "venue_acronym": {
+          "before": "",
+          "after": "KBS"
+        }
+      }
+    },
+    {
       "paper_id": "curated:22c0f35b356c01cbd122",
       "title": "Multi-Perspective Frequency Domain Learning for Generalizable AI-Generated Image Detection",
       "source_fingerprint": "dfff9a60d3210b167152dba1ed008dc0cfa9ea35d3db04adfcb6520d787353ae",
@@ -2635,6 +2602,17 @@
       }
     },
     {
+      "paper_id": "curated:5a91cc922c8a3c4c3d0c",
+      "title": "Open Set Synthetic Image Source Attribution",
+      "source_fingerprint": "0a614d5ad162c3101e2e98506024571bbb52a28607256a4f66ab3e23b9d6c4e2",
+      "fields": {
+        "venue_track": {
+          "before": "main",
+          "after": "Main"
+        }
+      }
+    },
+    {
       "paper_id": "curated:4b3b8e9895b44de7c752",
       "title": "OpenSDI: Spotting Diffusion-Generated Images in the Open World",
       "source_fingerprint": "8376f4eef40278e7f8d2bcd14f40e6c3fdac482e4dbfeb58cf8473dd4a9a0f4f",
@@ -2660,17 +2638,6 @@
       "paper_id": "curated:1f9d168cc6c4c445a231",
       "title": "Orthogonal Subspace Decomposition for Generalizable AI-Generated Image Detection",
       "source_fingerprint": "3771973b4c3006c6f4899c604c23b9a0772764329fdec75f210bf28423ec2997",
-      "fields": {
-        "venue_track": {
-          "before": "main",
-          "after": "Main"
-        }
-      }
-    },
-    {
-      "paper_id": "curated:a570863c3a6ac227b56c",
-      "title": "PGC: Peak-Guided Calibration for Generalizable AI-Generated Image Detection",
-      "source_fingerprint": "ef4037ec7ce47037d9203f7ef7c43c6d49cb4f02e0396aca712cdee21d19b875",
       "fields": {
         "venue_track": {
           "before": "main",
@@ -2724,17 +2691,6 @@
       }
     },
     {
-      "paper_id": "curated:b45849aa3f89cc8b64ef",
-      "title": "Position: We Need to Re-Think the Concept of “Real” Images.",
-      "source_fingerprint": "bcccb3b6390c9940f04012a79f571a03be1bb350e21aabb6a877cbb35ac36090",
-      "fields": {
-        "venue_track": {
-          "before": "main",
-          "after": "Main"
-        }
-      }
-    },
-    {
       "paper_id": "curated:f6ad15b01df18aadfe1a",
       "title": "PRADA: Probability-Ratio-Based Attribution and Detection of Autoregressive-Generated Images",
       "source_fingerprint": "de803bc4936dce383cc9182d71409498ab6809524abac996c4e930751782d202",
@@ -2742,6 +2698,17 @@
         "venue_track": {
           "before": "findings",
           "after": "Findings"
+        }
+      }
+    },
+    {
+      "paper_id": "curated:168e13e349336a266783",
+      "title": "Prefilled Responses Enhance Zero-Shot Detection of AI-Generated Images",
+      "source_fingerprint": "4461ed1297a37226cebeef5a79d946b0096af93d511c61562e38c965c57df563",
+      "fields": {
+        "venue_track": {
+          "before": "Workshops",
+          "after": "Workshop"
         }
       }
     },
@@ -3008,6 +2975,17 @@
         "venue_track": {
           "before": "main",
           "after": "Main"
+        }
+      }
+    },
+    {
+      "paper_id": "curated:bb7e7c98caa6cfd8e540",
+      "title": "SDA-Det: A Subpixel-Aware Dual-Domain Artifact Detector for AI-Generated Image Detection",
+      "source_fingerprint": "02ba451643f127c2605e254ae08c9783084c538a32abb4e0b85e76b724947b78",
+      "fields": {
+        "venue_acronym": {
+          "before": "",
+          "after": "ESWA"
         }
       }
     },
@@ -3321,6 +3299,17 @@
       }
     },
     {
+      "paper_id": "curated:2e6a41de0822fcb4aa73",
+      "title": "S²F-Net: A Robust Spatial-Spectrum Fusion Framework for Cross-Model AIGC Detection",
+      "source_fingerprint": "69f0ed870f8735c2a0ed0c880414b091aa90d576ceea936605904f415c93ddb0",
+      "fields": {
+        "venue_acronym": {
+          "before": "",
+          "after": "ESWA"
+        }
+      }
+    },
+    {
       "paper_id": "curated:830febb52786dbaebbb5",
       "title": "T-GD: Transferable GAN-Generated Images Detection Framework",
       "source_fingerprint": "28608a5aaa691a1b1895bacbc19773985e99d06efb5c41246a12fe3ff76909ef",
@@ -3395,6 +3384,17 @@
         "venue_acronym": {
           "before": "",
           "after": "IS"
+        }
+      }
+    },
+    {
+      "paper_id": "curated:f0a62826c32151c731c7",
+      "title": "The SAFE Image Authenticity Challenge: Detecting and Localizing Partial and Fully Synthetic Manipulations",
+      "source_fingerprint": "9f8b1be6eb51f8c0c6ca52293bf78f101ac7b0e86ba641a53288679f313b06a8",
+      "fields": {
+        "venue_track": {
+          "before": "Workshops",
+          "after": "Workshop"
         }
       }
     },
@@ -3650,7 +3650,7 @@
     {
       "paper_id": "curated:0d918782407e05ade5bd",
       "title": "Unified Detection of Synthetic and Manipulated Images via Dual-Stream Artifact Fusion",
-      "source_fingerprint": "f80227a049f4746a47bb64b20c6c7a400e8c23a8b5becfe9c1e43a6dc10e99b9",
+      "source_fingerprint": "b28e79a820347790fc711396c565d5942d0f9f8ee8d1d2ca8dc3e4f718cc26a5",
       "fields": {
         "venue_track": {
           "before": "workshops",
@@ -3987,6 +3987,31 @@
       "source_fingerprint": "a38f030a3c73c4d230a326543ed7e4f821ca359d6f67e27b65f7bc4471478800"
     },
     {
+      "paper_id": "curated:0fcf96be580a03a18f2b",
+      "display_id": "doi:10.1177/14738716261481077",
+      "actionable_id": "venue:745ba8090d50f50a7c2e:curated:0fcf96be580a03a18f2b",
+      "title": "ASAP: Visual Analytics for Identifying and Analyzing Image Patterns in AI-Generated Images",
+      "year": "2026",
+      "doi": "10.1177/14738716261481077",
+      "openalex_url": "",
+      "current_type": "journal",
+      "current_venue": "Information Visualization",
+      "current_abbreviation": "",
+      "current_track": "",
+      "current_venue_id": "venue:information-visualization",
+      "proposed_type": "journal",
+      "proposed_name": "Information Visualization",
+      "proposed_abbreviation": "",
+      "proposed_venue_id": "venue:information-visualization",
+      "proposed_track": "",
+      "reason": "Journal abbreviation has not been verified; confirm its established short name from the publisher or a bibliographic authority, or explicitly document that the full name is the standard short form.",
+      "review_type": "publication_venue",
+      "recommended_action": "Verify source, then Open / Edit and save the confirmed venue/type.",
+      "evidence_url": "",
+      "manual_review": true,
+      "source_fingerprint": "745ba8090d50f50a7c2efccef815e8554a09488c816cd2c2717e83f6ad955865"
+    },
+    {
       "paper_id": "curated:1bf124f8f57f00dddd01",
       "display_id": "openalex:W7160429386",
       "actionable_id": "venue:616f38fe8267aa7e5e3f:curated:1bf124f8f57f00dddd01",
@@ -4062,31 +4087,6 @@
       "source_fingerprint": "de797b80a77e14815cf1cb3f9f60905a9438fbea7cadb5087dcbba77c5f8af9f"
     },
     {
-      "paper_id": "",
-      "display_id": "openalex:W3044151627",
-      "actionable_id": "venue:14982dfafe17bd0701c5:openalex:W3044151627",
-      "title": "CNN Detection of GAN-Generated Face Images based on Cross-Band Co-occurrences Analysis",
-      "year": 2020,
-      "doi": "10.1109/wifs49906.2020.9360905",
-      "openalex_url": "https://openalex.org/W3044151627",
-      "current_type": "conference",
-      "current_venue": "IEEE International Workshop on Information Forensics and Security",
-      "current_abbreviation": "WIFS",
-      "current_track": "Workshop",
-      "current_venue_id": "venue:wifs",
-      "proposed_type": "conference",
-      "proposed_name": "IEEE International Workshop on Information Forensics and Security",
-      "proposed_abbreviation": "WIFS",
-      "proposed_venue_id": "venue:wifs",
-      "proposed_track": "Main",
-      "reason": "This is a standalone scholarly workshop venue. Its name alone does not establish a Workshop subtrack; confirm Main versus an actual nested workshop track from the paper/program, preserving the venue identity.",
-      "review_type": "publication_venue",
-      "recommended_action": "Verify source, then Open / Edit and save the confirmed venue/type.",
-      "evidence_url": "https://api.crossref.org/works/10.1109%2Fwifs49906.2020.9360905",
-      "manual_review": true,
-      "source_fingerprint": "14982dfafe17bd0701c5ecb2af6ff79b922f2590cf2e56b4cbf19a5667ade9ba"
-    },
-    {
       "paper_id": "curated:ba0669dd843c9defd483",
       "display_id": "openalex:W7164888959",
       "actionable_id": "venue:9fa6ac8df17906d877fb:curated:ba0669dd843c9defd483",
@@ -4110,6 +4110,31 @@
       "evidence_url": "https://www.ihmmsec.org/cms/front_content.php?changelang=2&idart=241&idcat=69",
       "manual_review": true,
       "source_fingerprint": "9fa6ac8df17906d877fb18948fc310d307fb94cb034eff3c2a69aa0a32fefc67"
+    },
+    {
+      "paper_id": "curated:64195610a6d2c2448275",
+      "display_id": "openalex:W7127885743",
+      "actionable_id": "venue:8d126f4e4c62917483f6:curated:64195610a6d2c2448275",
+      "title": "Conditional Uncertainty-Aware Political Deepfake Detection with Stochastic Convolutional Neural Networks",
+      "year": "2026",
+      "doi": "10.64336/001c.156299",
+      "openalex_url": "https://openalex.org/W7127885743",
+      "current_type": "journal",
+      "current_venue": "Journal of High School Science",
+      "current_abbreviation": "",
+      "current_track": "",
+      "current_venue_id": "",
+      "proposed_type": "",
+      "proposed_name": "",
+      "proposed_abbreviation": "",
+      "proposed_venue_id": "",
+      "proposed_track": "",
+      "reason": "Venue identity/type/standard abbreviation is not verified in the registry; check the publisher or proceedings and select/create a canonical venue.",
+      "review_type": "publication_venue",
+      "recommended_action": "Verify source, then Open / Edit and save the confirmed venue/type.",
+      "evidence_url": "",
+      "manual_review": true,
+      "source_fingerprint": "8d126f4e4c62917483f619e4cab07dab6102ce34c8103f8e3ce6f41812cefb93"
     },
     {
       "paper_id": "curated:0895eb11a7610f3973da",
@@ -4138,31 +4163,6 @@
     },
     {
       "paper_id": "",
-      "display_id": "openalex:W4283452332",
-      "actionable_id": "venue:27d249512ac909c685ef:openalex:W4283452332",
-      "title": "Cross-Forgery Analysis of Vision Transformers and CNNs for Deepfake Image Detection",
-      "year": 2022,
-      "doi": "10.1145/3512732.3533582",
-      "openalex_url": "https://openalex.org/W4283452332",
-      "current_type": "conference",
-      "current_venue": "ACM International Conference on Multimedia Retrieval",
-      "current_abbreviation": "ICMR",
-      "current_track": "Workshop",
-      "current_venue_id": "venue:icmr",
-      "proposed_type": "conference",
-      "proposed_name": "ACM International Workshop on Multimedia AI against Disinformation",
-      "proposed_abbreviation": "MAD",
-      "proposed_venue_id": "venue:mad",
-      "proposed_track": "Main",
-      "reason": "The ACM SIGMM paper-level proceedings identify MAD, a separately named workshop, while the selected record is its host ICMR. Confirm whether this record should use the preserved standalone MAD identity (Main) or a deliberately curated ICMR Workshop representation; do not silently merge the two venues.",
-      "review_type": "publication_venue",
-      "recommended_action": "Verify source, then Open / Edit and save the confirmed venue/type.",
-      "evidence_url": "https://www.sigmm.org/opentoc/MAD2022-TOC",
-      "manual_review": true,
-      "source_fingerprint": "27d249512ac909c685efd22fdb5fded5bcd856d01ccc37809357e8dab37ca4fb"
-    },
-    {
-      "paper_id": "",
       "display_id": "openalex:W4312518338",
       "actionable_id": "venue:b91d046704374ec9c3ce:openalex:W4312518338",
       "title": "Deep Learning applied to Road Accident Detection with Transfer Learning and Synthetic Images",
@@ -4187,54 +4187,29 @@
       "source_fingerprint": "b91d046704374ec9c3ce47011c76a8cf96c304a554879c3a2a8456658653956c"
     },
     {
-      "paper_id": "",
-      "display_id": "openalex:W4408853348",
-      "actionable_id": "venue:d4f89717f10c8075dcfd:openalex:W4408853348",
-      "title": "Deepfake Image Detection with Transfer Learning Models",
-      "year": 2025,
-      "doi": "10.17798/bitlisfen.1610300",
-      "openalex_url": "https://openalex.org/W4408853348",
+      "paper_id": "curated:d129c9180d4a0cff91ad",
+      "display_id": "openalex:W7166514721",
+      "actionable_id": "venue:7e2ce1823a95a37cbc94:curated:d129c9180d4a0cff91ad",
+      "title": "Deep Learning for CGI and Visual Forgery Detection: A Comprehensive Survey",
+      "year": "2026",
+      "doi": "10.1007/s41060-026-01192-9",
+      "openalex_url": "https://openalex.org/W7166514721",
       "current_type": "journal",
-      "current_venue": "Bitlis Eren Üniversitesi Fen Bilimleri Dergisi",
-      "current_abbreviation": "",
-      "current_track": "",
-      "current_venue_id": "venue:bitlis-eren-universitesi-fen-bilimleri-dergisi",
-      "proposed_type": "journal",
-      "proposed_name": "Bitlis Eren Üniversitesi Fen Bilimleri Dergisi",
-      "proposed_abbreviation": "",
-      "proposed_venue_id": "venue:bitlis-eren-universitesi-fen-bilimleri-dergisi",
-      "proposed_track": "",
-      "reason": "Journal abbreviation has not been verified; confirm its established short name from the publisher or a bibliographic authority, or explicitly document that the full name is the standard short form.",
-      "review_type": "publication_venue",
-      "recommended_action": "Verify source, then Open / Edit and save the confirmed venue/type.",
-      "evidence_url": "https://api.crossref.org/works/10.17798%2Fbitlisfen.1610300",
-      "manual_review": true,
-      "source_fingerprint": "d4f89717f10c8075dcfd3030027813605b7945e0f011c858bd5803c604f299c8"
-    },
-    {
-      "paper_id": "",
-      "display_id": "openalex:W4410253117",
-      "actionable_id": "venue:06a596d70db33c7331bc:openalex:W4410253117",
-      "title": "DeepGuardNet: A Novel CNN Architecture for DeepFake Image Detection",
-      "year": 2025,
-      "doi": "10.1016/j.procs.2025.04.313",
-      "openalex_url": "https://openalex.org/W4410253117",
-      "current_type": "journal",
-      "current_venue": "Procedia Computer Science",
+      "current_venue": "International Journal of Data Science and Analytics",
       "current_abbreviation": "",
       "current_track": "",
       "current_venue_id": "",
-      "proposed_type": "journal",
-      "proposed_name": "Procedia Computer Science",
+      "proposed_type": "",
+      "proposed_name": "",
       "proposed_abbreviation": "",
       "proposed_venue_id": "",
       "proposed_track": "",
-      "reason": "Procedia is a proceedings series. The deposited journal-article type does not identify the underlying conference; verify the publisher volume, event name, year and track before assigning a canonical venue.",
+      "reason": "Venue identity/type/standard abbreviation is not verified in the registry; check the publisher or proceedings and select/create a canonical venue.",
       "review_type": "publication_venue",
       "recommended_action": "Verify source, then Open / Edit and save the confirmed venue/type.",
-      "evidence_url": "https://api.crossref.org/works/10.1016%2Fj.procs.2025.04.313",
+      "evidence_url": "",
       "manual_review": true,
-      "source_fingerprint": "06a596d70db33c7331bc415f103a3fd3bc61bd4f6eab05d1e5c6b16ce0b4c813"
+      "source_fingerprint": "7e2ce1823a95a37cbc94b2d6eba98ad2b15be42802cbdd82f9260b4dcc6f3b51"
     },
     {
       "paper_id": "",
@@ -4310,6 +4285,31 @@
       "evidence_url": "https://api.crossref.org/works/10.2352%2Fei.2023.35.4.mwsf-380",
       "manual_review": true,
       "source_fingerprint": "95627604327e345a9d511d92cc237f646803e54375c82118ff656bed5ea5bdd7"
+    },
+    {
+      "paper_id": "curated:e5a9ed970200c293678e",
+      "display_id": "openalex:W7162851466",
+      "actionable_id": "venue:0178d125ca5a40b78ffb:curated:e5a9ed970200c293678e",
+      "title": "Detecting Violent Deepfakes: Dataset and a Compact Attention Network with Multi-Scale Supervision",
+      "year": "2026",
+      "doi": "10.1007/s00138-026-01836-7",
+      "openalex_url": "https://openalex.org/W7162851466",
+      "current_type": "journal",
+      "current_venue": "Machine Vision and Applications",
+      "current_abbreviation": "",
+      "current_track": "",
+      "current_venue_id": "",
+      "proposed_type": "",
+      "proposed_name": "",
+      "proposed_abbreviation": "",
+      "proposed_venue_id": "",
+      "proposed_track": "",
+      "reason": "Venue identity/type/standard abbreviation is not verified in the registry; check the publisher or proceedings and select/create a canonical venue.",
+      "review_type": "publication_venue",
+      "recommended_action": "Verify source, then Open / Edit and save the confirmed venue/type.",
+      "evidence_url": "",
+      "manual_review": true,
+      "source_fingerprint": "0178d125ca5a40b78ffb605fc0c679de5855936b02157559c834f515d722981d"
     },
     {
       "paper_id": "",
@@ -4462,6 +4462,31 @@
       "source_fingerprint": "2ad0e1639ef51b71e37d782f5c409f43da01f44348a7255276ede56139ac7db4"
     },
     {
+      "paper_id": "curated:f43871cdbcf21546aa91",
+      "display_id": "openalex:W7208817080",
+      "actionable_id": "venue:beafb741baeab7758224:curated:f43871cdbcf21546aa91",
+      "title": "ImageTrust: Multi-Backbone Fusion for AI-Generated Image Detection with Calibrated Uncertainty",
+      "year": "2027",
+      "doi": "10.1007/978-3-032-29430-2_19",
+      "openalex_url": "https://openalex.org/W7208817080",
+      "current_type": "conference",
+      "current_venue": "International Conference on Complex, Intelligent, and Software Intensive Systems",
+      "current_abbreviation": "",
+      "current_track": "",
+      "current_venue_id": "",
+      "proposed_type": "",
+      "proposed_name": "",
+      "proposed_abbreviation": "",
+      "proposed_venue_id": "",
+      "proposed_track": "",
+      "reason": "Venue identity/type/standard abbreviation is not verified in the registry; check the publisher or proceedings and select/create a canonical venue.",
+      "review_type": "publication_venue",
+      "recommended_action": "Verify source, then Open / Edit and save the confirmed venue/type.",
+      "evidence_url": "",
+      "manual_review": true,
+      "source_fingerprint": "beafb741baeab7758224f7513df41f52d35ddb5931d1bf35803c7221b41f6de0"
+    },
+    {
       "paper_id": "",
       "display_id": "openalex:W4367000238",
       "actionable_id": "venue:ec7d5d31817b707a6cc3:openalex:W4367000238",
@@ -4537,6 +4562,31 @@
       "source_fingerprint": "a15ad1e42aa1dff4e60ed6c2493be6aa1a6004f9873966a70fc65c2e30ad89b6"
     },
     {
+      "paper_id": "curated:614691667df5cf7a50f0",
+      "display_id": "openalex:W4405229107",
+      "actionable_id": "venue:4081346e5a7fd0fa88b7:curated:614691667df5cf7a50f0",
+      "title": "Language-Guided Hierarchical Fine-Grained Image Forgery Detection and Localization",
+      "year": "2025",
+      "doi": "10.1007/s11263-024-02255-9",
+      "openalex_url": "https://openalex.org/W4405229107",
+      "current_type": "journal",
+      "current_venue": "International Journal of Computer Vision",
+      "current_abbreviation": "",
+      "current_track": "",
+      "current_venue_id": "",
+      "proposed_type": "",
+      "proposed_name": "",
+      "proposed_abbreviation": "",
+      "proposed_venue_id": "",
+      "proposed_track": "",
+      "reason": "Venue identity/type/standard abbreviation is not verified in the registry; check the publisher or proceedings and select/create a canonical venue.",
+      "review_type": "publication_venue",
+      "recommended_action": "Verify source, then Open / Edit and save the confirmed venue/type.",
+      "evidence_url": "",
+      "manual_review": true,
+      "source_fingerprint": "4081346e5a7fd0fa88b7326dea95f9a1afe8b703f2445aa8fc7de0ccf5e95106"
+    },
+    {
       "paper_id": "",
       "display_id": "openalex:W7125199518",
       "actionable_id": "venue:af77d4671699b0f395c5:openalex:W7125199518",
@@ -4560,31 +4610,6 @@
       "evidence_url": "https://api.crossref.org/works/10.1016%2Fj.cosrev.2026.100908",
       "manual_review": true,
       "source_fingerprint": "af77d4671699b0f395c582c257ea7154c4cec391696999e8e38a94775c8b36ab"
-    },
-    {
-      "paper_id": "",
-      "display_id": "openalex:W4391110866",
-      "actionable_id": "venue:4f987f3b37c4afe00597:openalex:W4391110866",
-      "title": "Multiclass AI-Generated Deepfake Face Detection Using Patch-Wise Deep Learning Model",
-      "year": 2024,
-      "doi": "10.3390/computers13010031",
-      "openalex_url": "https://openalex.org/W4391110866",
-      "current_type": "journal",
-      "current_venue": "Computers",
-      "current_abbreviation": "",
-      "current_track": "",
-      "current_venue_id": "venue:computers",
-      "proposed_type": "journal",
-      "proposed_name": "Computers",
-      "proposed_abbreviation": "",
-      "proposed_venue_id": "venue:computers",
-      "proposed_track": "",
-      "reason": "Journal abbreviation has not been verified; confirm its established short name from the publisher or a bibliographic authority, or explicitly document that the full name is the standard short form.",
-      "review_type": "publication_venue",
-      "recommended_action": "Verify source, then Open / Edit and save the confirmed venue/type.",
-      "evidence_url": "https://www.mdpi.com/topics?journal=mathematics&page_no=2",
-      "manual_review": true,
-      "source_fingerprint": "4f987f3b37c4afe005978e4767f08c998a1136b7269af64e8e7866dd7759853a"
     },
     {
       "paper_id": "",
@@ -4662,31 +4687,6 @@
       "source_fingerprint": "9d6d1ccf71f99131e27806ee82f93767e6ac3582a7b6292bf58f347018e99747"
     },
     {
-      "paper_id": "",
-      "display_id": "openalex:W4318559723",
-      "actionable_id": "venue:362d09551ceb2402332a:openalex:W4318559723",
-      "title": "Revealing and Classification of Deepfakes Video's Images using a Customize Convolution Neural Network Model",
-      "year": 2023,
-      "doi": "10.1016/j.procs.2023.01.237",
-      "openalex_url": "https://openalex.org/W4318559723",
-      "current_type": "journal",
-      "current_venue": "Procedia Computer Science",
-      "current_abbreviation": "",
-      "current_track": "",
-      "current_venue_id": "",
-      "proposed_type": "journal",
-      "proposed_name": "Procedia Computer Science",
-      "proposed_abbreviation": "",
-      "proposed_venue_id": "",
-      "proposed_track": "",
-      "reason": "Procedia is a proceedings series. The deposited journal-article type does not identify the underlying conference; verify the publisher volume, event name, year and track before assigning a canonical venue.",
-      "review_type": "publication_venue",
-      "recommended_action": "Verify source, then Open / Edit and save the confirmed venue/type.",
-      "evidence_url": "https://api.crossref.org/works/10.1016%2Fj.procs.2023.01.237",
-      "manual_review": true,
-      "source_fingerprint": "362d09551ceb2402332a87ede50a5a6f7b5e76251e150b6ec8786fec98099ce3"
-    },
-    {
       "paper_id": "curated:91645e26cfd2c499fbcc",
       "display_id": "openalex:W7171930512",
       "actionable_id": "venue:e6f8a0e608c0753188f8:curated:91645e26cfd2c499fbcc",
@@ -4737,29 +4737,29 @@
       "source_fingerprint": "56416d870a8e62e631063cc6e09a8c4b390d8b509f8174752077c2b39721aae4"
     },
     {
-      "paper_id": "",
-      "display_id": "openalex:W4381851764",
-      "actionable_id": "venue:300e97499eca44419ad0:openalex:W4381851764",
-      "title": "Testing human ability to detect ‘deepfake’ images of human faces",
-      "year": 2023,
-      "doi": "10.1093/cybsec/tyad011",
-      "openalex_url": "https://openalex.org/W4381851764",
+      "paper_id": "curated:65b4acebdefa6c9c0799",
+      "display_id": "openalex:W7153215624",
+      "actionable_id": "venue:7cc9fa0cfee17f83d98a:curated:65b4acebdefa6c9c0799",
+      "title": "TGIF2: Extended Text-Guided Inpainting Forgery Dataset and Benchmark",
+      "year": "2026",
+      "doi": "10.1186/s13635-026-00235-9",
+      "openalex_url": "https://openalex.org/W7153215624",
       "current_type": "journal",
-      "current_venue": "Journal of Cybersecurity",
+      "current_venue": "Journal on Information Security",
       "current_abbreviation": "",
       "current_track": "",
-      "current_venue_id": "venue:journal-of-cybersecurity",
-      "proposed_type": "journal",
-      "proposed_name": "Journal of Cybersecurity",
+      "current_venue_id": "",
+      "proposed_type": "",
+      "proposed_name": "",
       "proposed_abbreviation": "",
-      "proposed_venue_id": "venue:journal-of-cybersecurity",
+      "proposed_venue_id": "",
       "proposed_track": "",
-      "reason": "Journal abbreviation has not been verified; confirm its established short name from the publisher or a bibliographic authority, or explicitly document that the full name is the standard short form.",
+      "reason": "Venue identity/type/standard abbreviation is not verified in the registry; check the publisher or proceedings and select/create a canonical venue.",
       "review_type": "publication_venue",
       "recommended_action": "Verify source, then Open / Edit and save the confirmed venue/type.",
-      "evidence_url": "https://api.crossref.org/works/10.1093%2Fcybsec%2Ftyad011",
+      "evidence_url": "",
       "manual_review": true,
-      "source_fingerprint": "300e97499eca44419ad03c6f6e28459a1f451a949df21d57b99e8c1927035e8e"
+      "source_fingerprint": "7cc9fa0cfee17f83d98aa9edd3485ca9c2044dd39f3a7382aedabafe9b34b973"
     },
     {
       "paper_id": "curated:e058b4e851ac44180d82",
@@ -4864,7 +4864,7 @@
     {
       "paper_id": "curated:0d918782407e05ade5bd",
       "display_id": "openalex:W7164758918",
-      "actionable_id": "venue:f80227a049f4746a47bb:curated:0d918782407e05ade5bd",
+      "actionable_id": "venue:b28e79a820347790fc71:curated:0d918782407e05ade5bd",
       "title": "Unified Detection of Synthetic and Manipulated Images via Dual-Stream Artifact Fusion",
       "year": "2026",
       "doi": "10.1145/3810988.3812660",
@@ -4884,7 +4884,7 @@
       "recommended_action": "Verify source, then Open / Edit and save the confirmed venue/type.",
       "evidence_url": "https://www.sigmm.org/opentoc/MAD2022-TOC",
       "manual_review": true,
-      "source_fingerprint": "f80227a049f4746a47bb64b20c6c7a400e8c23a8b5becfe9c1e43a6dc10e99b9"
+      "source_fingerprint": "b28e79a820347790fc711396c565d5942d0f9f8ee8d1d2ca8dc3e4f718cc26a5"
     },
     {
       "paper_id": "",

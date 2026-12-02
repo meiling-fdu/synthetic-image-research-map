@@ -2,7 +2,7 @@
 
 Generated from current effective state. Baseline correction counts refer to the preserved initial dataset; repeated runs do not count corrections twice.
 
-Audited: 587 papers (582 public; 5 non-public).
+Audited: 703 papers (679 public; 24 non-public).
 
 | Metric | Papers / records |
 | --- | ---: |
@@ -53,6 +53,14 @@ This is a standalone scholarly workshop venue. Its name alone does not establish
 
 [Verification evidence](https://sites.google.com/view/wdc-2025/home)
 
+### ASAP: Visual Analytics for Identifying and Analyzing Image Patterns in AI-Generated Images
+
+DOI: 10.1177/14738716261481077
+
+Current: journal · Information Visualization · no acronym · no track
+
+Journal abbreviation has not been verified; confirm its established short name from the publisher or a bibliographic authority, or explicitly document that the full name is the standard short form.
+
 ### Automated In-the-Wild Data Collection for Continual AI Generated Image Detection
 
 DOI: 10.1145/3810988.3812662
@@ -83,16 +91,6 @@ Journal abbreviation has not been verified; confirm its established short name f
 
 [Verification evidence](https://api.crossref.org/works/10.1098%2Frsta.2025.0117)
 
-### CNN Detection of GAN-Generated Face Images based on Cross-Band Co-occurrences Analysis
-
-DOI: 10.1109/wifs49906.2020.9360905
-
-Current: conference · IEEE International Workshop on Information Forensics and Security · WIFS · Workshop
-
-This is a standalone scholarly workshop venue. Its name alone does not establish a Workshop subtrack; confirm Main versus an actual nested workshop track from the paper/program, preserving the venue identity.
-
-[Verification evidence](https://api.crossref.org/works/10.1109%2Fwifs49906.2020.9360905)
-
 ### Comparative Study of Adversarial Training and Randomized Smoothing for Robust AI-Generated Image Attribution
 
 DOI: 10.1145/3785353.3815073
@@ -102,6 +100,14 @@ Current: conference · ACM Workshop on Information Hiding and Multimedia Securit
 This is a standalone scholarly workshop venue. Its name alone does not establish a Workshop subtrack; confirm Main versus an actual nested workshop track from the paper/program, preserving the venue identity.
 
 [Verification evidence](https://www.ihmmsec.org/cms/front_content.php?changelang=2&idart=241&idcat=69)
+
+### Conditional Uncertainty-Aware Political Deepfake Detection with Stochastic Convolutional Neural Networks
+
+DOI: 10.64336/001c.156299
+
+Current: journal · Journal of High School Science · no acronym · no track
+
+Venue identity/type/standard abbreviation is not verified in the registry; check the publisher or proceedings and select/create a canonical venue.
 
 ### Cover-Source Mismatch in Deepfake Detection: A Systematic Study
 
@@ -113,16 +119,6 @@ This is a standalone scholarly workshop venue. Its name alone does not establish
 
 [Verification evidence](https://www.ihmmsec.org/cms/front_content.php?changelang=2&idart=241&idcat=69)
 
-### Cross-Forgery Analysis of Vision Transformers and CNNs for Deepfake Image Detection
-
-DOI: 10.1145/3512732.3533582
-
-Current: conference · ACM International Conference on Multimedia Retrieval · ICMR · Workshop
-
-The ACM SIGMM paper-level proceedings identify MAD, a separately named workshop, while the selected record is its host ICMR. Confirm whether this record should use the preserved standalone MAD identity (Main) or a deliberately curated ICMR Workshop representation; do not silently merge the two venues.
-
-[Verification evidence](https://www.sigmm.org/opentoc/MAD2022-TOC)
-
 ### Deep Learning applied to Road Accident Detection with Transfer Learning and Synthetic Images
 
 DOI: 10.1016/j.trpro.2022.09.012
@@ -133,25 +129,13 @@ Procedia is a proceedings series. The deposited journal-article type does not id
 
 [Verification evidence](https://api.crossref.org/works/10.1016%2Fj.trpro.2022.09.012)
 
-### Deepfake Image Detection with Transfer Learning Models
+### Deep Learning for CGI and Visual Forgery Detection: A Comprehensive Survey
 
-DOI: 10.17798/bitlisfen.1610300
+DOI: 10.1007/s41060-026-01192-9
 
-Current: journal · Bitlis Eren Üniversitesi Fen Bilimleri Dergisi · no acronym · no track
+Current: journal · International Journal of Data Science and Analytics · no acronym · no track
 
-Journal abbreviation has not been verified; confirm its established short name from the publisher or a bibliographic authority, or explicitly document that the full name is the standard short form.
-
-[Verification evidence](https://api.crossref.org/works/10.17798%2Fbitlisfen.1610300)
-
-### DeepGuardNet: A Novel CNN Architecture for DeepFake Image Detection
-
-DOI: 10.1016/j.procs.2025.04.313
-
-Current: journal · Procedia Computer Science · no acronym · no track
-
-Procedia is a proceedings series. The deposited journal-article type does not identify the underlying conference; verify the publisher volume, event name, year and track before assigning a canonical venue.
-
-[Verification evidence](https://api.crossref.org/works/10.1016%2Fj.procs.2025.04.313)
+Venue identity/type/standard abbreviation is not verified in the registry; check the publisher or proceedings and select/create a canonical venue.
 
 ### Detecting and Simulating Artifacts in GAN Fake Images
 
@@ -182,6 +166,14 @@ Current: journal · Electronic Imaging · no acronym · no track
 Electronic Imaging is deposited as journal-article metadata but also names symposium proceedings. Confirm the paper-level scholarly event (Electronic Imaging or its MWSF conference), publication type and track from the primary proceedings. Electronic Imaging may denote symposium proceedings rather than a journal. Verify this paper's publication container and type.
 
 [Verification evidence](https://api.crossref.org/works/10.2352%2Fei.2023.35.4.mwsf-380)
+
+### Detecting Violent Deepfakes: Dataset and a Compact Attention Network with Multi-Scale Supervision
+
+DOI: 10.1007/s00138-026-01836-7
+
+Current: journal · Machine Vision and Applications · no acronym · no track
+
+Venue identity/type/standard abbreviation is not verified in the registry; check the publisher or proceedings and select/create a canonical venue.
 
 ### Detection of AI-Generated Synthetic Images with a Lightweight CNN
 
@@ -243,6 +235,14 @@ Journal abbreviation has not been verified; confirm its established short name f
 
 [Verification evidence](https://www.mdpi.com/subject/computer-math)
 
+### ImageTrust: Multi-Backbone Fusion for AI-Generated Image Detection with Calibrated Uncertainty
+
+DOI: 10.1007/978-3-032-29430-2_19
+
+Current: conference · International Conference on Complex, Intelligent, and Software Intensive Systems · no acronym · no track
+
+Venue identity/type/standard abbreviation is not verified in the registry; check the publisher or proceedings and select/create a canonical venue.
+
 ### Improving Synthetically Generated Image Detection in Cross-Concept Settings
 
 DOI: 10.1145/3592572.3592846
@@ -273,6 +273,14 @@ Journal abbreviation has not been verified; confirm its established short name f
 
 [Verification evidence](https://api.crossref.org/works/10.1016%2Fj.fsisyn.2026.100704)
 
+### Language-Guided Hierarchical Fine-Grained Image Forgery Detection and Localization
+
+DOI: 10.1007/s11263-024-02255-9
+
+Current: journal · International Journal of Computer Vision · no acronym · no track
+
+Venue identity/type/standard abbreviation is not verified in the registry; check the publisher or proceedings and select/create a canonical venue.
+
 ### Methods and trends in detecting AI-generated images: A comprehensive review
 
 DOI: 10.1016/j.cosrev.2026.100908
@@ -282,16 +290,6 @@ Current: journal · Computer Science Review · no acronym · no track
 Journal abbreviation has not been verified; confirm its established short name from the publisher or a bibliographic authority, or explicitly document that the full name is the standard short form.
 
 [Verification evidence](https://api.crossref.org/works/10.1016%2Fj.cosrev.2026.100908)
-
-### Multiclass AI-Generated Deepfake Face Detection Using Patch-Wise Deep Learning Model
-
-DOI: 10.3390/computers13010031
-
-Current: journal · Computers · no acronym · no track
-
-Journal abbreviation has not been verified; confirm its established short name from the publisher or a bibliographic authority, or explicitly document that the full name is the standard short form.
-
-[Verification evidence](https://www.mdpi.com/topics?journal=mathematics&page_no=2)
 
 ### Navigating the Challenges of AI-Generated Image Detection in the Wild: What Truly Matters?
 
@@ -321,16 +319,6 @@ Current: preprint · arXiv · no acronym · no track
 
 Expected ECCV 2026 is unverified: current arXiv v2 (2026-04-08), PDF, and exact-title searches contain no acceptance evidence. Preserve first-publication year 2025 and arXiv preprint until reviewed. Evidence: https://arxiv.org/abs/2511.23158, https://arxiv.org/pdf/2511.23158v2
 
-### Revealing and Classification of Deepfakes Video's Images using a Customize Convolution Neural Network Model
-
-DOI: 10.1016/j.procs.2023.01.237
-
-Current: journal · Procedia Computer Science · no acronym · no track
-
-Procedia is a proceedings series. The deposited journal-article type does not identify the underlying conference; verify the publisher volume, event name, year and track before assigning a canonical venue.
-
-[Verification evidence](https://api.crossref.org/works/10.1016%2Fj.procs.2023.01.237)
-
 ### Robustness of AI-Art Detectors Under Generator Shift
 
 DOI: 10.31979/etd.tyr2-z2ce
@@ -351,15 +339,13 @@ This is a standalone scholarly workshop venue. Its name alone does not establish
 
 [Verification evidence](https://www.sigmm.org/opentoc/MAD2022-TOC)
 
-### Testing human ability to detect ‘deepfake’ images of human faces
+### TGIF2: Extended Text-Guided Inpainting Forgery Dataset and Benchmark
 
-DOI: 10.1093/cybsec/tyad011
+DOI: 10.1186/s13635-026-00235-9
 
-Current: journal · Journal of Cybersecurity · no acronym · no track
+Current: journal · Journal on Information Security · no acronym · no track
 
-Journal abbreviation has not been verified; confirm its established short name from the publisher or a bibliographic authority, or explicitly document that the full name is the standard short form.
-
-[Verification evidence](https://api.crossref.org/works/10.1093%2Fcybsec%2Ftyad011)
+Venue identity/type/standard abbreviation is not verified in the registry; check the publisher or proceedings and select/create a canonical venue.
 
 ### Tiny Autoencoders Are Effective Few-Shot Generative Model Detectors
 
