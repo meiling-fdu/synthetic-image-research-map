@@ -9,7 +9,7 @@
       "preprint",
       "book"
     ],
-    "public_preview_generated_at": "2026-10-16T16:01:25Z"
+    "public_preview_generated_at": "2026-10-27T08:03:18Z"
   },
   "records": [
     {
@@ -20281,6 +20281,237 @@
           "status": "reviewed"
         }
       }
+    },
+    {
+      "paper_id": "curated:e01b89cc03584cb3c615",
+      "title": "CLIP-BCP: Generalizable AI-Generated Image Detection via CLIP Mid-Layer Representations and Bright Channel Prior",
+      "in_scope": true,
+      "year": 2026,
+      "publication_year": 2026,
+      "publication_date": "",
+      "tasks": [
+        "detection"
+      ],
+      "image_scopes": [
+        "fully_generated"
+      ],
+      "research_types": [
+        "method"
+      ],
+      "venue": "IEEE Transactions on Information Forensics and Security",
+      "venue_name": "IEEE Transactions on Information Forensics and Security",
+      "venue_id": "venue:ieee-transactions-on-information-forensics-and-security",
+      "venue_acronym": "TIFS",
+      "venue_type": "journal",
+      "venue_track": "",
+      "raw_venue": "IEEE Transactions on Information Forensics and Security",
+      "publisher": "",
+      "publication_type": "journal",
+      "venue_review_required": false,
+      "abstract": "Description (primary-source summary): CLIP-BCP combines intermediate CLS-token features from a frozen CLIP encoder with a bright-channel branch that captures multiscale image statistics. The detector is evaluated on AIGCDetect-Benchmark and GenImage, including unseen generators, cross-dataset transfer, image postprocessing, and ablations.",
+      "abstract_source": "Primary-source CLIP-BCP review: {\"evidence\": \"data/processed/clip_bcp_2026_10_27/review.json\", \"sources\": [\"https://api.crossref.org/works/10.1109/TIFS.2026.3744649\", \"https://signalprocessingsociety.org/publications-resources/ieee-transactions-information-forensics-and-security/2026/10/clip-bcp-generalizable-ai-generated-image-detection-clip-mid-layer-representations-and-bright\", \"https://ieeexplore.ieee.org/document/11740719/\"], \"publication_details\": {\"volume\": \"21\", \"pages\": \"9124-9139\", \"year\": 2026}, \"date_note\": \"Crossref supplies year only; IEEE SPS lists October 2026. No exact day inferred.\", \"abstract_note\": \"Display text is explicitly labeled as a primary-source summary; original IEEE abstract remains in the raw capture.\"}",
+      "ai_summary": "",
+      "doi": "10.1109/tifs.2026.3744649",
+      "arxiv_id": "",
+      "arxiv_url": "",
+      "arxiv_year": null,
+      "has_arxiv_version": false,
+      "paper_url": "https://doi.org/10.1109/tifs.2026.3744649",
+      "formal_url": "https://doi.org/10.1109/tifs.2026.3744649",
+      "primary_url": "https://doi.org/10.1109/tifs.2026.3744649",
+      "landing_page_url": "",
+      "openalex_url": "",
+      "is_arxiv_preprint": false,
+      "url": "https://doi.org/10.1109/tifs.2026.3744649",
+      "authors": [
+        {
+          "name": "Lei Chen",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Yaojun Ding",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        }
+      ],
+      "source_database": "manual",
+      "metadata_source": "IEEE Signal Processing Society (October 2026); Crossref DOI 10.1109/tifs.2026.3744649",
+      "curation_status": "confirmed",
+      "review_status": "reviewed",
+      "needs_review": false,
+      "has_map_location": true,
+      "map_record_count": 1,
+      "missing_affiliation": false,
+      "missing_coordinates": false,
+      "coverage_status": "map_ready",
+      "aggregated_institutions": [
+        "Gansu University of Political Science and Law"
+      ],
+      "aggregated_country_names": [
+        "China"
+      ],
+      "aggregated_country_codes": [
+        "CN"
+      ],
+      "aggregated_regions": [
+        "Gansu"
+      ],
+      "aggregated_region_codes": [],
+      "affiliation_review_state": "curated",
+      "curated_mappings": [
+        {
+          "mapping_id": "mapping:316bff79b6b0c815edde",
+          "institution_id": "institution:2ebe2829700ba07c",
+          "location_id": "location:4b08595925e67cd775a7",
+          "institution": "Gansu University of Political Science and Law",
+          "institution_authors": [
+            "Lei Chen",
+            "Yaojun Ding"
+          ],
+          "raw_affiliation": "Gansu University of Political Science and Law, Lanzhou, Gansu, China",
+          "mapping_status": "active",
+          "affiliation_order": 1
+        }
+      ],
+      "author_institution_affiliations": [
+        {
+          "index": 1,
+          "institution_id": "institution:2ebe2829700ba07c",
+          "institution": "Gansu University of Political Science and Law",
+          "institution_type": "university",
+          "authors": [
+            "Lei Chen",
+            "Yaojun Ding"
+          ],
+          "mapping_source": "curated_admin",
+          "mapping_fallback": false
+        }
+      ],
+      "author_institution_indices": [
+        {
+          "author": "Lei Chen",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:2ebe2829700ba07c"
+          ]
+        },
+        {
+          "author": "Yaojun Ding",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:2ebe2829700ba07c"
+          ]
+        }
+      ],
+      "institution_source": "curated",
+      "preliminary_affiliations": false,
+      "venue_label": "IEEE Transactions on Information Forensics and Security (TIFS)",
+      "venue_aliases": [
+        "IEEE Transactions on Information Forensics and Security",
+        "TIFS",
+        "IEEE TIFS"
+      ],
+      "ambiguity_status": "resolved",
+      "aggregated_locations": [
+        {
+          "institution_name": "Gansu University of Political Science and Law",
+          "institution_id": "institution:2ebe2829700ba07c",
+          "institution_type": "university",
+          "country": "China",
+          "country_code": "CN",
+          "region": "Gansu",
+          "region_code": "",
+          "location_display": "Gansu, China"
+        }
+      ],
+      "aggregated_institution_types": [
+        "university"
+      ],
+      "author_affiliation_counts": {
+        "mapped": 2,
+        "non_institutional": 0,
+        "unresolved": 0
+      },
+      "affiliation_complete": true,
+      "author_affiliation_indices": [
+        {
+          "author": "Lei Chen",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:2ebe2829700ba07c"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Yaojun Ding",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:2ebe2829700ba07c"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        }
+      ],
+      "taxonomy_status": "reviewed",
+      "taxonomy_review": {
+        "tasks": {
+          "status": "reviewed"
+        },
+        "image_scopes": {
+          "status": "reviewed"
+        },
+        "research_types": {
+          "status": "reviewed"
+        }
+      },
+      "search_institution_ids": [
+        "institution:2ebe2829700ba07c"
+      ],
+      "metadata_status": {
+        "overall": "Verified",
+        "default_field_status": "Verified",
+        "field_overrides": {
+          "affiliations": {
+            "status": "Curated",
+            "source": "DOI / Crossref"
+          }
+        },
+        "source": "DOI / Crossref"
+      },
+      "affiliations": [
+        {
+          "index": 1,
+          "name": "Gansu University of Political Science and Law",
+          "canonical_name": "Gansu University of Political Science and Law",
+          "institution_id": "institution:2ebe2829700ba07c",
+          "institution_type": "university",
+          "country": "China",
+          "country_code": "",
+          "region": "Gansu",
+          "location_display": "Gansu, China"
+        }
+      ],
+      "current_institution": null
     },
     {
       "paper_id": "curated:9b7e6c57a9f75e06fddf",
@@ -274077,6 +274308,19 @@
       ],
       "normalized_names": [
         "china southern power grid electric power research institute"
+      ]
+    },
+    "institution:2ebe2829700ba07c": {
+      "canonical_name": "Gansu University of Political Science and Law",
+      "institution_type": "university",
+      "parent_institution_id": "",
+      "parent_institution_name": "",
+      "parent_institution_type": "",
+      "names": [
+        "Gansu University of Political Science and Law"
+      ],
+      "normalized_names": [
+        "gansu university of political science and law"
       ]
     }
   },

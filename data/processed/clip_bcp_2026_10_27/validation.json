@@ -1,0 +1,42 @@
+{
+  "public_preview_papers.json": {
+    "before": 678,
+    "after": 679,
+    "added": 1,
+    "previous_records_changed_or_removed": 0,
+    "generated_at": "2026-10-27T08:03:18Z",
+    "sha256": "8071383ae55d8a8617c342961ffd928972d95288276f8eab80327e0c449bf711"
+  },
+  "public_preview_map_data.json": {
+    "before": 1421,
+    "after": 1422,
+    "added": 1,
+    "previous_records_changed_or_removed": 0,
+    "generated_at": "2026-10-27T08:03:18Z",
+    "sha256": "ac9a7badedc71eef45e3753e2403f51aa4eb6e3a7052354e52aeea4964b626b1"
+  },
+  "manual_files_changed": [],
+  "curated_changes": "six append-only rows",
+  "curated_validation": {
+    "errors_before": 0,
+    "errors_after": 0,
+    "warnings_before": 291,
+    "warnings_after": 291
+  },
+  "browser_check": "CLIP-BCP search returns one paper and one Gansu University of Political Science and Law marker; both authors carry affiliation 1; TIFS 2026 and DOI link verified.",
+  "public_validation": {
+    "map_errors": 0,
+    "map_warnings": 0,
+    "paper_errors": 0,
+    "paper_warnings": 62,
+    "new_paper_warnings": 0
+  },
+  "commands": [
+    "python3 scripts/export_public_preview.py --preserve-existing",
+    "Generated coverage Markdown from scripts.audit_key_paper_coverage.expected_artifacts; asserted existing manual CSV byte-identical and did not write it.",
+    "python3 scripts/report_public_preview.py",
+    "python3 scripts/validate_curated_database.py",
+    "python3 scripts/validate_public_preview.py",
+    "git diff --check"
+  ]
+}

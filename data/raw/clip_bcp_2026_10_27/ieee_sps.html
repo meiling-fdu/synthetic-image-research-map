@@ -1,0 +1,2093 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" prefix="content: http://purl.org/rss/1.0/modules/content/  dc: http://purl.org/dc/terms/  foaf: http://xmlns.com/foaf/0.1/  og: http://ogp.me/ns#  rdfs: http://www.w3.org/2000/01/rdf-schema#  schema: http://schema.org/  sioc: http://rdfs.org/sioc/ns#  sioct: http://rdfs.org/sioc/types#  skos: http://www.w3.org/2004/02/skos/core#  xsd: http://www.w3.org/2001/XMLSchema# ">
+  <head>
+    <meta charset="utf-8" />
+<noscript><style>form.antibot > * { display: none !important; } form.antibot noscript { display: block !important; }</style>
+</noscript><meta name="description" content="The rapid progress of AI-generated image (AIGI) synthesis poses substantial challenges to AIGI detection, especially under cross-generator and cross-domain distribution shifts. We propose CLIP-BCP, a" />
+<link rel="canonical" href="https://signalprocessingsociety.org/publications-resources/ieee-transactions-information-forensics-and-security/2026/10/clip-bcp-generalizable-ai-generated-image-detection-clip-mid-layer-representations-and-bright" />
+<meta name="Generator" content="Drupal 11 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+<meta http-equiv="x-ua-compatible" content="ie=edge" />
+<link rel="icon" href="/themes/custom/sps_bootstrap/favicon.ico" type="image/vnd.microsoft.icon" />
+<link rel="alternate" hreflang="en" href="https://signalprocessingsociety.org/publications-resources/ieee-transactions-information-forensics-and-security/2026/10/clip-bcp-generalizable-ai-generated-image-detection-clip-mid-layer-representations-and-bright" />
+
+    <title>CLIP-BCP: Generalizable AI-Generated Image Detection via CLIP Mid-Layer Representations and Bright Channel Prior | IEEE Signal Processing Society</title>
+    <link rel="stylesheet" media="all" href="/sites/default/files/css/css_jql22EaZqdQkw1eI2gvmj4_2vj1yNEX-huQ3sEeDvIs.css?delta=0&amp;language=en&amp;theme=sps_bootstrap&amp;include=eJyNkF1ywyAMhC-EzZEYAWubFpAHCTu5fZ20Tdv4oXnRaFefRj8UN6oB0cnCTQNHiPXMKtpoNY_MeWotsZ24lbM7Z_aUB9FrTnU-1wtEaIa4fUmKc70eY03gBhu4rFxRVcZnahh8A8XQevEvwAW1v4i5wLmXKp94bH2lPNIbXQwuelz0_u19STNxVdohXGB_5eMOf5PyLzDKkoppkGMxSRucks9wU8qKZn_84e4bWcU9Vn_-tlxFUawngdkSdrH3OBaO_ei9ctfuERaqFdn-lR90EMqr" />
+<link rel="stylesheet" media="all" href="https://use.fontawesome.com/releases/v6.6.0/css/all.css" />
+<link rel="stylesheet" media="all" href="https://use.fontawesome.com/releases/v6.4.0/css/v4-shims.css" />
+<link rel="stylesheet" media="all" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.3.0/css/font-awesome.min.css" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css_MV1J1HrV5z9uZejYd2J0byFQy3kBpE24L8AOq6NRrBM.css?delta=4&amp;language=en&amp;theme=sps_bootstrap&amp;include=eJyNkF1ywyAMhC-EzZEYAWubFpAHCTu5fZ20Tdv4oXnRaFefRj8UN6oB0cnCTQNHiPXMKtpoNY_MeWotsZ24lbM7Z_aUB9FrTnU-1wtEaIa4fUmKc70eY03gBhu4rFxRVcZnahh8A8XQevEvwAW1v4i5wLmXKp94bH2lPNIbXQwuelz0_u19STNxVdohXGB_5eMOf5PyLzDKkoppkGMxSRucks9wU8qKZn_84e4bWcU9Vn_-tlxFUawngdkSdrH3OBaO_ei9ctfuERaqFdn-lR90EMqr" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css_iYhMu7T5AMcRg7TMVGMR4BTFfe8ZUbxQRkLKtdZb2ok.css?delta=5&amp;language=en&amp;theme=sps_bootstrap&amp;include=eJyNkF1ywyAMhC-EzZEYAWubFpAHCTu5fZ20Tdv4oXnRaFefRj8UN6oB0cnCTQNHiPXMKtpoNY_MeWotsZ24lbM7Z_aUB9FrTnU-1wtEaIa4fUmKc70eY03gBhu4rFxRVcZnahh8A8XQevEvwAW1v4i5wLmXKp94bH2lPNIbXQwuelz0_u19STNxVdohXGB_5eMOf5PyLzDKkoppkGMxSRucks9wU8qKZn_84e4bWcU9Vn_-tlxFUawngdkSdrH3OBaO_ei9ctfuERaqFdn-lR90EMqr" />
+<link rel="stylesheet" media="print" href="/sites/default/files/css/css_ZU2m2BW4TLxurElXm8XlaElzFP4W5JCQa-AZSOzxPn4.css?delta=6&amp;language=en&amp;theme=sps_bootstrap&amp;include=eJyNkF1ywyAMhC-EzZEYAWubFpAHCTu5fZ20Tdv4oXnRaFefRj8UN6oB0cnCTQNHiPXMKtpoNY_MeWotsZ24lbM7Z_aUB9FrTnU-1wtEaIa4fUmKc70eY03gBhu4rFxRVcZnahh8A8XQevEvwAW1v4i5wLmXKp94bH2lPNIbXQwuelz0_u19STNxVdohXGB_5eMOf5PyLzDKkoppkGMxSRucks9wU8qKZn_84e4bWcU9Vn_-tlxFUawngdkSdrH3OBaO_ei9ctfuERaqFdn-lR90EMqr" />
+
+    <script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","pathPrefix":"","currentPath":"node\/13501","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"gtag":{"tagId":"","consentMode":false,"otherIds":[],"events":[],"additionalConfigInfo":[]},"ajaxPageState":{"libraries":"eJyNkWFuwyAMhS9EgnoiZMAhdIAjbJrm9qPV1DXJpPWP5fe9J7Bl8DcoDr3hmao48sganKPqI5UBLpdNwR8RSyQsFRb16oyFWiPpiWo-05DIQhpYthRLOPsZmSEgm3WOgme_9G9VHwu1o7xQwSI8HlPDYCuCd7Vl-0E4Y2kfxoyj1HJhhXfpC3xpX9sCafyRaqIisCJTRv3Wjyvah-R_AyPPMatAFBIagaBDL0c9whXue5hVRe6zc7w9kO3GFJNg1b98eHLFC5vXdm8X3PPDoXhjwawtMKpbxJX1s46ZfOtvbtSkWXQzlIJJ7-U3SZvvGw","theme":"sps_bootstrap","theme_token":null},"ajaxTrustedUrl":{"\/search":true},"gtm":{"tagId":null,"settings":{"data_layer":"dataLayer","include_classes":false,"allowlist_classes":"","blocklist_classes":"","include_environment":false,"environment_id":"","environment_token":""},"tagIds":["GTM-PHQQW24D"]},"data":{"extlink":{"extTarget":true,"extTargetAppendNewWindowDisplay":false,"extTargetAppendNewWindowLabel":"(opens in a new window)","extTargetNoOverride":true,"extNofollow":false,"extTitleNoOverride":false,"extNoreferrer":true,"extFollowNoOverride":false,"extClass":"ext","extLabel":"(link is external)","extImgClass":false,"extSubdomains":true,"extExclude":"","extInclude":"","extCssExclude":".region-top-header, .region-footer, .social-icons","extCssInclude":"","extCssExplicit":"","extAlert":false,"extAlertText":"This link will take you to an external web site. We are not responsible for their content.","extHideIcons":false,"mailtoClass":"mailto","telClass":"tel","mailtoLabel":"(link sends email)","telLabel":"(link is a phone number)","extUseFontAwesome":true,"extIconPlacement":"append","extPreventOrphan":false,"extFaLinkClasses":"fa fa-external-link","extFaMailtoClasses":"fa fa-envelope-o","extAdditionalLinkClasses":"","extAdditionalMailtoClasses":"","extAdditionalTelClasses":"","extFaTelClasses":"fa fa-phone","allowedDomains":["signalprocessingsociety.org"],"extExcludeNoreferrer":""}},"TBMegaMenu":{"TBElementsCounter":{"column":28},"theme":"sps_bootstrap"},"user":{"uid":0,"permissionsHash":"9c5b97bef52e037b37d2c3533cbf2479759f9c81bf739def5b8dbcfd5b85f6c8"}}</script>
+<script src="/sites/default/files/js/js_rMhXcALF8uqNoFMUfIOD5r6bwKeImXzn7CaEm_r2pgs.js?scope=header&amp;delta=0&amp;language=en&amp;theme=sps_bootstrap&amp;include=eJxdjUEOwyAMBD9EgvIiZMBy0lKMbFOF3zeHKlK47O7MZSF_oSbMQXcWS5xRPaTEkg-uC2zbcJHZ1ARaiCBysKfCEcqiNspRyeFpV799lt6grH90xEwFgwF5umLmFV5wPuXHadNw3_l7TX76H9ytR0w71IrFP_EHdcpYLg"></script>
+<script src="/modules/contrib/google_tag/js/gtag.js?tnjul0"></script>
+<script src="/modules/contrib/google_tag/js/gtm.js?tnjul0"></script>
+
+  </head>
+  <body class="layout-one-sidebar layout-sidebar-first page-node-13501 path-node node--type-magazine">
+    <a href="#main-content" class="visually-hidden-focusable">
+      Skip to main content
+    </a>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PHQQW24D"
+                  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+      <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    
+                  <nav class="navbar" id="navbar-top">
+                            <section class="container-fluid region region-top-header">
+    <nav role="navigation" aria-labelledby="block-sps-bootstrap-ieeemenus-menu" id="block-sps-bootstrap-ieeemenus" class="block block-menu navigation menu--ieee-menus">
+            
+  <h2 class="visually-hidden" id="block-sps-bootstrap-ieeemenus-menu">IEEE Menus</h2>
+  
+
+        
+                  <ul class="clearfix nav" data-component-id="bootstrap_barrio:menu">
+                    <li class="ieee-org nav-item">
+                <a href="https://www.ieee.org" class="nav-link nav-link-https--wwwieeeorg">IEEE.org</a>
+              </li>
+                <li class="ieee-xplore-r nav-item">
+                <a href="http://ieeexplore.ieee.org/" class="nav-link nav-link-http--ieeexploreieeeorg-">IEEE Xplore®</a>
+              </li>
+                <li class="ieee-standards nav-item">
+                <a href="http://standards.ieee.org/" class="nav-link nav-link-http--standardsieeeorg-">IEEE Standards</a>
+              </li>
+                <li class="ieee-spectrum nav-item">
+                <a href="http://spectrum.ieee.org/" class="nav-link nav-link-http--spectrumieeeorg-">IEEE Spectrum</a>
+              </li>
+                <li class="more-sites nav-item">
+                <a href="https://www.ieee.org/sitemap.html" class="nav-link nav-link-https--wwwieeeorg-sitemaphtml">More Sites</a>
+              </li>
+                <li class="subscribe-to-newsletters nav-item">
+                <a href="https://info.signalprocessingsociety.org/newsletter-subscribe" class="nav-link nav-link-https--infosignalprocessingsocietyorg-newsletter-subscribe">Subscribe to Newsletters</a>
+              </li>
+        </ul>
+  
+
+
+
+  </nav>
+<nav role="navigation" aria-labelledby="block-sps-bootstrap-account-menu-menu" id="block-sps-bootstrap-account-menu" class="block block-menu navigation menu--account">
+            
+  <h2 class="visually-hidden" id="block-sps-bootstrap-account-menu-menu">User account menu</h2>
+  
+
+        
+              <ul class="clearfix nav flex-row" data-component-id="bootstrap_barrio:menu_columns">
+                    <li class="create-account nav-item">
+                <a href="https://www.ieee.org/profile/public/createwebaccount/showRegister.html" class="nav-link nav-link-https--wwwieeeorg-profile-public-createwebaccount-showregisterhtml">Create Account</a>
+              </li>
+                <li class="sign-in nav-item">
+                <a href="/saml_login?destination=" class="menu-saml-login nav-link nav-link--saml-logindestination" data-drupal-link-query="{&quot;destination&quot;:&quot;&quot;}" data-drupal-link-system-path="saml_login">Sign in</a>
+              </li>
+        </ul>
+  
+
+
+
+  </nav>
+
+  </section>
+
+                      </nav>
+                <nav class="navbar navbar-expand-lg" id="navbar-main">
+                        <section class="container-fluid region region-header">
+    <div class="container position-relative">
+      <div class="d-none d-md-flex ieee-logo">
+        <a href="https://www.ieee.org" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 239.99 70.14"><defs><style>.cls-1,.cls-2{fill:#fff;}.cls-2{fill-rule:evenodd;}</style></defs><title>Asset 8</title><g id="Layer_2" data-name="Layer 2"><g id="IEEE_Master_Brand" data-name="IEEE Master Brand"><path class="cls-1" d="M68.82,32.8c-2.57-2.36-10.55-7.56-17.24-14.24S39.67,3.9,37.34,1.32c-1.76-1.76-2.78-1.76-4.54,0C30.47,3.9,25.19,11.93,18.56,18.56S3.9,30.65,1.32,32.8c-1.76,1.76-1.76,2.78,0,4.54C3.9,39.64,11.93,45,18.56,51.58S30.48,66.25,32.8,68.82c1.76,1.76,2.78,1.76,4.54,0,2.3-2.57,7.56-10.55,14.24-17.24S66.3,39.46,68.82,37.34C70.58,35.58,70.58,34.56,68.82,32.8Zm-8,4.09a129.17,129.17,0,0,1-11.32,13.2h0A118.22,118.22,0,0,1,37,60.88h0a3.3,3.3,0,0,1-3.92,0,127.5,127.5,0,0,1-12.74-11h0a126.31,126.31,0,0,1-11-12.74h0a3.3,3.3,0,0,1,0-3.92A126.38,126.38,0,0,1,20.36,20.42h0A128.71,128.71,0,0,1,33.1,9.37a3.27,3.27,0,0,1,3.92,0h0A127.81,127.81,0,0,1,49.77,20.42h0A123.74,123.74,0,0,1,60.84,33.34h0A2.74,2.74,0,0,1,60.84,36.89Z"/><path class="cls-1" d="M59,33.48a110.86,110.86,0,0,0-10.27-12h0A118.53,118.53,0,0,0,36.88,11.22h0l0,0a3,3,0,0,0-3.61,0A116.45,116.45,0,0,0,21.42,21.48h0A116.06,116.06,0,0,0,11.16,33.31a3,3,0,0,0,0,3.64h0A116.45,116.45,0,0,0,21.41,48.78h0A117.46,117.46,0,0,0,33.24,59a3.06,3.06,0,0,0,3.64,0h0A110,110,0,0,0,48.47,49h0A121.45,121.45,0,0,0,59,36.77a2.57,2.57,0,0,0,0-3.29ZM35,16.56l3.88,11.17H36.3l.49,10.64a10,10,0,0,1-3.5,0l.46-10.62H31.11ZM32.76,52.17l.48-10.94a18.7,18.7,0,0,0,3.74,0l.5,11A12.49,12.49,0,0,1,32.76,52.17ZM34.4,40.59c-8,0-14.56-2.59-14.58-5.78,0-2.2,3.06-4.1,7.6-5.09L30.88,32c-3.54.64-6,1.93-6,3.43,0,2.12,4.89,3.84,10.92,3.84,5.18,0,11-1.72,11-3.84,0-1.34-1.57-2.12-3.08-2.86L41.68,33l-1.09-3,6.7,1.63L45.78,32s2.55,1.32,3.1,2.8C49.94,38,43,40.59,34.4,40.59Z"/><path class="cls-2" d="M47.05,62.37a2.46,2.46,0,1,0,2.46,2.45A2.37,2.37,0,0,0,47.05,62.37Zm0,4.34h0a1.89,1.89,0,1,1,1.76-1.89A1.77,1.77,0,0,1,47.05,66.71Zm1.1-2.41c0-.61-.4-.8-1.08-.8h-1v2.65h.57V65h.26l.61,1.12h.68L47.51,65A.62.62,0,0,0,48.15,64.3Zm-1,.28h-.5V64H47c.22,0,.51,0,.51.29S47.4,64.58,47.15,64.58Z"/><polygon class="cls-1" points="79.98 62.28 79.98 9.26 94.66 9.26 94.66 62.28 79.98 62.28 79.98 62.28"/><polygon class="cls-1" points="102.37 62.28 102.37 9.26 142.76 9.26 142.76 19.54 117.06 19.54 117.06 30.48 140.7 30.48 140.7 40.76 117.06 40.76 117.06 52 142.76 52 142.76 62.28 102.37 62.28 102.37 62.28"/><polygon class="cls-1" points="150.99 62.28 150.99 9.26 191.37 9.26 191.37 19.54 165.68 19.54 165.68 30.48 189.31 30.48 189.31 40.76 165.68 40.76 165.68 52 191.37 52 191.37 62.28 150.99 62.28 150.99 62.28"/><polygon class="cls-1" points="199.59 62.28 199.59 9.26 239.99 9.26 239.99 19.54 214.29 19.54 214.29 30.48 237.93 30.48 237.93 40.76 214.29 40.76 214.29 52 239.99 52 239.99 62.28 199.59 62.28 199.59 62.28"/></g></g></svg></a>
+      </div>
+      <div class="d-md-none position-absolute end-0 me-1 mt-1">
+        <a href="/search"><i class="fa-solid fa-search text-white"></i></a>
+      </div>
+      <div class="views-exposed-form block block-views block-views-exposed-filter-blocksearch-page-1" data-drupal-selector="views-exposed-form-search-page-1" id="block-sps-bootstrap-exposedformsearchpage-1">
+  
+    
+      <div class="content">
+      
+<form action="/search" method="get" id="views-exposed-form-search-page-1" accept-charset="UTF-8">
+  <div class="d-flex flex-wrap">
+  
+
+
+
+
+
+  <div class="js-form-item js-form-type-textfield form-type-textfield js-form-item-search-api-fulltext form-item-search-api-fulltext form-no-label mb-3">
+                    <input data-drupal-selector="edit-search-api-fulltext" type="text" id="edit-search-api-fulltext" name="search_api_fulltext" value="" size="30" maxlength="128" class="form-control" />
+
+                      </div>
+<div data-drupal-selector="edit-actions" class="form-actions js-form-wrapper form-wrapper mb-3" id="edit-actions"><button data-drupal-selector="edit-submit-search" type="submit" id="edit-submit-search" value="Apply" class="button js-form-submit form-submit btn btn-primary">Apply</button>
+</div>
+
+</div>
+
+</form>
+
+    </div>
+  </div>
+      <a href="/" title="Home" rel="home" class="navbar-brand">
+              <img src="/themes/custom/sps_bootstrap/logo.svg" alt="Home" class="img-fluid d-inline-block align-top" />
+          </a>
+    
+    </div>
+  </section>
+
+
+
+                          <button class="navbar-toggler navbar-toggler-right" type="button" data-bs-toggle="collapse" data-bs-target="#CollapsingNavbar" aria-controls="CollapsingNavbar" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+              <div class="collapse navbar-collapse" id="CollapsingNavbar">
+                  <section class="container region region-primary-menu">
+    <nav role="navigation" aria-labelledby="block-sps-bootstrap-main-menu-menu" id="block-sps-bootstrap-main-menu" class="block block-menu navigation menu--main">
+            
+  <h2 class="visually-hidden" id="block-sps-bootstrap-main-menu-menu">Main navigation</h2>
+  
+
+        <ul class="navbar-nav justify-content-between w-100">
+      <li class="nav-item  dropdown dropdown-submenu has-megamenu ">
+      <a href=""  class="nav-link  trigger dropdown-toggle "  data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"  >
+        PUBLICATIONS &amp; RESOURCES
+                  <span class="d-inline-block d-lg-none caret right-caret"></span>
+              </a>
+              <div class="dropdown-menu megamenu border-0 container">
+          <ul class="dropdownSubmenu clearfix">
+                      <li class="nav-item ">
+              <a href="/index.php/publications-resources/editorial-board-nominations" class="nav-link dropdown-item" >
+                Editorial Board Nominations
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/publications-resources/consulting-area-editor-nominations" class="nav-link dropdown-item" >
+                Consulting Area Editor
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/publications-resources/editorial-board-nominations-transactions-on-multimedia" class="nav-link dropdown-item" >
+                Editorial Board Nominations – Transactions on Multimedia
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/publications-resources/information-authors" class="nav-link dropdown-item" >
+                Information for Authors
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/publications-resources/overview-articles" class="nav-link dropdown-item" >
+                Overview Articles
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/publications-resources/publications" class="nav-link dropdown-item" >
+                Publications
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/publications-resources/publications-faq" class="nav-link dropdown-item" >
+                Publications FAQ
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/publications-resources/guidelines" class="nav-link dropdown-item" >
+                Publications Guidelines
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/publications-resources/sigport" class="nav-link dropdown-item" >
+                SigPort
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/publications-resources/special-issue-deadlines" class="nav-link dropdown-item" >
+                Special  Issue Deadlines
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/publications-resources/sps-challenge-program" class="nav-link dropdown-item" >
+                SPS Challenge Program
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/publications-resources/sps-resource-center" class="nav-link dropdown-item" >
+                SPS Resource Center
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/publications-resources/submit-manuscript" class="nav-link dropdown-item" >
+                Submit a Manuscript
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/publications-resources/top-accessed-articles" class="nav-link dropdown-item" >
+                Top Accessed Articles
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/publications-resources/unified-edics" class="nav-link dropdown-item" >
+                Unified EDICS
+                              </a>
+                          </li>
+                  </ul>
+        </div>
+          </li>
+      <li class="nav-item  dropdown dropdown-submenu has-megamenu ">
+      <a href=""  class="nav-link  trigger dropdown-toggle "  data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"  >
+        CONFERENCES &amp; EVENTS
+                  <span class="d-inline-block d-lg-none caret right-caret"></span>
+              </a>
+              <div class="dropdown-menu megamenu border-0 container">
+          <ul class="dropdownSubmenu clearfix">
+                      <li class="nav-item ">
+              <a href="/index.php/events/conference-workshop-author-resources" class="nav-link dropdown-item" >
+                Author Resources
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/events/conference-call-papers" class="nav-link dropdown-item" >
+                Call for Papers
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/events/conference-call-proposals" class="nav-link dropdown-item" >
+                Call for Proposals
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/events/conferences" class="nav-link dropdown-item" >
+                Conference Portfolio
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/events/attend-an-event?field_categories_target_id_1=44&amp;field_event_name_target_id=All&amp;nodes_granular_dates=&amp;exposed_year=All&amp;sort_by=field_date_value&amp;sort_order=ASC" class="nav-link dropdown-item" >
+                Distinguished Lectures
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/events/how-be-good-reviewer" class="nav-link dropdown-item" >
+                How to be a Good Reviewer
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/events/conference-resources" class="nav-link dropdown-item" >
+                Organizer Resources
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/events/event-archives" class="nav-link dropdown-item" >
+                Past Conferences &amp; Events
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/events/sps-conference-sponsorship-information" class="nav-link dropdown-item" >
+                Request Sponsorship
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/events/sustainable-events" class="nav-link dropdown-item" >
+                Sustainable Events
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/events/sps-travel-grants" class="nav-link dropdown-item" >
+                Travel Grants
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/events/attend-an-event" class="nav-link dropdown-item" >
+                Upcoming Conferences &amp; Events
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/events/attend-an-event?field_categories_target_id_1=1033&amp;field_event_name_target_id=All&amp;nodes_granular_dates=&amp;exposed_year=All&amp;sort_by=field_date_value&amp;sort_order=ASC" class="nav-link dropdown-item" >
+                Webinars
+                              </a>
+                          </li>
+                  </ul>
+        </div>
+          </li>
+      <li class="nav-item  dropdown dropdown-submenu has-megamenu ">
+      <a href=""  class="nav-link  trigger dropdown-toggle "  data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"  >
+        EDUCATION &amp; TRAINING
+                  <span class="d-inline-block d-lg-none caret right-caret"></span>
+              </a>
+              <div class="dropdown-menu megamenu border-0 container">
+          <ul class="dropdownSubmenu clearfix">
+                      <li class="nav-item ">
+              <a href="/index.php/education-training/distinguished-industry-speaker-program" class="nav-link dropdown-item" >
+                Distinguished Industry Speaker Program
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/education-training/distinguished-lecturer-program" class="nav-link dropdown-item" >
+                Distinguished Lecturer Program
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/professional-development/education-center" class="nav-link dropdown-item" >
+                Education Center
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="https://ieee-elearning.org/CLE/" class="nav-link dropdown-item" >
+                IEEE Training Materials
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="https://rc.signalprocessingsociety.org" class="nav-link dropdown-item" >
+                SPS Resource Center
+                              </a>
+                          </li>
+                  </ul>
+        </div>
+          </li>
+      <li class="nav-item  dropdown dropdown-submenu has-megamenu ">
+      <a href=""  class="nav-link  trigger dropdown-toggle "  data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"  >
+        COMMUNITY &amp; INVOLVEMENT
+                  <span class="d-inline-block d-lg-none caret right-caret"></span>
+              </a>
+              <div class="dropdown-menu megamenu border-0 container">
+          <ul class="dropdownSubmenu clearfix">
+                      <li class="nav-item ">
+              <a href="/index.php/community-involvement/award-recipients" class="nav-link dropdown-item" >
+                Award Recipients
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/community-involvement/awards-submit-award-nomination" class="nav-link dropdown-item" >
+                Awards &amp; Submit Award Nomination
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/community-involvement/call-nominations" class="nav-link dropdown-item" >
+                Call for Nominations
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/community-involvement/chapters" class="nav-link dropdown-item" >
+                Chapters and Communities
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/community-involvement/ieee-member-elevation" class="nav-link dropdown-item" >
+                IEEE Member Elevation
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/community-involvement/sps-initiatives" class="nav-link dropdown-item" >
+                Initiatives
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/community-involvement/membership" class="nav-link dropdown-item" >
+                Join SPS
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/community-involvement/micro-mentoring-experience-program" class="nav-link dropdown-item" >
+                Micro Mentoring Experience Program (MiME)
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/community-involvement/signal-processing-mentorship-academy-sigma-program" class="nav-link dropdown-item" >
+                Signal Processing Mentorship Academy (SigMA) Program
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/community-involvement/students" class="nav-link dropdown-item" >
+                Students
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/community-involvement/technical-committees" class="nav-link dropdown-item" >
+                Technical Committees
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/community-involvement/technical-working-groups" class="nav-link dropdown-item" >
+                Technical Working Groups
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/community-involvement/women-signal-processing" class="nav-link dropdown-item" >
+                Women in Signal Processing
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/community-involvement/volunteer-opportunities" class="nav-link dropdown-item" >
+                Volunteer Opportunities
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/community-involvement/young-professionals" class="nav-link dropdown-item" >
+                Young Professionals
+                              </a>
+                          </li>
+                  </ul>
+        </div>
+          </li>
+      <li class="nav-item  dropdown dropdown-submenu has-megamenu ">
+      <a href=""  class="nav-link  trigger dropdown-toggle "  data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"  >
+        CAREER &amp; INDUSTRY
+                  <span class="d-inline-block d-lg-none caret right-caret"></span>
+              </a>
+              <div class="dropdown-menu megamenu border-0 container">
+          <ul class="dropdownSubmenu clearfix">
+                      <li class="nav-item ">
+              <a href="/index.php/career-industry/elevate-your-career-new-ieee-signal-processing-society-career-center" class="nav-link dropdown-item" >
+                Career Center
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/career-industry/partner-with-sps" class="nav-link dropdown-item" >
+                Corporate Engagement
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/education-training/distinguished-industry-speakers" class="nav-link dropdown-item" >
+                Distinguished Industry Speakers
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/career-industry/industry-signals" class="nav-link dropdown-item" >
+                Industry Signals Newsletter
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/career-industry/travel-grants-practicing-engineers" class="nav-link dropdown-item" >
+                Travel Grants for Practicing Engineers
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/community-involvement/young-professionals" class="nav-link dropdown-item" >
+                Young Professionals
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/career-industry/industry-partners" class="nav-link dropdown-item" >
+                Industry Partners
+                              </a>
+                          </li>
+                  </ul>
+        </div>
+          </li>
+      <li class="nav-item  dropdown dropdown-submenu has-megamenu ">
+      <a href=""  class="nav-link  trigger dropdown-toggle "  data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"  >
+        ABOUT IEEE SPS
+                  <span class="d-inline-block d-lg-none caret right-caret"></span>
+              </a>
+              <div class="dropdown-menu megamenu border-0 container">
+          <ul class="dropdownSubmenu clearfix">
+                      <li class="nav-item ">
+              <a href="/index.php/our-story/boards-and-committees" class="nav-link dropdown-item" >
+                Boards &amp; Committees
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/contact" class="nav-link dropdown-item" >
+                Contact Us
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/our-story/foundation-giving" class="nav-link dropdown-item" >
+                Foundation &amp; Giving
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/our-story/scope-mission" class="nav-link dropdown-item" >
+                Mission
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/our-story/news-updates" class="nav-link dropdown-item" >
+                News &amp; Updates
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/our-story/news-updates/open-calls" class="nav-link dropdown-item" >
+                Open Calls and Nominations
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/our-story/our-members" class="nav-link dropdown-item" >
+                Our Members
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/our-story/society-history" class="nav-link dropdown-item" >
+                Society History
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/our-story/sps-branding-materials" class="nav-link dropdown-item" >
+                SPS Branding Materials
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/our-story/sps-day" class="nav-link dropdown-item" >
+                SPS Day
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/our-story/sps-staff" class="nav-link dropdown-item" >
+                SPS Staff
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/our-story/signal-processing-101" class="nav-link dropdown-item" >
+                What is Signal Processing?
+                              </a>
+                          </li>
+                  </ul>
+        </div>
+          </li>
+      <li class="nav-item  dropdown dropdown-submenu has-megamenu ">
+      <a href=""  class="nav-link  trigger dropdown-toggle "  data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"  >
+        FOR VOLUNTEERS
+                  <span class="d-inline-block d-lg-none caret right-caret"></span>
+              </a>
+              <div class="dropdown-menu megamenu border-0 container">
+          <ul class="dropdownSubmenu clearfix">
+                      <li class="nav-item ">
+              <a href="https://signalprocessingsociety.org/volunteers/board-agendaminutes" class="nav-link dropdown-item" >
+                Board Agenda/Minutes
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/volunteers/conflict-interest" class="nav-link dropdown-item" >
+                Conflict of Interest
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/volunteers/governance-documents" class="nav-link dropdown-item" >
+                Governance Documents
+                              </a>
+                          </li>
+                      <li class="nav-item ">
+              <a href="/index.php/volunteers/membership-development" class="nav-link dropdown-item" >
+                Membership Development
+                              </a>
+                          </li>
+                  </ul>
+        </div>
+          </li>
+  </ul>
+
+  </nav>
+<div id="block-sps-bootstrap-mainnavigation" class="block block-tb-megamenu block-tb-megamenu-menu-blockmain">
+  
+    
+      <div class="content">
+      <div  class="tb-megamenu tb-megamenu-main" role="navigation" aria-label="Main navigation">
+      <button aria-label="Open main menu" data-target=".nav-collapse" data-toggle="collapse" class="btn btn-navbar tb-megamenu-button" type="button">
+      <i class="fa fa-reorder"></i>
+    </button>
+    <div class="nav-collapse  always-show">
+    <ul  class="tb-megamenu-nav nav level-0 items-7" role="list" >
+            <li  class="tb-megamenu-item level-1 mega mega-align-justify dropdown" data-id="menu_link_content:1188d233-4cb9-463f-92b7-5d80db4d13f1" data-level="1" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="justify" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="1" >
+      <span class="dropdown-toggle tb-megamenu-no-link" aria-label="Open main submenu" aria-expanded="false" tabindex="0">
+          PUBLICATIONS &amp; RESOURCES
+          </span>
+  <div  class="tb-megamenu-submenu dropdown-menu mega-dropdown-menu nav-child" data-class="" data-width="1330" style="width: 1330px;" role="list">
+  <div class="mega-dropdown-inner">
+          <div  class="tb-megamenu-row row-fluid">
+      <div  data-showblocktitle="1" class="tb-megamenu-column span mega-col-nav" data-class="" data-width="" data-hidewcol="" id="tb-megamenu-column-1">
+  <div class="tb-megamenu-column-inner mega-inner clearfix">
+                 <div  class="tb-block tb-megamenu-block" data-type="block" data-block="sps_bootstrap_menutitlepublicationsresources">
+    <div class="block-inner">
+      <div id="block-block-content78560a8e-a3f2-4da5-b440-911ec0d76561" class="block-content-basic block block-block-content block-block-content78560a8e-a3f2-4da5-b440-911ec0d76561">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><h4>Publications &amp; Resources</h4><p><div ><hr class="mt-0 mb-0"></div>
+</p></div>
+      
+    </div>
+  </div>
+
+    </div>
+  </div>
+
+      </div>
+</div>
+
+  </div>
+
+          <div  class="tb-megamenu-row row-fluid">
+      <div  data-showblocktitle="0" class="tb-megamenu-column span4 mega-col-nav" data-class="" data-width="4" data-hidewcol="0" id="tb-megamenu-column-2">
+  <div class="tb-megamenu-column-inner mega-inner clearfix">
+                 <div  class="tb-block tb-megamenu-block" data-type="block" data-block="sps_bootstrap_menudescriptorpublicationsresources">
+    <div class="block-inner">
+      <div id="block-block-content1bc971a3-1e97-4d08-ad8f-555523cc7dfd" class="block-content-basic block block-block-content block-block-content1bc971a3-1e97-4d08-ad8f-555523cc7dfd">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><p>IEEE Signal Processing Society publications, tools, and author resources. <a href="/publications-resources">Learn more</a>.</p></div>
+      
+    </div>
+  </div>
+
+    </div>
+  </div>
+
+      </div>
+</div>
+
+      <div  class="tb-megamenu-column span4 mega-col-nav" data-class="" data-width="4" data-hidewcol="" id="tb-megamenu-column-3">
+  <div class="tb-megamenu-column-inner mega-inner clearfix">
+               <ul  class="tb-megamenu-subnav mega-nav level-1 items-7" role="list">
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:f9b54bff-3857-49d5-a478-6f5b6e8da1f0" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/publications-resources/editorial-board-nominations" >
+          Editorial Board Nominations
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:cb66e4de-25d0-442a-9513-12fa0e185ee4" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/publications-resources/editorial-board-nominations-transactions-on-multimedia" >
+          Editorial Board Nominations – Transactions on Multimedia
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:d497fbc1-3679-42f1-a149-854c267dec57" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/publications-resources/consulting-area-editor-nominations" >
+          Consulting Area Editor
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:5e501f21-0215-4b4f-a023-a4d3acd0e102" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/publications-resources/information-authors" >
+          Information for Authors
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:33cbf84e-2543-49e1-870c-10bfbc824ebe" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/publications-resources/overview-articles" >
+          Overview Articles
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:c0251ccc-74c1-4582-ba4e-3c362a7645c0" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/publications-resources/publications" >
+          Publications
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:6dce9343-7f27-439b-aa62-6ac91a28fd34" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/publications-resources/publications-faq" >
+          Publications FAQ
+          </a>
+  
+</li>
+
+  </ul>
+
+      </div>
+</div>
+
+      <div  class="tb-megamenu-column span4 mega-col-nav" data-class="" data-width="4" data-hidewcol="" id="tb-megamenu-column-4">
+  <div class="tb-megamenu-column-inner mega-inner clearfix">
+               <ul  class="tb-megamenu-subnav mega-nav level-1 items-8" role="list">
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:53d26777-b8ac-4941-a9ff-9025d22fee8a" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/publications-resources/guidelines" >
+          Publications Guidelines
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:8fae7231-9783-4f8a-a468-f34bcd16128a" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/publications-resources/sigport" >
+          SigPort
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:77481cf5-1312-4487-a94b-766fd2452f51" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/publications-resources/special-issue-deadlines" >
+          Special  Issue Deadlines
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:9c607095-5b98-4dab-9504-b7d87e6b28ab" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/publications-resources/sps-challenge-program" >
+          SPS Challenge Program
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:5773ee42-92c3-47fa-b494-7fc9a8730422" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/publications-resources/sps-resource-center" >
+          SPS Resource Center
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:2f7f3b50-a396-4ba1-a3c6-ab59d671b75f" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/publications-resources/submit-manuscript" >
+          Submit a Manuscript
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:667844e8-7d1a-4e18-874f-43610740638d" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/publications-resources/top-accessed-articles" >
+          Top Accessed Articles
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:4142860f-8ae5-45de-befb-3842f0ef550e" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/publications-resources/unified-edics" >
+          Unified EDICS
+          </a>
+  
+</li>
+
+  </ul>
+
+      </div>
+</div>
+
+  </div>
+
+      </div>
+</div>
+
+</li>
+
+            <li  class="tb-megamenu-item level-1 mega mega-align-justify dropdown" data-id="menu_link_content:8d462724-ed3b-4797-907f-9905c384b1d3" data-level="1" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="justify" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="1" >
+      <span class="dropdown-toggle tb-megamenu-no-link" aria-label="Open main submenu" aria-expanded="false" tabindex="0">
+          CONFERENCES &amp; EVENTS
+          </span>
+  <div  class="tb-megamenu-submenu dropdown-menu mega-dropdown-menu nav-child" data-class="" data-width="1330" style="width: 1330px;" role="list">
+  <div class="mega-dropdown-inner">
+          <div  class="tb-megamenu-row row-fluid">
+      <div  data-showblocktitle="1" class="tb-megamenu-column span mega-col-nav" data-class="" data-width="" data-hidewcol="" id="tb-megamenu-column-5">
+  <div class="tb-megamenu-column-inner mega-inner clearfix">
+                 <div  class="tb-block tb-megamenu-block" data-type="block" data-block="sps_bootstrap_menutitleconferencesevents">
+    <div class="block-inner">
+      <div id="block-block-content5fecf4f2-552c-423b-a550-6b2c237ab757" class="block-content-basic block block-block-content block-block-content5fecf4f2-552c-423b-a550-6b2c237ab757">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><h4>Conferences &amp; Events</h4><p><div ><hr class="mt-0 mb-0"></div>
+</p></div>
+      
+    </div>
+  </div>
+
+    </div>
+  </div>
+
+      </div>
+</div>
+
+  </div>
+
+          <div  class="tb-megamenu-row row-fluid">
+      <div  data-showblocktitle="1" class="tb-megamenu-column span4 mega-col-nav" data-class="" data-width="4" data-hidewcol="0" id="tb-megamenu-column-6">
+  <div class="tb-megamenu-column-inner mega-inner clearfix">
+                 <div  class="tb-block tb-megamenu-block" data-type="block" data-block="sps_bootstrap_menudescriptorconferencesandevents">
+    <div class="block-inner">
+      <div id="block-block-content86e3685d-446f-4d36-a50a-40acb364122b" class="block-content-basic block block-block-content block-block-content86e3685d-446f-4d36-a50a-40acb364122b">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><p>Upcoming events, deadlines, and planning resources. <a href="/events">Learn more</a>.</p></div>
+      
+    </div>
+  </div>
+
+    </div>
+  </div>
+
+      </div>
+</div>
+
+      <div  class="tb-megamenu-column span4 mega-col-nav" data-class="" data-width="4" data-hidewcol="" id="tb-megamenu-column-7">
+  <div class="tb-megamenu-column-inner mega-inner clearfix">
+               <ul  class="tb-megamenu-subnav mega-nav level-1 items-6" role="list">
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:e5fda06f-8128-450b-badd-f9fdae0dcc6c" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/events/conference-workshop-author-resources" >
+          Author Resources
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:87a10905-b6aa-400b-bd8e-364a5f1a672f" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/events/conference-call-papers" >
+          Call for Papers
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:0207f1db-a4f0-4809-8c58-0e8aa0870f73" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/events/conference-call-proposals" >
+          Call for Proposals
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:b9e4243a-b7b1-4160-b567-2ac904d4f55d" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/events/conferences" >
+          Conference Portfolio
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:6376b8c9-09b6-4a16-97d1-05011ba64967" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/events/attend-an-event?field_categories_target_id_1=44&amp;field_event_name_target_id=All&amp;nodes_granular_dates=&amp;exposed_year=All&amp;sort_by=field_date_value&amp;sort_order=ASC" >
+          Distinguished Lectures
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:7be3aa7b-5118-457b-9e45-b875cfe2f4a3" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/events/how-be-good-reviewer" >
+          How to be a Good Reviewer
+          </a>
+  
+</li>
+
+  </ul>
+
+      </div>
+</div>
+
+      <div  class="tb-megamenu-column span4 mega-col-nav" data-class="" data-width="4" data-hidewcol="" id="tb-megamenu-column-8">
+  <div class="tb-megamenu-column-inner mega-inner clearfix">
+               <ul  class="tb-megamenu-subnav mega-nav level-1 items-7" role="list">
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:1a613e74-8998-4ad3-b91e-65e33bed3471" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/events/conference-resources" >
+          Organizer Resources
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:79f9cac7-5313-4488-9e1f-893876ffa2b3" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/events/event-archives" >
+          Past Conferences &amp; Events
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:ea8c5c38-f9a6-4fb9-ba9e-4c1845eb099a" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/events/sps-conference-sponsorship-information" >
+          Request Sponsorship
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:bdf8fbb9-d0fc-4d49-8f05-7ea77f9a80f3" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/events/sustainable-events" >
+          Sustainable Events
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:478fc71d-c96b-4334-bca4-13074d37d6c0" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/events/sps-travel-grants" >
+          Travel Grants
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:2368ca76-f126-43c1-a811-e3e47ebd4fc0" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/events/attend-an-event" >
+          Upcoming Conferences &amp; Events
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:555c507f-ff08-4a3a-a468-351808bfac13" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/events/attend-an-event?field_categories_target_id_1=1033&amp;field_event_name_target_id=All&amp;nodes_granular_dates=&amp;exposed_year=All&amp;sort_by=field_date_value&amp;sort_order=ASC" >
+          Webinars
+          </a>
+  
+</li>
+
+  </ul>
+
+      </div>
+</div>
+
+  </div>
+
+      </div>
+</div>
+
+</li>
+
+            <li  class="tb-megamenu-item level-1 mega mega-align-justify dropdown" data-id="menu_link_content:3f027ac1-9c61-421d-8960-e5f4a0ccbf96" data-level="1" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="justify" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="1" >
+      <span class="dropdown-toggle tb-megamenu-no-link" aria-label="Open main submenu" aria-expanded="false" tabindex="0">
+          EDUCATION &amp; TRAINING
+          </span>
+  <div  class="tb-megamenu-submenu dropdown-menu mega-dropdown-menu nav-child" data-class="" data-width="1330" style="width: 1330px;" role="list">
+  <div class="mega-dropdown-inner">
+          <div  class="tb-megamenu-row row-fluid">
+      <div  data-showblocktitle="1" class="tb-megamenu-column span mega-col-nav" data-class="" data-width="" data-hidewcol="" id="tb-megamenu-column-9">
+  <div class="tb-megamenu-column-inner mega-inner clearfix">
+                 <div  class="tb-block tb-megamenu-block" data-type="block" data-block="sps_bootstrap_menutitleprofessionaldevelopment">
+    <div class="block-inner">
+      <div id="block-block-contentd366c12d-0501-4f62-b5f3-825b6530ddbe" class="block-content-basic block block-block-content block-block-contentd366c12d-0501-4f62-b5f3-825b6530ddbe">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><h4>Education &amp; Training</h4><p><div ><hr class="mt-0 mb-0"></div>
+</p></div>
+      
+    </div>
+  </div>
+
+    </div>
+  </div>
+
+      </div>
+</div>
+
+  </div>
+
+          <div  class="tb-megamenu-row row-fluid">
+      <div  data-showblocktitle="1" class="tb-megamenu-column span4 mega-col-nav" data-class="" data-width="4" data-hidewcol="" id="tb-megamenu-column-10">
+  <div class="tb-megamenu-column-inner mega-inner clearfix">
+                 <div  class="tb-block tb-megamenu-block" data-type="block" data-block="sps_bootstrap_menudescriptorprofessionaldevelopment">
+    <div class="block-inner">
+      <div id="block-block-content84b87a8b-89e0-415e-b232-24abd256e730" class="block-content-basic block block-block-content block-block-content84b87a8b-89e0-415e-b232-24abd256e730">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><p>Signal processing education and professional development program for all career levels. <a href="/education-training/ieee-signal-processing-society-education-program">Learn more</a>.</p></div>
+      
+    </div>
+  </div>
+
+    </div>
+  </div>
+
+      </div>
+</div>
+
+      <div  class="tb-megamenu-column span4 mega-col-nav" data-class="" data-width="4" data-hidewcol="" id="tb-megamenu-column-11">
+  <div class="tb-megamenu-column-inner mega-inner clearfix">
+               <ul  class="tb-megamenu-subnav mega-nav level-1 items-3" role="list">
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:a81a6bf6-d366-4c93-bf21-79d02a2ba269" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/education-training/distinguished-industry-speaker-program" >
+          Distinguished Industry Speaker Program
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:98de21ce-725a-4070-8194-1fadb4156985" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/education-training/distinguished-lecturer-program" >
+          Distinguished Lecturer Program
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:b855c484-36b8-4930-9cbe-1ebc787526af" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/professional-development/education-center" >
+          Education Center
+          </a>
+  
+</li>
+
+  </ul>
+
+      </div>
+</div>
+
+      <div  class="tb-megamenu-column span4 mega-col-nav" data-class="" data-width="4" data-hidewcol="" id="tb-megamenu-column-12">
+  <div class="tb-megamenu-column-inner mega-inner clearfix">
+               <ul  class="tb-megamenu-subnav mega-nav level-1 items-2" role="list">
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:e4f210c1-bcc7-40ba-b952-f5b16cc583a8" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="https://ieee-elearning.org/CLE/" >
+          IEEE Training Materials
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:b91a4203-64f8-49ec-af34-71a8ced9c0c4" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="https://rc.signalprocessingsociety.org"  target="_blank">
+          SPS Resource Center
+          </a>
+  
+</li>
+
+  </ul>
+
+      </div>
+</div>
+
+  </div>
+
+      </div>
+</div>
+
+</li>
+
+            <li  class="tb-megamenu-item level-1 mega mega-align-justify dropdown" data-id="menu_link_content:1cd268f4-22dc-40f2-b8c5-e7a603e2563d" data-level="1" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="justify" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="1" >
+      <span class="dropdown-toggle tb-megamenu-no-link" aria-label="Open main submenu" aria-expanded="false" tabindex="0">
+          COMMUNITY &amp; INVOLVEMENT
+          </span>
+  <div  class="tb-megamenu-submenu dropdown-menu mega-dropdown-menu nav-child" data-class="" data-width="1330" style="width: 1330px;" role="list">
+  <div class="mega-dropdown-inner">
+          <div  class="tb-megamenu-row row-fluid">
+      <div  data-showblocktitle="1" class="tb-megamenu-column span mega-col-nav" data-class="" data-width="" data-hidewcol="" id="tb-megamenu-column-13">
+  <div class="tb-megamenu-column-inner mega-inner clearfix">
+                 <div  class="tb-block tb-megamenu-block" data-type="block" data-block="sps_bootstrap_menutitlecommunityinvolvement">
+    <div class="block-inner">
+      <div id="block-block-contentbdf34a04-3324-4cff-97c7-6e4f5ac50206" class="block-content-basic block block-block-content block-block-contentbdf34a04-3324-4cff-97c7-6e4f5ac50206">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><h4>Community &amp; Involvement</h4><p><div ><hr class="mt-0 mb-0"></div>
+</p></div>
+      
+    </div>
+  </div>
+
+    </div>
+  </div>
+
+      </div>
+</div>
+
+  </div>
+
+          <div  class="tb-megamenu-row row-fluid">
+      <div  data-showblocktitle="1" class="tb-megamenu-column span4 mega-col-nav" data-class="" data-width="4" data-hidewcol="" id="tb-megamenu-column-14">
+  <div class="tb-megamenu-column-inner mega-inner clearfix">
+                 <div  class="tb-block tb-megamenu-block" data-type="block" data-block="sps_bootstrap_menudescriptioncommunityinvolvement">
+    <div class="block-inner">
+      <div id="block-block-contentbd86d8ba-80ad-4403-b535-50410de58405" class="block-content-basic block block-block-content block-block-contentbd86d8ba-80ad-4403-b535-50410de58405">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><p>Learn about SPS membership, Member Programs, Technical Committees, and access shared tools and support. <a href="/community-involvement/community-involvement">Learn more</a>.</p></div>
+      
+    </div>
+  </div>
+
+    </div>
+  </div>
+
+      </div>
+</div>
+
+      <div  class="tb-megamenu-column span4 mega-col-nav" data-class="" data-width="4" data-hidewcol="" id="tb-megamenu-column-15">
+  <div class="tb-megamenu-column-inner mega-inner clearfix">
+               <ul  class="tb-megamenu-subnav mega-nav level-1 items-8" role="list">
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:5c1cfffc-ac58-4155-a30a-68d27688188a" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/community-involvement/award-recipients" >
+          Award Recipients
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:6685726a-f2c9-4ce2-9adc-b9a2ae793203" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/community-involvement/awards-submit-award-nomination" >
+          Awards &amp; Submit Award Nomination
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:8e064e78-f156-4b7f-8bf4-26aef67d7153" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/community-involvement/call-nominations" >
+          Call for Nominations
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:2980f04b-5dd3-422d-bba4-8a3a9fdee5c6" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/community-involvement/chapters" >
+          Chapters and Communities
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:f7aec27f-6638-4db1-95a8-40efe21ffe4b" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/community-involvement/ieee-member-elevation" >
+          IEEE Member Elevation
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:b5cbe571-45e7-4c7f-9963-06323ad3abd4" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/community-involvement/sps-initiatives" >
+          Initiatives
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:974f7188-d2d2-44ce-8d30-163d716eb0a4" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/community-involvement/membership" >
+          Join SPS
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:cc2740a7-e1fb-4419-a18e-84984bb2e55f" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/community-involvement/micro-mentoring-experience-program" >
+          Micro Mentoring Experience Program (MiME)
+          </a>
+  
+</li>
+
+  </ul>
+
+      </div>
+</div>
+
+      <div  class="tb-megamenu-column span4 mega-col-nav" data-class="" data-width="4" data-hidewcol="0" id="tb-megamenu-column-16">
+  <div class="tb-megamenu-column-inner mega-inner clearfix">
+               <ul  class="tb-megamenu-subnav mega-nav level-1 items-7" role="list">
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:54746c80-167f-4d9b-ac65-03de75fe47cc" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/community-involvement/signal-processing-mentorship-academy-sigma-program" >
+          Signal Processing Mentorship Academy (SigMA) Program
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:bcd0c470-3ea0-4d3d-b231-d9f9ceb5bdf4" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/community-involvement/students" >
+          Students
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:d24f39d1-d108-46c3-b67c-b544e248f4bb" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/community-involvement/technical-committees" >
+          Technical Committees
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:e58bb62e-630f-45f0-91c7-c8d3c38857f0" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/community-involvement/technical-working-groups" >
+          Technical Working Groups
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:b950ee67-9909-4fc8-8e0b-fcbc0782b6ef" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/community-involvement/women-signal-processing" >
+          Women in Signal Processing
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:27eab6b7-5c87-4afa-8e24-55fa448b4e6c" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/community-involvement/volunteer-opportunities" >
+          Volunteer Opportunities
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:6a3fd736-e6cb-4733-a643-0b04ba46ccb3" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/community-involvement/young-professionals" >
+          Young Professionals
+          </a>
+  
+</li>
+
+  </ul>
+
+      </div>
+</div>
+
+  </div>
+
+      </div>
+</div>
+
+</li>
+
+            <li  class="tb-megamenu-item level-1 mega mega-align-justify dropdown" data-id="menu_link_content:45b57a55-2407-4c2b-a12f-f7d94948bb33" data-level="1" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="justify" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="1" >
+      <span class="dropdown-toggle external tb-megamenu-no-link" aria-label="Open main submenu" aria-expanded="false" target="_blank" tabindex="0">
+          CAREER &amp; INDUSTRY
+          </span>
+  <div  class="tb-megamenu-submenu dropdown-menu mega-dropdown-menu nav-child" data-class="" data-width="1330" style="width: 1330px;" role="list">
+  <div class="mega-dropdown-inner">
+          <div  class="tb-megamenu-row row-fluid">
+      <div  data-showblocktitle="0" class="tb-megamenu-column span mega-col-nav" data-class="" data-width="" data-hidewcol="" id="tb-megamenu-column-17">
+  <div class="tb-megamenu-column-inner mega-inner clearfix">
+                 <div  class="tb-block tb-megamenu-block" data-type="block" data-block="sps_bootstrap_menutitlecareerindustry">
+    <div class="block-inner">
+      <div id="block-block-contentc30be033-6179-49c3-9cd1-5806bbcc62a1" class="block-content-basic block block-block-content block-block-contentc30be033-6179-49c3-9cd1-5806bbcc62a1">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><h4>Career &amp; Industry</h4><p><div ><hr class="mt-0 mb-0"></div>
+</p></div>
+      
+    </div>
+  </div>
+
+    </div>
+  </div>
+
+      </div>
+</div>
+
+  </div>
+
+          <div  class="tb-megamenu-row row-fluid">
+      <div  data-showblocktitle="1" class="tb-megamenu-column span4 mega-col-nav" data-class="" data-width="4" data-hidewcol="0" id="tb-megamenu-column-18">
+  <div class="tb-megamenu-column-inner mega-inner clearfix">
+                 <div  class="tb-block tb-megamenu-block" data-type="block" data-block="sps_bootstrap_menudescriptorcareerindustry">
+    <div class="block-inner">
+      <div id="block-block-content1b62cbd8-c206-45c1-9207-ccc833c8c954" class="block-content-basic block block-block-content block-block-content1b62cbd8-c206-45c1-9207-ccc833c8c954">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><p>The IEEE Signal Processing Society is dedicated to supporting the professional growth and career advancement of its members in the dynamic field of signal processing. <a href="/career-industry/career-and-industry">Learn More</a></p></div>
+      
+    </div>
+  </div>
+
+    </div>
+  </div>
+
+      </div>
+</div>
+
+      <div  class="tb-megamenu-column span4 mega-col-nav" data-class="" data-width="4" data-hidewcol="" id="tb-megamenu-column-19">
+  <div class="tb-megamenu-column-inner mega-inner clearfix">
+               <ul  class="tb-megamenu-subnav mega-nav level-1 items-4" role="list">
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:7b83f6c5-03a2-4015-8e00-9232a34ca970" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/career-industry/elevate-your-career-new-ieee-signal-processing-society-career-center" >
+          Career Center
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:9be4e29c-cc2a-40aa-97cc-aa9d9ef45c32" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/career-industry/partner-with-sps" >
+          Corporate Engagement
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:061472f9-6e4e-4829-9c71-a7874f34de42" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/education-training/distinguished-industry-speakers" >
+          Distinguished Industry Speakers
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:52ab026a-c19e-44fc-a2db-851e05a3fc78" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/career-industry/industry-signals" >
+          Industry Signals Newsletter
+          </a>
+  
+</li>
+
+  </ul>
+
+      </div>
+</div>
+
+      <div  class="tb-megamenu-column span4 mega-col-nav" data-class="" data-width="4" data-hidewcol="" id="tb-megamenu-column-20">
+  <div class="tb-megamenu-column-inner mega-inner clearfix">
+               <ul  class="tb-megamenu-subnav mega-nav level-1 items-3" role="list">
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:42266f02-036b-42c9-84e8-66dcfc49129a" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/career-industry/travel-grants-practicing-engineers" >
+          Travel Grants for Practicing Engineers
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:f504ddba-2512-43ae-9488-bc92645adb2a" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/community-involvement/young-professionals" >
+          Young Professionals
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:ceacb2c4-d589-4e94-886b-5f27044b7e51" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/career-industry/industry-partners" >
+          Industry Partners
+          </a>
+  
+</li>
+
+  </ul>
+
+      </div>
+</div>
+
+  </div>
+
+      </div>
+</div>
+
+</li>
+
+            <li  class="tb-megamenu-item level-1 mega mega-align-justify dropdown" data-id="menu_link_content:991a4f1c-2059-4ee8-9075-ccce4d8d77ea" data-level="1" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="justify" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="1" >
+      <span class="dropdown-toggle tb-megamenu-no-link" aria-label="Open main submenu" aria-expanded="false" tabindex="0">
+          ABOUT IEEE SPS
+          </span>
+  <div  class="tb-megamenu-submenu dropdown-menu mega-dropdown-menu nav-child" data-class="" data-width="1330" style="width: 1330px;" role="list">
+  <div class="mega-dropdown-inner">
+          <div  class="tb-megamenu-row row-fluid">
+      <div  data-showblocktitle="1" class="tb-megamenu-column span mega-col-nav" data-class="" data-width="" data-hidewcol="" id="tb-megamenu-column-21">
+  <div class="tb-megamenu-column-inner mega-inner clearfix">
+                 <div  class="tb-block tb-megamenu-block" data-type="block" data-block="sps_bootstrap_menutitleaboutieeesps">
+    <div class="block-inner">
+      <div id="block-block-content6665e961-6547-41c6-b9c6-688347788beb" class="block-content-basic block block-block-content block-block-content6665e961-6547-41c6-b9c6-688347788beb">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><h4>About IEEE SPS</h4><p><div ><hr class="mt-0 mb-0"></div>
+</p></div>
+      
+    </div>
+  </div>
+
+    </div>
+  </div>
+
+      </div>
+</div>
+
+  </div>
+
+          <div  class="tb-megamenu-row row-fluid">
+      <div  data-showblocktitle="1" class="tb-megamenu-column span4 mega-col-nav" data-class="" data-width="4" data-hidewcol="" id="tb-megamenu-column-22">
+  <div class="tb-megamenu-column-inner mega-inner clearfix">
+                 <div  class="tb-block tb-megamenu-block" data-type="block" data-block="sps_bootstrap_menudescriptorabout">
+    <div class="block-inner">
+      <div id="block-block-contentce8b0c46-e9ac-44bd-b6cf-d0e01736cadb" class="block-content-basic block block-block-content block-block-contentce8b0c46-e9ac-44bd-b6cf-d0e01736cadb">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><p>IEEE Signal Processing Society publications, tools, and author resources. <a href="/our-story">Learn more</a>.</p></div>
+      
+    </div>
+  </div>
+
+    </div>
+  </div>
+
+      </div>
+</div>
+
+      <div  class="tb-megamenu-column span4 mega-col-nav" data-class="" data-width="4" data-hidewcol="" id="tb-megamenu-column-23">
+  <div class="tb-megamenu-column-inner mega-inner clearfix">
+               <ul  class="tb-megamenu-subnav mega-nav level-1 items-6" role="list">
+        <li  class="tb-megamenu-item level-2 mega mega-align-left" data-id="menu_link_content:28a41a54-9123-4588-9a85-11252fee671d" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="left" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/our-story/boards-and-committees" >
+          Boards &amp; Committees
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:f67de10c-d25d-4792-addc-89a781e95ae3" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/contact" >
+          Contact Us
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:125009e3-d072-471f-b4bc-be1ac423be2d" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/our-story/foundation-giving" >
+          Foundation &amp; Giving
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:09c30e37-073c-4241-9ef4-a431ef5b9aab" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/our-story/scope-mission" >
+          Mission
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:8d24cca5-f762-484f-a7f7-9a18e0ed5a49" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/our-story/news-updates" >
+          News &amp; Updates
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:05a339cc-69ec-4972-a6ff-f5e2840def66" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/our-story/news-updates/open-calls" >
+          Open Calls and Nominations
+          </a>
+  
+</li>
+
+  </ul>
+
+      </div>
+</div>
+
+      <div  class="tb-megamenu-column span4 mega-col-nav" data-class="" data-width="4" data-hidewcol="0" id="tb-megamenu-column-24">
+  <div class="tb-megamenu-column-inner mega-inner clearfix">
+               <ul  class="tb-megamenu-subnav mega-nav level-1 items-6" role="list">
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:93b4bab6-7550-4d5c-8343-ab31375fe51e" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/our-story/our-members" >
+          Our Members
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:1432b19f-3fe8-4186-8e62-3871ca64b1c8" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/our-story/society-history" >
+          Society History
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:db310474-6fea-451d-94a8-d71faf03cc69" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/our-story/sps-branding-materials" >
+          SPS Branding Materials
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:c8ae9186-4221-44d5-a732-d048be74b6b2" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/our-story/sps-day" >
+          SPS Day
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:e79a01bd-50ec-457a-bd22-4fd407eea03d" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/our-story/sps-staff" >
+          SPS Staff
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:ea3bb590-f555-41b1-b980-3840dba3b0fe" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/our-story/signal-processing-101" >
+          What is Signal Processing?
+          </a>
+  
+</li>
+
+  </ul>
+
+      </div>
+</div>
+
+  </div>
+
+      </div>
+</div>
+
+</li>
+
+            <li  class="tb-megamenu-item level-1 mega mega-align-justify dropdown" data-id="menu_link_content:9843e649-7a00-47cd-9285-74a5df94ae0a" data-level="1" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="justify" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="1" >
+      <span class="dropdown-toggle tb-megamenu-no-link" aria-label="Open main submenu" aria-expanded="false" tabindex="0">
+          FOR VOLUNTEERS
+          </span>
+  <div  class="tb-megamenu-submenu dropdown-menu mega-dropdown-menu nav-child" data-class="" data-width="1330" style="width: 1330px;" role="list">
+  <div class="mega-dropdown-inner">
+          <div  class="tb-megamenu-row row-fluid">
+      <div  data-showblocktitle="1" class="tb-megamenu-column span mega-col-nav" data-class="" data-width="" data-hidewcol="" id="tb-megamenu-column-25">
+  <div class="tb-megamenu-column-inner mega-inner clearfix">
+                 <div  class="tb-block tb-megamenu-block" data-type="block" data-block="sps_bootstrap_menutitleforvolunteers">
+    <div class="block-inner">
+      <div id="block-block-contentf24215ee-4812-494a-a761-2129adcfbc2d" class="block-content-basic block block-block-content block-block-contentf24215ee-4812-494a-a761-2129adcfbc2d">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><h4>For Volunteers</h4><p><div ><hr class="mt-0 mb-0"></div>
+</p></div>
+      
+    </div>
+  </div>
+
+    </div>
+  </div>
+
+      </div>
+</div>
+
+  </div>
+
+          <div  class="tb-megamenu-row row-fluid">
+      <div  data-showblocktitle="1" class="tb-megamenu-column span4 mega-col-nav" data-class="" data-width="4" data-hidewcol="" id="tb-megamenu-column-26">
+  <div class="tb-megamenu-column-inner mega-inner clearfix">
+                 <div  class="tb-block tb-megamenu-block" data-type="block" data-block="sps_bootstrap_menudescriptionforvolunteers">
+    <div class="block-inner">
+      <div id="block-block-contentcab1e75e-25a0-4c92-909e-63ab1f95d993" class="block-content-basic block block-block-content block-block-contentcab1e75e-25a0-4c92-909e-63ab1f95d993">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><p>Resources, tools, and support for SPS volunteer leaders. <a href="/volunteers/volunteers">Learn more</a>.</p></div>
+      
+    </div>
+  </div>
+
+    </div>
+  </div>
+
+      </div>
+</div>
+
+      <div  class="tb-megamenu-column span4 mega-col-nav" data-class="" data-width="4" data-hidewcol="" id="tb-megamenu-column-27">
+  <div class="tb-megamenu-column-inner mega-inner clearfix">
+               <ul  class="tb-megamenu-subnav mega-nav level-1 items-3" role="list">
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:5ab98cce-4cad-4f9e-9c4b-d4e472c6d50a" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="https://signalprocessingsociety.org/volunteers/board-agendaminutes" >
+          Board Agenda/Minutes
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:821f48a8-6798-42b0-b6c5-8db4d4bff604" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/volunteers/conflict-interest" >
+          Conflict of Interest
+          </a>
+  
+</li>
+
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:289d505d-c91f-4ab9-853b-08d20fdd7686" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/volunteers/governance-documents" >
+          Governance Documents
+          </a>
+  
+</li>
+
+  </ul>
+
+      </div>
+</div>
+
+      <div  class="tb-megamenu-column span4 mega-col-nav" data-class="" data-width="4" data-hidewcol="0" id="tb-megamenu-column-28">
+  <div class="tb-megamenu-column-inner mega-inner clearfix">
+               <ul  class="tb-megamenu-subnav mega-nav level-1 items-1" role="list">
+        <li  class="tb-megamenu-item level-2 mega" data-id="menu_link_content:bc8fc347-03e9-4e88-a4a0-29a1418046d2" data-level="2" data-type="menu_item" data-class="" data-xicon="" data-caption="" data-alignsub="" data-group="0" data-hidewcol="0" data-hidesub="0" data-label="" aria-level="2" >
+      <a href="/volunteers/membership-development" >
+          Membership Development
+          </a>
+  
+</li>
+
+  </ul>
+
+      </div>
+</div>
+
+  </div>
+
+      </div>
+</div>
+
+</li>
+
+  </ul>
+
+      </div>
+  </div>
+
+    </div>
+  </div>
+
+  </section>
+
+              </div>
+                                          </nav>
+<div class="position-relative">
+  <div id="custom-menu-overlay"></div>
+    
+              <div id="main" class="container mx-auto">
+            <div class="row flex-column-reverse flex-lg-row row-offcanvas row-offcanvas-left clearfix">
+              <main class="main-content col" id="content" role="main">
+                <section class="section">
+                  <a href="#main-content" id="main-content" tabindex="-1"></a>
+                    <div id="block-sps-bootstrap-breadcrumbs" class="block block-system block-system-breadcrumb-block">
+  
+    
+      <div class="content">
+      
+  <nav role="navigation" aria-label="breadcrumb" style="">
+  <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+        <a href="/">Home</a>
+      </li>
+                <li class="breadcrumb-item">
+        <a href="/publications-resources">Publications &amp; Resources</a>
+      </li>
+                <li class="breadcrumb-item">
+        <a href="/publications-resources/ieee-transactions-information-forensics-and-security">IEEE Transactions on Information Forensics and Security</a>
+      </li>
+                <li class="breadcrumb-item">
+        <a href="/publications-resources/ieee-transactions-information-forensics-and-security/2026/10">October 2026</a>
+      </li>
+                <li class="breadcrumb-item active">
+        CLIP-BCP: Generalizable AI-Generated Image Detection via CLIP Mid-Layer Representations and Bright Channel Prior
+      </li>
+        </ol>
+</nav>
+
+
+    </div>
+  </div>
+
+
+                    <div data-drupal-messages-fallback class="hidden"></div>
+<div class="views-element-container block block-views block-views-blockpublication-masthead-block" id="block-sps-bootstrap-views-block-publication-masthead-block">
+  
+    
+      <div class="content">
+      <div><div class="view view-publication-masthead view-id-publication_masthead view-display-id-block js-view-dom-id-0c57da86f67f4c07c67cb182ddbb38e9b5cd28947fdbf04b2bdca757b373c40e">
+  
+    
+      
+      <div class="view-content row">
+          <div class="views-row">
+    <div class="views-field views-field-field-image"><div class="field-content">  <a href="/index.php/publications-resources/ieee-transactions-information-forensics-and-security"><img loading="lazy" src="/sites/default/files/publications/TIFS_masthead_0.png" typeof="foaf:Image" />
+</a>
+</div></div>
+  </div>
+
+    </div>
+  
+          </div>
+</div>
+
+    </div>
+  </div>
+<div id="block-sps-bootstrap-page-title" class="block block-core block-page-title-block">
+  
+    
+      <div class="content">
+      
+  <h1 class="title"><span class="field field--name-title field--type-string field--label-hidden">CLIP-BCP: Generalizable AI-Generated Image Detection via CLIP Mid-Layer Representations and Bright Channel Prior</span>
+</h1>
+
+
+    </div>
+  </div>
+<div id="block-sps-bootstrap-content" class="block block-system block-system-main-block">
+  
+    
+      <div class="content">
+      
+
+<article data-history-node-id="13501" about="/publications-resources/ieee-transactions-information-forensics-and-security/2026/10/clip-bcp-generalizable-ai-generated-image-detection-clip-mid-layer-representations-and-bright" class="node node--type-magazine node--view-mode-full clearfix">
+  <div class="node__content clearfix mb-3">
+    
+            <div class="field field--name-field-magazine-issue field--type-entity-reference field--label-hidden field__item"><a href="/publications-resources/ieee-transactions-information-forensics-and-security/2026/10" hreflang="en">October 2026</a></div>
+      
+    
+    
+    
+  <div class="field field--name-field-author field--type-string field--label-inline">
+    <div class="field__label">By</div>
+              <div class="field__item">Lei Chen; Yaojun Ding</div>
+          </div>
+
+    
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><p>The rapid progress of AI-generated image (AIGI) synthesis poses substantial challenges to AIGI detection, especially under cross-generator and cross-domain distribution shifts. We propose CLIP-BCP, a dual-branch framework that combines the mid-layer CLS token of a frozen CLIP encoder with a bright channel prior (BCP). On two benchmarks, we show that mid-layer CLIP features provide stronger real/fake separability while balancing semantic context and fine-grained artifacts. CLIP-BCP freezes the pretrained CLIP encoder and uses the 13th-layer CLS token as its semantic backbone. In parallel, the BCP branch encodes multiscale bright channel response distributions through morphological dilation and convolutional encoding. Feature-level fusion combines these distributions with the mid-layer CLIP representation. Experiments on AIGCDetect-Benchmark and GenImage show that CLIP-BCP achieves mean accuracy (mAcc) values of 94.28% and 98.29%, outperforming the previous best methods by 1.51 and 2.49 percentage points, respectively. Strict cross-dataset evaluation, postprocessing robustness tests, and ablations of the prior and fusion strategy further support the complementarity of mid-layer CLIP features and the BCP under the evaluated settings. The source code is publicly available at https://github.com/LeiChen0407/CLIP-BCP</p></div>
+      
+    
+                <a href="https://ieeexplore.ieee.org/document/11740719/" class="btn btn-primary button mb-3">Read on IEEE Xplore</a>
+      </div>
+</article>
+
+    </div>
+  </div>
+
+
+                </section>
+              </main>
+                              <div class="sidebar_first sidebar col-md-4 order-first order-md-first col-lg-3" id="sidebar_first">
+                  <aside class="section" role="complementary">
+                      <nav role="navigation" aria-labelledby="block-sps-bootstrap-publicationsresources-menu" id="block-sps-bootstrap-publicationsresources" class="block block-menu navigation menu--publications-resources">
+            
+  <h2 class="visually-hidden" id="block-sps-bootstrap-publicationsresources-menu">Publications &amp; Resources</h2>
+  
+
+        
+                  <ul class="clearfix nav" data-component-id="bootstrap_barrio:menu">
+                    <li class="publications-resources nav-item menu-item--expanded">
+                <a href="/index.php/publications-resources" class="nav-link nav-link--indexphp-publications-resources" data-drupal-link-system-path="node/12318">Publications &amp; Resources</a>
+                                    <ul class="menu">
+                    <li class="consulting-area-editor nav-item">
+                <a href="/index.php/publications-resources/consulting-area-editor-nominations" class="nav-link nav-link--indexphp-publications-resources-consulting-area-editor-nominations" data-drupal-link-system-path="node/12619">Consulting Area Editor</a>
+              </li>
+                <li class="editorial-board-nominations nav-item">
+                <a href="/index.php/publications-resources/editorial-board-nominations" class="nav-link nav-link--indexphp-publications-resources-editorial-board-nominations" data-drupal-link-system-path="node/11227">Editorial Board Nominations</a>
+              </li>
+                <li class="editorial-board-nominations-transactions-on-multimedia nav-item">
+                <a href="/index.php/publications-resources/editorial-board-nominations-transactions-on-multimedia" class="nav-link nav-link--indexphp-publications-resources-editorial-board-nominations-transactions-on-multimedia" data-drupal-link-system-path="node/13037">Editorial Board Nominations – Transactions on Multimedia</a>
+              </li>
+                <li class="information-for-authors nav-item menu-item--collapsed">
+                <a href="/index.php/publications-resources/information-authors" class="nav-link nav-link--indexphp-publications-resources-information-authors" data-drupal-link-system-path="node/189">Information for Authors</a>
+              </li>
+                <li class="overview-articles nav-item">
+                <a href="/index.php/publications-resources/overview-articles" class="nav-link nav-link--indexphp-publications-resources-overview-articles" data-drupal-link-system-path="node/315">Overview Articles</a>
+              </li>
+                <li class="policy-on-using-llms nav-item">
+                <a href="/index.php/publications-resources/publication-guidelines/policy-on-using-large-language-models-llms" class="nav-link nav-link--indexphp-publications-resources-publication-guidelines-policy-on-using-large-language-models-llms" data-drupal-link-system-path="node/12477">Policy on Using LLMs</a>
+              </li>
+                <li class="publications nav-item menu-item--collapsed">
+                <a href="/index.php/publications-resources/publications" class="nav-link nav-link--indexphp-publications-resources-publications" data-drupal-link-system-path="node/183">Publications</a>
+              </li>
+                <li class="publication-guidelines nav-item">
+                <a href="/index.php/publications-resources/guidelines" class="nav-link nav-link--indexphp-publications-resources-guidelines">Publication Guidelines</a>
+              </li>
+                <li class="publications-faq nav-item">
+                <a href="/index.php/publications-resources/publications-faq" class="nav-link nav-link--indexphp-publications-resources-publications-faq" data-drupal-link-system-path="node/518">Publications FAQ</a>
+              </li>
+                <li class="sigport nav-item">
+                <a href="/index.php/publications-resources/sigport" class="nav-link nav-link--indexphp-publications-resources-sigport" data-drupal-link-system-path="node/106">SigPort</a>
+              </li>
+                <li class="sps-challenge-program nav-item menu-item--collapsed">
+                <a href="/index.php/publications-resources/sps-challenge-program" class="nav-link nav-link--indexphp-publications-resources-sps-challenge-program" data-drupal-link-system-path="node/6356">SPS Challenge Program</a>
+              </li>
+                <li class="sps-resource-center nav-item">
+                <a href="/index.php/publications-resources/sps-resource-center" class="nav-link nav-link--indexphp-publications-resources-sps-resource-center" data-drupal-link-system-path="node/107">SPS Resource Center</a>
+              </li>
+                <li class="submit-a-manuscript nav-item">
+                <a href="/index.php/publications-resources/submit-manuscript" class="nav-link nav-link--indexphp-publications-resources-submit-manuscript" data-drupal-link-system-path="node/198">Submit a Manuscript</a>
+              </li>
+                <li class="top-accessed-articles nav-item">
+                <a href="/index.php/publications-resources/top-accessed-articles" class="nav-link nav-link--indexphp-publications-resources-top-accessed-articles" data-drupal-link-system-path="node/105">Top Accessed Articles</a>
+              </li>
+                <li class="unified-edics nav-item">
+                <a href="https://signalprocessingsociety.org/publications-resources/unified-edics" class="nav-link nav-link-https--signalprocessingsocietyorg-publications-resources-unified-edics">Unified EDICS</a>
+              </li>
+        </ul>
+  
+              </li>
+        </ul>
+  
+
+
+
+  </nav>
+<nav role="navigation" aria-labelledby="block-sps-bootstrap-forauthors-menu" id="block-sps-bootstrap-forauthors" class="block block-menu navigation menu--for-authors">
+            
+  <h2 class="visually-hidden" id="block-sps-bootstrap-forauthors-menu">For Authors</h2>
+  
+
+        
+                  <ul class="clearfix nav" data-component-id="bootstrap_barrio:menu">
+                    <li class="information-for-authors nav-item menu-item--expanded">
+                <a href="/index.php/publications-resources/information-authors" class="nav-link nav-link--indexphp-publications-resources-information-authors" data-drupal-link-system-path="node/189">Information for Authors</a>
+                                    <ul class="menu">
+                    <li class="publication-guidelines nav-item">
+                <a href="/index.php/publications-resources/guidelines" class="nav-link nav-link--indexphp-publications-resources-guidelines">Publication Guidelines</a>
+              </li>
+                <li class="special-issue-deadlines nav-item">
+                <a href="/index.php/publications-resources/special-issue-deadlines" class="nav-link nav-link--indexphp-publications-resources-special-issue-deadlines" data-drupal-link-system-path="publications-resources/special-issue-deadlines">Special Issue Deadlines</a>
+              </li>
+                <li class="ieee-author-center nav-item">
+                <a href="http://ieeeauthorcenter.ieee.org/publish-with-ieee/the-ieee-publishing-advantage/ieee-author-tools/" class="nav-link nav-link-http--ieeeauthorcenterieeeorg-publish-with-ieee-the-ieee-publishing-advantage-ieee-author-tools-">IEEE Author Center</a>
+              </li>
+                <li class="ieee-copyright-form nav-item">
+                <a href="http://www.ieee.org/publications_standards/publications/rights/copyrightmain.html" class="nav-link nav-link-http--wwwieeeorg-publications-standards-publications-rights-copyrightmainhtml">IEEE Copyright Form</a>
+              </li>
+        </ul>
+  
+              </li>
+        </ul>
+  
+
+
+
+  </nav>
+
+
+                  </aside>
+                </div>
+                          </div>
+          </div>
+  
+            <div class="bg-black container-fluid py-4 px-4 text-white" id="youtube-footer">
+          <section class="row region region-featured-bottom">
+    <div id="block-sps-bootstrap-youtubefooter" class="block-content-basic block block-block-content block-block-content5fecb480-86fe-4f97-8a0a-c2b64098a649">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><h3 class="text-white mb-4">IEEE Signal Processing Society on <img src="/themes/custom/sps_bootstrap/images/you-tube-dark.svg" alt="YouTube" width="120" height="27" loading="lazy"></h3><div class="row gx-5"><div class="col-12 col-md-6 col-lg-3"><div class="row align-items-end gx-3"><div class="col-6"><a href="https://www.youtube.com/@ieeeSPS"><img class="img-fluid rounded-circle" src="/themes/custom/sps_bootstrap/images/sps-youtube-channel.webp" alt="SPS on YouTube" width="200" height="200" loading="lazy"></a></div><div class="col-6"><a class="btn btn-success text-white px-4" href="https://www.youtube.com/@ieeeSPS">SUBSCRIBE</a></div></div><p class="youtube-stats">@ieeeSPS<br>13.5K+ subscribers‧250+ videos</p></div><div class="col-12 col-md-6 col-lg-3"><iframe class="youtube-video rounded-4" width="560" height="315" data-src="https://www.youtube-nocookie.com/embed/nXH05xu_Ovs?si=6hsEm90gEAznEqJ-" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe> <strong>ICASSP 2026 Video Recap</strong></div><div class="col-12 col-md-6 col-lg-3"><iframe class="youtube-video rounded-4" width="560" height="315" data-src="https://www.youtube-nocookie.com/embed/tZyQblaFAaQ?si=uKRP4Mpmkb75AGDx" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe> <strong>Episode 12: The Face That Isn’t One Person: Morphing Attacks and the Future of Face Recognition</strong></div><div class="col-12 col-md-6 col-lg-3"><iframe class="youtube-video rounded-4" width="560" height="315" data-src="https://www.youtube-nocookie.com/embed/dhkyMLFDIeI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe> <strong>SPS Scholarships Open Up the Signal Processing World&nbsp;</strong></div></div></div>
+      
+    </div>
+  </div>
+
+  </section>
+
+      </div>
+      
+            <footer class="site-footer py-3">
+          <section class="container-fluid region region-footer">
+    <nav role="navigation" aria-labelledby="block-sps-bootstrap-socialmenu-menu" id="block-sps-bootstrap-socialmenu" class="block block-menu navigation menu--social-menu">
+      
+  <h2 id="block-sps-bootstrap-socialmenu-menu">FOLLOW IEEE SPS:</h2>
+  
+
+        
+                  <ul class="clearfix nav" data-component-id="bootstrap_barrio:menu">
+                    <li aria-label="Facebook" class="nav-item">
+                <a href="https://www.facebook.com/ieeeSPS" target="_blank" class="nav-link nav-link-https--wwwfacebookcom-ieeesps"><i class="fa-brands fa-brands fa-facebook" aria-hidden="true"></i></a>
+              </li>
+                <li aria-label="Twitter" class="nav-item">
+                <a href="https://x.com/IEEEsps" target="_blank" class="nav-link nav-link-https--xcom-ieeesps"><i class="fa-brands fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+              </li>
+                <li aria-label="Instgram" class="nav-item">
+                <a href="https://www.instagram.com/ieeesps/?hl=en" target="_blank" class="nav-link nav-link-https--wwwinstagramcom-ieeesps-hlen"><i class="fa-brands fa-brands fa-instagram" aria-hidden="true"></i></a>
+              </li>
+                <li aria-label="LinkedIn" class="nav-item">
+                <a href="https://www.linkedin.com/company/ieeesps/" target="_blank" class="nav-link nav-link-https--wwwlinkedincom-company-ieeesps-"><i class="fa-brands fa-brands fa-linkedin" aria-hidden="true"></i></a>
+              </li>
+                <li aria-label="Youtube" class="nav-item">
+                <a href="https://www.youtube.com/ieeeSPS" target="_blank" class="nav-link nav-link-https--wwwyoutubecom-ieeesps"><i class="fa-brands fa-brands fa-youtube" aria-hidden="true"></i></a>
+              </li>
+        </ul>
+  
+
+
+
+  </nav>
+<nav role="navigation" aria-labelledby="block-sps-bootstrap-footer-menu" id="block-sps-bootstrap-footer" class="block block-menu navigation menu--footer">
+            
+  <h2 class="visually-hidden" id="block-sps-bootstrap-footer-menu">Footer</h2>
+  
+
+        
+<nav class="nav justify-content-center align-items-center">
+  
+              <ul class="clearfix nav flex-row" data-component-id="bootstrap_barrio:menu_columns">
+                    <li class="home nav-item">
+                <a href="/" class="nav-link nav-link--" data-drupal-link-system-path="&lt;front&gt;">Home</a>
+              </li>
+                <li class="sitemap nav-item">
+                <a href="/sitemap" class="nav-link nav-link--sitemap" data-drupal-link-system-path="sitemap">Sitemap</a>
+              </li>
+                <li class="contact-support nav-item">
+                <a href="/contact" class="nav-link nav-link--contact" data-drupal-link-system-path="contact">Contact &amp; Support</a>
+              </li>
+                <li class="accessibility nav-item">
+                <a href="https://www.ieee.org/accessibility_statement.html" target="_blank" class="nav-link nav-link-https--wwwieeeorg-accessibility-statementhtml">Accessibility</a>
+              </li>
+                <li class="nondiscrimination-policy nav-item">
+                <a href="https://www.ieee.org/nondiscrimination" target="_blank" class="nav-link nav-link-https--wwwieeeorg-nondiscrimination">Nondiscrimination Policy</a>
+              </li>
+                <li class="ieee-ethics-reporting nav-item">
+                <a href="https://ieee-ethics-reporting.org/" target="_blank" class="nav-link nav-link-https--ieee-ethics-reportingorg-">IEEE Ethics Reporting</a>
+              </li>
+                <li class="ieee-privacy-policy nav-item">
+                <a href="https://www.ieee.org/privacy" target="_blank" class="nav-link nav-link-https--wwwieeeorg-privacy">IEEE Privacy Policy</a>
+              </li>
+                <li class="feedback nav-item">
+                <a href="https://www.ieee.org/about/feedback-ieee-site.html" target="_blank" class="nav-link nav-link-https--wwwieeeorg-about-feedback-ieee-sitehtml">Feedback</a>
+              </li>
+                <li class="terms-disclosures nav-item">
+                <a href="https://www.ieee.org/about/help/site-terms-conditions.html" target="_blank" class="nav-link nav-link-https--wwwieeeorg-about-help-site-terms-conditionshtml">Terms &amp; Disclosures</a>
+              </li>
+        </ul>
+  
+
+
+</nav>
+
+  </nav>
+<div id="block-sps-bootstrap-copyrightblock" class="block-content-basic block block-block-content block-block-content0b095345-3e7e-4236-88f5-630b9b298e69">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><p>© Copyright 2025 IEEE – All rights reserved. A public charity, IEEE is the world's largest technical professional organization dedicated to advancing technology for the benefit of humanity.</p></div>
+      
+    </div>
+  </div>
+
+  </section>
+
+      </footer>
+      
+            <div class="d-none">
+          <section class="row region region-bottom-footer">
+    <div id="block-sps-bootstrap-menutitlepublicationsresources" class="block-content-basic block block-block-content block-block-content78560a8e-a3f2-4da5-b440-911ec0d76561">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><h4>Publications &amp; Resources</h4><p><div ><hr class="mt-0 mb-0"></div>
+</p></div>
+      
+    </div>
+  </div>
+<div id="block-sps-bootstrap-menudescriptorpublicationsresources" class="block-content-basic block block-block-content block-block-content1bc971a3-1e97-4d08-ad8f-555523cc7dfd">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><p>IEEE Signal Processing Society publications, tools, and author resources. <a href="/publications-resources">Learn more</a>.</p></div>
+      
+    </div>
+  </div>
+<div id="block-sps-bootstrap-menutitleconferencesevents" class="block-content-basic block block-block-content block-block-content5fecf4f2-552c-423b-a550-6b2c237ab757">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><h4>Conferences &amp; Events</h4><p><div ><hr class="mt-0 mb-0"></div>
+</p></div>
+      
+    </div>
+  </div>
+<div id="block-sps-bootstrap-menudescriptorconferencesandevents" class="block-content-basic block block-block-content block-block-content86e3685d-446f-4d36-a50a-40acb364122b">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><p>Upcoming events, deadlines, and planning resources. <a href="/events">Learn more</a>.</p></div>
+      
+    </div>
+  </div>
+<div id="block-sps-bootstrap-menutitleprofessionaldevelopment" class="block-content-basic block block-block-content block-block-contentd366c12d-0501-4f62-b5f3-825b6530ddbe">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><h4>Education &amp; Training</h4><p><div ><hr class="mt-0 mb-0"></div>
+</p></div>
+      
+    </div>
+  </div>
+<div id="block-sps-bootstrap-menudescriptorprofessionaldevelopment" class="block-content-basic block block-block-content block-block-content84b87a8b-89e0-415e-b232-24abd256e730">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><p>Signal processing education and professional development program for all career levels. <a href="/education-training/ieee-signal-processing-society-education-program">Learn more</a>.</p></div>
+      
+    </div>
+  </div>
+<div id="block-sps-bootstrap-menutitlecommunityinvolvement" class="block-content-basic block block-block-content block-block-contentbdf34a04-3324-4cff-97c7-6e4f5ac50206">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><h4>Community &amp; Involvement</h4><p><div ><hr class="mt-0 mb-0"></div>
+</p></div>
+      
+    </div>
+  </div>
+<div id="block-sps-bootstrap-menudescriptioncommunityinvolvement" class="block-content-basic block block-block-content block-block-contentbd86d8ba-80ad-4403-b535-50410de58405">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><p>Learn about SPS membership, Member Programs, Technical Committees, and access shared tools and support. <a href="/community-involvement/community-involvement">Learn more</a>.</p></div>
+      
+    </div>
+  </div>
+<div id="block-sps-bootstrap-menutitleaboutieeesps" class="block-content-basic block block-block-content block-block-content6665e961-6547-41c6-b9c6-688347788beb">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><h4>About IEEE SPS</h4><p><div ><hr class="mt-0 mb-0"></div>
+</p></div>
+      
+    </div>
+  </div>
+<div id="block-sps-bootstrap-menudescriptorabout" class="block-content-basic block block-block-content block-block-contentce8b0c46-e9ac-44bd-b6cf-d0e01736cadb">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><p>IEEE Signal Processing Society publications, tools, and author resources. <a href="/our-story">Learn more</a>.</p></div>
+      
+    </div>
+  </div>
+<div id="block-sps-bootstrap-menutitleforvolunteers" class="block-content-basic block block-block-content block-block-contentf24215ee-4812-494a-a761-2129adcfbc2d">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><h4>For Volunteers</h4><p><div ><hr class="mt-0 mb-0"></div>
+</p></div>
+      
+    </div>
+  </div>
+<div id="block-sps-bootstrap-menudescriptionforvolunteers" class="block-content-basic block block-block-content block-block-contentcab1e75e-25a0-4c92-909e-63ab1f95d993">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><p>Resources, tools, and support for SPS volunteer leaders. <a href="/volunteers/volunteers">Learn more</a>.</p></div>
+      
+    </div>
+  </div>
+<div id="block-sps-bootstrap-menudescriptorcareerindustry" class="block-content-basic block block-block-content block-block-content1b62cbd8-c206-45c1-9207-ccc833c8c954">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><p>The IEEE Signal Processing Society is dedicated to supporting the professional growth and career advancement of its members in the dynamic field of signal processing. <a href="/career-industry/career-and-industry">Learn More</a></p></div>
+      
+    </div>
+  </div>
+<div id="block-sps-bootstrap-menudescriptoreducationtraining" class="block-content-basic block block-block-content block-block-content17a2607f-c076-482d-8d91-71eca0fbd7cd">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><p>Signal processing education and professional development program for all career levels. <a href="/professional-development/ieee-signal-processing-society-education-program">Learn more</a>.</p></div>
+      
+    </div>
+  </div>
+<div id="block-sps-bootstrap-menutitlecareerindustry" class="block-content-basic block block-block-content block-block-contentc30be033-6179-49c3-9cd1-5806bbcc62a1">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><h4>Career &amp; Industry</h4><p><div ><hr class="mt-0 mb-0"></div>
+</p></div>
+      
+    </div>
+  </div>
+<div id="block-sps-bootstrap-menutitleeducationtraining" class="block-content-basic block block-block-content block-block-content1dc251fb-9c5a-412a-9f42-c02ce45139ce">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><h4>Education &amp; Training</h4><p><div ><hr class="mt-0 mb-0"></div>
+</p></div>
+      
+    </div>
+  </div>
+
+  </section>
+
+      </div>
+      </div>
+
+  </div>
+
+    
+    <script src="/core/assets/vendor/jquery/jquery.min.js?v=4.0.0"></script>
+<script src="/sites/default/files/js/js_rp56UxbrperzYWrjwQtqi0nAhlAazdHId5ZeKlcjbWc.js?scope=footer&amp;delta=1&amp;language=en&amp;theme=sps_bootstrap&amp;include=eJxdjUEOwyAMBD9EgvIiZMBy0lKMbFOF3zeHKlK47O7MZSF_oSbMQXcWS5xRPaTEkg-uC2zbcJHZ1ARaiCBysKfCEcqiNspRyeFpV799lt6grH90xEwFgwF5umLmFV5wPuXHadNw3_l7TX76H9ytR0w71IrFP_EHdcpYLg"></script>
+
+  </body>
+</html>

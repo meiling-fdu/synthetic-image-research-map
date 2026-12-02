@@ -1,0 +1,48 @@
+{
+  "sources": [
+    {
+      "url": "https://api.crossref.org/works/10.1109/TIFS.2026.3744649",
+      "path": "data/raw/clip_bcp_2026_10_27/crossref.json",
+      "status": 200,
+      "sha256": "1e02a65f5550e338356db0c2c0552fe3b3e82a64d898cbe4142438b75c5fdf77",
+      "captured_at": "2026-10-27T07:51:47.837970+00:00"
+    },
+    {
+      "url": "https://signalprocessingsociety.org/publications-resources/ieee-transactions-information-forensics-and-security/2026/10/clip-bcp-generalizable-ai-generated-image-detection-clip-mid-layer-representations-and-bright",
+      "path": "data/raw/clip_bcp_2026_10_27/ieee_sps.html",
+      "status": 200,
+      "sha256": "eecabdc8308e029301313155eb3c3daffc0922b55e42f312d904595f89d24987",
+      "captured_at": "2026-10-27T07:50:37.017795+00:00"
+    },
+    {
+      "url": "https://spap.jst.go.jp/china/univorg/university/u0441.html",
+      "path": "data/raw/clip_bcp_2026_10_27/jst_gsupl.html",
+      "status": 200,
+      "sha256": "346ca18286ab7ea70e915b7bee1b52fdffc1ec2dae359ee15cb36ed9e580001d",
+      "captured_at": "2026-10-27T07:55:15.514599+00:00"
+    },
+    {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q15910098.json",
+      "path": "data/raw/clip_bcp_2026_10_27/wikidata_gsupl.json",
+      "status": 200,
+      "sha256": "73869a8fed49aa6af89847633818aa70410cf9b4fb4aa876e4d5b6f0981b0f6e",
+      "captured_at": "2026-10-27T07:54:29.838689+00:00"
+    }
+  ],
+  "failed_attempts": [
+    {
+      "url": "https://ieeexplore.ieee.org/document/11740719/",
+      "status": 202,
+      "disposition": "Empty response; not evidence."
+    },
+    {
+      "url": "https://ieeexplore.ieee.org/rest/document/11740719",
+      "status": 418,
+      "disposition": "Unavailable; not evidence."
+    },
+    {
+      "url": "https://nominatim.openstreetmap.org/search?q=Gansu%20University%20of%20Political%20Science%20and%20Law&format=jsonv2&addressdetails=1&limit=5",
+      "disposition": "Timed out without a response; no geocoded coordinate used."
+    }
+  ]
+}

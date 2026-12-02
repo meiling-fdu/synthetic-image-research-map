@@ -1,0 +1,93 @@
+{
+  "summary": "22 failed (including one subtest failure), 1497 passed, 59 skipped, 2 warnings. Superseded by final full-suite run after fixes and Node setup.",
+  "failures": [
+    {
+      "test": "tests.test_frontend_accessibility_hardening.AccessibilityHardeningTests::test_handled_escape_does_not_reach_drawer",
+      "classification": "runtime_setup_node_missing"
+    },
+    {
+      "test": "tests.test_frontend_adaptive_details.AdaptiveDetailsTests::test_selection_hydration_collapse_reopen_and_pins",
+      "classification": "runtime_setup_node_missing"
+    },
+    {
+      "test": "tests.test_frontend_cross_highlighting.CrossHighlightTests::test_marker_only_highlights_rendered_exact_relationships",
+      "classification": "runtime_setup_node_missing"
+    },
+    {
+      "test": "tests.test_frontend_cross_highlighting.CrossHighlightTests::test_paper_all_markers_exact_institution_clear_and_pinned_precedence",
+      "classification": "runtime_setup_node_missing"
+    },
+    {
+      "test": "tests.test_frontend_keyword_suggestions.KeywordSuggestionTests::test_index_groups_ranking_duplicates_and_limits",
+      "classification": "runtime_setup_node_missing"
+    },
+    {
+      "test": "tests.test_frontend_keyword_suggestions.KeywordSuggestionTests::test_keyboard_free_text_escape_clear_and_selection",
+      "classification": "runtime_setup_node_missing"
+    },
+    {
+      "test": "tests.test_frontend_keyword_suggestions.KeywordSuggestionTests::test_routes_reuse_selection_and_keyword_pipeline",
+      "classification": "runtime_setup_node_missing"
+    },
+    {
+      "test": "tests.test_frontend_map_help.MapHelpTests::test_escape_toggle_aria_and_outside_close_without_state_mutation",
+      "classification": "runtime_setup_node_missing"
+    },
+    {
+      "test": "tests.test_frontend_more_filters.MoreFiltersTests::test_manual_disclosure_count_hydration_reset_and_chip_clear",
+      "classification": "runtime_setup_node_missing"
+    },
+    {
+      "test": "tests.test_frontend_published_only_filter.FrontendPublishedOnlyFilterTests::test_canonical_dataset_has_only_resolved_publication_types",
+      "classification": "legitimate_stale_current_count"
+    },
+    {
+      "test": "tests.test_frontend_result_cards.FrontendResultCardTests::test_mapping_assets_share_a_current_cache_key",
+      "classification": "stale_expectation_from_preexisting_branding_commit"
+    },
+    {
+      "test": "tests.test_manual_location_audit_20260827::test_prior_supported_records_and_current_review_candidates_preserved",
+      "classification": "legitimate_stale_current_count"
+    },
+    {
+      "test": "tests.test_public_academic_refinement.PublicAcademicRefinementTests::test_auto_sort_and_explicit_url_states",
+      "classification": "runtime_setup_node_missing"
+    },
+    {
+      "test": "tests.test_public_academic_refinement.PublicAcademicRefinementTests::test_citation_omits_unknowns_and_uses_available_metadata",
+      "classification": "runtime_setup_node_missing"
+    },
+    {
+      "test": "tests.test_public_academic_refinement.PublicAcademicRefinementTests::test_exact_identifier_variants_and_existing_search_fields",
+      "classification": "runtime_setup_node_missing"
+    },
+    {
+      "test": "tests.test_public_academic_refinement.PublicAcademicRefinementTests::test_relevance_weights_and_deterministic_ties",
+      "classification": "runtime_setup_node_missing"
+    },
+    {
+      "test": "tests.test_systematic_tier2_application::test_pre_application_baseline_includes_and_preserves_previous_policy_pass",
+      "classification": "historical_snapshot_requires_isolated_pre_migration_inputs"
+    },
+    {
+      "test": "tests.test_systematic_tier2_normal_priority_evidence::test_authoritative_append_is_exact_and_preserves_existing_rows",
+      "classification": "historical_snapshot_requires_isolated_pre_migration_inputs"
+    },
+    {
+      "test": "tests.test_systematic_tier2_normal_priority_evidence::test_report_reproduces_byte_for_byte",
+      "classification": "historical_snapshot_requires_isolated_pre_migration_inputs"
+    },
+    {
+      "test": "tests.test_systematic_tier2_policy::test_pre_task_repository_files_are_byte_identical",
+      "classification": "historical_snapshot_requires_isolated_pre_migration_inputs"
+    },
+    {
+      "test": "tests.test_title_normalization.TitleNormalizationTests::test_all_current_admin_records_are_canonical",
+      "classification": "real_regression_fixed_title_normalization"
+    },
+    {
+      "test": "tests.test_workshop_venue_audit.WorkshopArtifactTests::test_processed_admin_dashboard_public_and_marker_state_agree",
+      "classification": "historical_snapshot_requires_isolated_pre_migration_inputs"
+    }
+  ]
+}

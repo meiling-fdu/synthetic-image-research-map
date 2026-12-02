@@ -1,0 +1,837 @@
+[
+  {
+    "title": "Where Detectors Fail: Probing Generative Space for Generalizable AI-Generated Image Detection",
+    "authors": [
+      "Zijie Cao",
+      "Weijie Tu",
+      "Yao Xiao",
+      "Weijian Deng",
+      "Weiyan Chen",
+      "Liang Lin",
+      "Pengxu Wei"
+    ],
+    "year": 2026,
+    "venue": "ICML",
+    "doi": "",
+    "arxiv_id": "",
+    "official_url": "https://proceedings.mlr.press/v306/cao26s.html",
+    "abstract": "Detecting AI-generated images (AIGI) remains challenging because detectors often fail to generalize to unseen generators. Although existing methods are trained on large datasets, their performance still degrades when generation settings change, indicating that data scale alone is insufficient and that limited coverage of generative variations during training is a key factor. Studies on generative model editing show that small changes in internal representations can produce diverse and meaningful image variations, many of which are not explored under standard sampling. Leveraging this insight, we propose PROBE (Probing Robustness via Boundary Exploration), a framework that improves detector generalization by actively exploring challenging regions of the generative process. Instead of treating the generator as a fixed data source, PROBE uses the detector as a critic to steer the generator through manifold-level modifications, producing realistic samples that are difficult to classify. These samples expose failure cases that are uncommon under standard data sampling strategies and are used to refine the detector. Experimental results across multiple benchmarks indicate that PROBE enhances generalization to unseen generators, resulting in more generalizable AIGI detection performance.",
+    "source_path": "data/raw/systematic_gap_audit_2026_10_02/sources/f44fc626846b44fa4906.gz",
+    "source_kind": "official_proceedings",
+    "deduplication": {
+      "exact_public": {
+        "doi": [],
+        "arxiv_id": [],
+        "title": [],
+        "paper_id": []
+      },
+      "acronym_matches": [],
+      "title_similarity_top3": [
+        {
+          "title": "Reduce the Artifact Bias for More Generalizable AI-Generated Image Detection",
+          "paper_id": "curated:685065a3632a185a230d",
+          "score": 0.7211
+        },
+        {
+          "title": "PGC: Peak-Guided Calibration for Generalizable AI-Generated Image Detection",
+          "paper_id": "curated:a570863c3a6ac227b56c",
+          "score": 0.7123
+        },
+        {
+          "title": "High-Resolution Contrastive Framework for Generalizable AI-Generated Image Detection",
+          "paper_id": "curated:70f6d63927384365006f",
+          "score": 0.7051
+        }
+      ],
+      "author_year_matches": [
+        {
+          "title": "Exploiting the Source-Asymmetry Confidence Gap for Generalizable AI-Generated Image Detection",
+          "paper_id": "curated:10b24e1d35ca792385ac",
+          "shared_authors": [
+            "pengxuwei",
+            "weiyanchen",
+            "yaoxiao",
+            "zijiecao"
+          ]
+        },
+        {
+          "title": "Unveiling Perceptual Artifacts: A Fine-Grained Benchmark for Interpretable AI-Generated Image Detection",
+          "paper_id": "curated:64635535d7b7b6a12a32",
+          "shared_authors": [
+            "lianglin",
+            "pengxuwei",
+            "weijiandeng",
+            "weiyanchen",
+            "yaoxiao",
+            "zijiecao"
+          ]
+        },
+        {
+          "title": "Are High-Quality AI-Generated Images More Difficult for Models to Detect?",
+          "paper_id": "curated:7693a9c0107feaf90e10",
+          "shared_authors": [
+            "lianglin",
+            "pengxuwei",
+            "weiyanchen",
+            "yaoxiao",
+            "zijiecao"
+          ]
+        }
+      ],
+      "curated_manual_matches": [],
+      "policy": "Only exact reviewed identity evidence establishes identity; suggestions require human adjudication."
+    }
+  },
+  {
+    "title": "DNA: Uncovering Universal Latent Forgery Knowledge",
+    "authors": [
+      "Jingtong Dou",
+      "Chuancheng Shi",
+      "Anqi Yi",
+      "Shiming Guo",
+      "Wenhua Wu",
+      "Yemin Wang",
+      "Li Zhang",
+      "Fei Shen",
+      "Tat-Seng Chua"
+    ],
+    "year": 2026,
+    "venue": "ICML",
+    "doi": "",
+    "arxiv_id": "",
+    "official_url": "https://proceedings.mlr.press/v306/dou26b.html",
+    "abstract": "As generative AI achieves hyper-realism, superficial artifact detection has become obsolete. While prevailing methods rely on resource-intensive fine-tuning of black-box backbones, we propose that forgery detection capability is already encoded within pre-trained models rather than requiring end-to-end retraining. To elicit this intrinsic capability, we propose the discriminative neural anchors (DNA) framework, which employs a coarse-to-fine excavation mechanism. First, by analyzing feature decoupling and attention distribution shifts, we pinpoint critical intermediate layers where the focus of the model logically transitions from global semantics to local anomalies. Subsequently, we introduce a triadic fusion scoring metric paired with a curvature-truncation strategy to strip away semantic redundancy, precisely isolating the forgery-discriminative units (FDUs) inherently imprinted with sensitivity to forgery traces. Moreover, we introduce HIFI-Gen, a high-fidelity synthetic benchmark built upon the very latest models, to address the lag in existing datasets. Experiments demonstrate that by solely relying on these anchors, DNA achieves superior detection performance even under few-shot conditions. Furthermore, it exhibits remarkable robustness across diverse architectures and against unseen generative models, validating that waking up latent neurons is more effective than extensive fine-tuning.",
+    "source_path": "data/raw/systematic_gap_audit_2026_10_02/sources/7035461665515d858dc8.gz",
+    "source_kind": "official_proceedings",
+    "deduplication": {
+      "exact_public": {
+        "doi": [],
+        "arxiv_id": [],
+        "title": [],
+        "paper_id": []
+      },
+      "acronym_matches": [],
+      "title_similarity_top3": [
+        {
+          "title": "Towards Generalizable Detector for Generated Image",
+          "paper_id": "curated:0b5e852ad2faa5d89eb5",
+          "score": 0.4494
+        },
+        {
+          "title": "Reducing the Content Bias for AI-generated Image Detection",
+          "paper_id": "",
+          "score": 0.4468
+        },
+        {
+          "title": "Frequency Masking for Universal Deepfake Detection",
+          "paper_id": "curated:c9485f4d5346304272f2",
+          "score": 0.427
+        }
+      ],
+      "author_year_matches": [],
+      "curated_manual_matches": [],
+      "policy": "Only exact reviewed identity evidence establishes identity; suggestions require human adjudication."
+    }
+  },
+  {
+    "title": "Can We Build a Monolithic Model for Fake Image Detection? SICA: Semantic-Induced Constrained Adaptation for Unified-Yet-Discriminative Artifact Feature Space Reconstruction",
+    "authors": [
+      "Bo Du",
+      "Xiaochen Ma",
+      "Xuekang Zhu",
+      "Zhe Yang",
+      "Chaoqun Niu",
+      "Jian Liu",
+      "Ji-Zhe Zhou"
+    ],
+    "year": 2026,
+    "venue": "ICML",
+    "doi": "",
+    "arxiv_id": "",
+    "official_url": "https://proceedings.mlr.press/v306/du26g.html",
+    "abstract": "Fake Image Detection (FID), aiming at unified detection across four image forensic subdomains, is critical in real-world forensic scenarios. Compared with ensemble approaches, monolithic FID models are theoretically more promising, but to date, consistently yield inferior performance in practice. In this work, we identify the intrinsic distinctness of artifacts across subdomains—a critical barrier we term the \"Ji-Zhe phenomenon\". Driven by this phenomenon, we diagnose the cause of this underperformance for the first time: the collapse of the artifact feature space. The core challenge for developing a practical monolithic FID model thus boils down to the \"unified-yet-discriminative\" reconstruction of the artifact feature space. To address this paradoxical challenge, we hypothesize that high-level semantics can serve as a structural prior for the reconstruction, and further propose Semantic-Induced Constrained Adaptation (SICA), the first monolithic FID paradigm. Extensive experiments on our $ \\textit{OpenMMSec} $ dataset demonstrate that SICA outperforms 15 state-of-the-art methods and reconstructs the target unified-yet-discriminative artifact feature space in a near-orthogonal manner, thus firmly validating our hypothesis. The code and dataset will be made publicly available.",
+    "source_path": "data/raw/systematic_gap_audit_2026_10_02/sources/aa62819cf3e7921f29ac.gz",
+    "source_kind": "official_proceedings",
+    "deduplication": {
+      "exact_public": {
+        "doi": [],
+        "arxiv_id": [],
+        "title": [],
+        "paper_id": []
+      },
+      "acronym_matches": [],
+      "title_similarity_top3": [
+        {
+          "title": "AEROBLADE: Training-Free Detection of Latent Diffusion Images Using Autoencoder Reconstruction Error",
+          "paper_id": "curated:a0abee05e50398d03f2f",
+          "score": 0.4407
+        },
+        {
+          "title": "Enhancing the Generalization of Synthetic Image Detection Models Through the Exploration of Features in Deep Detection Models",
+          "paper_id": "",
+          "score": 0.4202
+        },
+        {
+          "title": "ERASE: Bypassing Collaborative Detection of AI Counterfeit via Comprehensive Artifacts Elimination",
+          "paper_id": "curated:8705551f18f94daa53d4",
+          "score": 0.417
+        }
+      ],
+      "author_year_matches": [
+        {
+          "title": "Fake-HR1: Rethinking Reasoning of Vision Language Model for Synthetic Image Detection",
+          "paper_id": "curated:9c39067ac73e7354c2f3",
+          "shared_authors": [
+            "jianliu"
+          ]
+        },
+        {
+          "title": "FerretNet: Efficient Synthetic Image Detection via Local Pixel Dependencies",
+          "paper_id": "curated:dd05c4a609d902da8c1d",
+          "shared_authors": [
+            "jianliu"
+          ]
+        },
+        {
+          "title": "ForensicHub: A Unified Benchmark & Codebase for All-Domain Fake Image Detection and Localization",
+          "paper_id": "curated:4c4e9ffacf08b5eb2355",
+          "shared_authors": [
+            "bodu",
+            "jianliu",
+            "jizhezhou",
+            "xiaochenma",
+            "xuekangzhu",
+            "zheyang"
+          ]
+        }
+      ],
+      "curated_manual_matches": [],
+      "policy": "Only exact reviewed identity evidence establishes identity; suggestions require human adjudication."
+    }
+  },
+  {
+    "title": "Divide and Conquer: Reliable Multi-View Evidential Learning for Deepfake Detection",
+    "authors": [
+      "Xiaolu Kang",
+      "Zhongyuan Wang",
+      "Jikang Cheng",
+      "Baojin Huang",
+      "Zhanhe Lei",
+      "Gang Wu",
+      "Qin Zou",
+      "Qian Wang"
+    ],
+    "year": 2026,
+    "venue": "ICML",
+    "doi": "",
+    "arxiv_id": "",
+    "official_url": "https://proceedings.mlr.press/v306/kang26o.html",
+    "abstract": "With the evolution of generative models, deepfakes have achieved near-perfect semantic realism, leaving forensic traces only in subtle structural anomalies. However, existing single-view paradigms often fail to generalize, as dominant semantic features overwhelm subtle artifact cues within entangled representations. This imbalance leads to overconfident yet brittle predictions—a phenomenon we term the Semantic Masking Effect. To address this challenge, we propose a reliable framework called Divide-and-Conquer Multi-View Evidential Learning (DiCoME) for Deepfake Detection. In the \"Divide” phase, we employ Geometric View Purification to decompose the entangled representation space through principled geometric projection. This process suppresses semantic interference within artifact-sensitive representations, forming the foundation for decorrelated yet complementary semantic and artifact views. In the \"Conquer” phase, we leverage Uncertainty-Aware Evidential Learning to synthesize these distinct views. By explicitly modeling the \"epistemic conflict” between semantic and artifact cues, this mechanism provides calibrated uncertainty estimates instead of forcing rigid deterministic decisions. Extensive experiments across multiple benchmarks demonstrate that our method consistently outperforms existing approaches in generalization performance, while providing reliable uncertainty estimation for trustworthy deepfake detection. Code is available at https://github.com/kxl0825/DiCoME.git.",
+    "source_path": "data/raw/systematic_gap_audit_2026_10_02/sources/d8abce1b847536d125ec.gz",
+    "source_kind": "official_proceedings",
+    "deduplication": {
+      "exact_public": {
+        "doi": [],
+        "arxiv_id": [],
+        "title": [],
+        "paper_id": []
+      },
+      "acronym_matches": [],
+      "title_similarity_top3": [
+        {
+          "title": "Incremental Learning for AI-Generated Image Detection",
+          "paper_id": "curated:88b63de59a0eabcd1b02",
+          "score": 0.5763
+        },
+        {
+          "title": "HFMF: Hierarchical Fusion Meets Multi-Stream Models for Deepfake Detection",
+          "paper_id": "curated:507b9cb16991da1629f8",
+          "score": 0.5333
+        },
+        {
+          "title": "BiHPF: Bilateral High-Pass Filters for Robust Deepfake Detection",
+          "paper_id": "",
+          "score": 0.5079
+        }
+      ],
+      "author_year_matches": [
+        {
+          "title": "CLIP-ADA: CLIP-Guided Artifact-Invariant Generalizable Synthetic Image Detection",
+          "paper_id": "curated:885c512e1e964d2ec61f",
+          "shared_authors": [
+            "qianwang"
+          ]
+        },
+        {
+          "title": "A Survey of Defenses Against AI-Generated Visual Media: Detection,Disruption, and Authentication",
+          "paper_id": "",
+          "shared_authors": [
+            "qianwang"
+          ]
+        },
+        {
+          "title": "Can VLMs Detect and Localize Fine-Grained AI-Edited Images?",
+          "paper_id": "curated:4bafe8e39a3e39ed2088",
+          "shared_authors": [
+            "qianwang"
+          ]
+        }
+      ],
+      "curated_manual_matches": [],
+      "policy": "Only exact reviewed identity evidence establishes identity; suggestions require human adjudication."
+    }
+  },
+  {
+    "title": "Deep Residual Injection for Full-Spectrum Forensic Signal Perception in Multimodal Large Language Models",
+    "authors": [
+      "Kaiqing Lin",
+      "Zhiyuan Yan",
+      "Ruoxin Chen",
+      "Ke-Yue Zhang",
+      "Yue Zhou",
+      "Caiyong Piao",
+      "Bin Li",
+      "Taiping Yao",
+      "Bo Wang",
+      "Youchang Xiao",
+      "Shouhong Ding"
+    ],
+    "year": 2026,
+    "venue": "ICML",
+    "doi": "",
+    "arxiv_id": "",
+    "official_url": "https://proceedings.mlr.press/v306/lin26an.html",
+    "abstract": "Multimodal large language models (MLLMs) have been increasingly adopted in forensics for their robust semantic understanding. As AI-generated images become realistic, semantic-level inconsistencies alone are often insufficient for reliable detection. This motivates a critical question: whether MLLMs can achieve full-spectrum forensic signal perception, i.e., capturing low-level generator artifacts without sacrificing pre-trained semantic knowledge. We then conduct a layer-wise analysis of forensic signal perception in MLLMs and find that semantic information is mainly encoded in the early-to-middle layers, and directly fine-tuning MLLMs for artifact learning causes rapid semantic forgetting. Based on this insight, we propose Deep Visual Residual MLLM (Deep-VRM) to preserve early semantic processing while injecting artifact-specific visual signals as a residual path into an intermediate layer , where they are fused with semantic token representations and propagated through subsequent trainable layers. This enables later layers to jointly model semantic reasoning and signal-level forensic cues, and surprisingly, the model learns to adaptively leverage different levels of forensic signals depending on the input, achieving robust and generalizable detection performance. Extensive experiments show that our method achieves state-of-the-art across all benchmarks.",
+    "source_path": "data/raw/systematic_gap_audit_2026_10_02/sources/c07a82c1ae9d34b4a15c.gz",
+    "source_kind": "official_proceedings",
+    "deduplication": {
+      "exact_public": {
+        "doi": [],
+        "arxiv_id": [],
+        "title": [],
+        "paper_id": []
+      },
+      "acronym_matches": [],
+      "title_similarity_top3": [
+        {
+          "title": "FakeShield: Explainable Image Forgery Detection and Localization via Multi-Modal Large Language Models",
+          "paper_id": "curated:e69688740a4586c62c5d",
+          "score": 0.5556
+        },
+        {
+          "title": "Detecting AI-Generated Content on Social Media with Multi-Modal Language Models",
+          "paper_id": "curated:d4a9b3a3cef9bfbd0e32",
+          "score": 0.5157
+        },
+        {
+          "title": "Towards Explainable Fake Image Detection with Multi-Modal Large Language Models",
+          "paper_id": "curated:911d693997183535a4ac",
+          "score": 0.475
+        }
+      ],
+      "author_year_matches": [
+        {
+          "title": "AgentFoX: LLM-Driven Agentic Multi-Expert Fusion with Explainability for AI-Generated Image Detection",
+          "paper_id": "curated:77504e19116765d4b160",
+          "shared_authors": [
+            "binli",
+            "kaiqinglin",
+            "yuezhou"
+          ]
+        },
+        {
+          "title": "All Patches Matter, More Patches Better: Enhance AI-Generated Image Detection via Panoptic Patch Learning",
+          "paper_id": "curated:386ccd052b812587c286",
+          "shared_authors": [
+            "keyuezhang",
+            "ruoxinchen",
+            "shouhongding",
+            "taipingyao",
+            "zhiyuanyan"
+          ]
+        },
+        {
+          "title": "Beyond Artifacts: Real-Centric Envelope Modeling for Reliable AI-Generated Image Detection",
+          "paper_id": "curated:aa7dceb70828cdd6ad39",
+          "shared_authors": [
+            "zhiyuanyan"
+          ]
+        },
+        {
+          "title": "Breaking Manifold Continuity: Vector Quantized Modeling for Real-Centric Deepfake Detection",
+          "paper_id": "curated:7287cadbc4b8408fd16b",
+          "shared_authors": [
+            "keyuezhang",
+            "shouhongding",
+            "taipingyao"
+          ]
+        },
+        {
+          "title": "Enabling Your Forensic Detector Know How Well It Performs on Distorted Samples",
+          "paper_id": "curated:4dc0918500a96fe26b23",
+          "shared_authors": [
+            "binli"
+          ]
+        },
+        {
+          "title": "GenShield: Unified Detection and Artifact Correction for AI-Generated Images",
+          "paper_id": "curated:d6fe2666a64b0c70ff6b",
+          "shared_authors": [
+            "shouhongding",
+            "taipingyao"
+          ]
+        },
+        {
+          "title": "LoRC: Detecting AI-Generated Images via Low-Rank Collapse in Semantic Residuals",
+          "paper_id": "curated:7a5ce57b121b69752867",
+          "shared_authors": [
+            "bowang",
+            "ruoxinchen",
+            "shouhongding",
+            "taipingyao",
+            "youchangxiao"
+          ]
+        },
+        {
+          "title": "MIRROR: Manifold Ideal Reference ReconstructOR for Generalizable AI-Generated Image Detection",
+          "paper_id": "curated:8fe7cb0db76df68a5e38",
+          "shared_authors": [
+            "kaiqinglin",
+            "ruoxinchen",
+            "zhiyuanyan"
+          ]
+        },
+        {
+          "title": "Semantic Visual Anomaly Detection and Reasoning in AI-Generated Images",
+          "paper_id": "curated:368fa53bc0f254e0eb1a",
+          "shared_authors": [
+            "binli"
+          ]
+        },
+        {
+          "title": "Simplicity Prevails: The Emergence of Generalizable AIGI Detection in Visual Foundation Models",
+          "paper_id": "curated:82639cc5cbe0ca7acb90",
+          "shared_authors": [
+            "binli",
+            "kaiqinglin",
+            "yuezhou"
+          ]
+        },
+        {
+          "title": "TranX-Adapter: Bridging Artifacts and Semantics Within MLLMs for Robust AI-Generated Image Detection",
+          "paper_id": "curated:3514b00c17a56ec752cd",
+          "shared_authors": [
+            "shouhongding"
+          ]
+        },
+        {
+          "title": "Zooming In on Fakes: A Novel Dataset for Localized AI-Generated Image Detection with Forgery Amplification Approach",
+          "paper_id": "",
+          "shared_authors": [
+            "taipingyao"
+          ]
+        },
+        {
+          "title": "AIGI-Holmes: Towards Explainable and Generalizable AI-Generated Image Detection via Multimodal Large Language Models",
+          "paper_id": "curated:2465f28a94bb45bec499",
+          "shared_authors": [
+            "shouhongding"
+          ]
+        },
+        {
+          "title": "AlignGemini: Generalizable AI-Generated Image Detection Through Task-Model Alignment",
+          "paper_id": "curated:d92aa7577ebf2b3a6dc3",
+          "shared_authors": [
+            "kaiqinglin",
+            "keyuezhang",
+            "ruoxinchen",
+            "shouhongding",
+            "taipingyao"
+          ]
+        },
+        {
+          "title": "Breaking Latent Prior Bias in Detectors for Generalizable AIGC Image Detection",
+          "paper_id": "curated:7cfe39b3bc63f5b55f51",
+          "shared_authors": [
+            "binli",
+            "kaiqinglin",
+            "yuezhou"
+          ]
+        },
+        {
+          "title": "Dual Data Alignment Makes AI-Generated Image Detector Easier Generalizable",
+          "paper_id": "curated:f40ecaaf5d0212852b79",
+          "shared_authors": [
+            "keyuezhang",
+            "ruoxinchen",
+            "shouhongding",
+            "taipingyao",
+            "zhiyuanyan"
+          ]
+        },
+        {
+          "title": "Exploring the Collaborative Advantage of Low-Level Information on Generalizable AI-Generated Image Detection",
+          "paper_id": "curated:aeef1407856fae4547e6",
+          "shared_authors": [
+            "shouhongding"
+          ]
+        },
+        {
+          "title": "Orthogonal Subspace Decomposition for Generalizable AI-Generated Image Detection",
+          "paper_id": "curated:1f9d168cc6c4c445a231",
+          "shared_authors": [
+            "keyuezhang",
+            "shouhongding",
+            "taipingyao",
+            "zhiyuanyan"
+          ]
+        },
+        {
+          "title": "PiD: Generalized AI-Generated Images Detection with Pixelwise Decomposition Residuals",
+          "paper_id": "curated:95953a73a0e2e1f14ccb",
+          "shared_authors": [
+            "shouhongding",
+            "taipingyao",
+            "zhiyuanyan"
+          ]
+        },
+        {
+          "title": "Seeing Before Reasoning: A Unified Framework for Generalizable and Explainable Fake Image Detection",
+          "paper_id": "curated:bc6c90117b018745ac0c",
+          "shared_authors": [
+            "binli",
+            "kaiqinglin",
+            "keyuezhang",
+            "ruoxinchen",
+            "shouhongding",
+            "taipingyao",
+            "yuezhou",
+            "zhiyuanyan"
+          ]
+        }
+      ],
+      "curated_manual_matches": [],
+      "policy": "Only exact reviewed identity evidence establishes identity; suggestions require human adjudication."
+    }
+  },
+  {
+    "title": "PRPO: Paragraph-level Policy Optimization for Vision-Language Deepfake Detection",
+    "authors": [
+      "Tuan Nguyen",
+      "Naseem Khan",
+      "Khang Tran",
+      "Hai Phan",
+      "Issa Khalil"
+    ],
+    "year": 2026,
+    "venue": "ICML",
+    "doi": "",
+    "arxiv_id": "",
+    "official_url": "https://proceedings.mlr.press/v306/nguyen26f.html",
+    "abstract": "The rapid rise of synthetic media has made deepfake detection a critical challenge for online safety and trust. Progress remains constrained by the scarcity of large, high-quality datasets. Although multimodal large language models (LLMs) exhibit strong reasoning capabilities, their performance on deepfake detection is poor, often producing explanations that are misaligned with visual evidence or hallucinatory. To address this limitation, we introduce a reasoning-annotated dataset for deepfake detection and propose Paragraph-level Relative Policy Optimization (PRPO), a reinforcement learning algorithm that aligns LLM reasoning with image content at the paragraph level. Experiments show that PRPO improves detection accuracy by a wide margin and achieves the highest reasoning score of 4.55/5.0. Ablation studies further demonstrate that PRPO significantly outperforms GRPO under test-time conditions. These results underscore the importance of grounding multimodal reasoning in visual evidence to enable more reliable and interpretable deepfake detection.",
+    "source_path": "data/raw/systematic_gap_audit_2026_10_02/sources/7df114b7c665207aaae6.gz",
+    "source_kind": "official_proceedings",
+    "deduplication": {
+      "exact_public": {
+        "doi": [],
+        "arxiv_id": [],
+        "title": [],
+        "paper_id": []
+      },
+      "acronym_matches": [],
+      "title_similarity_top3": [
+        {
+          "title": "CLIPping the Deception: Adapting Vision-Language Models for Universal Deepfake Detection",
+          "paper_id": "curated:253c210194ac9348f9e6",
+          "score": 0.5306
+        },
+        {
+          "title": "AntifakePrompt: Prompt-Tuned Vision-Language Models Are Fake Image Detectors",
+          "paper_id": "curated:718ce9e82d185c331bdf",
+          "score": 0.5294
+        },
+        {
+          "title": "AdaptPrompt: Parameter-Efficient Adaptation of VLMs for Generalizable Deepfake Detection",
+          "paper_id": "",
+          "score": 0.527
+        }
+      ],
+      "author_year_matches": [],
+      "curated_manual_matches": [],
+      "policy": "Only exact reviewed identity evidence establishes identity; suggestions require human adjudication."
+    }
+  },
+  {
+    "title": "OmniVL-Guard: Towards Unified Vision-Language Forgery Detection and Grounding via Balanced RL",
+    "authors": [
+      "Jinjie Shen",
+      "Jing Wu",
+      "Yaxiong Wang",
+      "Lechao Cheng",
+      "Shengeng Tang",
+      "Tianrui Hui",
+      "Nan Pu",
+      "Zhun Zhong"
+    ],
+    "year": 2026,
+    "venue": "ICML",
+    "doi": "",
+    "arxiv_id": "",
+    "official_url": "https://proceedings.mlr.press/v306/shen26u.html",
+    "abstract": "Existing forgery detection methods are often limited to uni-modal or bi-modal settings, failing to handle the interleaved text, images, and videos prevalent in real-world misinformation. To bridge this gap, we propose OmniVL-Guard , a unified framework for omni vision-language forgery detection and grounding. In this unified setting, the interplay between diverse modalities and the dual requirements of simultaneous detection and localization pose significant optimization challenges. Through extensive investigations, we identify a critical difficulty bias in this multi-task optimization: the simpler veracity classification task tends to dominate the gradients, leading to suboptimal performance in fine-grained grounding. To address this imbalance, we first develop a Self-Evolving CoT Generation pipeline to synthesize high-quality reasoning paths, effectively overcoming the cold-start challenge. Building upon this, we propose A daptive R eward S caling P olicy O ptimization ( ARSPO ). By dynamically modulating reward scales and task weights, ARSPO ensures a balanced joint optimization that prioritizes challenging grounding objectives. Extensive experiments demonstrate that OmniVL-Guard significantly outperforms state-of-the-art methods and exhibits robust zero-shot generalization across out-of-domain scenarios.",
+    "source_path": "data/raw/systematic_gap_audit_2026_10_02/sources/f2ae90c9c9a1d82d823d.gz",
+    "source_kind": "official_proceedings",
+    "deduplication": {
+      "exact_public": {
+        "doi": [],
+        "arxiv_id": [],
+        "title": [],
+        "paper_id": []
+      },
+      "acronym_matches": [],
+      "title_similarity_top3": [
+        {
+          "title": "Toward Generalizable Forgery Detection and Reasoning",
+          "paper_id": "curated:038a578e520799c8671e",
+          "score": 0.5512
+        },
+        {
+          "title": "FakeShield: Explainable Image Forgery Detection and Localization via Multi-Modal Large Language Models",
+          "paper_id": "curated:e69688740a4586c62c5d",
+          "score": 0.497
+        },
+        {
+          "title": "DiffForensics: Leveraging Diffusion Prior to Image Forgery Detection and Localization",
+          "paper_id": "curated:02d97a81d39d3daa64c3",
+          "score": 0.4903
+        }
+      ],
+      "author_year_matches": [
+        {
+          "title": "STD-FD: Spatio-Temporal Distribution Fitting Deviation for AIGC Forgery Identification",
+          "paper_id": "curated:411030ceee071541e2d0",
+          "shared_authors": [
+            "lechaocheng"
+          ]
+        }
+      ],
+      "curated_manual_matches": [],
+      "policy": "Only exact reviewed identity evidence establishes identity; suggestions require human adjudication."
+    }
+  },
+  {
+    "title": "Order within Chaos: Capturing Intrinsic Energy Anomalies for AI-Manipulated Image Forgery Localization",
+    "authors": [
+      "Yiming Wang",
+      "Baiqi Wu",
+      "Qingming Li",
+      "Jiahao Chen",
+      "Tong Zhang",
+      "Shouling Ji"
+    ],
+    "year": 2026,
+    "venue": "ICML",
+    "doi": "",
+    "arxiv_id": "",
+    "official_url": "https://proceedings.mlr.press/v306/wang26iy.html",
+    "abstract": "Recent advancements in generative AI have led to image editing models capable of producing realistic forgeries that evade traditional image forgery localization methods, as these approaches depend on physical noise absent in synthetic data. To address this challenge, we theoretically demonstrate that the diffusion process inherently suppresses local high-frequency variance, creating a statistical energy gap that is distinguishable from the natural entropy of optical imaging. Guided by this insight, we propose FLAME, a unified framework that utilizes a LAD map to capture these intrinsic anomalies, coupled with a parameter-efficient adapter for SAM to achieve precise, pixel-level forgery localization. Furthermore, to bridge the lag between forensic benchmarks and evolving generative models, we introduce EditStream, an automated pipeline for continuous, instruction-based training data synthesis. Extensive experiments demonstrate that FLAME establishes a new state-of-the-art, significantly outperforming previous methods on AI-generated forgery datasets while effectively generalizing to unseen generative architectures. Our code is available at https://github.com/phoenixnir/FLAME.",
+    "source_path": "data/raw/systematic_gap_audit_2026_10_02/sources/f0a7329c389104ccfb6f.gz",
+    "source_kind": "official_proceedings",
+    "deduplication": {
+      "exact_public": {
+        "doi": [],
+        "arxiv_id": [],
+        "title": [],
+        "paper_id": []
+      },
+      "acronym_matches": [],
+      "title_similarity_top3": [
+        {
+          "title": "Detective SAM: Adaptive AI-Image Forgery Localization",
+          "paper_id": "curated:9a208cddb21ddfe2317a",
+          "score": 0.5185
+        },
+        {
+          "title": "Rethinking the Use of Vision Transformers for AI-Generated Image Detection",
+          "paper_id": "curated:07fc38c7a0fb83f3f931",
+          "score": 0.5098
+        },
+        {
+          "title": "Language-Guided Hierarchical Fine-Grained Image Forgery Detection and Localization",
+          "paper_id": "curated:614691667df5cf7a50f0",
+          "score": 0.5062
+        }
+      ],
+      "author_year_matches": [
+        {
+          "title": "Unveiling Perceptual Artifacts: A Fine-Grained Benchmark for Interpretable AI-Generated Image Detection",
+          "paper_id": "curated:64635535d7b7b6a12a32",
+          "shared_authors": [
+            "jiahaochen"
+          ]
+        },
+        {
+          "title": "Are High-Quality AI-Generated Images More Difficult for Models to Detect?",
+          "paper_id": "curated:7693a9c0107feaf90e10",
+          "shared_authors": [
+            "jiahaochen"
+          ]
+        }
+      ],
+      "curated_manual_matches": [],
+      "policy": "Only exact reviewed identity evidence establishes identity; suggestions require human adjudication."
+    }
+  },
+  {
+    "title": "BPL: Generalizable Deepfake Detection via Bias-only Pair-aware Learning",
+    "authors": [
+      "Yuxiang Xu",
+      "Rundong He",
+      "Zhiyuan Yan",
+      "Yicong Dong",
+      "Zhongyi Han",
+      "Xiaoyan Wang",
+      "Yilong Yin"
+    ],
+    "year": 2026,
+    "venue": "ICML",
+    "doi": "",
+    "arxiv_id": "",
+    "official_url": "https://proceedings.mlr.press/v306/xu26s.html",
+    "abstract": "The detection of synthetic images has traditionally been framed as a binary classification problem. However, we argue that this formulation overlooks a fundamental structural property of generative datasets: synthetic images are not independent samples, but are implicitly paired with real images sharing the same semantic source. Existing methods treat real and fake images as independent instances, failing to capture generation-induced relational discrepancies in real–fake pairs. Moreover, models tend to rapidly overfit to seen fake patterns, leading to poor generalization to unseen ones. To overcome these challenges, we propose a novel detection framework that explicitly mines real–fake pairs by constructing source-guided mappings or leveraging nearest-neighbor relationships in the CLIP embedding space. We then introduce pair-wise discrepancy learning that explicitly enlarges generation-induced deviations and discrepancy inversion to mitigate overfitting. Moreover, to preserve pretrained semantic representations while improving generalization, we adopt a bias-only fine-tuning scheme that restricts model capacity during adaptation. Extensive experiments show that our approach achieves superior generalization across unseen fake patterns.",
+    "source_path": "data/raw/systematic_gap_audit_2026_10_02/sources/976045a2e78ca6746db5.gz",
+    "source_kind": "official_proceedings",
+    "deduplication": {
+      "exact_public": {
+        "doi": [],
+        "arxiv_id": [],
+        "title": [],
+        "paper_id": []
+      },
+      "acronym_matches": [],
+      "title_similarity_top3": [
+        {
+          "title": "Deep Fake Image Detection Based on Pairwise Learning",
+          "paper_id": "",
+          "score": 0.6792
+        },
+        {
+          "title": "Generalizable Synthetic Image Detection via Language-Guided Contrastive Learning",
+          "paper_id": "curated:0fb6a9c0db904eae726d",
+          "score": 0.6165
+        },
+        {
+          "title": "Towards Generalizable AI-Generated Image Detection via Image-Adaptive Prompt Learning",
+          "paper_id": "curated:3e707a16418405139945",
+          "score": 0.5882
+        }
+      ],
+      "author_year_matches": [
+        {
+          "title": "All Patches Matter, More Patches Better: Enhance AI-Generated Image Detection via Panoptic Patch Learning",
+          "paper_id": "curated:386ccd052b812587c286",
+          "shared_authors": [
+            "zhiyuanyan"
+          ]
+        },
+        {
+          "title": "Beyond Artifacts: Real-Centric Envelope Modeling for Reliable AI-Generated Image Detection",
+          "paper_id": "curated:aa7dceb70828cdd6ad39",
+          "shared_authors": [
+            "zhiyuanyan"
+          ]
+        },
+        {
+          "title": "MIRROR: Manifold Ideal Reference ReconstructOR for Generalizable AI-Generated Image Detection",
+          "paper_id": "curated:8fe7cb0db76df68a5e38",
+          "shared_authors": [
+            "zhiyuanyan"
+          ]
+        },
+        {
+          "title": "Dual Data Alignment Makes AI-Generated Image Detector Easier Generalizable",
+          "paper_id": "curated:f40ecaaf5d0212852b79",
+          "shared_authors": [
+            "zhiyuanyan"
+          ]
+        },
+        {
+          "title": "Orthogonal Subspace Decomposition for Generalizable AI-Generated Image Detection",
+          "paper_id": "curated:1f9d168cc6c4c445a231",
+          "shared_authors": [
+            "zhiyuanyan"
+          ]
+        },
+        {
+          "title": "PiD: Generalized AI-Generated Images Detection with Pixelwise Decomposition Residuals",
+          "paper_id": "curated:95953a73a0e2e1f14ccb",
+          "shared_authors": [
+            "zhiyuanyan"
+          ]
+        },
+        {
+          "title": "Seeing Before Reasoning: A Unified Framework for Generalizable and Explainable Fake Image Detection",
+          "paper_id": "curated:bc6c90117b018745ac0c",
+          "shared_authors": [
+            "zhiyuanyan"
+          ]
+        }
+      ],
+      "curated_manual_matches": [],
+      "policy": "Only exact reviewed identity evidence establishes identity; suggestions require human adjudication."
+    }
+  },
+  {
+    "title": "Forensic Prompting with Dual-Action Policy Optimization for Vision-Language Forgery Detection and Localization",
+    "authors": [
+      "Ye Zhu",
+      "Ai Zhao",
+      "Jinwei Wang"
+    ],
+    "year": 2026,
+    "venue": "ICML",
+    "doi": "",
+    "arxiv_id": "",
+    "official_url": "https://proceedings.mlr.press/v306/zhu26bg.html",
+    "abstract": "Image forgery is rapidly evolving, rendering forensic traces increasingly subtle and readily attenuated by post-processing. Although vision-language prompting can inject priors, open-ended LLM-generated prompts are difficult to constrain, and naive language descriptions can introduce semantic perturbations. To address these challenges, we propose Forensic Prompting with Dual-Action policy optimization (FPDA) for vision-language forgery detection and localization, where the Forensic Prompting Module (FPM) constructs a structured and reproducible forensic prompt bank and supports optional text input as a reliability-aware cue for stable conditioning. Moreover, Dual-Action Policy Optimization (DAPO) is applied to learn sample-adaptive evidence usage by routing forensic prompts and scheduling localization refinement on a per-image basis, stabilizing discriminative cues and improving mask spatial consistency. Extensive experiments are conducted on multiple public datasets covering manual manipulations, diffusion content, face forgeries, and text-enabled settings, demonstrating favorable detection and localization performance over representative state-of-the-art methods under comparable evaluation protocols.",
+    "source_path": "data/raw/systematic_gap_audit_2026_10_02/sources/546d7193087adb15c4f1.gz",
+    "source_kind": "official_proceedings",
+    "deduplication": {
+      "exact_public": {
+        "doi": [],
+        "arxiv_id": [],
+        "title": [],
+        "paper_id": []
+      },
+      "acronym_matches": [],
+      "title_similarity_top3": [
+        {
+          "title": "DiffForensics: Leveraging Diffusion Prior to Image Forgery Detection and Localization",
+          "paper_id": "curated:02d97a81d39d3daa64c3",
+          "score": 0.6512
+        },
+        {
+          "title": "UnionFormer: Unified-Learning Transformer with Multi-View Representation for Image Manipulation Detection and Localization",
+          "paper_id": "curated:a36f5ffcbe9ae454618f",
+          "score": 0.5463
+        },
+        {
+          "title": "PURE: Purging Unrelated Representations for Content-Agnostic Forgery Detection",
+          "paper_id": "curated:6084dd31e74901dd4700",
+          "score": 0.506
+        }
+      ],
+      "author_year_matches": [
+        {
+          "title": "D$^3$: Scaling Up Deepfake Detection by Learning from Discrepancy",
+          "paper_id": "curated:3bd79627ad7e70a28a97",
+          "shared_authors": [
+            "yezhu"
+          ]
+        }
+      ],
+      "curated_manual_matches": [],
+      "policy": "Only exact reviewed identity evidence establishes identity; suggestions require human adjudication."
+    }
+  }
+]
