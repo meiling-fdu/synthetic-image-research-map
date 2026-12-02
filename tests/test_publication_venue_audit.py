@@ -39,6 +39,24 @@ def alias(name="Test Journal", identifier="venue:test", kind="journal", acronym=
 
 
 class PublicationVenueAuditTests(unittest.TestCase):
+    def test_cvpr_conference_has_no_journal_abbreviation_warning(self):
+        source = dict(
+            title="A Closer Look at Fourier Spectrum Discrepancies for CNN-Generated Images Detection",
+            year=2021,
+            doi="10.1109/cvpr46437.2021.00712",
+            publication_type="conference",
+            venue="IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+            venue_id="venue:cvpr",
+            venue_name="IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+            venue_acronym="CVPR",
+            venue_type="conference",
+            venue_track="Main",
+            raw_venue="2021 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+        )
+        result, finding = VenueAudit(read_venue_aliases()).paper(source)
+        self.assertEqual(result["venue_type"], "conference")
+        self.assertIsNone(finding)
+
     def test_export_preserves_source_venue_when_canonical_identity_is_unverified(self):
         from scripts.export_public_preview import preserve_existing_venue_provenance
         previous = [dict(id="one", raw_venue="Original proceedings title")]

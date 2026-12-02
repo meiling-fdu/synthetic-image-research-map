@@ -1399,7 +1399,15 @@ def paper_summary(paper: Mapping[str, Any]) -> Dict[str, Any]:
         "curation_note",
         "review_note",
     )
-    return {field: paper.get(field) for field in fields}
+    return {
+        **{field: paper.get(field) for field in fields},
+        **taxonomy_from_record(dict(paper)),
+    }
+
+
+def admin_taxonomy_record(record: Mapping[str, Any]) -> Dict[str, Any]:
+    """Expose taxonomy arrays at the HTTP boundary without changing CSV rows."""
+    return {**record, **taxonomy_from_record(dict(record))}
 
 
 def filtered_curation_papers(papers, status):
@@ -2625,7 +2633,9 @@ def make_handler(
                     effective_record = apply_curated_arxiv_metadata(
                         paper, curated_arxiv_links_path
                     )
-                    effective_record = normalize_book_record(effective_record)
+                    effective_record = admin_taxonomy_record(
+                        normalize_book_record(effective_record)
+                    )
                     try:
                         from .venue_audit import VenueAudit
                     except ImportError:
@@ -2652,8 +2662,11 @@ def make_handler(
                                 "public_preview_record": original_public_record(
                                     paper
                                 ),
-                                "curated_record": curated_record,
-                                "effective_record": effective_record,
+                                "curated_record": (
+                                    admin_taxonomy_record(curated_record)
+                                    if curated_record is not None else None
+                                ),
+                                "effective_record": admin_taxonomy_record(effective_record),
                                 "identity_keys": {
                                     "paper_id": clean(
                                         (curated_record or {}).get("paper_id")
@@ -2727,7 +2740,12 @@ def make_handler(
                         HTTPStatus.NOT_FOUND, {"error": "paper not found"}
                     )
                     return
-                self.send_json(HTTPStatus.OK, {"paper": paper})
+                paper_view = admin_taxonomy_record(paper)
+                if paper.get("curated_record") is not None:
+                    paper_view["curated_record"] = admin_taxonomy_record(
+                        paper["curated_record"]
+                    )
+                self.send_json(HTTPStatus.OK, {"paper": paper_view})
                 return
             if request.path == "/api/paper/mappings":
                 paper_id = next(iter(query.get("id", [])), "")
@@ -3801,9 +3819,8 @@ def make_handler(
                             ),
                         )
                         return
-                    effective_row = apply_curated_arxiv_metadata(
-                        row,
-                        curated_arxiv_links_path,
+                    effective_row = admin_taxonomy_record(
+                        apply_curated_arxiv_metadata(row, curated_arxiv_links_path)
                     )
                     perf.mark("apply_arxiv_metadata")
                     refreshed_summary = paper_summary({

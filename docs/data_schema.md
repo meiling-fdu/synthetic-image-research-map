@@ -648,6 +648,15 @@ During export, the formal publication keeps its title, year, venue, DOI, OpenAle
 
 ## Paper taxonomy
 
+The local Admin HTTP API exposes `tasks`, `image_scopes`, and `research_types`
+as arrays of canonical labels in paper summaries, paper detail, metadata reads,
+and successful metadata-update responses. Metadata-update requests require
+arrays; unknown labels and malformed members fail validation. The Admin browser
+can read legacy semicolon-delimited strings and reports unsupported labels in
+the editor rather than dropping them from a save. Curated CSV files continue to
+store each dimension as a semicolon-delimited string. This API representation
+does not change the separate taxonomy registry or its review status.
+
 `data/curated/paper_taxonomy.csv` is the canonical taxonomy registry. It has one row for each reconciled public paper identity, including public records retained from preservation/candidate layers that do not have a `papers.csv` row. The exporter completes candidate selection, preservation, curated overrides, version merging, and active exclusions first; only then does it require an exact one-to-one taxonomy join. Thus taxonomy cannot be lost when candidate snapshots change, and the five actively excluded curated papers do not enter the 582-row registry or public counts.
 
 Identity/provenance columns are `taxonomy_id`, optional curated `paper_id`, `title`, `year`, `doi`, `arxiv_id`, and `openalex_url`. `taxonomy_id` uses the strongest stable identity available (project paper ID, DOI, arXiv ID, OpenAlex ID, then normalized title/year). Each dimension has independent `{dimension}_status`, `{dimension}_review_reason`, `{dimension}_evidence_tier`, `{dimension}_evidence_source`, and `{dimension}_evidence_excerpt` fields. `taxonomy_status` is `needs_review` when any dimension needs review; it never changes bibliographic `curation_status`/`review_status` or affiliation review state.

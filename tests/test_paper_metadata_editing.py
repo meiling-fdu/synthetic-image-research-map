@@ -987,7 +987,7 @@ class PaperMetadataEditingTests(unittest.TestCase):
         self.assertIn("await refreshAfterMetadataSave(", save_body)
         self.assertNotIn("loadApplication(", save_body)
         self.assertIn("payload?.data?.paper_summary", refresh_body)
-        self.assertIn("effective_record: savedPaper", refresh_body)
+        self.assertIn("effective_record: savedView", refresh_body)
         self.assertIn("populateMetadataForm();", refresh_body)
         self.assertIn("await loadDashboardAndQueues()", refresh_body)
 
@@ -1045,8 +1045,8 @@ class PaperMetadataEditingTests(unittest.TestCase):
         )[0]
         self.assertIn("payload.success !== true || payload.saved !== true", save_body)
         self.assertIn("payload.data?.paper", save_body)
-        self.assertIn("effective_record: savedPaper", refresh_body)
-        self.assertIn("curated_record: savedPaper", refresh_body)
+        self.assertIn("effective_record: savedView", refresh_body)
+        self.assertIn("curated_record: savedView", refresh_body)
         self.assertIn("populateMetadataForm();", refresh_body)
         self.assertNotIn("await selectPaper(selectedId)", refresh_body)
         self.assertIn("state.metadataSave.baseline = metadataFormSnapshot();", source)

@@ -799,6 +799,8 @@ async function loadDashboardAndQueues() {
         || curation.records.some((paper, index) => JSON.stringify(paper) !== JSON.stringify(expected[index]))) {
       throw new Error("Inconsistent paper-curation snapshot");
     }
+    snapshot.papers = snapshot.papers.map(normalizeAdminPaper);
+    curation.records = curation.records.map(normalizeAdminPaper);
     const queues = {};
     snapshot.action_required.forEach((metric) => {
       const name = metric.target === "key-coverage" ? "key-paper-coverage" : metric.target;
@@ -4229,11 +4231,14 @@ async function refreshAfterMetadataSave(selectedId, payload, selectionSequence) 
   if (!savedPaper || typeof savedPaper !== "object") {
     throw new Error("The server response did not include the saved canonical metadata.");
   }
-  state.selectedPaper = { ...state.selectedPaper, ...savedPaper, ...(summary || {}) };
+  const savedView = normalizeAdminPaper(savedPaper);
+  state.selectedPaper = normalizeAdminPaper({
+    ...state.selectedPaper, ...savedView, ...(summary || {}),
+  });
   state.paperMetadata = {
     ...state.paperMetadata,
-    effective_record: savedPaper,
-    curated_record: savedPaper,
+    effective_record: savedView,
+    curated_record: savedView,
   };
   renderPaperDetail(state.selectedPaper);
   renderMetadataComparison();
@@ -4675,21 +4680,59 @@ function selectedCheckboxValues(id) {
     .filter(Boolean);
 }
 
+function normalizeTaxonomyValues(value, field = "taxonomy") {
+  if (value == null || value === "") return [];
+  const items = Array.isArray(value) ? value
+    : typeof value === "string" ? value.split(";") : null;
+  if (!items) throw new TypeError(`${field} must be an array or semicolon-delimited string.`);
+  const normalized = items.map((item) => {
+    if (typeof item !== "string" || !item.trim()) {
+      throw new TypeError(`${field} contains an empty or non-text value.`);
+    }
+    return item.trim().toLowerCase();
+  });
+  return [...new Set(normalized)];
+}
+
+function normalizeAdminPaper(paper) {
+  return {
+    ...paper,
+    tasks: normalizeTaxonomyValues(paper?.tasks, "tasks"),
+    image_scopes: normalizeTaxonomyValues(paper?.image_scopes, "image_scopes"),
+    research_types: normalizeTaxonomyValues(paper?.research_types, "research_types"),
+  };
+}
+
 function setCheckedValues(id, values) {
-  const selected = new Set(Array.isArray(values) ? values : String(values || "").split(";"));
-  elements[id].querySelectorAll('input[type="checkbox"]').forEach((input) => {
+  const selected = new Set(normalizeTaxonomyValues(values, id));
+  const inputs = [...elements[id].querySelectorAll('input[type="checkbox"]')];
+  const supported = new Set(inputs.map((input) => input.value));
+  elements[id].dataset.unknownValues = JSON.stringify(
+    [...selected].filter((value) => !supported.has(value))
+  );
+  inputs.forEach((input) => {
     input.checked = selected.has(input.value);
   });
 }
 
 function clearTaxonomyGroupValidation(prefix) {
   [`${prefix}-tasks`, `${prefix}-image-scopes`, `${prefix}-research-types`]
-    .forEach((id) => elements[id].removeAttribute("aria-invalid"));
+    .forEach((id) => {
+      elements[id].removeAttribute("aria-invalid");
+      delete elements[id].dataset.unknownValues;
+    });
+}
+
+function unknownTaxonomyValues(prefix) {
+  return [`${prefix}-tasks`, `${prefix}-image-scopes`, `${prefix}-research-types`]
+    .flatMap((id) => JSON.parse(elements[id].dataset.unknownValues || "[]")
+      .map((value) => `${id.replace(`${prefix}-`, "")}: ${value}`));
 }
 
 function validateTaxonomyGroups(prefix, { focus = false } = {}) {
   const groupIds = [`${prefix}-tasks`, `${prefix}-image-scopes`, `${prefix}-research-types`];
-  const invalidGroups = groupIds.filter((id) => !selectedCheckboxValues(id).length);
+  const invalidGroups = groupIds.filter((id) => !selectedCheckboxValues(id).length
+    || JSON.parse(elements[id].dataset.unknownValues || "[]").length);
   groupIds.forEach((id) => {
     elements[id].setAttribute("aria-invalid", String(invalidGroups.includes(id)));
   });
@@ -4804,7 +4847,8 @@ function renderDuplicateWarning(matches) {
 
 function populateFilters() {
   setOptions("filter-year", uniqueValues("year", true));
-  setOptions("filter-task", [...new Set(state.papers.flatMap((paper) => paper.tasks || []))].sort());
+  setOptions("filter-task", [...new Set(state.papers.flatMap((paper) =>
+    normalizeTaxonomyValues(paper.tasks, "tasks")))].sort());
   setOptions("filter-coverage", uniqueValues("coverage_status"));
   setOptions("filter-source", uniqueValues("source_database"));
 }
@@ -4857,7 +4901,7 @@ function applyFilters() {
       expected && text(paper[field]) !== expected
     )) return false;
     if (elements["filter-task"].value
-        && !(paper.tasks || []).includes(elements["filter-task"].value)) return false;
+        && !normalizeTaxonomyValues(paper.tasks, "tasks").includes(elements["filter-task"].value)) return false;
     if (mapFilter === "missing_affiliations" && !paper.missing_affiliation) return false;
     if (["true", "false"].includes(mapFilter) && String(Boolean(paper.has_map_location)) !== mapFilter) return false;
     if (exclusionFilter && exclusionStatus(paper) !== exclusionFilter) return false;
@@ -4900,7 +4944,7 @@ function renderPaperList() {
     classification.className = "paper-meta";
     classification.textContent = [
       paper.year || paper.publication_year,
-      (paper.tasks || []).map(humanize).join(" + "),
+      normalizeTaxonomyValues(paper.tasks, "tasks").map(humanize).join(" + "),
       text(paper.source_database),
       text(paper.metadata_source),
     ].filter(Boolean).join(" · ");
@@ -4965,10 +5009,15 @@ async function selectPaper(id) {
       apiFetch(`/api/paper/metadata?id=${encodeURIComponent(id)}`),
     ]);
     if (selectionSequence !== paperSelectionSequence || state.selectedId !== id) return;
-    state.selectedPaper = paperPayload.paper;
+    state.selectedPaper = normalizeAdminPaper(paperPayload.paper);
     state.selectedMappings = mappingsPayload.curated_mappings || [];
-    state.paperMetadata = metadataPayload.data;
-    renderPaperDetail(paperPayload.paper);
+    state.paperMetadata = {
+      ...metadataPayload.data,
+      effective_record: normalizeAdminPaper(metadataPayload.data.effective_record),
+      curated_record: metadataPayload.data.curated_record
+        ? normalizeAdminPaper(metadataPayload.data.curated_record) : null,
+    };
+    renderPaperDetail(state.selectedPaper);
     renderMappings(mappingsPayload);
     renderMetadataComparison();
     populateMetadataForm();
@@ -5540,9 +5589,17 @@ function renderMetadataSaveStatus(status, message = "") {
 
 function handleMetadataFormChange(event) {
   if (state.metadataSave.inFlight) return;
-  elements["metadata-edit-error"].hidden = true;
   if (event?.target?.matches?.('.paper-category-input[type="checkbox"]')) {
+    for (const id of ["metadata-tasks", "metadata-image-scopes", "metadata-research-types"]) {
+      if (elements[id].contains(event.target)) delete elements[id].dataset.unknownValues;
+    }
     validateTaxonomyGroups("metadata");
+  }
+  const unknownValues = unknownTaxonomyValues("metadata");
+  elements["metadata-edit-error"].hidden = unknownValues.length === 0;
+  if (unknownValues.length) {
+    elements["metadata-edit-error"].textContent =
+      `Unsupported taxonomy values: ${unknownValues.join(", ")}. Choose reviewed replacements before saving.`;
   }
   renderMetadataSaveStatus(metadataFormIsDirty() ? "dirty" : "clean");
 }
@@ -5644,7 +5701,12 @@ function populateMetadataForm() {
   state.previousPublicationType = elements["metadata-publication-type"].value;
   if (isBook) clearBookIncompatibleFormFields();
   setBookMetadataAvailability(isBook);
-  elements["metadata-edit-error"].hidden = true;
+  const unknownValues = unknownTaxonomyValues("metadata");
+  elements["metadata-edit-error"].hidden = unknownValues.length === 0;
+  if (unknownValues.length) {
+    elements["metadata-edit-error"].textContent =
+      `Unsupported taxonomy values: ${unknownValues.join(", ")}. Choose reviewed replacements before saving.`;
+  }
   state.metadataSave.baseline = metadataFormSnapshot();
   state.metadataSave.inFlight = false;
   renderMetadataSaveStatus("clean");
@@ -5744,7 +5806,10 @@ async function saveMetadata(event) {
   draft.research_types = selectedCheckboxValues("metadata-research-types");
   if (!validateTaxonomyGroups("metadata", { focus: true })) {
     elements["metadata-edit-error"].hidden = false;
-    elements["metadata-edit-error"].textContent = "Select at least one value in every taxonomy dimension.";
+    const unknownValues = unknownTaxonomyValues("metadata");
+    elements["metadata-edit-error"].textContent = unknownValues.length
+      ? `Unsupported taxonomy values: ${unknownValues.join(", ")}. Choose reviewed replacements before saving.`
+      : "Select at least one value in every taxonomy dimension.";
     return;
   }
   // Honor explicit curation state independently of review_status.
@@ -5792,6 +5857,7 @@ async function saveMetadata(event) {
   elements["metadata-edit-error"].hidden = true;
   state.metadataSave.inFlight = true;
   renderMetadataSaveStatus("saving");
+  let confirmedSaved = false;
   try {
     const payload = await apiFetch("/api/paper/metadata/update", {
       method: "POST",
@@ -5804,7 +5870,9 @@ async function saveMetadata(event) {
       error.payload = payload;
       throw error;
     }
+    confirmedSaved = true;
     if (selectionSequence !== paperSelectionSequence || state.selectedId !== selectedId) return;
+    state.metadataSave.baseline = metadataFormSnapshot();
     if (payload.data?.venue) {
       state.pendingVenueProposal = null;
       state.venuesLoaded = false;
@@ -5819,6 +5887,13 @@ async function saveMetadata(event) {
     pollMetadataPreviewSync(selectedId, selectionSequence);
   } catch (error) {
     if (selectionSequence !== paperSelectionSequence || state.selectedId !== selectedId) return;
+    if (confirmedSaved) {
+      elements["metadata-edit-error"].hidden = false;
+      elements["metadata-edit-error"].textContent =
+        `Metadata was saved, but the Admin view could not refresh: ${error.message}. Reload this page to see the saved record.`;
+      renderMetadataSaveStatus("success", "Saved · Admin view refresh failed; reload this page.");
+      return;
+    }
     const possibleMatches = error.payload?.data?.possible_matches || [];
     if (state.pendingVenueProposal && possibleMatches.length) {
       const proposal = state.pendingVenueProposal;
@@ -5875,9 +5950,9 @@ function renderPaperDetail(paper) {
     ["DOI", linkValue(paper.doi, doiUrl(paper.doi))],
     ["OpenAlex", linkValue(paper.openalex_url, paper.openalex_url)],
     ["Paper URL", linkValue(paper.paper_url, paper.paper_url)],
-    ["Tasks", (paper.tasks || []).map(humanize).join(", ")],
-    ["Image scopes", (paper.image_scopes || []).map(humanize).join(", ")],
-    ["Research types", (paper.research_types || []).map(humanize).join(", ")],
+    ["Tasks", normalizeTaxonomyValues(paper.tasks, "tasks").map(humanize).join(", ")],
+    ["Image scopes", normalizeTaxonomyValues(paper.image_scopes, "image_scopes").map(humanize).join(", ")],
+    ["Research types", normalizeTaxonomyValues(paper.research_types, "research_types").map(humanize).join(", ")],
     ["Coverage", humanize(paper.coverage_status)],
     ["Currently published paper", yesNo(paper.is_currently_published)],
     ["Published on public map", yesNo(paper.has_map_location)],
