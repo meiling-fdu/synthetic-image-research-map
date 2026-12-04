@@ -9,7 +9,7 @@
       "preprint",
       "book"
     ],
-    "public_preview_generated_at": "2026-12-01T14:39:47Z"
+    "public_preview_generated_at": "2026-12-03T01:42:47Z"
   },
   "records": [
     {
@@ -292433,8 +292433,8 @@
       "paper_id": "curated:3e707a16418405139945",
       "title": "Towards Generalizable AI-Generated Image Detection via Image-Adaptive Prompt Learning",
       "in_scope": true,
-      "year": 2025,
-      "publication_year": 2025,
+      "year": 2026,
+      "publication_year": 2026,
       "publication_date": "",
       "tasks": [
         "detection"
@@ -292445,7 +292445,7 @@
       "research_types": [
         "method"
       ],
-      "venue": "Computer Vision and Pattern Recognition",
+      "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
       "raw_venue": "Computer Vision and Pattern Recognition",
       "publication_type": "conference",
       "abstract": "In AI-generated image detection, current cutting-edge methods typically adapt pre-trained foundation models through partial-parameter fine-tuning. However, these approaches often struggle to generalize to forgeries from unseen generators, as the fine-tuned models capture only limited patterns from training data and fail to reflect the evolving traits of new ones. To overcome this limitation, we propose Image-Adaptive Prompt Learning (IAPL), a novel paradigm that dynamically adjusts the prompts fed into the encoder according to each testing image, rather than fixing them after training. This design significantly enhances robustness and adaptability to diverse forged images. The dynamic prompts integrate conditional information with test-time adaptive tokens through a lightweight learnable scaling factor. The conditional information is produced by a Conditional Information Learner, which leverages CNN-based feature extractors to model both forgery-specific and general conditions. The test-time adaptive tokens are optimized during inference on a single sample by enforcing prediction consistency across multiple views, ensuring that the parameters align with the current image. For the final decision, the optimal input with the highest prediction confidence is selected. Extensive experiments show that IAPL achieves state-of-the-art performance, with mean accuracies of 95.61% and 96.7% on the widely used UniversalFakeDetect and GenImage datasets, respectively. Codes and weights will be released on https://github.com/liyih/IAPL.",
@@ -292693,8 +292693,7 @@
           ]
         }
       ],
-      "venue_review_required": true,
-      "venue_review_reason": "Venue identity/type/standard abbreviation is not verified in the registry; check the publisher or proceedings and select/create a canonical venue.",
+      "venue_review_required": false,
       "ambiguity_status": "unresolved",
       "institution_type": "university",
       "canonical_name": "University of Chinese Academy of Sciences",
@@ -292878,10 +292877,6 @@
         "overall": "Verified",
         "default_field_status": "Verified",
         "field_overrides": {
-          "venue": {
-            "status": "Needs review",
-            "source": "OpenAlex"
-          },
           "arxiv": {
             "status": "Verified",
             "source": "arXiv"
@@ -292892,15 +292887,21 @@
           }
         },
         "source": "OpenAlex"
-      }
+      },
+      "venue_acronym": "CVPR",
+      "venue_id": "venue:cvpr",
+      "venue_label": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "venue_name": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "venue_track": "Main",
+      "venue_type": "conference"
     },
     {
       "id": "curated-map:40c3f3c4b32e8d35e9fe",
       "paper_id": "curated:3e707a16418405139945",
       "title": "Towards Generalizable AI-Generated Image Detection via Image-Adaptive Prompt Learning",
       "in_scope": true,
-      "year": 2025,
-      "publication_year": 2025,
+      "year": 2026,
+      "publication_year": 2026,
       "publication_date": "",
       "tasks": [
         "detection"
@@ -292911,7 +292912,7 @@
       "research_types": [
         "method"
       ],
-      "venue": "Computer Vision and Pattern Recognition",
+      "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
       "raw_venue": "Computer Vision and Pattern Recognition",
       "publication_type": "conference",
       "abstract": "In AI-generated image detection, current cutting-edge methods typically adapt pre-trained foundation models through partial-parameter fine-tuning. However, these approaches often struggle to generalize to forgeries from unseen generators, as the fine-tuned models capture only limited patterns from training data and fail to reflect the evolving traits of new ones. To overcome this limitation, we propose Image-Adaptive Prompt Learning (IAPL), a novel paradigm that dynamically adjusts the prompts fed into the encoder according to each testing image, rather than fixing them after training. This design significantly enhances robustness and adaptability to diverse forged images. The dynamic prompts integrate conditional information with test-time adaptive tokens through a lightweight learnable scaling factor. The conditional information is produced by a Conditional Information Learner, which leverages CNN-based feature extractors to model both forgery-specific and general conditions. The test-time adaptive tokens are optimized during inference on a single sample by enforcing prediction consistency across multiple views, ensuring that the parameters align with the current image. For the final decision, the optimal input with the highest prediction confidence is selected. Extensive experiments show that IAPL achieves state-of-the-art performance, with mean accuracies of 95.61% and 96.7% on the widely used UniversalFakeDetect and GenImage datasets, respectively. Codes and weights will be released on https://github.com/liyih/IAPL.",
@@ -293159,8 +293160,7 @@
           ]
         }
       ],
-      "venue_review_required": true,
-      "venue_review_reason": "Venue identity/type/standard abbreviation is not verified in the registry; check the publisher or proceedings and select/create a canonical venue.",
+      "venue_review_required": false,
       "ambiguity_status": "unresolved",
       "institution_type": "research_unit",
       "canonical_name": "Institute of Automation, Chinese Academy of Sciences",
@@ -293344,10 +293344,6 @@
         "overall": "Verified",
         "default_field_status": "Verified",
         "field_overrides": {
-          "venue": {
-            "status": "Needs review",
-            "source": "OpenAlex"
-          },
           "arxiv": {
             "status": "Verified",
             "source": "arXiv"
@@ -293358,15 +293354,21 @@
           }
         },
         "source": "OpenAlex"
-      }
+      },
+      "venue_acronym": "CVPR",
+      "venue_id": "venue:cvpr",
+      "venue_label": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "venue_name": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "venue_track": "Main",
+      "venue_type": "conference"
     },
     {
       "id": "curated-map:e7197525a18a0106572b",
       "paper_id": "curated:3e707a16418405139945",
       "title": "Towards Generalizable AI-Generated Image Detection via Image-Adaptive Prompt Learning",
       "in_scope": true,
-      "year": 2025,
-      "publication_year": 2025,
+      "year": 2026,
+      "publication_year": 2026,
       "publication_date": "",
       "tasks": [
         "detection"
@@ -293377,7 +293379,7 @@
       "research_types": [
         "method"
       ],
-      "venue": "Computer Vision and Pattern Recognition",
+      "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
       "raw_venue": "Computer Vision and Pattern Recognition",
       "publication_type": "conference",
       "abstract": "In AI-generated image detection, current cutting-edge methods typically adapt pre-trained foundation models through partial-parameter fine-tuning. However, these approaches often struggle to generalize to forgeries from unseen generators, as the fine-tuned models capture only limited patterns from training data and fail to reflect the evolving traits of new ones. To overcome this limitation, we propose Image-Adaptive Prompt Learning (IAPL), a novel paradigm that dynamically adjusts the prompts fed into the encoder according to each testing image, rather than fixing them after training. This design significantly enhances robustness and adaptability to diverse forged images. The dynamic prompts integrate conditional information with test-time adaptive tokens through a lightweight learnable scaling factor. The conditional information is produced by a Conditional Information Learner, which leverages CNN-based feature extractors to model both forgery-specific and general conditions. The test-time adaptive tokens are optimized during inference on a single sample by enforcing prediction consistency across multiple views, ensuring that the parameters align with the current image. For the final decision, the optimal input with the highest prediction confidence is selected. Extensive experiments show that IAPL achieves state-of-the-art performance, with mean accuracies of 95.61% and 96.7% on the widely used UniversalFakeDetect and GenImage datasets, respectively. Codes and weights will be released on https://github.com/liyih/IAPL.",
@@ -293622,8 +293624,7 @@
           ]
         }
       ],
-      "venue_review_required": true,
-      "venue_review_reason": "Venue identity/type/standard abbreviation is not verified in the registry; check the publisher or proceedings and select/create a canonical venue.",
+      "venue_review_required": false,
       "ambiguity_status": "unresolved",
       "institution_type": "research_unit",
       "canonical_name": "HKISI, Chinese Academy of Sciences",
@@ -293807,10 +293808,6 @@
         "overall": "Verified",
         "default_field_status": "Verified",
         "field_overrides": {
-          "venue": {
-            "status": "Needs review",
-            "source": "OpenAlex"
-          },
           "arxiv": {
             "status": "Verified",
             "source": "arXiv"
@@ -293821,15 +293818,21 @@
           }
         },
         "source": "OpenAlex"
-      }
+      },
+      "venue_acronym": "CVPR",
+      "venue_id": "venue:cvpr",
+      "venue_label": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "venue_name": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "venue_track": "Main",
+      "venue_type": "conference"
     },
     {
       "id": "curated-map:e1a86d4bdd222958c804",
       "paper_id": "curated:3e707a16418405139945",
       "title": "Towards Generalizable AI-Generated Image Detection via Image-Adaptive Prompt Learning",
       "in_scope": true,
-      "year": 2025,
-      "publication_year": 2025,
+      "year": 2026,
+      "publication_year": 2026,
       "publication_date": "",
       "tasks": [
         "detection"
@@ -293840,7 +293843,7 @@
       "research_types": [
         "method"
       ],
-      "venue": "Computer Vision and Pattern Recognition",
+      "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
       "raw_venue": "Computer Vision and Pattern Recognition",
       "publication_type": "conference",
       "abstract": "In AI-generated image detection, current cutting-edge methods typically adapt pre-trained foundation models through partial-parameter fine-tuning. However, these approaches often struggle to generalize to forgeries from unseen generators, as the fine-tuned models capture only limited patterns from training data and fail to reflect the evolving traits of new ones. To overcome this limitation, we propose Image-Adaptive Prompt Learning (IAPL), a novel paradigm that dynamically adjusts the prompts fed into the encoder according to each testing image, rather than fixing them after training. This design significantly enhances robustness and adaptability to diverse forged images. The dynamic prompts integrate conditional information with test-time adaptive tokens through a lightweight learnable scaling factor. The conditional information is produced by a Conditional Information Learner, which leverages CNN-based feature extractors to model both forgery-specific and general conditions. The test-time adaptive tokens are optimized during inference on a single sample by enforcing prediction consistency across multiple views, ensuring that the parameters align with the current image. For the final decision, the optimal input with the highest prediction confidence is selected. Extensive experiments show that IAPL achieves state-of-the-art performance, with mean accuracies of 95.61% and 96.7% on the widely used UniversalFakeDetect and GenImage datasets, respectively. Codes and weights will be released on https://github.com/liyih/IAPL.",
@@ -294086,8 +294089,7 @@
           ]
         }
       ],
-      "venue_review_required": true,
-      "venue_review_reason": "Venue identity/type/standard abbreviation is not verified in the registry; check the publisher or proceedings and select/create a canonical venue.",
+      "venue_review_required": false,
       "ambiguity_status": "unresolved",
       "institution_type": "company",
       "canonical_name": "Sangfor Technologies Inc.",
@@ -294271,10 +294273,6 @@
         "overall": "Verified",
         "default_field_status": "Verified",
         "field_overrides": {
-          "venue": {
-            "status": "Needs review",
-            "source": "OpenAlex"
-          },
           "arxiv": {
             "status": "Verified",
             "source": "arXiv"
@@ -294285,15 +294283,21 @@
           }
         },
         "source": "OpenAlex"
-      }
+      },
+      "venue_acronym": "CVPR",
+      "venue_id": "venue:cvpr",
+      "venue_label": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "venue_name": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "venue_track": "Main",
+      "venue_type": "conference"
     },
     {
       "id": "curated-map:f11433cd2f1362f7e101",
       "paper_id": "curated:3e707a16418405139945",
       "title": "Towards Generalizable AI-Generated Image Detection via Image-Adaptive Prompt Learning",
       "in_scope": true,
-      "year": 2025,
-      "publication_year": 2025,
+      "year": 2026,
+      "publication_year": 2026,
       "publication_date": "",
       "tasks": [
         "detection"
@@ -294304,7 +294308,7 @@
       "research_types": [
         "method"
       ],
-      "venue": "Computer Vision and Pattern Recognition",
+      "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
       "raw_venue": "Computer Vision and Pattern Recognition",
       "publication_type": "conference",
       "abstract": "In AI-generated image detection, current cutting-edge methods typically adapt pre-trained foundation models through partial-parameter fine-tuning. However, these approaches often struggle to generalize to forgeries from unseen generators, as the fine-tuned models capture only limited patterns from training data and fail to reflect the evolving traits of new ones. To overcome this limitation, we propose Image-Adaptive Prompt Learning (IAPL), a novel paradigm that dynamically adjusts the prompts fed into the encoder according to each testing image, rather than fixing them after training. This design significantly enhances robustness and adaptability to diverse forged images. The dynamic prompts integrate conditional information with test-time adaptive tokens through a lightweight learnable scaling factor. The conditional information is produced by a Conditional Information Learner, which leverages CNN-based feature extractors to model both forgery-specific and general conditions. The test-time adaptive tokens are optimized during inference on a single sample by enforcing prediction consistency across multiple views, ensuring that the parameters align with the current image. For the final decision, the optimal input with the highest prediction confidence is selected. Extensive experiments show that IAPL achieves state-of-the-art performance, with mean accuracies of 95.61% and 96.7% on the widely used UniversalFakeDetect and GenImage datasets, respectively. Codes and weights will be released on https://github.com/liyih/IAPL.",
@@ -294549,8 +294553,7 @@
           ]
         }
       ],
-      "venue_review_required": true,
-      "venue_review_reason": "Venue identity/type/standard abbreviation is not verified in the registry; check the publisher or proceedings and select/create a canonical venue.",
+      "venue_review_required": false,
       "ambiguity_status": "unresolved",
       "institution_type": "university",
       "canonical_name": "Macau University of Science and Technology",
@@ -294734,10 +294737,6 @@
         "overall": "Verified",
         "default_field_status": "Verified",
         "field_overrides": {
-          "venue": {
-            "status": "Needs review",
-            "source": "OpenAlex"
-          },
           "arxiv": {
             "status": "Verified",
             "source": "arXiv"
@@ -294748,7 +294747,13 @@
           }
         },
         "source": "OpenAlex"
-      }
+      },
+      "venue_acronym": "CVPR",
+      "venue_id": "venue:cvpr",
+      "venue_label": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "venue_name": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "venue_track": "Main",
+      "venue_type": "conference"
     },
     {
       "id": "curated-map:85b19a3094523b502411",
@@ -559277,8 +559282,7 @@
           ]
         }
       ],
-      "venue_review_required": true,
-      "venue_review_reason": "Venue identity/type/standard abbreviation is not verified in the registry; check the publisher or proceedings and select/create a canonical venue.",
+      "venue_review_required": false,
       "ambiguity_status": "unresolved",
       "institution_type": "research_unit",
       "source_institution_names": [
@@ -559458,15 +559462,18 @@
         "overall": "Verified",
         "default_field_status": "Verified",
         "field_overrides": {
-          "venue": {
-            "status": "Needs review"
-          },
           "affiliations": {
             "status": "Curated",
             "source": "Manual curation"
           }
         }
-      }
+      },
+      "venue_acronym": "",
+      "venue_id": "venue:journal-on-information-security",
+      "venue_label": "Journal on Information Security",
+      "venue_name": "Journal on Information Security",
+      "venue_track": "",
+      "venue_type": "journal"
     },
     {
       "id": "curated-map:5097567d04ea0ee96815",
@@ -567443,8 +567450,7 @@
           ]
         }
       ],
-      "venue_review_required": true,
-      "venue_review_reason": "Venue identity/type/standard abbreviation is not verified in the registry; check the publisher or proceedings and select/create a canonical venue.",
+      "venue_review_required": false,
       "ambiguity_status": "unresolved",
       "institution_type": "university",
       "canonical_name": "Michigan State University",
@@ -567573,9 +567579,6 @@
         "overall": "Verified",
         "default_field_status": "Verified",
         "field_overrides": {
-          "venue": {
-            "status": "Needs review"
-          },
           "arxiv": {
             "status": "Verified",
             "source": "arXiv"
@@ -567585,7 +567588,13 @@
             "source": "Manual curation"
           }
         }
-      }
+      },
+      "venue_acronym": "IJCV",
+      "venue_id": "venue:international-journal-of-computer-vision",
+      "venue_label": "International Journal of Computer Vision (IJCV)",
+      "venue_name": "International Journal of Computer Vision",
+      "venue_track": "",
+      "venue_type": "journal"
     },
     {
       "id": "curated-map:5463220b1cb5b0f42b12",
@@ -567771,8 +567780,7 @@
           ]
         }
       ],
-      "venue_review_required": true,
-      "venue_review_reason": "Venue identity/type/standard abbreviation is not verified in the registry; check the publisher or proceedings and select/create a canonical venue.",
+      "venue_review_required": false,
       "ambiguity_status": "unresolved",
       "institution_type": "university",
       "canonical_name": "Shanghai Jiao Tong University",
@@ -567901,9 +567909,6 @@
         "overall": "Verified",
         "default_field_status": "Verified",
         "field_overrides": {
-          "venue": {
-            "status": "Needs review"
-          },
           "arxiv": {
             "status": "Verified",
             "source": "arXiv"
@@ -567913,7 +567918,13 @@
             "source": "Manual curation"
           }
         }
-      }
+      },
+      "venue_acronym": "IJCV",
+      "venue_id": "venue:international-journal-of-computer-vision",
+      "venue_label": "International Journal of Computer Vision (IJCV)",
+      "venue_name": "International Journal of Computer Vision",
+      "venue_track": "",
+      "venue_type": "journal"
     },
     {
       "id": "curated-map:2c18d18c21f1a0ef9491",
@@ -568099,8 +568110,7 @@
           ]
         }
       ],
-      "venue_review_required": true,
-      "venue_review_reason": "Venue identity/type/standard abbreviation is not verified in the registry; check the publisher or proceedings and select/create a canonical venue.",
+      "venue_review_required": false,
       "ambiguity_status": "unresolved",
       "institution_type": "university",
       "canonical_name": "Sapienza University of Rome",
@@ -568229,9 +568239,6 @@
         "overall": "Verified",
         "default_field_status": "Verified",
         "field_overrides": {
-          "venue": {
-            "status": "Needs review"
-          },
           "arxiv": {
             "status": "Verified",
             "source": "arXiv"
@@ -568241,7 +568248,13 @@
             "source": "Manual curation"
           }
         }
-      }
+      },
+      "venue_acronym": "IJCV",
+      "venue_id": "venue:international-journal-of-computer-vision",
+      "venue_label": "International Journal of Computer Vision (IJCV)",
+      "venue_name": "International Journal of Computer Vision",
+      "venue_track": "",
+      "venue_type": "journal"
     },
     {
       "id": "curated-map:4ae42e5c565dd733ecae",
@@ -597655,9 +597668,8 @@
           ]
         }
       ],
-      "venue_review_required": true,
-      "venue_review_reason": "Venue identity/type/standard abbreviation is not verified in the registry; check the publisher or proceedings and select/create a canonical venue.",
-      "ambiguity_status": "unresolved",
+      "venue_review_required": false,
+      "ambiguity_status": "resolved",
       "institution_type": "university",
       "canonical_name": "Zhejiang University",
       "canonical_institution_name": "Zhejiang University",
@@ -597792,17 +597804,21 @@
         "overall": "Verified",
         "default_field_status": "Verified",
         "field_overrides": {
-          "venue": {
-            "status": "Needs review",
-            "source": "Manual curation"
-          },
           "affiliations": {
             "status": "Curated",
             "source": "Manual curation"
           }
         },
         "source": "Manual curation"
-      }
+      },
+      "venue_acronym": "IJCV",
+      "venue_aliases": [
+        "International Journal of Computer Vision"
+      ],
+      "venue_id": "venue:international-journal-of-computer-vision",
+      "venue_label": "International Journal of Computer Vision (IJCV)",
+      "venue_name": "International Journal of Computer Vision",
+      "venue_type": "journal"
     }
   ],
   "institution_aliases": [
