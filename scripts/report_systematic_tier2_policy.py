@@ -208,7 +208,18 @@ def render(rows, registry):
 
 def integrity():
     baseline = json.loads((PROCESSED / 'baseline_sha256.json').read_text())
-    changed = [p for p, digest in baseline.items() if not (ROOT / p).is_file() or hashlib.sha256(historical_bytes(ROOT / p)).hexdigest() != digest]
+    try:
+        from .safe_historical_inputs import authority, file_digest
+    except ImportError:
+        from safe_historical_inputs import authority, file_digest
+    restricted = authority()['restricted_current_objects']
+    def observed(path):
+        if path in restricted:
+            return file_digest(ROOT, path)
+        if not (ROOT / path).is_file():
+            return None
+        return hashlib.sha256(historical_bytes(ROOT / path)).hexdigest()
+    changed = [p for p, digest in baseline.items() if observed(p) != digest]
     successor = set()
     if (ROOT / 'data/processed/systematic_tier2_include_2026_09/insertion.json').exists():
         successor = {

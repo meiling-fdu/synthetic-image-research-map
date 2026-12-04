@@ -210,8 +210,24 @@ def validate(queues, context):
 
 
 def changed_paths(root, manifest):
-    return [name for name, expected in manifest.items()
-            if not (root/name).is_file() or hashlib.sha256((root/name).read_bytes()).hexdigest() != expected]
+    try:
+        from .safe_historical_inputs import file_digest
+    except ImportError:
+        from safe_historical_inputs import file_digest
+    changed = []
+    for name, expected in manifest.items():
+        target = root / name
+        if target.exists() and not target.is_file():
+            changed.append(name)
+            continue
+        try:
+            actual = file_digest(root, name)
+        except FileNotFoundError:
+            changed.append(name)
+        else:
+            if actual != expected:
+                changed.append(name)
+    return changed
 
 
 def main():

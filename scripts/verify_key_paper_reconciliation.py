@@ -25,7 +25,15 @@ OUTPUT = ROOT / 'docs/key_paper_reconciliation_integrity.json'
 
 
 def sha(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    try:
+        from .safe_historical_inputs import file_digest
+    except ImportError:
+        from safe_historical_inputs import file_digest
+    try:
+        relative = path.relative_to(ROOT).as_posix()
+    except ValueError:
+        return hashlib.sha256(path.read_bytes()).hexdigest()
+    return file_digest(ROOT, relative)
 
 
 def field_changes(before, after):

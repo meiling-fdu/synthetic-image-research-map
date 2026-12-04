@@ -32,6 +32,10 @@ def preserved_bytes(root, relative):
 
 
 def preserved_digest(root, relative):
+    from scripts.safe_historical_inputs import file_digest, view_for
+    view = view_for(root)
+    if view is not None and relative in view.tree:
+        return file_digest(root, relative)
     return hashlib.sha256(preserved_bytes(root,relative)).hexdigest()
 
 

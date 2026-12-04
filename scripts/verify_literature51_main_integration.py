@@ -53,9 +53,16 @@ def verify_inventory(root):
     remote = set(blobs)
     tracked = set(subprocess.check_output(['git', 'ls-files', '-z'], cwd=root).decode().split('\0')) - {''}
     assert tracked == remote | set(manifest['changed_paths']), 'Unexpected checkout inventory'
+    from scripts.safe_historical_inputs import view_for, inventory
+    sparse = view_for(root)
+    snapshot_inventory = inventory(sparse.source, sparse.commit) if sparse is not None else None
     for relative in remote - set(manifest['changed_paths']):
-        content = (root / relative).read_bytes()
-        assert hashlib.sha1(b'blob ' + str(len(content)).encode() + b'\0' + content).hexdigest() == blobs[relative], relative
+        if sparse is not None and relative not in sparse.materialized:
+            assert not (root / relative).exists(), 'Unexpected object-only historical input'
+            assert snapshot_inventory[relative] == blobs[relative], relative
+        else:
+            content = (root / relative).read_bytes()
+            assert hashlib.sha1(b'blob ' + str(len(content)).encode() + b'\0' + content).hexdigest() == blobs[relative], relative
     for relative, digest in manifest['preserved_literature_sha256'].items():
         assert hashlib.sha256((root / relative).read_bytes()).hexdigest() == digest, relative
     return manifest

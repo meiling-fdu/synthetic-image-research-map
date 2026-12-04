@@ -73,7 +73,7 @@ jobs:
       - name: Run the complete regression suite
         run: |
           mkdir -p ci-results
-          python -m pytest -q tests --junitxml=ci-results/pytest.xml
+          python -m pytest -q tests -p tests.fr3_receipt_policy --historical-receipt-successor=fr3 --historical-receipt-report=ci-results/fr3-policy.json --junitxml=ci-results/pytest.xml
 
       - name: Validate authoritative and public data
         run: |
@@ -91,6 +91,8 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: pytest-junit-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ci-results/pytest.xml
+          path: |
+            ci-results/pytest.xml
+            ci-results/fr3-policy.json
           if-no-files-found: warn
           retention-days: 14

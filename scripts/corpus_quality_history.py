@@ -76,21 +76,31 @@ def predecessor_root():
     prior = json.loads((ROOT / 'data/raw/systematic_gap_migration_2026_10_03/baseline.json').read_text())
     with tempfile.TemporaryDirectory(prefix='corpus-640-') as name:
         root = Path(name)
-        for path in set(values) | set(prior['protected_105']) | set(prior['frozen_sha256']):
-            target = root / path
-            target.parent.mkdir(parents=True, exist_ok=True)
-            if path in values:
-                target.write_bytes(values[path])
-            else:
-                expected = (prior['protected_105'] | prior['frozen_sha256'])[path]
-                current = ROOT / path
-                if current.is_file() and hashlib.sha256(current.read_bytes()).hexdigest() == expected:
-                    target.symlink_to(current)
+        try:
+            from .safe_historical_inputs import register_640_omissions, unregister_640_omissions
+        except ImportError:
+            from safe_historical_inputs import register_640_omissions, unregister_640_omissions
+        omitted = register_640_omissions(ROOT, root, prior)
+        try:
+            for path in set(values) | set(prior['protected_105']) | set(prior['frozen_sha256']):
+                if path in omitted:
+                    continue  # Verified object identity, never a physical-copy claim.
+                target = root / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                if path in values:
+                    target.write_bytes(values[path])
                 else:
-                    value = subprocess.check_output(
-                        ['git', 'show', prior['head'] + ':' + path], cwd=ROOT
-                    )
-                    if hashlib.sha256(value).hexdigest() != expected:
-                        raise ValueError('historical protected object checksum mismatch: ' + path)
-                    target.write_bytes(value)
-        yield root
+                    expected = (prior['protected_105'] | prior['frozen_sha256'])[path]
+                    current = ROOT / path
+                    if current.is_file() and hashlib.sha256(current.read_bytes()).hexdigest() == expected:
+                        target.symlink_to(current)
+                    else:
+                        value = subprocess.check_output(
+                            ['git', 'show', prior['head'] + ':' + path], cwd=ROOT
+                        )
+                        if hashlib.sha256(value).hexdigest() != expected:
+                            raise ValueError('historical protected object checksum mismatch: ' + path)
+                        target.write_bytes(value)
+            yield root
+        finally:
+            unregister_640_omissions(root)

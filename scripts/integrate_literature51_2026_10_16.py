@@ -61,6 +61,10 @@ def rows(path):
 
 
 def sha(path):
+    from scripts.safe_historical_inputs import file_digest, view_for
+    for parent in path.parents:
+        if view_for(parent) is not None:
+            return file_digest(parent, path.relative_to(parent).as_posix())
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 

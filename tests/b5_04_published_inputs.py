@@ -81,13 +81,16 @@ class PublishedInputs:
         actual_metadata = {str(p.relative_to(metadata)) for p in metadata.rglob("*") if p.is_file()}
         assert actual_metadata == expected_metadata, "Undeclared historical Git metadata"
         tracked = tracked_inventory(self.source)
-        for relative, expected in tracked.items():
+        from scripts.safe_historical_inputs import view_for
+        view = view_for(self.root)
+        assert view is not None and view.verify()
+        for relative in view.materialized:
             path = self.root / relative
             assert path.is_file() and not path.is_symlink()
-            assert blob_id(path.read_bytes()) == expected, "Changed B5-03 snapshot blob: " + relative
+            assert blob_id(path.read_bytes()) == tracked[relative], "Changed B5-03 snapshot blob: " + relative
         inputs = restore(self.root, check=True)
         assert inputs["verified_inputs"] == 117
-        expected_paths = set(tracked) | set(inputs["sha256"])
+        expected_paths = set(view.materialized) | set(inputs["sha256"])
         actual_paths = {
             p.relative_to(self.root).as_posix()
             for p in self.root.rglob("*")
@@ -101,17 +104,8 @@ def build_published_inputs(source, destination):
     source, destination = Path(source).resolve(), Path(destination).resolve()
     assert not destination.is_relative_to(source), "Historical inputs belong outside the active checkout"
     tracked = tracked_inventory(source)
-    destination.mkdir()
-    command = ["git", "--no-optional-locks", "archive", "--format=tar", BASE]
-    with subprocess.Popen(command, cwd=source, stdout=subprocess.PIPE) as process:
-        assert process.stdout is not None
-        with tarfile.open(fileobj=process.stdout, mode="r|") as archive:
-            for entry in archive:
-                target = destination / entry.name
-                assert target.resolve().is_relative_to(destination)
-                assert entry.isdir() or entry.isfile() and entry.name in tracked
-                archive.extract(entry, destination, filter="data")
-        assert process.wait() == 0
+    from scripts.safe_historical_inputs import materialize
+    materialize(source, destination, BASE)
 
     metadata = destination / ".git"
     (metadata / "objects/info").mkdir(parents=True)

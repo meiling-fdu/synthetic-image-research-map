@@ -91,7 +91,13 @@ PUBLIC_FILES = {'web/data/public_preview_papers.json', 'web/data/public_preview_
 def historical_bytes(relative):
     observed = (ROOT / relative).read_bytes()
     reviewed = OPENREVIEW_LINK_COMMIT if relative == 'web/app.js' else RELEASE
-    assert observed == published_bytes(reviewed, relative), f'Changed November file: {relative}'
+    expected = published_bytes(reviewed, relative)
+    if observed != expected:
+        from tests.b4_08_candidate_endpoint import predecessor_operand
+        try:
+            assert predecessor_operand(ROOT, ROOT / relative, observed, expected) == expected
+        except (AssertionError, OSError) as error:
+            raise AssertionError(f'Changed November file: {relative}') from error
     return published_bytes(PREDECESSOR, relative)
 
 
@@ -101,7 +107,11 @@ def verify_web():
     assert set(declared.splitlines()) == WEB_ASSETS | PUBLIC_FILES
     assert subprocess.check_output([*git, TWO_PAPER_RELEASE, OPENREVIEW_LINK_COMMIT, '--', 'web'], cwd=ROOT, text=True).splitlines() == ['web/app.js']
     assert set(subprocess.check_output([*git, OPENREVIEW_LINK_COMMIT, RELEASE, '--', 'web'], cwd=ROOT, text=True).splitlines()) == PUBLIC_FILES
-    assert not subprocess.check_output([*git, RELEASE, '--', 'web'], cwd=ROOT), 'Changed reviewed website'
+    changed = set(subprocess.check_output([*git, RELEASE, '--', 'web'], cwd=ROOT).decode().splitlines())
+    if changed:
+        assert changed <= PUBLIC_FILES, 'Changed reviewed website'
+        for relative in changed:
+            historical_bytes(relative)
 
 
 def asset_reader(original):

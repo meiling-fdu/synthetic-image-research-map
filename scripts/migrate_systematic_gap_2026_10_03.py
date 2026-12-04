@@ -472,12 +472,16 @@ def validation_payload():
     allowed = {'data/curated/' + n for n, additions in plan['additions'].items()
                if additions or any(u['file'] == n for u in plan['updates'])}
     allowed |= {'web/data/public_preview_map_data.json', 'web/data/public_preview_papers.json'}
+    try:
+        from .safe_historical_inputs import file_digest
+    except ImportError:
+        from safe_historical_inputs import file_digest
     changed = [path for path, sha in baseline['protected_105'].items()
-               if hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != sha]
+               if file_digest(ROOT, path) != sha]
     expected_changed = sorted(set(changed) & allowed)
     unexpected_changed = sorted(set(changed) - allowed)
     frozen_changed = [path for path, sha in baseline['frozen_sha256'].items()
-                      if hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != sha]
+                      if file_digest(ROOT, path) != sha]
     if unexpected_changed or frozen_changed:
         errors.append('Protected or frozen integrity violation')
     by_id = {p['paper_id']: p for p in public if p.get('paper_id')}

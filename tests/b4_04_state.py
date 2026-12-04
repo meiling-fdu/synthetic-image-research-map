@@ -117,8 +117,9 @@ def assert_current_state(root=ROOT, reader=None):
     generated, integration_additions = authorized_integration_paths(root, read)
     expected.update(generated)
     for path, digest in expected.items():
-        raw = source[path] if path in source else read(path)
-        assert sha(raw) == digest, 'Unrelated current file changed: ' + path
+        from scripts.safe_historical_inputs import file_digest
+        actual = sha(source[path]) if path in source else file_digest(root, path, read)
+        assert actual == digest, 'Unrelated current file changed: ' + path
     portable_raw = (root / FIXTURES / 'portable_evidence_manifest.json').read_bytes()
     assert sha(portable_raw) == PORTABLE_INDEX_SHA256, 'Changed portable evidence inventory'
     portable = json.loads(portable_raw)

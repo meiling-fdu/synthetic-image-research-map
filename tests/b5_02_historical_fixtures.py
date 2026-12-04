@@ -138,14 +138,16 @@ class PublishedView:
         assert self.operational == expected_operational, 'Changed historical fixture metadata'
         assert read('.git/HEAD') == (COMMIT + '\n').encode(), 'Changed historical commit metadata'
         assert read('.git/config') == PRIVATE_CONFIG.encode(), 'Changed historical Git configuration'
-        assert read('.git/objects/info/alternates') == (str(ROOT / '.git/objects') + '\n').encode(), 'Changed historical object reader'
+        assert read('.git/objects/info/alternates') == (str(Path(subprocess.check_output(['git', '--no-optional-locks', 'rev-parse', '--path-format=absolute', '--git-common-dir'], cwd=ROOT, text=True).strip()) / 'objects') + '\n').encode(), 'Changed historical object reader'
         assert live.sha(read('.git/index')) == self.index_sha256, 'Changed historical index'
         logical = subprocess.check_output(['git', '--no-optional-locks', 'ls-files', '--stage', '-z'], cwd=self.root)
         assert live.sha(logical) == LOGICAL_INDEX_SHA256, 'Changed historical index entries'
         assert {str(p.relative_to(self.root / '.git')) for p in (self.root / '.git').rglob('*') if p.is_file()} == {
             'HEAD', 'config', 'index', 'objects/info/alternates'}, 'Undeclared historical Git metadata'
+        from scripts.safe_historical_inputs import file_digest, view_for
+        assert view_for(self.root).verify(reader=read)
         for path, digest in {**self.tracked, **self.operational}.items():
-            assert live.sha(read(path)) == digest, 'Changed historical view: ' + path
+            assert file_digest(self.root, path, read) == digest, 'Changed historical view: ' + path
         assert len(live.rows(read(live.SOURCE_PATHS[2]))) == 138
         known = set(self.tracked) | set(self.operational)
         for directory in ['data', 'web']:
@@ -158,26 +160,16 @@ class PublishedView:
 def build_view(root, destination):
     authenticated_endpoint(root)
     tree = live.published_tree(root)
-    destination.mkdir()
-    process = subprocess.Popen(['git', '--no-optional-locks', 'archive', '--format=tar', COMMIT],
-                               cwd=root, stdout=subprocess.PIPE)
-    assert process.stdout is not None
-    with tarfile.open(fileobj=process.stdout, mode='r|') as archive:
-        for entry in archive:
-            target = (destination / entry.name).resolve()
-            assert target.is_relative_to(destination.resolve())
-            assert entry.isfile() or entry.isdir(), 'Unexpected historical archive link/type'
-            archive.extract(entry, destination, filter='data')
-    process.stdout.close()
-    assert process.wait() == 0
-    assert all(live.sha((destination / p).read_bytes()) == h for p, h in tree.items())
+    from scripts.safe_historical_inputs import materialize
+    materialize(root, destination, COMMIT)
     # This metadata belongs only to the disposable historical view. Its object
     # reader points at the already authorized private clone, never the primary.
     metadata = destination / '.git'
     (metadata / 'objects/info').mkdir(parents=True)
     (metadata / 'refs').mkdir()
     common = Path(subprocess.check_output(['git', '--no-optional-locks', 'rev-parse', '--absolute-git-dir'], cwd=root, text=True).strip())
-    assert common.resolve() == (root / '.git').resolve()
+    # Worktrees share a read-only common object store, not their private index.
+    common = Path(subprocess.check_output(['git', '--no-optional-locks', 'rev-parse', '--path-format=absolute', '--git-common-dir'], cwd=root, text=True).strip())
     (metadata / 'objects/info/alternates').write_text(str(common / 'objects') + '\n')
     (metadata / 'HEAD').write_text(COMMIT + '\n')
     (metadata / 'config').write_text(PRIVATE_CONFIG)
@@ -263,6 +255,25 @@ def exact_b5_02_historical_inputs(request, monkeypatch):
         assert live.sha(Path(target.__file__).read_bytes()) == authenticated_endpoint()['original_test_sha256']['tests/test_corpus_quality_batch_b_wave_b5_02.py']
     try:
         with route_root(target, attribute, view.root, monkeypatch):
+            if target.__name__.rsplit('.', 1)[-1] == 'test_corpus_quality_batch_b_wave_b5_02':
+                from scripts.safe_historical_inputs import view_for, opaque_operand
+                sparse = view_for(view.root)
+                original_current, original_old = target.current, target.old
+                omitted = set(live.published_tree()) - set(sparse.materialized)
+                def current(path):
+                    return opaque_operand(view.root, path) if path in omitted else original_current(path)
+                def old(path):
+                    return opaque_operand(view.root, path, target.BASE) if path in omitted else original_old(path)
+                scoped = monkeypatch.context()
+                with scoped as read_scope:
+                    read_scope.setattr(target, 'current', current)
+                    read_scope.setattr(target, 'old', old)
+                    if name == 'test_current_source_guard_rejects_tampering_independently_of_historical_success':
+                        target.assert_source_transaction({p: (view.root / p).read_bytes() for p in live.SOURCE_PATHS})
+                    elif name == 'test_passing_historical_replay_does_not_authorize_current_source_corruption':
+                        target.test_only_approved_authoritative_files_and_exact_source_bytes_change()
+                    yield
+                return
             if name == 'test_current_source_guard_rejects_tampering_independently_of_historical_success':
                 target.assert_source_transaction({p: (view.root / p).read_bytes() for p in live.SOURCE_PATHS})
             elif name == 'test_passing_historical_replay_does_not_authorize_current_source_corruption':

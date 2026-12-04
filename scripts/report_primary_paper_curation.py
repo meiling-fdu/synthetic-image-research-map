@@ -47,12 +47,21 @@ def strict_regression(root=ROOT):
         path = root / relative
         if relative in reports:
             continue
+        if 'rows' not in before:
+            try:
+                from .safe_historical_inputs import file_digest
+            except ImportError:
+                from safe_historical_inputs import file_digest
+            try:
+                actual = file_digest(root, relative)
+            except FileNotFoundError:
+                changes.append(relative + ': removed')
+                continue
+            if actual != before['sha256']:
+                changes.append(relative + ': bytes changed')
+            continue
         if not path.exists():
             changes.append(relative + ': removed')
-            continue
-        if 'rows' not in before:
-            if hashlib.sha256(path.read_bytes()).hexdigest() != before['sha256']:
-                changes.append(relative + ': bytes changed')
             continue
         rows = read_csv(path)
         for i, old in enumerate(before['rows']):

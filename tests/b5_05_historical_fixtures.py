@@ -64,7 +64,19 @@ def actual_ledger(root, reader=None):
     manifest = authorization()
     read = reader or Path.read_bytes
     raw = read(root / LEDGER)
-    assert sha256(raw) == manifest["actual_ledger_sha256"], "Changed actual B5-05 ledger"
+    if sha256(raw) != manifest["actual_ledger_sha256"]:
+        # Candidate validation is separate from the immutable B5-05 snapshot.
+        # No arbitrary append, historical edit, or injected rollback qualifies.
+        from scripts.b4_08_ledger import verify_candidate
+        assert raw == Path.read_bytes(root / LEDGER), "Changed actual B5-05 ledger"
+        try:
+            historical = verify_candidate(root, raw)
+        except AssertionError as error:
+            raise AssertionError("Changed actual B5-05 ledger: " + str(error)) from error
+        assert sha256(historical) == manifest["actual_ledger_sha256"], "Changed historical B5-05 ledger"
+    else:
+        assert raw == Path.read_bytes(root / LEDGER), "Changed actual B5-05 ledger"
+        assert sha256(raw) == manifest["actual_ledger_sha256"], "Changed actual B5-05 ledger"
     assert raw.startswith(predecessor_ledger(root)), "Changed original decision prefix"
     assert sha256(read(root / GUARD)) == manifest["inherited_guard_sha256"], "Changed original B5-04 guard"
     return raw
@@ -146,3 +158,33 @@ class HistoricalLedgerRoute:
 def pytest_configure(config):
     # Register after the original plugins so this tryfirst wrapper is outermost.
     config.pluginmanager.register(HistoricalLedgerRoute(), "b5-05-historical-ledger-route")
+    from tests.b4_08_historical_operands import OpaquePreservationOperands
+    config.pluginmanager.register(OpaquePreservationOperands(), "b4-08-opaque-preservation-operands")
+
+
+@pytest.hookimpl(wrapper=True, tryfirst=True)
+def pytest_runtest_call(item):
+    # These five unchanged B5-05 assertions explicitly validate its 171-record
+    # snapshot. Current B4-08 acceptance has separate prefix/append regressions.
+    names = {'test_exact_ledger_and_native_action_bindings',
+             'test_evidence_caveats_and_exact_wuhan_mapping',
+             'test_native_idempotence_on_all_eleven_rows',
+             'test_public_relationship_and_paper_projection',
+             'test_unapproved_ledger_content_is_rejected'}
+    relative = 'tests/test_corpus_quality_batch_b_wave_b5_05.py'
+    name = getattr(item, 'originalname', None) or item.name.split('[', 1)[0]
+    if item.nodeid.split('::', 1)[0] != relative or name not in names:
+        return (yield)
+    root = item.config.rootpath
+    from scripts.b4_08_ledger import historical_ledger, BASELINE
+    expected = subprocess.check_output(['git', '--no-optional-locks', 'show', BASELINE+':'+relative], cwd=root)
+    assert Path(item.module.__file__).resolve() == root / relative
+    assert (root / relative).read_bytes() == expected, 'Changed B5-05 historical test'
+    actual_ledger(root)
+    original = item.module.current
+    try:
+        with pytest.MonkeyPatch.context() as scope:
+            scope.setattr(item.module, 'current', lambda path: historical_ledger(root) if path == LEDGER else original(path))
+            return (yield)
+    finally:
+        actual_ledger(root)

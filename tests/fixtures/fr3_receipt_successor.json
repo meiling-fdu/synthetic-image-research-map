@@ -1,0 +1,60 @@
+{
+  "schema": "fr3-archival-receipt-successor-v1",
+  "commit": "676f66442cb383f1d3ad8484518d4c1629bad68b",
+  "tree": "1a06ee9aa55affea26622765c66aaaa05930c6ab",
+  "authorization_sha256": "c545153a6c6b8f9da5698f3798c91b8979c4318c0a18790e88aeae1d17c71c8b",
+  "restricted": {
+    "data/processed/systematic_tier1_2026_09/baseline/data/manual/key_papers.csv": {
+      "mode": "100644",
+      "blob": "fe5a426916946545ae376854046c79ab12d1effa",
+      "receipt_sha256": "3bfe0f1cd14b7d830df04a10cb8435813b7fa241ffc12b1a0b08f3c36cea48f5"
+    },
+    "data/processed/systematic_tier1_2026_09/baseline/data/manual/key_papers_enriched.csv": {
+      "mode": "100644",
+      "blob": "353c9dca078cbcfbf4bb3dd0450269312fdd8c93",
+      "receipt_sha256": "dacd2e9182069a3f1e9af5502616b9699f0a92384d7247a63458a095475914f1"
+    },
+    "data/processed/systematic_tier1_2026_09/baseline/data/manual/key_paper_supplement_candidates.csv": {
+      "mode": "100644",
+      "blob": "555e93055854b92601bba9ed18dfe11b6d02ac28",
+      "receipt_sha256": "bd87e7073d650a29f8bd9e048df915892163ea96c11850f16c52a90041c09980"
+    }
+  },
+  "receipts": {
+    "data/processed/legacy_scope_exclusion_migration_2026_09/predecessor_666_snapshot.json": "2999da7901044df18f64c29e68f58daedc6d5b9c23dad774ef79a7fe18d8e6ec",
+    "data/processed/legacy_scope_cleanup_audit_2026_09/baseline_sha256.json": "388c36ed25bae2b7dc671f43010d127b9c24c60983dee5e773aabb4470769b0e",
+    "data/processed/legacy_scope_exclusion_migration_2026_09/historical_verification.json": "fadb7a83488e063c7332e37d3ae9c118d70331547e9faa86fba3ca46b178d9f6",
+    "data/processed/legacy_scope_exclusion_migration_2026_09/validation_summary.json": "7774c585e02f1894780540498d921e4321ba7531c4e1ddd771d60617ab566f20",
+    "data/processed/legacy_scope_cleanup_2026_09/validation_summary.json": "060d4c7566e409eec727eda12bc42fc1dd19d2ffe99fc36503826dbe57951ffb"
+  },
+  "original_tests": {
+    "tests/test_systematic_tier2_policy.py": "3a771db5fec07e7c5ccbfefe64f42c131cb4385b6063670289849884bf019df1",
+    "tests/test_systematic_tier2_application.py": "88eb627ace68eea98ebd4bba6a05f0e9b1107ed85df535d415198e1c43c49256",
+    "tests/test_legacy_scope_cleanup_audit.py": "0cbe8d26ceb19c27b629d7eec249d1bc4ff26aee93f4de5c93a02b1e3a9060ee",
+    "tests/test_legacy_scope_exclusion_migration.py": "468fd98dc07c8545881f7adc64ea4daa83109e70a7976478f286408904b04a49"
+  },
+  "supersedes": {
+    "tests/test_legacy_scope_cleanup_audit.py::test_all_audit_artifacts_reproduce_byte_for_byte_twice": "tests/test_historical_receipt_successor.py::test_audit_artifacts_successor",
+    "tests/test_legacy_scope_cleanup_audit.py::test_predecessor_receipt_distinguishes_inventory_from_verified_bytes": "tests/test_historical_receipt_successor.py::test_audit_accounting_successor",
+    "tests/test_legacy_scope_exclusion_migration.py::test_curated_and_historical_files_are_preserved": "tests/test_historical_receipt_successor.py::test_curated_preservation_successor",
+    "tests/test_legacy_scope_exclusion_migration.py::test_historical_receipts_reproduce_with_explicit_partial_scope": "tests/test_historical_receipt_successor.py::test_historical_layers_successor",
+    "tests/test_legacy_scope_exclusion_migration.py::test_ledger_report_and_validation_are_generated_from_locked_sources": "tests/test_historical_receipt_successor.py::test_migration_generation_successor",
+    "tests/test_legacy_scope_exclusion_migration.py::test_predecessor_receipt_counts_actual_historical_file_reads": "tests/test_historical_receipt_successor.py::test_actual_safe_reads_successor",
+    "tests/test_systematic_tier2_application.py::test_pre_application_baseline_includes_and_preserves_previous_policy_pass": "tests/test_historical_receipt_successor.py::test_tier2_application_successor",
+    "tests/test_systematic_tier2_policy.py::test_pre_task_repository_files_are_byte_identical": "tests/test_historical_receipt_successor.py::test_tier2_policy_successor"
+  },
+  "historical_original_status": "SUPERSEDED_ARCHIVAL_REQUIREMENT \u2014 NOT_EXECUTED_UNDER_FR3",
+  "original_blocked_receipt": "fr2_29_retest.xml",
+  "reviewed_source_successors": {
+    "scripts/report_primary_paper_curation.py": {
+      "predecessor_sha256": "ca96523200f69e664ceaf34701d801b467baf0133bfee5226ec115abc1f972fe",
+      "successor_sha256": "ad29b24fc780ab41506fb6f59c7344409f717e4f0ee2cb012c84b50dc1cb08a8",
+      "scope": "Existing independently reviewed FR2 digest-only preservation adaptation; no scientific CSV-row assertions changed."
+    }
+  },
+  "original_sources": {
+    "scripts/frozen_predecessor_666.py": "9151503b0d8b794c10c2d488411f0126671418a7e90f58cb97c425e7ccf08c5a",
+    "scripts/legacy_scope_cleanup_audit.py": "f05d122da0af2f29e9f8f2cacf1cbd03d9770a0e3380ed2f42aa4d11d1196590",
+    "scripts/legacy_scope_exclusion_migration.py": "883831f8bfa1fc4319c5575534088cbb7c911847bbcffb386248d29810b77a76"
+  }
+}

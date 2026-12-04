@@ -421,6 +421,10 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
         help=f"Map-ready candidate JSON (default: {DEFAULT_INPUT}).",
     )
     parser.add_argument(
+        "--publication-only-baseline",
+        help="Use the sealed B4-08 publication projection bound to this exact predecessor commit.",
+    )
+    parser.add_argument(
         "--output",
         type=Path,
         default=DEFAULT_OUTPUT,
@@ -4546,6 +4550,25 @@ def print_paper_summary(summary: Dict[str, Any], output: Path, dry_run: bool) ->
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
     args = parse_args(argv)
+    if args.publication_only_baseline:
+        try:
+            try:
+                from .publication_scoped_export import run, ScopedExportError
+            except ImportError:
+                from publication_scoped_export import run, ScopedExportError
+            if args.output != DEFAULT_OUTPUT or args.paper_output != DEFAULT_PAPER_OUTPUT:
+                raise ScopedExportError("Scoped publication requires canonical output paths")
+            defaults = vars(parse_args([]))
+            if any(value != defaults[key] for key, value in vars(args).items()
+                   if key not in {"publication_only_baseline", "dry_run"}):
+                raise ScopedExportError("Unsupported option combined with scoped publication")
+            changes = run(Path(__file__).resolve().parent.parent,
+                          args.publication_only_baseline, dry_run=args.dry_run)
+            print(f"Authenticated publication projection: {len(changes)} changed records")
+            return 0
+        except (ValueError, OSError, PreviewExportError) as error:
+            print(f"ERROR: {error}", file=sys.stderr)
+            return 1
     try:
         migrate_obsolete_location_schema(args.institution_locations.parent)
         previous_maps = (

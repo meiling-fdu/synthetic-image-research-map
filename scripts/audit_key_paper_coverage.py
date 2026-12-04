@@ -337,7 +337,14 @@ def expected_artifacts(root=ROOT, *, csv_path=None):
     digest = hashlib.sha256()
     for path in INPUT_PATHS:
         digest.update(str(path).encode())
-        digest.update((root / path).read_bytes())
+        if path == KEY_PATH and not (root / path).exists():
+            try:
+                from .safe_key_paper_input import update_digest
+            except ImportError:
+                from safe_key_paper_input import update_digest
+            update_digest(root, digest)
+        else:
+            digest.update((root / path).read_bytes())
     predecessor_papers = []
     extra_inputs = []
     if root == ROOT:
@@ -362,12 +369,20 @@ def expected_artifacts(root=ROOT, *, csv_path=None):
         digest.update(str(versions_path).encode())
         digest.update((root / versions_path).read_bytes())
         extra_inputs.append(versions_path)
+    keys = load_csv(root / KEY_PATH)
+    decisions = load_json_records(root / RECONCILIATION_PATH)
+    if not (root / KEY_PATH).exists():
+        try:
+            from .safe_key_paper_input import projected_inputs
+        except ImportError:
+            from safe_key_paper_input import projected_inputs
+        keys, decisions = projected_inputs(root, decisions)
     rows, summary, errors = compute_audit(
-        load_csv(root / KEY_PATH), load_csv(root / OA_PATH), load_json_records(root / CANDIDATE_JSON),
+        keys, load_csv(root / OA_PATH), load_json_records(root / CANDIDATE_JSON),
         load_json_records(root / PREVIEW_PAPERS_JSON), load_json_records(root / PREVIEW_JSON),
         exclusions_with_curated_identities(read_exclusion_rows(root / EXCLUSIONS_PATH),
                                            load_csv(root / CURATED_PAPERS_PATH)),
-        load_json_records(root / RECONCILIATION_PATH), predecessor_papers, versions)
+        decisions, predecessor_papers, versions)
     if csv_path is None:
         legacy_csv = Path("data/manual/key_paper_coverage_report.csv")
         old_layout = ((root / legacy_csv).is_file() and not (root / OUT_PATH).exists()

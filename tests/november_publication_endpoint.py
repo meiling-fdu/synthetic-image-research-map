@@ -41,6 +41,17 @@ def operands(root):
         current = git('show', f'{RELEASE}:{relative}')
         assert b504.sha256(historical) == historical_hashes[relative], relative
         assert historical != current, relative
+        path = root / relative
+        if path.read_bytes() != current:
+            # Preserve the immutable November operand, while binding its live
+            # successor to the complete separately reviewed B4-08 transaction.
+            from tests.b4_08_candidate_endpoint import predecessor_operand
+            observed = path.read_bytes()
+            try:
+                assert predecessor_operand(root, path, observed, current) == current
+            except (AssertionError, OSError) as error:
+                raise AssertionError('Changed actual B5-04 operand: ' + relative) from error
+            current = observed
         versions[root / relative] = current, historical
     return versions
 
@@ -59,7 +70,11 @@ def versioned_guard(original, live_root):
             current, historical = versions[path]
             # Authenticate the live checkout even when the caller supplies a reader.
             if observed != current or (reader is not None and path.read_bytes() != current):
-                raise AssertionError('Changed actual B5-04 operand: ' + str(path.relative_to(root)))
+                try:
+                    from tests.b4_08_candidate_endpoint import predecessor_operand
+                    observed = predecessor_operand(root, path, observed, current)
+                except (AssertionError, OSError) as error:
+                    raise AssertionError('Changed actual B5-04 operand: ' + str(path.relative_to(root))) from error
             return historical
 
         return original(root, checked)

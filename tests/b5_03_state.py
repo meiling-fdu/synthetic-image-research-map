@@ -29,8 +29,11 @@ def authenticated_descriptor(root=ROOT, read=None):
 def authorized_integration_paths(root=ROOT, read=None):
     read = read or (lambda path: (root / path).read_bytes())
     value = authenticated_descriptor(root, read)
+    from scripts.safe_historical_inputs import file_digest
     for group in ['producers', 'inputs', 'outputs', 'payload_sha256', 'replacements']:
-        assert all(sha(read(path)) == digest for path, digest in value[group].items()), 'Changed B5-03 ' + group
+        # Omitted snapshot members are authenticated Git objects; materialized
+        # members still use the supplied actual-byte reader, including faults.
+        assert all(file_digest(root, path, read) == digest for path, digest in value[group].items()), 'Changed B5-03 ' + group
     from scripts.audit_key_paper_coverage import expected_artifacts
     artifacts, _, errors = expected_artifacts(root)
     assert not errors
