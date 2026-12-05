@@ -150,9 +150,25 @@ class AdminPublicEvidenceConsistencyTests(unittest.TestCase):
                     candidate_path,
                     apply_venue_audit=False,
                 )
+                # Bibliographic confirmation leaves the mapping review pending,
+                # even when no matching marker is published.
+                paper["curation_status"] = "confirmed"
+                paper["review_status"] = "reviewed"
+                papers_path.write_text(json.dumps({"records": [paper]}), encoding="utf-8")
+                maps_path.write_text(json.dumps({"records": []}), encoding="utf-8")
+                confirmed_papers, _ = load_admin_data(
+                    exclusions_path, curated_path, mappings_path, candidate_path,
+                    apply_venue_audit=False,
+                )
         self.assertEqual(papers[0]["map_record_count"], 1)
         self.assertEqual(papers[0]["source_backed_preliminary_mapping_count"], 1)
         self.assertEqual(papers[0]["map_eligible_preliminary_mapping_count"], 1)
+        confirmed = confirmed_papers[0]
+        self.assertEqual(confirmed["curation_status"], "confirmed")
+        self.assertEqual(confirmed["canonical_mapping_count"], 1)
+        self.assertEqual(confirmed["source_backed_preliminary_mapping_count"], 1)
+        self.assertEqual(confirmed["map_eligible_preliminary_mapping_count"], 0)
+        self.assertEqual(confirmed["marker_records"], [])
 
 
 if __name__ == "__main__":

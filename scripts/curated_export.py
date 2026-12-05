@@ -612,10 +612,9 @@ def _confirmed_institution_ids(
 def _supported_preliminary_mapping(
     mapping: Mapping[str, Any], paper: Mapping[str, Any]
 ) -> bool:
-    """Whether paper metadata supports a still-preliminary affiliation link."""
+    """Keep sourced pending affiliations independently of bibliography review."""
     return (
         clean(mapping.get("mapping_status")) == "needs_review"
-        and clean(paper.get("curation_status")) == "needs_review"
         and bool(clean(mapping.get("raw_affiliation")))
         and bool(clean(mapping.get("provenance_source")))
     )
@@ -1155,6 +1154,8 @@ def _curated_marker(
             else "curated_mapping_existing_location"
         ),
         "resolution_confidence": "high",
+        # Public eligibility is decided before curated integration; mapping
+        # review status remains in its independent field.
         "needs_review": False,
         "notes": notes,
     })
@@ -1988,11 +1989,10 @@ def _remove_overridden_markers(
 
 
 def _visible_affiliation_mappings(paper, mappings):
-    """Keep sourced pending affiliations reviewable only on unreviewed papers."""
-    unreviewed = clean(paper.get("curation_status")) == "needs_review"
+    """Keep eligible sourced pending affiliations across paper confirmation."""
     return [mapping for mapping in mappings
             if clean(mapping.get("mapping_status")) == ACTIVE_MAPPING_STATUS
-            or (unreviewed and clean(mapping.get("mapping_status")) == "needs_review"
+            or (clean(mapping.get("mapping_status")) == "needs_review"
                 and clean(mapping.get("raw_affiliation"))
                 and clean(mapping.get("provenance_source")))]
 

@@ -6,9 +6,14 @@ from scripts.curated_export import (
     build_curated_map_records,
     integrate_curated_records,
 )
+from scripts.admin_publish_changes import is_publishable
 from scripts.export_public_preview import (
     add_public_detail_fields,
     apply_ordered_paper_location_summaries,
+    build_preview,
+    select_public_curated_mappings,
+    PreviewExportError,
+    assert_public_mapping_projection,
 )
 
 
@@ -82,6 +87,80 @@ def test_needs_review_supported_confirmed_institution_and_location_emits_marker(
     assert summary["preliminary_markers_created"] == 1
 
 
+def test_bibliographic_confirmation_preserves_pending_mapping_only_in_review_preview():
+    paper, mapping, institution, location = fixture()
+    paper.update(curation_status="confirmed", review_status="reviewed")
+    markers, summary = build(paper, mapping, institution, [location])
+    assert len(markers) == summary["preliminary_markers_created"] == 1
+    assert markers[0]["mapping_status"] == "needs_review"
+    assert paper["curation_status"] == "confirmed"
+    selected, review_only = select_public_curated_mappings([mapping], [paper], [])
+    assert selected == [] and review_only == 1
+    # Canonical mappings remain independently available to authenticated Admin.
+    assert mapping["mapping_status"] == "needs_review"
+
+
+def test_public_projection_retains_existing_pending_relationship_identity():
+    paper, mapping, institution, location = fixture()
+    paper["curation_status"] = "confirmed"
+    previous = {
+        "mapping_id": mapping["mapping_id"], "paper_id": mapping["paper_id"],
+        "institution_id": mapping["institution_id"],
+        "institution_authors": ["Ada Example"],
+    }
+    selected, review_only = select_public_curated_mappings([mapping], [paper], [previous])
+    assert selected == [mapping] and review_only == 0
+    try:
+        select_public_curated_mappings(
+            [mapping], [paper], [{**previous, "institution_id": "institution:other"}]
+        )
+    except PreviewExportError as error:
+        assert "identity changed" in str(error)
+    else:
+        assert False, "a changed relationship identity must fail closed"
+    active = {**mapping, "mapping_status": "active"}
+    assert select_public_curated_mappings([active], [paper], [])[0] == [active]
+    assert_public_mapping_projection([{"source_database": "curated", **mapping}], [mapping])
+    try:
+        assert_public_mapping_projection([{"source_database": "curated", **mapping}], [])
+    except PreviewExportError as error:
+        assert "Review-only mapping reached public map" in str(error)
+    else:
+        assert False, "a late public merge must not restore a review-only mapping"
+
+
+def test_default_and_preview_routes_use_only_publishable_public_json():
+    app = (ROOT / "web/app.js").read_text()
+    assert 'return requestedName === "openalex" ? "openalex" : "preview"' in app
+    assert 'url: "data/public_preview_map_data.json"' in app
+    assert 'paperUrl: "data/public_preview_papers.json"' in app
+    index = (ROOT / "web/index.html").read_text()
+    assert 'href="data/public_preview_map_data.json"' in index
+    assert 'href="data/public_preview_papers.json"' in index
+    assert is_publishable("web/data/public_preview_map_data.json")
+    assert is_publishable("web/data/public_preview_papers.json")
+    assert not is_publishable(".admin/review_only_mappings.json")
+
+
+def test_pending_mapping_without_evidence_or_with_exclusion_is_not_emitted():
+    paper, mapping, institution, location = fixture()
+    paper["curation_status"] = "confirmed"
+    for missing_field in ("raw_affiliation", "provenance_source"):
+        unsupported = {**mapping, missing_field: ""}
+        markers, _ = build(paper, unsupported, institution, [location])
+        assert markers == []
+
+    exclusion = {
+        "paper_id": paper["paper_id"], "is_active": "true",
+        "excluded_from_map": "true", "excluded_from_public_preview": "true",
+    }
+    markers, _ = build_curated_map_records(
+        [paper], [mapping], [], exclusion_rows=[exclusion],
+        confirmed_location_records=[location], institution_records=[institution],
+    )
+    assert markers == []
+
+
 def test_confirmed_institution_with_unresolved_location_emits_no_marker():
     paper, mapping, institution, _location = fixture()
     markers, summary = build(paper, mapping, institution, [])
@@ -133,6 +212,7 @@ def test_existing_confirmed_paper_marker_behavior_is_unchanged():
     assert len(marker_before) == len(marker_after) == 1
     for field in ("mapping_id", "institution_id", "latitude", "longitude"):
         assert marker_before[0][field] == marker_after[0][field]
+    assert marker_after[0]["needs_review"] is False
 
 
 def test_mapping_coordinates_are_not_used_without_confirmed_location():

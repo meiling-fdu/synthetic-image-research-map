@@ -928,9 +928,7 @@ def add_public_detail_fields(
             and isinstance(record.get("curated_mappings"), list)), None)
         authoritative_mappings = (
             [mapping for mapping in authoritative_record["curated_mappings"]
-             if mapping.get("mapping_status") == "active"
-             or (authoritative_record.get("curation_status") == "needs_review"
-                 and mapping.get("mapping_status") == "needs_review")]
+             if mapping.get("mapping_status") in {"active", "needs_review"}]
             if authoritative_record is not None else None
         )
         allowed_institutions = (
@@ -4548,6 +4546,68 @@ def print_paper_summary(summary: Dict[str, Any], output: Path, dry_run: bool) ->
     print(f"  Output: {output}{' (not written; dry run)' if dry_run else ''}")
 
 
+def select_public_curated_mappings(
+    mappings: Sequence[Dict[str, Any]],
+    curated_papers: Sequence[Dict[str, Any]],
+    previous_maps: Sequence[Dict[str, Any]],
+) -> Tuple[List[Dict[str, Any]], int]:
+    """Keep prior public pending links, but route newly eligible ones to Admin.
+
+    The authenticated Admin reads the canonical mapping CSV directly. This
+    selection controls only the independently generated public JSON pair.
+    """
+    paper_by_id = {clean_text(row.get("paper_id")): row for row in curated_papers}
+    prior_by_id: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+    for record in previous_maps:
+        mapping_id = clean_text(record.get("mapping_id"))
+        if mapping_id:
+            prior_by_id[mapping_id].append(record)
+    selected = []
+    review_only = 0
+    for mapping in mappings:
+        if clean_text(mapping.get("mapping_status")) != "needs_review":
+            selected.append(mapping)
+            continue
+        paper = paper_by_id.get(clean_text(mapping.get("paper_id")))
+        if not paper or clean_text(paper.get("curation_status")) != "confirmed":
+            selected.append(mapping)
+            continue
+        prior = prior_by_id.get(clean_text(mapping.get("mapping_id")), [])
+        for record in prior:
+            if (
+                clean_text(record.get("paper_id")) != clean_text(mapping.get("paper_id"))
+                or clean_text(record.get("institution_id")) != clean_text(mapping.get("institution_id"))
+                or set(canonical_author_names(record.get("institution_authors")))
+                != set(canonical_author_names(mapping.get("institution_authors")))
+            ):
+                raise PreviewExportError("Published mapping identity changed: " + clean_text(mapping.get("mapping_id")))
+        if prior:
+            selected.append(mapping)
+        else:
+            review_only += 1
+    return selected, review_only
+
+
+def assert_public_mapping_projection(
+    records: Sequence[Dict[str, Any]], selected_mappings: Sequence[Dict[str, Any]]
+) -> None:
+    """Fail closed if a later merge restores a review-only curated marker."""
+    selected_ids = {
+        clean_text(row.get("mapping_id")) for row in selected_mappings
+        if clean_text(row.get("mapping_id"))
+    }
+    for record in records:
+        if (
+            clean_text(record.get("source_database")).casefold() == "curated"
+            and clean_text(record.get("mapping_status")) == "needs_review"
+            and clean_text(record.get("mapping_id")) not in selected_ids
+        ):
+            raise PreviewExportError(
+                "Review-only mapping reached public map: "
+                + clean_text(record.get("mapping_id"))
+            )
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     args = parse_args(argv)
     if args.publication_only_baseline:
@@ -4588,6 +4648,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         )
         review_decisions = read_csv_rows(args.review_decisions)
         curated_mappings = load_curated_mappings(args.curated_mappings)
+        curated_mappings, review_only_mapping_count = select_public_curated_mappings(
+            curated_mappings, curated_papers, previous_maps
+        )
         institution_audit_rows = read_csv_rows(args.institution_audit_log)
         confirmed_location_rows = load_confirmed_locations(args.institution_locations)
         records = read_candidate_records(args.input)
@@ -4973,6 +5036,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             )
         preserve_equal_record_key_order(integrated_papers, previous_papers)
         preserve_equal_record_key_order(integrated_maps, previous_maps)
+        assert_public_mapping_projection(integrated_maps, curated_mappings)
         payload["records"] = integrated_maps
         paper_payload["records"] = integrated_papers
         payload["institution_aliases"] = exported_aliases

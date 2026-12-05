@@ -1178,7 +1178,6 @@ def load_admin_data(
             if clean(mapping.get("mapping_status")).casefold() == "active"
             or (
                 clean(mapping.get("mapping_status")).casefold() == "needs_review"
-                and paper.get("curation_status") == "needs_review"
                 and clean(mapping.get("raw_affiliation"))
                 and clean(mapping.get("provenance_source"))
             )
