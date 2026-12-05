@@ -115,8 +115,24 @@ def authenticate(root, baseline=BASELINE):
         artifacts, _, errors = expected_artifacts(root)
         if errors or any((root / p).read_text() != text for p, text in artifacts.items()):
             raise ScopedExportError("Noncanonical derived key-paper reports")
-    if (changed | untracked) - {*SOURCES, SCOPE_PATH, derived_report}:
+    allowed = {*SOURCES, SCOPE_PATH, derived_report}
+    if changed - allowed:
         raise ScopedExportError("Unexpected data inputs outside publication scope")
+    extra = untracked - allowed
+    if extra:
+        # CI restores declared historical test inputs without this machine's
+        # private info/exclude rules. They are not publication resolver inputs.
+        # Never exempt tracked changes or unauthenticated/unlisted additions.
+        from .restore_historical_test_fixtures import MANIFEST, PREFLIGHT, FixtureError, restore
+        for relative in (MANIFEST, PREFLIGHT):
+            if sha((root / relative).read_bytes()) != sha(git(root, "show", baseline + ":" + relative.as_posix())):
+                raise ScopedExportError("Unreviewed historical fixture boundary")
+        try:
+            fixtures = restore(root, check=True)
+        except (FixtureError, AssertionError, KeyError, OSError) as error:
+            raise ScopedExportError("Unauthenticated restored historical fixtures") from error
+        if extra - fixtures["sha256"].keys():
+            raise ScopedExportError("Unexpected data inputs outside publication scope")
     old = {path: git(root, "show", baseline + ":" + path) for path in SOURCES}
     decisions = rows((root / SOURCES[2]).read_bytes())
     previous = rows(old[SOURCES[2]])

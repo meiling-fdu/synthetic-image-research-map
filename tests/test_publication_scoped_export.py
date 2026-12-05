@@ -20,6 +20,72 @@ class PublicationScopedExportTests(unittest.TestCase):
                         for p in scoped.OUTPUTS]
         cls.output, cls.changes = scoped.derive(ROOT)
 
+    def hosted_git(self, extra=(), tracked=()):
+        original = scoped.git
+        def read(root, *args):
+            if args == ("ls-files", "--others", "--exclude-standard", "--", "data"):
+                # Same committed checkout/fixtures, but no private info/exclude
+                # entries: this is the exact hosted untracked-data query.
+                raw = original(root, "ls-files", "--others", "--exclude-per-directory=.gitignore", "--", "data")
+                return raw + "".join(p+"\n" for p in extra).encode()
+            raw = original(root, *args)
+            if args == ("diff", "--name-only", scoped.BASELINE, "--", "data"):
+                raw += "".join(p+"\n" for p in tracked).encode()
+            return raw
+        return read
+
+    def restored_fixture(self):
+        from scripts.restore_historical_test_fixtures import legacy_entries
+        candidates = [e["path"] for e in legacy_entries(ROOT)
+                      if e["path"].startswith("data/processed/neurips_2026_targeted_gap_fill_2026_10/staged/")]
+        self.assertEqual(len(candidates), 5)
+        return ROOT / candidates[0]
+
+    def test_hosted_restored_fixture_inputs_are_authenticated(self):
+        from scripts.restore_historical_test_fixtures import restore
+        self.assertEqual(restore(ROOT, check=True)["verified_inputs"], 117)
+        with patch.object(scoped, "git", self.hosted_git()):
+            output, changes = scoped.derive(ROOT)
+        self.assertEqual(output, self.output)
+        self.assertEqual(changes, self.changes)
+
+    def test_hosted_fixture_boundary_rejects_arbitrary_data_additions(self):
+        for path in ("data/raw/unreviewed.json", "data/processed/unreviewed.csv"):
+            with self.subTest(path=path), patch.object(scoped, "git", self.hosted_git(extra=(path,))):
+                with self.assertRaisesRegex(scoped.ScopedExportError, "Unexpected data"):
+                    scoped.authenticate(ROOT)
+
+    def test_tracked_fixture_changes_are_never_exempted(self):
+        path = self.restored_fixture().relative_to(ROOT).as_posix()
+        with patch.object(scoped, "git", self.hosted_git(tracked=(path,))):
+            with self.assertRaisesRegex(scoped.ScopedExportError, "Unexpected data"):
+                scoped.authenticate(ROOT)
+
+    def test_modified_restored_fixture_is_rejected(self):
+        path = self.restored_fixture()
+        read = Path.read_bytes
+        def modified(target):
+            raw = read(target)
+            return raw+b"changed" if target == path else raw
+        with patch.object(scoped, "git", self.hosted_git()), patch.object(Path, "read_bytes", modified):
+            with self.assertRaisesRegex(scoped.ScopedExportError, "Unauthenticated restored"):
+                scoped.authenticate(ROOT)
+
+    def test_incomplete_fixture_restoration_is_rejected(self):
+        path = self.restored_fixture()
+        exists = Path.exists
+        with patch.object(scoped, "git", self.hosted_git()), patch.object(Path, "exists", lambda p: False if p == path else exists(p)):
+            with self.assertRaisesRegex(scoped.ScopedExportError, "Unauthenticated restored"):
+                scoped.authenticate(ROOT)
+
+    def test_changed_restoration_metadata_is_rejected(self):
+        from scripts.restore_historical_test_fixtures import MANIFEST, PREFLIGHT
+        read = Path.read_bytes
+        for relative in (MANIFEST, PREFLIGHT):
+            with self.subTest(path=relative), patch.object(scoped, "git", self.hosted_git()), patch.object(Path, "read_bytes", lambda p: b"{}" if p == ROOT/relative else read(p)):
+                with self.assertRaisesRegex(scoped.ScopedExportError, "Unreviewed historical fixture"):
+                    scoped.authenticate(ROOT)
+
     def test_three_corrections_and_global_ijcv_effect(self):
         expected = {
             "curated:65b4acebdefa6c9c0799": ("venue:journal-on-information-security", "", 2026),
