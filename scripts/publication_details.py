@@ -4,11 +4,11 @@ from pathlib import Path
 
 try:
     from .curated_export import PaperIdentityCache, PaperIdentityIndex
-    from .paper_links import is_arxiv_doi, normalize_doi
+    from .paper_links import canonical_url, is_arxiv_doi, normalize_doi, safe_http_url
     from .venues import display_venue
 except ImportError:
     from curated_export import PaperIdentityCache, PaperIdentityIndex
-    from paper_links import is_arxiv_doi, normalize_doi
+    from paper_links import canonical_url, is_arxiv_doi, normalize_doi, safe_http_url
     from venues import display_venue
 
 
@@ -51,6 +51,16 @@ def apply_publication_details(papers, markers, path):
             raise ValueError(f'Invalid publication fields for {identity}')
         if not entry['sources']:
             raise ValueError(f'Missing publication source for {identity}')
+        if (fields['publication_status'] == 'accepted'
+            and (paper.get('publication_type') == 'preprint'
+                 or paper.get('publication_status') == 'preprint')):
+            # A manuscript alone cannot establish conference acceptance. The
+            # reviewed overlay must name the distinct acceptance receipt.
+            acceptance_source = entry.get('acceptance_source', '')
+            if (not safe_http_url(acceptance_source)
+                or acceptance_source not in entry['sources']
+                or canonical_url(acceptance_source).startswith(('arxiv:', 'openalex:'))):
+                raise ValueError(f'Accepted preprint requires reviewed acceptance source for {identity}')
         current_doi = normalize_doi(paper.get('doi'))
         if fields['publication_status'] != 'published' and (
             paper.get('publication_status') == 'published'

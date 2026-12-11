@@ -9,7 +9,7 @@
       "preprint",
       "book"
     ],
-    "public_preview_generated_at": "2026-12-03T01:42:47Z"
+    "public_preview_generated_at": "2026-12-10T13:39:06Z"
   },
   "records": [
     {
@@ -270388,6 +270388,1325 @@
           }
         },
         "source": "OpenAlex"
+      }
+    },
+    {
+      "paper_id": "curated:22ed9c750bcf1ff3c80c",
+      "title": "DeepfakeGenome: Toward Next-Generation Deepfake Attribution",
+      "in_scope": true,
+      "year": 2026,
+      "publication_year": 2026,
+      "publication_date": "",
+      "tasks": [
+        "detection",
+        "source_attribution"
+      ],
+      "image_scopes": [
+        "fully_generated",
+        "generative_editing",
+        "deepfake"
+      ],
+      "research_types": [
+        "dataset",
+        "benchmark",
+        "analysis_study"
+      ],
+      "venue": "Advances in Neural Information Processing Systems",
+      "venue_name": "Advances in Neural Information Processing Systems",
+      "venue_id": "venue:neurips",
+      "venue_acronym": "NeurIPS",
+      "venue_type": "conference",
+      "venue_track": "Main",
+      "raw_venue": "Advances in Neural Information Processing Systems",
+      "publisher": "",
+      "publication_type": "conference",
+      "venue_review_required": false,
+      "abstract": "Deepfake detection and attribution dataset and benchmark with 100 facial forgery algorithms, approximately 2 million images/frames, four evaluation protocols, and more than 2,000 analyses yielding ten findings.",
+      "abstract_source": "Primary-source three-paper review: {\"sources\":[\"https://arxiv.org/abs/2611.06046\",\"https://neurips.cc/Downloads/2026\",\"https://huggingface.co/spaces/DeepfakeGenome/DFG_Page\",\"https://huggingface.co/DeepfakeGenome/DeepfakeGenome_Codebase\",\"https://huggingface.co/datasets/DeepfakeGenome/DeepfakeGenome\"],\"publication_status\":\"accepted\",\"publication_details\":{\"preprint_date\":\"2026-11-04\",\"conference_edition\":\"40th\",\"formal_proceedings_doi\":\"unverified\",\"formal_volume\":\"unverified\",\"formal_pages\":\"unverified\",\"formal_track\":\"unverified\",\"equal_contribution\":[\"Shunli Wang\",\"Xinyu Zhou\"],\"corresponding_authors\":[\"Shouhong Ding\",\"Lizhuang Ma\"],\"dataset_name\":\"DeepfakeGenome\",\"reported_images_or_frames\":\"approximately 2 million\",\"algorithms_total\":100,\"algorithms_integrated\":92,\"algorithms_new\":8,\"forgery_categories\":{\"entire_face_synthesis\":48,\"face_swapping\":18,\"face_reenactment\":18,\"face_editing\":16},\"architecture_categories\":{\"GAN\":41,\"diffusion\":35,\"closed_source\":13,\"CNN\":6,\"computer_graphics\":3,\"visual_autoregressive\":2},\"new_sources\":[\"BAGEL\",\"GPT-4o\",\"HART\",\"HunyuanImage-2.1\",\"HunyuanImage-3.0\",\"Infinity\",\"Nano Banana\",\"Qwen-Image\"],\"code_url\":\"https://huggingface.co/DeepfakeGenome/DeepfakeGenome_Codebase\",\"dataset_url\":\"https://huggingface.co/datasets/DeepfakeGenome/DeepfakeGenome\",\"dataset_license\":\"DeepfakeGenome Academic Research License; non-commercial academic research\",\"code_license\":\"unverified\",\"complete_benchmark_reconstruction\":false}}",
+      "ai_summary": "",
+      "doi": "",
+      "arxiv_id": "2611.06046",
+      "arxiv_url": "https://arxiv.org/abs/2611.06046",
+      "arxiv_year": null,
+      "has_arxiv_version": true,
+      "paper_url": "",
+      "formal_url": "",
+      "primary_url": "https://arxiv.org/abs/2611.06046",
+      "landing_page_url": "",
+      "openalex_url": "",
+      "is_arxiv_preprint": true,
+      "url": "https://arxiv.org/abs/2611.06046",
+      "authors": [
+        {
+          "name": "Shunli Wang",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Xinyu Zhou",
+          "affiliation_indices": [
+            2
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Yandan Zhao",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Wenbin Liang",
+          "affiliation_indices": [
+            2,
+            3
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Taiping Yao",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Ke-Yue Zhang",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Zhiyuan Yan",
+          "affiliation_indices": [
+            4
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Shouhong Ding",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Lizhuang Ma",
+          "affiliation_indices": [
+            2
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        }
+      ],
+      "source_database": "manual",
+      "metadata_source": "Primary-source three-paper review: {\"sources\":[\"https://arxiv.org/abs/2611.06046\",\"https://neurips.cc/Downloads/2026\",\"https://huggingface.co/spaces/DeepfakeGenome/DFG_Page\",\"https://huggingface.co/DeepfakeGenome/DeepfakeGenome_Codebase\",\"https://huggingface.co/datasets/DeepfakeGenome/DeepfakeGenome\"],\"publication_status\":\"accepted\",\"publication_details\":{\"preprint_date\":\"2026-11-04\",\"conference_edition\":\"40th\",\"formal_proceedings_doi\":\"unverified\",\"formal_volume\":\"unverified\",\"formal_pages\":\"unverified\",\"formal_track\":\"unverified\",\"equal_contribution\":[\"Shunli Wang\",\"Xinyu Zhou\"],\"corresponding_authors\":[\"Shouhong Ding\",\"Lizhuang Ma\"],\"dataset_name\":\"DeepfakeGenome\",\"reported_images_or_frames\":\"approximately 2 million\",\"algorithms_total\":100,\"algorithms_integrated\":92,\"algorithms_new\":8,\"forgery_categories\":{\"entire_face_synthesis\":48,\"face_swapping\":18,\"face_reenactment\":18,\"face_editing\":16},\"architecture_categories\":{\"GAN\":41,\"diffusion\":35,\"closed_source\":13,\"CNN\":6,\"computer_graphics\":3,\"visual_autoregressive\":2},\"new_sources\":[\"BAGEL\",\"GPT-4o\",\"HART\",\"HunyuanImage-2.1\",\"HunyuanImage-3.0\",\"Infinity\",\"Nano Banana\",\"Qwen-Image\"],\"code_url\":\"https://huggingface.co/DeepfakeGenome/DeepfakeGenome_Codebase\",\"dataset_url\":\"https://huggingface.co/datasets/DeepfakeGenome/DeepfakeGenome\",\"dataset_license\":\"DeepfakeGenome Academic Research License; non-commercial academic research\",\"code_license\":\"unverified\",\"complete_benchmark_reconstruction\":false}}",
+      "curation_status": "confirmed",
+      "review_status": "reviewed",
+      "needs_review": false,
+      "has_map_location": true,
+      "map_record_count": 4,
+      "missing_affiliation": false,
+      "missing_coordinates": false,
+      "coverage_status": "map_ready",
+      "aggregated_institutions": [
+        "Tencent Youtu Lab",
+        "Shanghai Jiao Tong University",
+        "East China Normal University",
+        "Peking University"
+      ],
+      "aggregated_country_names": [
+        "China"
+      ],
+      "aggregated_country_codes": [
+        "CN"
+      ],
+      "aggregated_regions": [
+        "Shanghai",
+        "Beijing"
+      ],
+      "aggregated_region_codes": [],
+      "affiliation_review_state": "curated",
+      "curated_mappings": [
+        {
+          "mapping_id": "mapping:ce408cf8fd66eb41c5d3",
+          "institution_id": "institution:3e78e883c14f8bb8",
+          "location_id": "",
+          "institution": "Tencent Youtu Lab",
+          "institution_authors": [
+            "Shunli Wang",
+            "Yandan Zhao",
+            "Taiping Yao",
+            "Ke-Yue Zhang",
+            "Shouhong Ding"
+          ],
+          "raw_affiliation": "Tencent Youtu Lab",
+          "mapping_status": "active",
+          "affiliation_order": 1
+        },
+        {
+          "mapping_id": "mapping:54e91cc051c048e8896b",
+          "institution_id": "institution:fccd5d0ac9cc52f9",
+          "location_id": "location:fccd5d0ac9cc52f960f2",
+          "institution": "Shanghai Jiao Tong University",
+          "institution_authors": [
+            "Xinyu Zhou",
+            "Wenbin Liang",
+            "Lizhuang Ma"
+          ],
+          "raw_affiliation": "Shanghai Jiao Tong University",
+          "mapping_status": "active",
+          "affiliation_order": 2
+        },
+        {
+          "mapping_id": "mapping:b81a857883892ba4a7be",
+          "institution_id": "institution:a8d8c5fe60be3e65",
+          "location_id": "location:a8d8c5fe60be3e652f83",
+          "institution": "East China Normal University",
+          "institution_authors": [
+            "Wenbin Liang"
+          ],
+          "raw_affiliation": "East China Normal University",
+          "mapping_status": "active",
+          "affiliation_order": 3
+        },
+        {
+          "mapping_id": "mapping:b7806eae73ef96ac419a",
+          "institution_id": "institution:46e4866d3b2954ab",
+          "location_id": "location:46e4866d3b2954ab314b",
+          "institution": "Peking University",
+          "institution_authors": [
+            "Zhiyuan Yan"
+          ],
+          "raw_affiliation": "Peking University",
+          "mapping_status": "active",
+          "affiliation_order": 4
+        }
+      ],
+      "author_institution_affiliations": [
+        {
+          "index": 1,
+          "institution_id": "institution:3e78e883c14f8bb8",
+          "institution": "Tencent Youtu Lab",
+          "institution_type": "company",
+          "authors": [
+            "Shunli Wang",
+            "Yandan Zhao",
+            "Taiping Yao",
+            "Ke-Yue Zhang",
+            "Shouhong Ding"
+          ],
+          "mapping_source": "curated_admin",
+          "mapping_fallback": false
+        },
+        {
+          "index": 2,
+          "institution_id": "institution:fccd5d0ac9cc52f9",
+          "institution": "Shanghai Jiao Tong University",
+          "institution_type": "university",
+          "authors": [
+            "Xinyu Zhou",
+            "Wenbin Liang",
+            "Lizhuang Ma"
+          ],
+          "mapping_source": "curated_admin",
+          "mapping_fallback": false
+        },
+        {
+          "index": 3,
+          "institution_id": "institution:a8d8c5fe60be3e65",
+          "institution": "East China Normal University",
+          "institution_type": "university",
+          "authors": [
+            "Wenbin Liang"
+          ],
+          "mapping_source": "curated_admin",
+          "mapping_fallback": false
+        },
+        {
+          "index": 4,
+          "institution_id": "institution:46e4866d3b2954ab",
+          "institution": "Peking University",
+          "institution_type": "university",
+          "authors": [
+            "Zhiyuan Yan"
+          ],
+          "mapping_source": "curated_admin",
+          "mapping_fallback": false
+        }
+      ],
+      "author_institution_indices": [
+        {
+          "author": "Shunli Wang",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:3e78e883c14f8bb8"
+          ]
+        },
+        {
+          "author": "Xinyu Zhou",
+          "institution_indices": [
+            2
+          ],
+          "institution_ids": [
+            "institution:fccd5d0ac9cc52f9"
+          ]
+        },
+        {
+          "author": "Yandan Zhao",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:3e78e883c14f8bb8"
+          ]
+        },
+        {
+          "author": "Wenbin Liang",
+          "institution_indices": [
+            2,
+            3
+          ],
+          "institution_ids": [
+            "institution:fccd5d0ac9cc52f9",
+            "institution:a8d8c5fe60be3e65"
+          ]
+        },
+        {
+          "author": "Taiping Yao",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:3e78e883c14f8bb8"
+          ]
+        },
+        {
+          "author": "Ke-Yue Zhang",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:3e78e883c14f8bb8"
+          ]
+        },
+        {
+          "author": "Zhiyuan Yan",
+          "institution_indices": [
+            4
+          ],
+          "institution_ids": [
+            "institution:46e4866d3b2954ab"
+          ]
+        },
+        {
+          "author": "Shouhong Ding",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:3e78e883c14f8bb8"
+          ]
+        },
+        {
+          "author": "Lizhuang Ma",
+          "institution_indices": [
+            2
+          ],
+          "institution_ids": [
+            "institution:fccd5d0ac9cc52f9"
+          ]
+        }
+      ],
+      "institution_source": "curated",
+      "preliminary_affiliations": false,
+      "venue_label": "Advances in Neural Information Processing Systems (NeurIPS)",
+      "venue_aliases": [
+        "Advances in Neural Information Processing Systems",
+        "NeurIPS"
+      ],
+      "ambiguity_status": "resolved",
+      "aggregated_locations": [
+        {
+          "institution_name": "Tencent Youtu Lab",
+          "institution_id": "institution:3e78e883c14f8bb8",
+          "institution_type": "company",
+          "country": "China",
+          "country_code": "CN",
+          "region": "Shanghai",
+          "region_code": "",
+          "location_display": "Shanghai, China"
+        },
+        {
+          "institution_name": "Shanghai Jiao Tong University",
+          "institution_id": "institution:fccd5d0ac9cc52f9",
+          "institution_type": "university",
+          "country": "China",
+          "country_code": "CN",
+          "region": "Shanghai",
+          "region_code": "",
+          "location_display": "Shanghai, China"
+        },
+        {
+          "institution_name": "East China Normal University",
+          "institution_id": "institution:a8d8c5fe60be3e65",
+          "institution_type": "university",
+          "country": "China",
+          "country_code": "CN",
+          "region": "Shanghai",
+          "region_code": "",
+          "location_display": "Shanghai, China"
+        },
+        {
+          "institution_name": "Peking University",
+          "institution_id": "institution:46e4866d3b2954ab",
+          "institution_type": "university",
+          "country": "China",
+          "country_code": "CN",
+          "region": "Beijing",
+          "region_code": "",
+          "location_display": "Beijing, China"
+        }
+      ],
+      "aggregated_institution_types": [
+        "company",
+        "university"
+      ],
+      "author_affiliation_counts": {
+        "mapped": 9,
+        "non_institutional": 0,
+        "unresolved": 0
+      },
+      "affiliation_complete": true,
+      "author_affiliation_indices": [
+        {
+          "author": "Shunli Wang",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:3e78e883c14f8bb8"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Xinyu Zhou",
+          "indices": [
+            2
+          ],
+          "institution_ids": [
+            "institution:fccd5d0ac9cc52f9"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Yandan Zhao",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:3e78e883c14f8bb8"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Wenbin Liang",
+          "indices": [
+            2,
+            3
+          ],
+          "institution_ids": [
+            "institution:fccd5d0ac9cc52f9",
+            "institution:a8d8c5fe60be3e65"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Taiping Yao",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:3e78e883c14f8bb8"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Ke-Yue Zhang",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:3e78e883c14f8bb8"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Zhiyuan Yan",
+          "indices": [
+            4
+          ],
+          "institution_ids": [
+            "institution:46e4866d3b2954ab"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Shouhong Ding",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:3e78e883c14f8bb8"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Lizhuang Ma",
+          "indices": [
+            2
+          ],
+          "institution_ids": [
+            "institution:fccd5d0ac9cc52f9"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        }
+      ],
+      "taxonomy_status": "reviewed",
+      "taxonomy_review": {
+        "tasks": {
+          "status": "reviewed"
+        },
+        "image_scopes": {
+          "status": "reviewed"
+        },
+        "research_types": {
+          "status": "reviewed"
+        }
+      },
+      "search_institution_ids": [
+        "institution:3e78e883c14f8bb8",
+        "institution:fccd5d0ac9cc52f9",
+        "institution:a8d8c5fe60be3e65",
+        "institution:46e4866d3b2954ab"
+      ],
+      "metadata_status": {
+        "overall": "Verified",
+        "default_field_status": "Verified",
+        "field_overrides": {
+          "affiliations": {
+            "status": "Curated",
+            "source": "arXiv"
+          }
+        },
+        "source": "arXiv"
+      },
+      "affiliations": [
+        {
+          "index": 1,
+          "name": "Tencent Youtu Lab",
+          "canonical_name": "Tencent Youtu Lab",
+          "institution_id": "institution:3e78e883c14f8bb8",
+          "institution_type": "company",
+          "country": "China",
+          "country_code": "",
+          "region": "Shanghai",
+          "location_display": "Shanghai, China"
+        },
+        {
+          "index": 2,
+          "name": "Shanghai Jiao Tong University",
+          "canonical_name": "Shanghai Jiao Tong University",
+          "institution_id": "institution:fccd5d0ac9cc52f9",
+          "institution_type": "university",
+          "country": "China",
+          "country_code": "",
+          "region": "Shanghai",
+          "location_display": "Shanghai, China"
+        },
+        {
+          "index": 3,
+          "name": "East China Normal University",
+          "canonical_name": "East China Normal University",
+          "institution_id": "institution:a8d8c5fe60be3e65",
+          "institution_type": "university",
+          "country": "China",
+          "country_code": "",
+          "region": "Shanghai",
+          "location_display": "Shanghai, China"
+        },
+        {
+          "index": 4,
+          "name": "Peking University",
+          "canonical_name": "Peking University",
+          "institution_id": "institution:46e4866d3b2954ab",
+          "institution_type": "university",
+          "country": "China",
+          "country_code": "",
+          "region": "Beijing",
+          "location_display": "Beijing, China"
+        }
+      ],
+      "current_institution": null,
+      "publication_status": "accepted",
+      "preprint_date": "2026-11-04"
+    },
+    {
+      "paper_id": "curated:ec395d1c6feb7d43c033",
+      "title": "Building a Universal Detector of AI-Generated Images Without Training on Them",
+      "in_scope": true,
+      "year": 2025,
+      "publication_year": 2025,
+      "publication_date": "",
+      "tasks": [
+        "detection"
+      ],
+      "image_scopes": [
+        "fully_generated"
+      ],
+      "research_types": [
+        "method"
+      ],
+      "venue": "International Journal of Intelligent Systems",
+      "venue_name": "International Journal of Intelligent Systems",
+      "venue_id": "venue:international-journal-of-intelligent-systems",
+      "venue_acronym": "IJIS",
+      "venue_type": "journal",
+      "venue_track": "",
+      "raw_venue": "International Journal of Intelligent Systems",
+      "publisher": "",
+      "publication_type": "journal",
+      "venue_review_required": false,
+      "abstract": "Supervised real-versus-generated image detector trained with real images and color-transfer/elastic-transformation proxy fakes; adapts CLIP features with a margin-based Donut loss.",
+      "abstract_source": "Primary-source three-paper review: {\"sources\":[\"https://onlinelibrary.wiley.com/doi/10.1155/int/8530953\",\"https://www.gipsa-lab.grenoble-inp.fr/team/kai-wang/\"],\"publication_status\":\"published\",\"publication_details\":{\"publisher\":\"Wiley\",\"published_online\":\"2025-09-30\",\"volume\":\"2025\",\"issue\":\"1\",\"article_number\":\"8530953\",\"pages\":\"23\",\"open_access\":true,\"special_issue\":\"Active Defense and Forensics Against Deepfake\",\"orcid\":{\"Ji Li\":\"0009-0005-6211-5182\",\"Kai Wang\":\"0000-0003-0053-3352\"},\"related_formal_version\":{\"title\":\"Detecting Computer-Generated Images by Using Only Real Images\",\"venue\":\"ICMV 2024\",\"proceedings_year\":2025,\"doi\":\"10.1117/12.3055092\",\"hal\":\"https://hal.science/hal-04751823\"},\"official_code\":\"unverified\",\"journal_preprint\":\"unverified\",\"held_mapping\":\"CNRS is a confirmed organization, but its registry location is Paris; this paper affiliation is Grenoble, so the paper-specific map relationship needs review.\"}}",
+      "ai_summary": "",
+      "doi": "10.1155/int/8530953",
+      "arxiv_id": "",
+      "arxiv_url": "",
+      "arxiv_year": null,
+      "has_arxiv_version": false,
+      "paper_url": "https://doi.org/10.1155/int/8530953",
+      "formal_url": "https://doi.org/10.1155/int/8530953",
+      "primary_url": "https://doi.org/10.1155/int/8530953",
+      "landing_page_url": "",
+      "openalex_url": "",
+      "is_arxiv_preprint": false,
+      "url": "https://doi.org/10.1155/int/8530953",
+      "authors": [
+        {
+          "name": "Ji Li",
+          "affiliation_indices": [
+            1,
+            2,
+            3
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Kai Wang",
+          "affiliation_indices": [
+            1,
+            2,
+            3
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        }
+      ],
+      "source_database": "manual",
+      "metadata_source": "Primary-source three-paper review: {\"sources\":[\"https://onlinelibrary.wiley.com/doi/10.1155/int/8530953\",\"https://www.gipsa-lab.grenoble-inp.fr/team/kai-wang/\"],\"publication_status\":\"published\",\"publication_details\":{\"publisher\":\"Wiley\",\"published_online\":\"2025-09-30\",\"volume\":\"2025\",\"issue\":\"1\",\"article_number\":\"8530953\",\"pages\":\"23\",\"open_access\":true,\"special_issue\":\"Active Defense and Forensics Against Deepfake\",\"orcid\":{\"Ji Li\":\"0009-0005-6211-5182\",\"Kai Wang\":\"0000-0003-0053-3352\"},\"related_formal_version\":{\"title\":\"Detecting Computer-Generated Images by Using Only Real Images\",\"venue\":\"ICMV 2024\",\"proceedings_year\":2025,\"doi\":\"10.1117/12.3055092\",\"hal\":\"https://hal.science/hal-04751823\"},\"official_code\":\"unverified\",\"journal_preprint\":\"unverified\",\"held_mapping\":\"CNRS is a confirmed organization, but its registry location is Paris; this paper affiliation is Grenoble, so the paper-specific map relationship needs review.\"}}",
+      "curation_status": "confirmed",
+      "review_status": "reviewed",
+      "needs_review": false,
+      "has_map_location": true,
+      "map_record_count": 3,
+      "missing_affiliation": false,
+      "missing_coordinates": false,
+      "coverage_status": "map_ready",
+      "aggregated_institutions": [
+        "GIPSA-Lab",
+        "Grenoble INP",
+        "Université Grenoble Alpes"
+      ],
+      "aggregated_country_names": [
+        "France"
+      ],
+      "aggregated_country_codes": [
+        "FR"
+      ],
+      "aggregated_regions": [
+        "Auvergne-Rhône-Alpes"
+      ],
+      "aggregated_region_codes": [],
+      "affiliation_review_state": "curated",
+      "curated_mappings": [
+        {
+          "mapping_id": "mapping:c6d25daeaef10ca76082",
+          "institution_id": "institution:ab37cf6fbc2c38dd",
+          "location_id": "location:ae9c2f1e4b4bcde3400d",
+          "institution": "GIPSA-Lab",
+          "institution_authors": [
+            "Ji Li",
+            "Kai Wang"
+          ],
+          "raw_affiliation": "GIPSA-Lab, CNRS, Grenoble INP, Univ. Grenoble Alpes, Grenoble, France",
+          "mapping_status": "active",
+          "affiliation_order": 1
+        },
+        {
+          "mapping_id": "mapping:386342d67d32b9e7af95",
+          "institution_id": "institution:475fa3f7d32d5d27",
+          "location_id": "location:09ebf6af6fedbee7126e",
+          "institution": "Grenoble INP",
+          "institution_authors": [
+            "Ji Li",
+            "Kai Wang"
+          ],
+          "raw_affiliation": "GIPSA-Lab, CNRS, Grenoble INP, Univ. Grenoble Alpes, Grenoble, France",
+          "mapping_status": "active",
+          "affiliation_order": 3
+        },
+        {
+          "mapping_id": "mapping:edf3946150ed462e01aa",
+          "institution_id": "institution:ef7c68d6edbab550",
+          "location_id": "location:ef7c68d6edbab550f034",
+          "institution": "Université Grenoble Alpes",
+          "institution_authors": [
+            "Ji Li",
+            "Kai Wang"
+          ],
+          "raw_affiliation": "GIPSA-Lab, CNRS, Grenoble INP, Univ. Grenoble Alpes, Grenoble, France",
+          "mapping_status": "active",
+          "affiliation_order": 4
+        }
+      ],
+      "author_institution_affiliations": [
+        {
+          "index": 1,
+          "institution_id": "institution:ab37cf6fbc2c38dd",
+          "institution": "GIPSA-Lab",
+          "institution_type": "research_unit",
+          "authors": [
+            "Ji Li",
+            "Kai Wang"
+          ],
+          "mapping_source": "curated_admin",
+          "mapping_fallback": false
+        },
+        {
+          "index": 2,
+          "institution_id": "institution:475fa3f7d32d5d27",
+          "institution": "Grenoble INP",
+          "institution_type": "university",
+          "authors": [
+            "Ji Li",
+            "Kai Wang"
+          ],
+          "mapping_source": "curated_admin",
+          "mapping_fallback": false
+        },
+        {
+          "index": 3,
+          "institution_id": "institution:ef7c68d6edbab550",
+          "institution": "Université Grenoble Alpes",
+          "institution_type": "university",
+          "authors": [
+            "Ji Li",
+            "Kai Wang"
+          ],
+          "mapping_source": "curated_admin",
+          "mapping_fallback": false
+        }
+      ],
+      "author_institution_indices": [
+        {
+          "author": "Ji Li",
+          "institution_indices": [
+            1,
+            2,
+            3
+          ],
+          "institution_ids": [
+            "institution:ab37cf6fbc2c38dd",
+            "institution:475fa3f7d32d5d27",
+            "institution:ef7c68d6edbab550"
+          ]
+        },
+        {
+          "author": "Kai Wang",
+          "institution_indices": [
+            1,
+            2,
+            3
+          ],
+          "institution_ids": [
+            "institution:ab37cf6fbc2c38dd",
+            "institution:475fa3f7d32d5d27",
+            "institution:ef7c68d6edbab550"
+          ]
+        }
+      ],
+      "institution_source": "curated",
+      "preliminary_affiliations": false,
+      "venue_label": "International Journal of Intelligent Systems (IJIS)",
+      "venue_aliases": [
+        "International Journal of Intelligent Systems"
+      ],
+      "ambiguity_status": "resolved",
+      "aggregated_locations": [
+        {
+          "institution_name": "GIPSA-Lab",
+          "institution_id": "institution:ab37cf6fbc2c38dd",
+          "institution_type": "research_unit",
+          "country": "France",
+          "country_code": "FR",
+          "region": "Auvergne-Rhône-Alpes",
+          "region_code": "",
+          "location_display": "Auvergne-Rhône-Alpes, France"
+        },
+        {
+          "institution_name": "Grenoble INP",
+          "institution_id": "institution:475fa3f7d32d5d27",
+          "institution_type": "university",
+          "country": "France",
+          "country_code": "FR",
+          "region": "Auvergne-Rhône-Alpes",
+          "region_code": "",
+          "location_display": "Auvergne-Rhône-Alpes, France"
+        },
+        {
+          "institution_name": "Université Grenoble Alpes",
+          "institution_id": "institution:ef7c68d6edbab550",
+          "institution_type": "university",
+          "country": "France",
+          "country_code": "FR",
+          "region": "Auvergne-Rhône-Alpes",
+          "region_code": "",
+          "location_display": "Auvergne-Rhône-Alpes, France"
+        }
+      ],
+      "aggregated_institution_types": [
+        "research_unit",
+        "university"
+      ],
+      "author_affiliation_counts": {
+        "mapped": 2,
+        "non_institutional": 0,
+        "unresolved": 0
+      },
+      "affiliation_complete": true,
+      "affiliations": [
+        {
+          "index": 1,
+          "name": "GIPSA-Lab",
+          "canonical_name": "GIPSA-Lab",
+          "institution_id": "institution:ab37cf6fbc2c38dd",
+          "institution_type": "research_unit",
+          "country": "France",
+          "country_code": "",
+          "region": "Auvergne-Rhône-Alpes",
+          "location_display": "Auvergne-Rhône-Alpes, France"
+        },
+        {
+          "index": 2,
+          "name": "Grenoble INP",
+          "canonical_name": "Grenoble INP",
+          "institution_id": "institution:475fa3f7d32d5d27",
+          "institution_type": "university",
+          "country": "France",
+          "country_code": "",
+          "region": "Auvergne-Rhône-Alpes",
+          "location_display": "Auvergne-Rhône-Alpes, France"
+        },
+        {
+          "index": 3,
+          "name": "Université Grenoble Alpes",
+          "canonical_name": "Université Grenoble Alpes",
+          "institution_id": "institution:ef7c68d6edbab550",
+          "institution_type": "university",
+          "country": "France",
+          "country_code": "",
+          "region": "Auvergne-Rhône-Alpes",
+          "location_display": "Auvergne-Rhône-Alpes, France"
+        }
+      ],
+      "current_institution": null,
+      "author_affiliation_indices": [
+        {
+          "author": "Ji Li",
+          "indices": [
+            1,
+            2,
+            3
+          ],
+          "institution_ids": [
+            "institution:ab37cf6fbc2c38dd",
+            "institution:475fa3f7d32d5d27",
+            "institution:ef7c68d6edbab550"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Kai Wang",
+          "indices": [
+            1,
+            2,
+            3
+          ],
+          "institution_ids": [
+            "institution:ab37cf6fbc2c38dd",
+            "institution:475fa3f7d32d5d27",
+            "institution:ef7c68d6edbab550"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        }
+      ],
+      "taxonomy_status": "reviewed",
+      "taxonomy_review": {
+        "tasks": {
+          "status": "reviewed"
+        },
+        "image_scopes": {
+          "status": "reviewed"
+        },
+        "research_types": {
+          "status": "reviewed"
+        }
+      },
+      "search_institution_ids": [
+        "institution:ab37cf6fbc2c38dd",
+        "institution:475fa3f7d32d5d27",
+        "institution:ef7c68d6edbab550"
+      ],
+      "metadata_status": {
+        "overall": "Verified",
+        "default_field_status": "Verified",
+        "field_overrides": {
+          "affiliations": {
+            "status": "Curated",
+            "source": "Manual curation"
+          }
+        },
+        "source": "Publisher"
+      }
+    },
+    {
+      "paper_id": "curated:93715a222560a16a3add",
+      "title": "General GAN-generated Image Detection by Data Augmentation in Fingerprint Domain",
+      "in_scope": true,
+      "year": 2023,
+      "publication_year": 2023,
+      "publication_date": "",
+      "tasks": [
+        "detection"
+      ],
+      "image_scopes": [
+        "fully_generated"
+      ],
+      "research_types": [
+        "method"
+      ],
+      "venue": "IEEE International Conference on Multimedia and Expo",
+      "venue_name": "IEEE International Conference on Multimedia and Expo",
+      "venue_id": "venue:ieee-international-conference-on-multimedia-and-expo",
+      "venue_acronym": "ICME",
+      "venue_type": "conference",
+      "venue_track": "Main",
+      "raw_venue": "IEEE International Conference on Multimedia and Expo",
+      "publisher": "",
+      "publication_type": "conference",
+      "venue_review_required": false,
+      "abstract": "GAN image detector using autoencoder fingerprint extraction, content suppression, fingerprint perturbation and mixup; evaluated on cross-GAN binary detection.",
+      "abstract_source": "Primary-source three-paper review: {\"sources\":[\"https://ieeexplore.ieee.org/document/10219617/\",\"https://arxiv.org/abs/2212.13466\",\"https://www.proceedings.com/content/070/070326webtoc.pdf\"],\"publication_status\":\"published\",\"publication_details\":{\"publisher\":\"IEEE\",\"pages\":\"1187-1192\",\"ieee_document_id\":\"10219617\",\"preprint_date\":\"2022-12-27\",\"conference_dates\":\"2023-07-10/2023-07-14\",\"xplore_added\":\"2023-08-25\",\"conference_location\":\"Brisbane, Australia\",\"official_code\":\"unverified\"}}",
+      "ai_summary": "",
+      "doi": "10.1109/icme55011.2023.00207",
+      "arxiv_id": "2212.13466",
+      "arxiv_url": "https://arxiv.org/abs/2212.13466",
+      "arxiv_year": null,
+      "has_arxiv_version": true,
+      "paper_url": "https://doi.org/10.1109/icme55011.2023.00207",
+      "formal_url": "https://doi.org/10.1109/icme55011.2023.00207",
+      "primary_url": "https://doi.org/10.1109/icme55011.2023.00207",
+      "landing_page_url": "",
+      "openalex_url": "https://openalex.org/W4386172494",
+      "is_arxiv_preprint": false,
+      "url": "https://doi.org/10.1109/icme55011.2023.00207",
+      "authors": [
+        {
+          "name": "Huaming Wang",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Jianwei Fei",
+          "affiliation_indices": [
+            2
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Yunshu Dai",
+          "affiliation_indices": [
+            2
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Lingyun Leng",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Zhihua Xia",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        }
+      ],
+      "source_database": "manual",
+      "metadata_source": "Primary-source three-paper review: {\"sources\":[\"https://ieeexplore.ieee.org/document/10219617/\",\"https://arxiv.org/abs/2212.13466\",\"https://www.proceedings.com/content/070/070326webtoc.pdf\"],\"publication_status\":\"published\",\"publication_details\":{\"publisher\":\"IEEE\",\"pages\":\"1187-1192\",\"ieee_document_id\":\"10219617\",\"preprint_date\":\"2022-12-27\",\"conference_dates\":\"2023-07-10/2023-07-14\",\"xplore_added\":\"2023-08-25\",\"conference_location\":\"Brisbane, Australia\",\"official_code\":\"unverified\"}}",
+      "curation_status": "confirmed",
+      "review_status": "reviewed",
+      "needs_review": false,
+      "has_map_location": true,
+      "map_record_count": 2,
+      "missing_affiliation": false,
+      "missing_coordinates": false,
+      "coverage_status": "map_ready",
+      "aggregated_institutions": [
+        "Jinan University",
+        "Nanjing University of Information Science and Technology"
+      ],
+      "aggregated_country_names": [
+        "China"
+      ],
+      "aggregated_country_codes": [
+        "CN"
+      ],
+      "aggregated_regions": [
+        "Guangdong",
+        "Jiangsu"
+      ],
+      "aggregated_region_codes": [],
+      "affiliation_review_state": "curated",
+      "curated_mappings": [
+        {
+          "mapping_id": "mapping:ae52ff26bf2dba14b608",
+          "institution_id": "institution:8632718a2c1444c6",
+          "location_id": "location:8632718a2c1444c6cc38",
+          "institution": "Jinan University",
+          "institution_authors": [
+            "Huaming Wang",
+            "Lingyun Leng",
+            "Zhihua Xia"
+          ],
+          "raw_affiliation": "Jinan University, China",
+          "mapping_status": "active",
+          "affiliation_order": 1
+        },
+        {
+          "mapping_id": "mapping:6af5c3ce8d335067d938",
+          "institution_id": "institution:0af8b0b3be8e7963",
+          "location_id": "location:0af8b0b3be8e7963fda8",
+          "institution": "Nanjing University of Information Science and Technology",
+          "institution_authors": [
+            "Jianwei Fei",
+            "Yunshu Dai"
+          ],
+          "raw_affiliation": "Nanjing University of Information Science and Technology, China",
+          "mapping_status": "active",
+          "affiliation_order": 2
+        }
+      ],
+      "author_institution_affiliations": [
+        {
+          "index": 1,
+          "institution_id": "institution:8632718a2c1444c6",
+          "institution": "Jinan University",
+          "institution_type": "university",
+          "authors": [
+            "Huaming Wang",
+            "Lingyun Leng",
+            "Zhihua Xia"
+          ],
+          "mapping_source": "curated_admin",
+          "mapping_fallback": false
+        },
+        {
+          "index": 2,
+          "institution_id": "institution:0af8b0b3be8e7963",
+          "institution": "Nanjing University of Information Science and Technology",
+          "institution_type": "university",
+          "authors": [
+            "Jianwei Fei",
+            "Yunshu Dai"
+          ],
+          "mapping_source": "curated_admin",
+          "mapping_fallback": false
+        }
+      ],
+      "author_institution_indices": [
+        {
+          "author": "Huaming Wang",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:8632718a2c1444c6"
+          ]
+        },
+        {
+          "author": "Jianwei Fei",
+          "institution_indices": [
+            2
+          ],
+          "institution_ids": [
+            "institution:0af8b0b3be8e7963"
+          ]
+        },
+        {
+          "author": "Yunshu Dai",
+          "institution_indices": [
+            2
+          ],
+          "institution_ids": [
+            "institution:0af8b0b3be8e7963"
+          ]
+        },
+        {
+          "author": "Lingyun Leng",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:8632718a2c1444c6"
+          ]
+        },
+        {
+          "author": "Zhihua Xia",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:8632718a2c1444c6"
+          ]
+        }
+      ],
+      "institution_source": "curated",
+      "preliminary_affiliations": false,
+      "venue_label": "IEEE International Conference on Multimedia and Expo (ICME)",
+      "venue_aliases": [
+        "IEEE International Conference on Multimedia and Expo",
+        "IEEE International Conference on Multimedia and Expo (ICME)"
+      ],
+      "ambiguity_status": "resolved",
+      "aggregated_locations": [
+        {
+          "institution_name": "Jinan University",
+          "institution_id": "institution:8632718a2c1444c6",
+          "institution_type": "university",
+          "country": "China",
+          "country_code": "CN",
+          "region": "Guangdong",
+          "region_code": "",
+          "location_display": "Guangdong, China"
+        },
+        {
+          "institution_name": "Nanjing University of Information Science and Technology",
+          "institution_id": "institution:0af8b0b3be8e7963",
+          "institution_type": "university",
+          "country": "China",
+          "country_code": "CN",
+          "region": "Jiangsu",
+          "region_code": "",
+          "location_display": "Jiangsu, China"
+        }
+      ],
+      "aggregated_institution_types": [
+        "university"
+      ],
+      "author_affiliation_counts": {
+        "mapped": 5,
+        "non_institutional": 0,
+        "unresolved": 0
+      },
+      "affiliation_complete": true,
+      "affiliations": [
+        {
+          "index": 1,
+          "name": "Jinan University",
+          "canonical_name": "Jinan University",
+          "institution_id": "institution:8632718a2c1444c6",
+          "institution_type": "university",
+          "country": "China",
+          "country_code": "",
+          "region": "Guangdong",
+          "location_display": "Guangdong, China"
+        },
+        {
+          "index": 2,
+          "name": "Nanjing University of Information Science and Technology",
+          "canonical_name": "Nanjing University of Information Science and Technology",
+          "institution_id": "institution:0af8b0b3be8e7963",
+          "institution_type": "university",
+          "country": "China",
+          "country_code": "",
+          "region": "Jiangsu",
+          "location_display": "Jiangsu, China"
+        }
+      ],
+      "current_institution": null,
+      "author_affiliation_indices": [
+        {
+          "author": "Huaming Wang",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:8632718a2c1444c6"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Jianwei Fei",
+          "indices": [
+            2
+          ],
+          "institution_ids": [
+            "institution:0af8b0b3be8e7963"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Yunshu Dai",
+          "indices": [
+            2
+          ],
+          "institution_ids": [
+            "institution:0af8b0b3be8e7963"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Lingyun Leng",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:8632718a2c1444c6"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Zhihua Xia",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:8632718a2c1444c6"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        }
+      ],
+      "taxonomy_status": "reviewed",
+      "taxonomy_review": {
+        "tasks": {
+          "status": "reviewed"
+        },
+        "image_scopes": {
+          "status": "reviewed"
+        },
+        "research_types": {
+          "status": "reviewed"
+        }
+      },
+      "search_institution_ids": [
+        "institution:8632718a2c1444c6",
+        "institution:0af8b0b3be8e7963"
+      ],
+      "metadata_status": {
+        "overall": "Verified",
+        "default_field_status": "Verified",
+        "field_overrides": {
+          "affiliations": {
+            "status": "Curated",
+            "source": "Manual curation"
+          }
+        },
+        "source": "arXiv"
       }
     }
   ],

@@ -1,0 +1,63 @@
+{
+  "schema": "three-paper-current-successor-v1",
+  "baseline_commit": "a206dcf82773f54904c80de18ce161db78cfdcd0",
+  "baseline_tree": "d38b3e4cac7ad4d2ccdebc0135d028c951b956c9",
+  "predecessor_descriptor": "tests/fixtures/b4_08_candidate_endpoint.json",
+  "predecessor_descriptor_sha256": "3909c5fe02b0e742efd123c0a1600dbf4f6d4d26178ff57a5b2a234a47a87bcc",
+  "paper_ids": [
+    "curated:ec395d1c6feb7d43c033",
+    "curated:93715a222560a16a3add",
+    "curated:22ed9c750bcf1ff3c80c"
+  ],
+  "expected_deltas": {
+    "canonical_papers": 3,
+    "taxonomy_rows": 3,
+    "affiliation_rows": 10,
+    "venue_aliases": 1,
+    "publication_facts": 1,
+    "public_papers": 3,
+    "map_relationships": 9
+  },
+  "files": {
+    "data/curated/papers.csv": {
+      "baseline_sha256": "133d2ac9e0f6dc0876f81bd413c6c84646b54b91cc304557699768774ea0787a",
+      "candidate_sha256": "ad09c755c08968c85b0e8881a80a1fe9902cafa1f7700c8088caa5d128654fad"
+    },
+    "data/curated/paper_taxonomy.csv": {
+      "baseline_sha256": "731184c7039fe49eaddde2ca687c2346a458517d4d5bd6855030485bc9e7144e",
+      "candidate_sha256": "8f24175364fda6a25f0eb94f57c514a12c78247f49756137bbb7bd67ec9657e5"
+    },
+    "data/curated/author_institution_mappings.csv": {
+      "baseline_sha256": "88f5d44e2472340ff448ec948b3afc6e0e060b85a52d8ffd047fe6172cc1ade4",
+      "candidate_sha256": "490d4c29e860dcb8435bfe22ad9786e21df3bfbac3886a281118104ba39f2769"
+    },
+    "data/curated/venue_aliases.csv": {
+      "baseline_sha256": "2296eca02340ef33f535356da26676c69957c17fa155efafc6ec45844e04f548",
+      "candidate_sha256": "c1a7480647dfc898d98bb93cfd0c43a263889295fc19d29122c0ed86c59d5513"
+    },
+    "data/curated/publication_details.json": {
+      "baseline_sha256": "c258adfeac5108efb0cd1c71dd809ab52080e84b4e1555b7aa4250649da30b7e",
+      "candidate_sha256": "143528d674be37958c4760a5bb34b5e38fd1ca31a72037fb50c29128047146c2"
+    },
+    "data/curated/review_decisions.csv": {
+      "baseline_sha256": "5cb0334b6e7cebb4301dc2d0fb6c74874dd62fc51b01fcb49258448cef98416c",
+      "candidate_sha256": "5cb0334b6e7cebb4301dc2d0fb6c74874dd62fc51b01fcb49258448cef98416c"
+    },
+    "web/data/public_preview_papers.json": {
+      "baseline_sha256": "6e6629636e5f61253a69717faaffa1d3c10becaed5300d5adae65b6c48951684",
+      "candidate_sha256": "6ebf691440d81a4741756dc182eb3f38ab47ff59ef2d6af16ab1531a7d6327e6"
+    },
+    "web/data/public_preview_map_data.json": {
+      "baseline_sha256": "a1b922de1134c0c58074e025ea93101c2db3589bfbfc88c5269ef9fa3ad771e2",
+      "candidate_sha256": "8c8aa0d926469cb7fb7ae9617a2c6f62e20ccea907fda653b5752444031e2066"
+    },
+    "docs/key_paper_coverage_report.md": {
+      "baseline_sha256": "893d120118e8f4ccb74235e73c58c2c8f76cca7e756a074a1dbd7e9bf374b046",
+      "candidate_sha256": "69b2f4cea829fb3a2f9b03f052ce13fdd8e64423d47609d25bd0f233b9c606ac"
+    },
+    "data/processed/key_paper_coverage_report.csv": {
+      "baseline_sha256": "e605f3c397e5850fd70e30f48b4bf7adddc1bf12e7e144d5c74587115cb79e79",
+      "candidate_sha256": "e605f3c397e5850fd70e30f48b4bf7adddc1bf12e7e144d5c74587115cb79e79"
+    }
+  }
+}

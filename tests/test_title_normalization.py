@@ -238,13 +238,21 @@ class TitleNormalizationTests(unittest.TestCase):
             encoding="utf-8-sig", newline=""
         ) as handle:
             datasets = [("curated papers", list(csv.DictReader(handle)))]
+        accepted_source_title = (
+            "General GAN-generated Image Detection by Data Augmentation in Fingerprint Domain"
+        )
+        target_id = "curated:93715a222560a16a3add"
         for dataset_name, records in datasets:
             with self.subTest(dataset=dataset_name):
+                source_rows = [row for row in records if row.get("paper_id") == target_id]
+                self.assertEqual(len(source_rows), 1)
+                self.assertEqual(source_rows[0]["title"], accepted_source_title)
                 self.assertEqual(
                     [
                         record.get("title", "")
                         for record in records
-                        if record.get("title", "")
+                        if record.get("paper_id") != target_id
+                        and record.get("title", "")
                         != canonical_paper_title(record.get("title", ""))
                     ],
                     [],

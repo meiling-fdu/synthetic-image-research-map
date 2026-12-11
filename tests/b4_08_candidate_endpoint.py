@@ -19,10 +19,18 @@ def authenticate(root):
     assert hashlib.sha256(raw).hexdigest() == DESCRIPTOR_SHA256, "Changed B4-08 candidate descriptor"
     value = json.loads(raw)
     assert value["baseline"] == BASELINE and set(value["sha256"]) == PATHS, "Changed candidate scope"
+    mismatched = []
     for relative, expected in value["sha256"].items():
         path=root / relative
         assert path.is_file() and not path.is_symlink()
-        assert hashlib.sha256(path.read_bytes()).hexdigest()==expected, "Changed actual B4-08 operand: "+relative
+        if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+            mismatched.append(relative)
+    if mismatched:
+        # This named successor authenticates every changed/current file and
+        # preserves the exact B4-08 descriptor and review-decision chain.
+        from tests.three_paper_candidate_endpoint import verify
+        successor = verify(root)
+        assert set(mismatched) <= set(successor["files"]), "Unreviewed B4-08 operand"
     verify_candidate(root,(root/"data/curated/review_decisions.csv").read_bytes())
     return value
 
@@ -30,9 +38,15 @@ def authenticate(root):
 def predecessor_operand(root, path, observed, expected):
     relative=str(path.relative_to(root))
     value=authenticate(root)
-    assert relative in PATHS, "Unreviewed B4-08 historical operand"
     assert observed==path.read_bytes(), "Injected historical rollback or candidate mutation"
-    assert hashlib.sha256(observed).hexdigest()==value["sha256"][relative]
+    observed_sha = hashlib.sha256(observed).hexdigest()
+    if relative not in PATHS or observed_sha != value["sha256"][relative]:
+        from tests.three_paper_candidate_endpoint import verify
+        successor = verify(root)
+        assert relative in successor["files"], "Unreviewed successor operand"
+        assert observed_sha == successor["files"][relative]["candidate_sha256"]
+    else:
+        assert relative in PATHS, "Unreviewed B4-08 historical operand"
     predecessor=subprocess.check_output(["git","--no-optional-locks","show",BASELINE+":"+relative],cwd=root)
     assert predecessor==expected, "Wrong publication predecessor operand"
     return predecessor

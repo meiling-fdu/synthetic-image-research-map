@@ -96,15 +96,31 @@ def test_public_export_agrees_with_version_receipts_and_reported_totals():
                 if field in entry['fields']:
                     assert record[field] == entry['fields'][field]
             if entry['fields']['publication_status'] == 'accepted':
-                assert record['paper_url'] in entry['sources']
+                if record.get('paper_url'):
+                    assert record['paper_url'] in entry['sources']
+                else:
+                    # DeepfakeGenome has verified acceptance and a readable
+                    # manuscript, but no verified formal proceedings URL.
+                    assert record['paper_id'] == 'curated:22ed9c750bcf1ff3c80c'
+                    assert record['arxiv_url'] in entry['sources']
+                    assert 'https://neurips.cc/Downloads/2026' in entry['sources']
             if record.get('arxiv_id'):
                 assert record['arxiv_url'].endswith('/' + record['arxiv_id'])
-    states = Counter(p.get('publication_status') or (
-        'preprint' if p['publication_type'] == 'preprint' else 'published'
-    ) for p in papers)
-    assert states == {'accepted': stats['accepted_without_proceedings'],
-                      'published': stats['published'], 'preprint': stats['preprint']}
-    assert sum(states.values()) == stats['public_papers']
+    def status_counts(records):
+        return Counter(p.get('publication_status') or (
+            'preprint' if p['publication_type'] == 'preprint' else 'published'
+        ) for p in records)
+    baseline = json.loads(subprocess.check_output([
+        'git', 'show', 'a206dcf82773f54904c80de18ce161db78cfdcd0:web/data/public_preview_papers.json'
+    ], cwd=ROOT))['records']
+    predecessor = status_counts(baseline)
+    assert predecessor == {'accepted': stats['accepted_without_proceedings'],
+                           'published': stats['published'], 'preprint': stats['preprint']}
+    assert sum(predecessor.values()) == stats['public_papers']
+    states = status_counts(papers)
+    assert states - predecessor == {'accepted': 1, 'published': 2}
+    assert not predecessor - states
+    assert sum(states.values()) == len(baseline) + 3
 
 
 def test_online_journal_date_and_later_issue_year_match_independent_evidence():
@@ -121,4 +137,46 @@ def test_online_journal_date_and_later_issue_year_match_independent_evidence():
     rows, stats = audit()
     row, = [r for r in rows if r['paper_id'] == evidence['record_id'] and r['field'] == 'publication_date']
     assert row['classification'] == INTENTIONAL_TRANSFORMATION
-    assert stats['published_only_papers'] == 586
+    from tests.november_live_expectations import PREDECESSOR_CORPUS_COUNTS
+    assert stats['published_only_papers'] == PREDECESSOR_CORPUS_COUNTS['formal'] + 2
+
+
+def test_deepfakegenome_acceptance_has_manuscript_without_formal_proceedings():
+    papers = json.loads((ROOT / 'web/data/public_preview_papers.json').read_text())['records']
+    markers = json.loads((ROOT / 'web/data/public_preview_map_data.json').read_text())['records']
+    pid = 'curated:22ed9c750bcf1ff3c80c'
+    paper, = [row for row in papers if row.get('paper_id') == pid]
+    related = [row for row in markers if row.get('paper_id') == pid]
+    assert len(related) == 4
+    for row in [paper, *related]:
+        assert row['publication_status'] == 'accepted'
+        assert row['publication_type'] == 'conference'
+        assert row['arxiv_url'] == 'https://arxiv.org/abs/2611.06046'
+        assert not row.get('paper_url') and not row.get('doi')
+    from scripts.publication_details import is_formally_published
+    assert not is_formally_published(paper)
+
+
+@pytest.mark.parametrize('current', [
+    {'publication_type': 'preprint'},
+    {'publication_type': 'conference', 'publication_status': 'preprint'},
+])
+def test_unreviewed_preprint_cannot_gain_acceptance(tmp_path, current):
+    paper = {'paper_id': 'curated:unreviewed', 'arxiv_id': '2611.12345', **current}
+    path = tmp_path / 'publication_details.json'
+    path.write_text('[]')
+    apply_publication_details([paper], [], path)
+    assert paper.get('publication_status') == current.get('publication_status')
+    path.write_text(json.dumps([{'identity': {'paper_id': paper['paper_id']},
+                                 'fields': {'publication_status': 'accepted'},
+                                 'sources': ['https://arxiv.org/abs/2611.12345']}]))
+    with pytest.raises(ValueError, match='reviewed acceptance source'):
+        apply_publication_details([paper], [], path)
+    assert paper.get('publication_status') == current.get('publication_status')
+    path.write_text(json.dumps([{'identity': {'paper_id': paper['paper_id']},
+                                 'fields': {'publication_status': 'accepted'},
+                                 'sources': ['https://arxiv.org/abs/2611.12345',
+                                             'https://wacv.thecvf.com/Conferences/2027/AcceptedPapers'],
+                                 'acceptance_source': 'https://wacv.thecvf.com/Conferences/2027/AcceptedPapers'}]))
+    apply_publication_details([paper], [], path)
+    assert paper['publication_status'] == 'accepted'

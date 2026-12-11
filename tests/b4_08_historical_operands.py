@@ -178,9 +178,11 @@ class OpaquePreservationOperands:
             assert (ROOT/relative).read_bytes()==subprocess.check_output(
                 ['git','--no-optional-locks','show',BASELINE+':'+relative],cwd=ROOT)
             authenticate(ROOT)
+            from tests.three_paper_historical_test_context import predecessor_view, TARGETED_RELEASE
             try:
-                with pytest.MonkeyPatch.context() as scope:
-                    scope.setattr(item.module,'ROOT',PublishedPaths())
+                with predecessor_view(ROOT, TARGETED_RELEASE) as snapshot, pytest.MonkeyPatch.context() as scope:
+                    scope.setattr(item.module, 'ROOT', snapshot)
+                    scope.setattr(item.module, 'AUDIT', snapshot / 'data/processed/targeted_provenance_2026_12')
                     return (yield)
             finally:
                 authenticate(ROOT)
