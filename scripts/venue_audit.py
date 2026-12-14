@@ -363,7 +363,10 @@ class VenueAudit:
             edition_years = set(re.findall(r"\b(?:19|20)\d{2}\b", name))
             if not row.get("year") and len(edition_years) == 1:
                 row["year"] = int(next(iter(edition_years)))
-            if proven and fact.get("year"):
+            # A documented primary-source curation may choose the formal
+            # publication year over Crossref's earlier online-first year.
+            if (proven and fact.get("year") and not
+                    str(paper.get("metadata_source") or "").startswith("Primary-source review ")):
                 row["year"] = str(fact["year"]) if isinstance(paper.get("year"), str) else fact["year"]
             if "publication_year" in row:
                 row["publication_year"] = row.get("year")

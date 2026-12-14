@@ -39,6 +39,18 @@ def alias(name="Test Journal", identifier="venue:test", kind="journal", acronym=
 
 
 class PublicationVenueAuditTests(unittest.TestCase):
+    def test_documented_formal_year_survives_online_first_crossref_year(self):
+        audit = VenueAudit(read_venue_aliases(), decisions=[])
+        source = dict(title="A Survey of Defenses Against AI-Generated Visual Media: Detection, Disruption, and Authentication",
+                      year=2026, publication_year=2026, doi="10.1145/3770916",
+                      publication_type="journal", venue="ACM Computing Surveys",
+                      metadata_source="Primary-source review 2026-12-03: ACM issue 58(5), 2026",
+                      paper_id="curated:example")
+        self.assertEqual(audit.paper(source)[0]["year"], 2026)
+        self.assertEqual(audit.effective(source)["publication_year"], 2026)
+        automatic = dict(source, metadata_source="OpenAlex")
+        self.assertEqual(audit.paper(automatic)[0]["year"], 2025)
+
     def test_cvpr_conference_has_no_journal_abbreviation_warning(self):
         source = dict(
             title="A Closer Look at Fourier Spectrum Discrepancies for CNN-Generated Images Detection",
