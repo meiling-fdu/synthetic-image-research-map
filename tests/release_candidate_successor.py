@@ -133,6 +133,7 @@ def reviewed_rows(root):
 
 # Only reviewed source changes present in the two September inventories.
 RELEASE_SOURCES = {
+    'tests/test_public_preview_sync.py': 'b57777f5a6a988dceaebc19c81e0e7c0d15ff9471fb0b3ec9391d5d2f361d38c',
     'scripts/audit_public_institution_consistency.py': '5530159fd90792d38eb78500f46e9e9f96e8c9a06ad7a797323f64db68504783',
     'scripts/curated_export.py': '170129062bd00408a01e15791088eb08ddd915b769592d1d8e87354846f84087',
     'scripts/export_public_preview.py': '986afe4dd73a229481e10aef6382c9eb6b40249788ad98c1cae6c40709670f02',

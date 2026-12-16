@@ -1,3 +1,4 @@
+from contextlib import contextmanager, ExitStack
 import json
 import tempfile
 import threading
@@ -9,6 +10,14 @@ from scripts.public_preview_sync import PublicPreviewSyncCoordinator
 
 
 class PublicPreviewSyncCoordinatorTests(unittest.TestCase):
+    @contextmanager
+    def sync_directory(self):
+        # A settled generation can still be followed by a worker lock read.
+        # Join every worker before TemporaryDirectory removes its lock files.
+        with tempfile.TemporaryDirectory() as directory, ExitStack() as workers:
+            self.workers = workers
+            yield directory
+
     def coordinator(self, directory, runner, *, autostart=True):
         coordinator = PublicPreviewSyncCoordinator(
             Path(directory) / "sync.json",
@@ -16,11 +25,11 @@ class PublicPreviewSyncCoordinatorTests(unittest.TestCase):
             retry_delay=0.005,
             autostart=autostart,
         )
-        self.addCleanup(coordinator.close, 2)
+        self.workers.callback(coordinator.close)
         return coordinator
 
     def test_one_request_runs_one_export_and_clears_dirty_state(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with self.sync_directory() as directory:
             calls = []
             coordinator = self.coordinator(
                 directory, lambda: calls.append("export") or {"success": True}
@@ -35,7 +44,7 @@ class PublicPreviewSyncCoordinatorTests(unittest.TestCase):
             self.assertEqual(settled["synchronized_generation"], 1)
 
     def test_request_returns_while_export_is_still_running(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with self.sync_directory() as directory:
             started = threading.Event()
             release = threading.Event()
 
@@ -58,7 +67,7 @@ class PublicPreviewSyncCoordinatorTests(unittest.TestCase):
             )
 
     def test_saves_during_export_coalesce_without_concurrent_exporters(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with self.sync_directory() as directory:
             first_started = threading.Event()
             release_first = threading.Event()
             calls = 0
@@ -96,7 +105,7 @@ class PublicPreviewSyncCoordinatorTests(unittest.TestCase):
             self.assertEqual(settled["synchronized_generation"], 5)
 
     def test_stale_export_cannot_mark_newer_generation_synchronized(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with self.sync_directory() as directory:
             first_started = threading.Event()
             release_first = threading.Event()
             second_started = threading.Event()
@@ -132,7 +141,7 @@ class PublicPreviewSyncCoordinatorTests(unittest.TestCase):
             )
 
     def test_failure_preserves_old_output_and_is_retryable(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with self.sync_directory() as directory:
             output = Path(directory) / "public.json"
             output.write_bytes(b'{"valid":"old"}\n')
             old_bytes = output.read_bytes()
@@ -160,7 +169,7 @@ class PublicPreviewSyncCoordinatorTests(unittest.TestCase):
             self.assertEqual(output.read_bytes(), b'{"valid":"new"}\n')
 
     def test_startup_detects_durable_dirty_state_and_synchronizes(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with self.sync_directory() as directory:
             state_path = Path(directory) / "sync.json"
             state_path.write_text(
                 json.dumps({
@@ -189,7 +198,7 @@ class PublicPreviewSyncCoordinatorTests(unittest.TestCase):
             self.assertEqual(settled["status"], "synchronized")
 
     def test_crash_after_curated_commit_before_generation_replays_latest_state(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with self.sync_directory() as directory:
             curated = Path(directory) / "papers.csv"
             curated.write_text("old curated state\n", encoding="utf-8")
             crashed = self.coordinator(
@@ -212,7 +221,7 @@ class PublicPreviewSyncCoordinatorTests(unittest.TestCase):
             self.assertFalse(restarted.curated_change_intent_path.exists())
 
     def test_crash_after_publication_before_generation_commit_reexports_safely(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with self.sync_directory() as directory:
             state_path = Path(directory) / "sync.json"
             public_output = Path(directory) / "public.json"
             public_output.write_text("latest public output\n", encoding="utf-8")
@@ -242,7 +251,7 @@ class PublicPreviewSyncCoordinatorTests(unittest.TestCase):
             self.assertEqual(settled["export_invocations"], 2)
 
     def test_failed_export_with_newer_generation_retries_latest_generation(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with self.sync_directory() as directory:
             first_started = threading.Event()
             release_failure = threading.Event()
             calls = 0
@@ -271,7 +280,7 @@ class PublicPreviewSyncCoordinatorTests(unittest.TestCase):
             self.assertEqual(settled["last_error"], "")
 
     def test_durable_generation_prevents_intent_recovery_from_double_incrementing(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with self.sync_directory() as directory:
             coordinator = self.coordinator(
                 directory, lambda: {"success": True}, autostart=False
             )
@@ -294,7 +303,7 @@ class PublicPreviewSyncCoordinatorTests(unittest.TestCase):
             self.assertEqual(settled["synchronized_generation"], 1)
 
     def test_two_coordinators_share_single_export_lock(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with self.sync_directory() as directory:
             first_started = threading.Event()
             release_first = threading.Event()
             calls = 0
@@ -331,7 +340,7 @@ class PublicPreviewSyncCoordinatorTests(unittest.TestCase):
             self.assertEqual(settled["synchronized_generation"], 2)
 
     def test_export_bearing_workflow_uses_same_exclusive_lock(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with self.sync_directory() as directory:
             export_started = threading.Event()
             release_export = threading.Event()
             workflow_started = threading.Event()
