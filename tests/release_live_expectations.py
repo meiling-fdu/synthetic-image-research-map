@@ -16,6 +16,8 @@ PUBLICATION_TYPE_TOTALS = prior.plus(prior.PUBLICATION_TYPE_TOTALS, {
     "conference": 3, "journal": -5, "preprint": -1,
 })
 TASK_TOTALS = prior.plus(prior.TASK_TOTALS, {"detection": -3, "localization": -1})
+# Three scope exclusions plus four papers whose only university links
+# were private. test_public_site verifies the independent prior records.
 PUBLIC_PAPER_INSTITUTION_TYPE_TOTALS = prior.plus(
-    prior.PUBLIC_PAPER_INSTITUTION_TYPE_TOTALS, {"university": -3, "research_unit": -1}
+    prior.PUBLIC_PAPER_INSTITUTION_TYPE_TOTALS, {"university": -3 - 4, "research_unit": -1}
 )

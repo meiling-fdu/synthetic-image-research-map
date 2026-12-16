@@ -9,7 +9,7 @@
       "preprint",
       "book"
     ],
-    "public_preview_generated_at": "2026-12-16T06:19:19Z"
+    "public_preview_generated_at": "2026-12-16T09:00:34Z"
   },
   "records": [
     {
@@ -36128,43 +36128,35 @@
       "authors": [
         {
           "name": "Kaiwen Qian",
-          "affiliation_indices": [
-            1
-          ],
+          "affiliation_indices": [],
           "is_current_marker_author": false,
-          "affiliation_source": "raw_affiliation",
+          "affiliation_source": "unmapped",
           "affiliation_fallback": false,
-          "affiliation_status": "mapped"
+          "affiliation_status": "unresolved"
         },
         {
           "name": "Yutao Xu",
-          "affiliation_indices": [
-            1
-          ],
+          "affiliation_indices": [],
           "is_current_marker_author": false,
-          "affiliation_source": "raw_affiliation",
+          "affiliation_source": "unmapped",
           "affiliation_fallback": false,
-          "affiliation_status": "mapped"
+          "affiliation_status": "unresolved"
         },
         {
           "name": "Yifan Xu",
-          "affiliation_indices": [
-            1
-          ],
+          "affiliation_indices": [],
           "is_current_marker_author": false,
-          "affiliation_source": "raw_affiliation",
+          "affiliation_source": "unmapped",
           "affiliation_fallback": false,
-          "affiliation_status": "mapped"
+          "affiliation_status": "unresolved"
         },
         {
           "name": "Yuchun Fang",
-          "affiliation_indices": [
-            1
-          ],
+          "affiliation_indices": [],
           "is_current_marker_author": false,
-          "affiliation_source": "raw_affiliation",
+          "affiliation_source": "unmapped",
           "affiliation_fallback": false,
-          "affiliation_status": "mapped"
+          "affiliation_status": "unresolved"
         }
       ],
       "source_database": "openalex",
@@ -36175,159 +36167,22 @@
       "notes": "",
       "has_map_location": false,
       "map_record_count": 0,
-      "missing_affiliation": false,
+      "missing_affiliation": true,
       "missing_coordinates": false,
-      "coverage_status": "paper_only_review",
+      "coverage_status": "missing_affiliation",
       "aggregated_institutions": [],
       "aggregated_country_names": [],
       "aggregated_country_codes": [],
       "aggregated_regions": [],
       "aggregated_region_codes": [],
-      "curated_mappings": [
-        {
-          "mapping_id": "mapping:b2df8c5c3dcef11ea3b6",
-          "institution_id": "institution:07ba242d76aafb0e",
-          "institution": "Shanghai University of Engineering Science",
-          "institution_authors": [
-            "Kaiwen Qian",
-            "Yutao Xu",
-            "Yifan Xu",
-            "Yuchun Fang"
-          ],
-          "raw_affiliation": "School of Computer Engineering and Science, Shanghai University, Shanghai, China",
-          "mapping_status": "needs_review"
-        }
-      ],
-      "author_institution_affiliations": [
-        {
-          "index": 1,
-          "institution_id": "institution:07ba242d76aafb0e",
-          "institution": "Shanghai University of Engineering Science (SUES)",
-          "institution_type": "university",
-          "authors": [],
-          "mapping_source": "raw_affiliation",
-          "mapping_fallback": true,
-          "source_institution_names": [
-            "Shanghai University of Engineering Science"
-          ],
-          "preliminary": true,
-          "canonical_name": "Shanghai University of Engineering Science",
-          "canonical_institution_name": "Shanghai University of Engineering Science",
-          "abbreviation": "SUES"
-        }
-      ],
-      "author_institution_indices": [
-        {
-          "author": "Kaiwen Qian",
-          "institution_indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:07ba242d76aafb0e"
-          ]
-        },
-        {
-          "author": "Yutao Xu",
-          "institution_indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:07ba242d76aafb0e"
-          ]
-        },
-        {
-          "author": "Yifan Xu",
-          "institution_indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:07ba242d76aafb0e"
-          ]
-        },
-        {
-          "author": "Yuchun Fang",
-          "institution_indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:07ba242d76aafb0e"
-          ]
-        }
-      ],
-      "author_affiliation_indices": [
-        {
-          "author": "Kaiwen Qian",
-          "indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:07ba242d76aafb0e"
-          ],
-          "source": "raw_affiliation",
-          "fallback": false
-        },
-        {
-          "author": "Yutao Xu",
-          "indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:07ba242d76aafb0e"
-          ],
-          "source": "raw_affiliation",
-          "fallback": false
-        },
-        {
-          "author": "Yifan Xu",
-          "indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:07ba242d76aafb0e"
-          ],
-          "source": "raw_affiliation",
-          "fallback": false
-        },
-        {
-          "author": "Yuchun Fang",
-          "indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:07ba242d76aafb0e"
-          ],
-          "source": "raw_affiliation",
-          "fallback": false
-        }
-      ],
-      "affiliations": [
-        {
-          "index": 1,
-          "name": "Shanghai University of Engineering Science (SUES)",
-          "canonical_name": "Shanghai University of Engineering Science",
-          "institution_id": "institution:07ba242d76aafb0e",
-          "institution_type": "university",
-          "country": "",
-          "country_code": "",
-          "region": "",
-          "location_display": "",
-          "source_institution_names": [
-            "Shanghai University of Engineering Science"
-          ],
-          "preliminary": true,
-          "canonical_institution_name": "Shanghai University of Engineering Science",
-          "abbreviation": "SUES"
-        }
-      ],
-      "current_institution": null,
+      "curated_mappings": [],
+      "author_institution_affiliations": [],
+      "author_institution_indices": [],
       "affiliation_review_state": "unreviewed",
       "institution_source": "automatic_fallback",
       "preliminary_affiliations": true,
       "resolution_notes": "Preliminary automatic affiliation evidence; not manually reviewed.",
       "aggregated_locations": [],
-      "aggregated_institution_types": [
-        "university"
-      ],
       "venue_id": "venue:ieee-signal-processing-letters",
       "venue_acronym": "SPL",
       "venue_track": "",
@@ -36340,15 +36195,12 @@
       "ambiguity_status": "resolved",
       "venue_label": "IEEE Signal Processing Letters (SPL)",
       "formal_url": "https://doi.org/10.1109/lsp.2026.3687792",
-      "search_institution_ids": [
-        "institution:07ba242d76aafb0e"
-      ],
       "author_affiliation_counts": {
-        "mapped": 4,
+        "mapped": 0,
         "non_institutional": 0,
-        "unresolved": 0
+        "unresolved": 4
       },
-      "affiliation_complete": true,
+      "affiliation_complete": false,
       "venue_review_required": false,
       "metadata_status": {
         "overall": "Verified",
@@ -36380,7 +36232,40 @@
         "research_types": {
           "status": "reviewed"
         }
-      }
+      },
+      "aggregated_institution_types": [],
+      "affiliations": [],
+      "current_institution": null,
+      "author_affiliation_indices": [
+        {
+          "author": "Kaiwen Qian",
+          "indices": [],
+          "institution_ids": [],
+          "source": "unmapped",
+          "fallback": false
+        },
+        {
+          "author": "Yutao Xu",
+          "indices": [],
+          "institution_ids": [],
+          "source": "unmapped",
+          "fallback": false
+        },
+        {
+          "author": "Yifan Xu",
+          "indices": [],
+          "institution_ids": [],
+          "source": "unmapped",
+          "fallback": false
+        },
+        {
+          "author": "Yuchun Fang",
+          "indices": [],
+          "institution_ids": [],
+          "source": "unmapped",
+          "fallback": false
+        }
+      ]
     },
     {
       "paper_id": "curated:c87f234ea256991903e1",
@@ -82493,43 +82378,35 @@
       "authors": [
         {
           "name": "Haoran Yang",
-          "affiliation_indices": [
-            1
-          ],
+          "affiliation_indices": [],
           "is_current_marker_author": false,
-          "affiliation_source": "raw_affiliation",
+          "affiliation_source": "unmapped",
           "affiliation_fallback": false,
-          "affiliation_status": "mapped"
+          "affiliation_status": "unresolved"
         },
         {
           "name": "Ruiqiang Ma",
-          "affiliation_indices": [
-            1
-          ],
+          "affiliation_indices": [],
           "is_current_marker_author": false,
-          "affiliation_source": "raw_affiliation",
+          "affiliation_source": "unmapped",
           "affiliation_fallback": false,
-          "affiliation_status": "mapped"
+          "affiliation_status": "unresolved"
         },
         {
           "name": "Gang Wang",
-          "affiliation_indices": [
-            1
-          ],
+          "affiliation_indices": [],
           "is_current_marker_author": false,
-          "affiliation_source": "raw_affiliation",
+          "affiliation_source": "unmapped",
           "affiliation_fallback": false,
-          "affiliation_status": "mapped"
+          "affiliation_status": "unresolved"
         },
         {
           "name": "Jien Kato",
-          "affiliation_indices": [
-            2
-          ],
+          "affiliation_indices": [],
           "is_current_marker_author": false,
-          "affiliation_source": "raw_affiliation",
+          "affiliation_source": "unmapped",
           "affiliation_fallback": false,
-          "affiliation_status": "mapped"
+          "affiliation_status": "unresolved"
         }
       ],
       "source_database": "openalex",
@@ -82540,214 +82417,31 @@
       "notes": "",
       "has_map_location": false,
       "map_record_count": 0,
-      "missing_affiliation": false,
+      "missing_affiliation": true,
       "missing_coordinates": false,
-      "coverage_status": "paper_only_review",
+      "coverage_status": "missing_affiliation",
       "aggregated_institutions": [],
       "aggregated_country_names": [],
       "aggregated_country_codes": [],
       "aggregated_regions": [],
       "aggregated_region_codes": [],
-      "curated_mappings": [
-        {
-          "mapping_id": "mapping:5910b6a24468c0825dd5",
-          "institution_id": "institution:ce9788da3b7b6137",
-          "institution": "Inner Mongolia University of Technology",
-          "institution_authors": [
-            "Haoran Yang",
-            "Ruiqiang Ma",
-            "Gang Wang"
-          ],
-          "raw_affiliation": "College of Intelligent Science and Technology, Inner Mongolia University of Technology, Hohhot, 010080, Inner Mongolia, China | College of Intelligent Science and Technology, Inner Mongolia University of Technology, Hohhot, 010080, Inner Mongolia, China. Electronic address: marq@imut.edu.cn",
-          "mapping_status": "needs_review"
-        },
-        {
-          "mapping_id": "mapping:e459aae30e6eed1f0f2d",
-          "institution_id": "institution:24b3cd33acdc095d",
-          "institution": "Kochi University of Technology",
-          "institution_authors": [
-            "Jien Kato"
-          ],
-          "raw_affiliation": "School of Data and Innovation, Kochi Univertisy of Technology, Kami, 782-8502, Kochi, Japan",
-          "mapping_status": "needs_review"
-        }
-      ],
-      "author_institution_affiliations": [
-        {
-          "index": 1,
-          "institution_id": "institution:ce9788da3b7b6137",
-          "institution": "Inner Mongolia University of Technology (IMUT)",
-          "institution_type": "university",
-          "authors": [],
-          "mapping_source": "raw_affiliation",
-          "mapping_fallback": true,
-          "source_institution_names": [
-            "Inner Mongolia University of Technology"
-          ],
-          "preliminary": true,
-          "canonical_name": "Inner Mongolia University of Technology",
-          "canonical_institution_name": "Inner Mongolia University of Technology",
-          "abbreviation": "IMUT"
-        },
-        {
-          "index": 2,
-          "institution_id": "institution:24b3cd33acdc095d",
-          "institution": "Kochi University of Technology (KUT)",
-          "institution_type": "university",
-          "authors": [],
-          "mapping_source": "raw_affiliation",
-          "mapping_fallback": true,
-          "source_institution_names": [
-            "Kochi University of Technology"
-          ],
-          "preliminary": true,
-          "canonical_name": "Kochi University of Technology",
-          "canonical_institution_name": "Kochi University of Technology",
-          "abbreviation": "KUT"
-        }
-      ],
-      "author_institution_indices": [
-        {
-          "author": "Haoran Yang",
-          "institution_indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:ce9788da3b7b6137"
-          ]
-        },
-        {
-          "author": "Ruiqiang Ma",
-          "institution_indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:ce9788da3b7b6137"
-          ]
-        },
-        {
-          "author": "Gang Wang",
-          "institution_indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:ce9788da3b7b6137"
-          ]
-        },
-        {
-          "author": "Jien Kato",
-          "institution_indices": [
-            2
-          ],
-          "institution_ids": [
-            "institution:24b3cd33acdc095d"
-          ]
-        }
-      ],
-      "author_affiliation_indices": [
-        {
-          "author": "Haoran Yang",
-          "indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:ce9788da3b7b6137"
-          ],
-          "source": "raw_affiliation",
-          "fallback": false
-        },
-        {
-          "author": "Ruiqiang Ma",
-          "indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:ce9788da3b7b6137"
-          ],
-          "source": "raw_affiliation",
-          "fallback": false
-        },
-        {
-          "author": "Gang Wang",
-          "indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:ce9788da3b7b6137"
-          ],
-          "source": "raw_affiliation",
-          "fallback": false
-        },
-        {
-          "author": "Jien Kato",
-          "indices": [
-            2
-          ],
-          "institution_ids": [
-            "institution:24b3cd33acdc095d"
-          ],
-          "source": "raw_affiliation",
-          "fallback": false
-        }
-      ],
-      "affiliations": [
-        {
-          "index": 1,
-          "name": "Inner Mongolia University of Technology (IMUT)",
-          "canonical_name": "Inner Mongolia University of Technology",
-          "institution_id": "institution:ce9788da3b7b6137",
-          "institution_type": "university",
-          "country": "",
-          "country_code": "",
-          "region": "",
-          "location_display": "",
-          "source_institution_names": [
-            "Inner Mongolia University of Technology"
-          ],
-          "preliminary": true,
-          "canonical_institution_name": "Inner Mongolia University of Technology",
-          "abbreviation": "IMUT"
-        },
-        {
-          "index": 2,
-          "name": "Kochi University of Technology (KUT)",
-          "canonical_name": "Kochi University of Technology",
-          "institution_id": "institution:24b3cd33acdc095d",
-          "institution_type": "university",
-          "country": "",
-          "country_code": "",
-          "region": "",
-          "location_display": "",
-          "source_institution_names": [
-            "Kochi University of Technology"
-          ],
-          "preliminary": true,
-          "canonical_institution_name": "Kochi University of Technology",
-          "abbreviation": "KUT"
-        }
-      ],
-      "current_institution": null,
+      "curated_mappings": [],
+      "author_institution_affiliations": [],
+      "author_institution_indices": [],
       "affiliation_review_state": "unreviewed",
       "institution_source": "automatic_fallback",
       "preliminary_affiliations": true,
       "resolution_notes": "Preliminary automatic affiliation evidence; not manually reviewed.",
       "aggregated_locations": [],
-      "aggregated_institution_types": [
-        "university"
-      ],
       "raw_venue": "Neural Networks",
       "ambiguity_status": "resolved",
       "formal_url": "https://doi.org/10.1016/j.neunet.2026.109130",
-      "search_institution_ids": [
-        "institution:ce9788da3b7b6137",
-        "institution:24b3cd33acdc095d"
-      ],
       "author_affiliation_counts": {
-        "mapped": 4,
+        "mapped": 0,
         "non_institutional": 0,
-        "unresolved": 0
+        "unresolved": 4
       },
-      "affiliation_complete": true,
+      "affiliation_complete": false,
       "venue_name": "Neural Networks",
       "venue_id": "venue:neural-networks",
       "venue_acronym": "",
@@ -82788,7 +82482,40 @@
         "research_types": {
           "status": "reviewed"
         }
-      }
+      },
+      "aggregated_institution_types": [],
+      "affiliations": [],
+      "current_institution": null,
+      "author_affiliation_indices": [
+        {
+          "author": "Haoran Yang",
+          "indices": [],
+          "institution_ids": [],
+          "source": "unmapped",
+          "fallback": false
+        },
+        {
+          "author": "Ruiqiang Ma",
+          "indices": [],
+          "institution_ids": [],
+          "source": "unmapped",
+          "fallback": false
+        },
+        {
+          "author": "Gang Wang",
+          "indices": [],
+          "institution_ids": [],
+          "source": "unmapped",
+          "fallback": false
+        },
+        {
+          "author": "Jien Kato",
+          "indices": [],
+          "institution_ids": [],
+          "source": "unmapped",
+          "fallback": false
+        }
+      ]
     },
     {
       "paper_id": "curated:834f0ca01f478a33b278",
@@ -106614,23 +106341,19 @@
       "authors": [
         {
           "name": "Tanusree Ghosh",
-          "affiliation_indices": [
-            1
-          ],
+          "affiliation_indices": [],
           "is_current_marker_author": false,
-          "affiliation_source": "raw_affiliation",
+          "affiliation_source": "unmapped",
           "affiliation_fallback": false,
-          "affiliation_status": "mapped"
+          "affiliation_status": "unresolved"
         },
         {
           "name": "Ruchira Naskar",
-          "affiliation_indices": [
-            1
-          ],
+          "affiliation_indices": [],
           "is_current_marker_author": false,
-          "affiliation_source": "raw_affiliation",
+          "affiliation_source": "unmapped",
           "affiliation_fallback": false,
-          "affiliation_status": "mapped"
+          "affiliation_status": "unresolved"
         }
       ],
       "source_database": "openalex",
@@ -106641,106 +106364,22 @@
       "notes": "",
       "has_map_location": false,
       "map_record_count": 0,
-      "missing_affiliation": false,
+      "missing_affiliation": true,
       "missing_coordinates": false,
-      "coverage_status": "paper_only_review",
+      "coverage_status": "missing_affiliation",
       "aggregated_institutions": [],
       "aggregated_country_names": [],
       "aggregated_country_codes": [],
       "aggregated_regions": [],
       "aggregated_region_codes": [],
-      "curated_mappings": [
-        {
-          "mapping_id": "mapping:cfa5314dd9fe4a5141c4",
-          "institution_id": "institution:4269181ef8bd7d6e",
-          "institution": "Indian Institute of Engineering Science and Technology, Shibpur",
-          "institution_authors": [
-            "Tanusree Ghosh",
-            "Ruchira Naskar"
-          ],
-          "raw_affiliation": "Department of Information Technology, Indian Institute of Engineering Science and Technology, Shibpur, India",
-          "mapping_status": "needs_review"
-        }
-      ],
-      "author_institution_affiliations": [
-        {
-          "index": 1,
-          "institution_id": "institution:4269181ef8bd7d6e",
-          "institution": "Indian Institute of Engineering Science and Technology, Shibpur",
-          "institution_type": "university",
-          "authors": [],
-          "mapping_source": "raw_affiliation",
-          "mapping_fallback": true,
-          "preliminary": true
-        }
-      ],
-      "author_institution_indices": [
-        {
-          "author": "Tanusree Ghosh",
-          "institution_indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:4269181ef8bd7d6e"
-          ]
-        },
-        {
-          "author": "Ruchira Naskar",
-          "institution_indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:4269181ef8bd7d6e"
-          ]
-        }
-      ],
-      "author_affiliation_indices": [
-        {
-          "author": "Tanusree Ghosh",
-          "indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:4269181ef8bd7d6e"
-          ],
-          "source": "raw_affiliation",
-          "fallback": false
-        },
-        {
-          "author": "Ruchira Naskar",
-          "indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:4269181ef8bd7d6e"
-          ],
-          "source": "raw_affiliation",
-          "fallback": false
-        }
-      ],
-      "affiliations": [
-        {
-          "index": 1,
-          "name": "Indian Institute of Engineering Science and Technology, Shibpur",
-          "canonical_name": "Indian Institute of Engineering Science and Technology, Shibpur",
-          "institution_id": "institution:4269181ef8bd7d6e",
-          "institution_type": "university",
-          "country": "",
-          "country_code": "",
-          "region": "",
-          "location_display": "",
-          "preliminary": true
-        }
-      ],
-      "current_institution": null,
+      "curated_mappings": [],
+      "author_institution_affiliations": [],
+      "author_institution_indices": [],
       "affiliation_review_state": "unreviewed",
       "institution_source": "automatic_fallback",
       "preliminary_affiliations": true,
       "resolution_notes": "Preliminary automatic affiliation evidence; not manually reviewed.",
       "aggregated_locations": [],
-      "aggregated_institution_types": [
-        "university"
-      ],
       "venue_id": "venue:pattern-recognition-letters",
       "venue_acronym": "PRL",
       "venue_track": "",
@@ -106752,15 +106391,12 @@
       "ambiguity_status": "resolved",
       "venue_label": "Pattern Recognition Letters (PRL)",
       "formal_url": "https://doi.org/10.1016/j.patrec.2026.04.022",
-      "search_institution_ids": [
-        "institution:4269181ef8bd7d6e"
-      ],
       "author_affiliation_counts": {
-        "mapped": 2,
+        "mapped": 0,
         "non_institutional": 0,
-        "unresolved": 0
+        "unresolved": 2
       },
-      "affiliation_complete": true,
+      "affiliation_complete": false,
       "venue_review_required": false,
       "metadata_status": {
         "overall": "Verified",
@@ -106792,7 +106428,26 @@
         "research_types": {
           "status": "reviewed"
         }
-      }
+      },
+      "aggregated_institution_types": [],
+      "affiliations": [],
+      "current_institution": null,
+      "author_affiliation_indices": [
+        {
+          "author": "Tanusree Ghosh",
+          "indices": [],
+          "institution_ids": [],
+          "source": "unmapped",
+          "fallback": false
+        },
+        {
+          "author": "Ruchira Naskar",
+          "indices": [],
+          "institution_ids": [],
+          "source": "unmapped",
+          "fallback": false
+        }
+      ]
     },
     {
       "paper_id": "curated:26e3335c0d625676a231",
@@ -215834,63 +215489,51 @@
       "authors": [
         {
           "name": "João Phillipe Cardenuto",
-          "affiliation_indices": [
-            1
-          ],
+          "affiliation_indices": [],
           "is_current_marker_author": false,
-          "affiliation_source": "raw_affiliation",
+          "affiliation_source": "unmapped",
           "affiliation_fallback": false,
-          "affiliation_status": "mapped"
+          "affiliation_status": "unresolved"
         },
         {
           "name": "Sara Mandelli",
-          "affiliation_indices": [
-            2
-          ],
+          "affiliation_indices": [],
           "is_current_marker_author": false,
-          "affiliation_source": "raw_affiliation",
+          "affiliation_source": "unmapped",
           "affiliation_fallback": false,
-          "affiliation_status": "mapped"
+          "affiliation_status": "unresolved"
         },
         {
           "name": "Daniel Moreira",
-          "affiliation_indices": [
-            3
-          ],
+          "affiliation_indices": [],
           "is_current_marker_author": false,
-          "affiliation_source": "raw_affiliation",
+          "affiliation_source": "unmapped",
           "affiliation_fallback": false,
-          "affiliation_status": "mapped"
+          "affiliation_status": "unresolved"
         },
         {
           "name": "Paolo Bestagini",
-          "affiliation_indices": [
-            2
-          ],
+          "affiliation_indices": [],
           "is_current_marker_author": false,
-          "affiliation_source": "raw_affiliation",
+          "affiliation_source": "unmapped",
           "affiliation_fallback": false,
-          "affiliation_status": "mapped"
+          "affiliation_status": "unresolved"
         },
         {
           "name": "Edward J. Delp",
-          "affiliation_indices": [
-            4
-          ],
+          "affiliation_indices": [],
           "is_current_marker_author": false,
-          "affiliation_source": "raw_affiliation",
+          "affiliation_source": "unmapped",
           "affiliation_fallback": false,
-          "affiliation_status": "mapped"
+          "affiliation_status": "unresolved"
         },
         {
           "name": "Anderson Rocha",
-          "affiliation_indices": [
-            1
-          ],
+          "affiliation_indices": [],
           "is_current_marker_author": false,
-          "affiliation_source": "raw_affiliation",
+          "affiliation_source": "unmapped",
           "affiliation_fallback": false,
-          "affiliation_status": "mapped"
+          "affiliation_status": "unresolved"
         }
       ],
       "source_database": "openalex",
@@ -215901,317 +215544,22 @@
       "notes": "",
       "has_map_location": false,
       "map_record_count": 0,
-      "missing_affiliation": false,
+      "missing_affiliation": true,
       "missing_coordinates": false,
-      "coverage_status": "paper_only_review",
+      "coverage_status": "missing_affiliation",
       "aggregated_institutions": [],
       "aggregated_country_names": [],
       "aggregated_country_codes": [],
       "aggregated_regions": [],
       "aggregated_region_codes": [],
-      "curated_mappings": [
-        {
-          "mapping_id": "mapping:52ce396bb8d6c7a0b6bc",
-          "institution_id": "institution:14daf7f722d7d91d",
-          "institution": "Universidade Estadual de Campinas (UNICAMP)",
-          "institution_authors": [
-            "João Phillipe Cardenuto",
-            "Anderson Rocha"
-          ],
-          "raw_affiliation": "Recod.ai, Institute of Computing, Universidade Estadual de Campinas (UNICAMP),Artificial Intelligence Lab.,Campinas,SP,Brazil",
-          "mapping_status": "needs_review"
-        },
-        {
-          "mapping_id": "mapping:6a1f1135c52904549c2d",
-          "institution_id": "institution:1ee9da20656fd88b",
-          "institution": "Politecnico di Milano",
-          "institution_authors": [
-            "Sara Mandelli",
-            "Paolo Bestagini"
-          ],
-          "raw_affiliation": "Politecnico di Milano,Dipartimento di Elettronica, Informazione e Bioingegneria,Milan,Italy,20133",
-          "mapping_status": "needs_review"
-        },
-        {
-          "mapping_id": "mapping:1bf645607b0257dfbde5",
-          "institution_id": "institution:d30e2f168f8ccc03",
-          "institution": "Loyola University Chicago",
-          "institution_authors": [
-            "Daniel Moreira"
-          ],
-          "raw_affiliation": "Loyola University Chicago,Department of Computer Science,Chicago,IL,USA",
-          "mapping_status": "needs_review"
-        },
-        {
-          "mapping_id": "mapping:38ebe8aa01fb879c4361",
-          "institution_id": "institution:312d37d9636306c2",
-          "institution": "Purdue University West Lafayette",
-          "institution_authors": [
-            "Edward J. Delp"
-          ],
-          "raw_affiliation": "Purdue University,School of Electrical and Computer Engineering,West Lafayette,IN,USA",
-          "mapping_status": "needs_review"
-        }
-      ],
-      "author_institution_affiliations": [
-        {
-          "index": 1,
-          "institution_id": "institution:f4a883f8d9615a43",
-          "institution": "University of Campinas",
-          "institution_type": "university",
-          "authors": [],
-          "mapping_source": "raw_affiliation",
-          "mapping_fallback": true,
-          "source_institution_names": [
-            "Universidade Estadual de Campinas (UNICAMP)"
-          ],
-          "preliminary": true
-        },
-        {
-          "index": 2,
-          "institution_id": "institution:1ee9da20656fd88b",
-          "institution": "Politecnico di Milano (POLIMI)",
-          "institution_type": "university",
-          "authors": [],
-          "mapping_source": "raw_affiliation",
-          "mapping_fallback": true,
-          "source_institution_names": [
-            "Politecnico di Milano"
-          ],
-          "preliminary": true,
-          "canonical_name": "Politecnico di Milano",
-          "canonical_institution_name": "Politecnico di Milano",
-          "abbreviation": "POLIMI"
-        },
-        {
-          "index": 3,
-          "institution_id": "institution:d30e2f168f8ccc03",
-          "institution": "Loyola University Chicago (LUC)",
-          "institution_type": "university",
-          "authors": [],
-          "mapping_source": "raw_affiliation",
-          "mapping_fallback": true,
-          "source_institution_names": [
-            "Loyola University Chicago"
-          ],
-          "preliminary": true,
-          "canonical_name": "Loyola University Chicago",
-          "canonical_institution_name": "Loyola University Chicago",
-          "abbreviation": "LUC"
-        },
-        {
-          "index": 4,
-          "institution_id": "institution:90b589325857dff0",
-          "institution": "Purdue University",
-          "institution_type": "university",
-          "authors": [],
-          "mapping_source": "raw_affiliation",
-          "mapping_fallback": true,
-          "source_institution_names": [
-            "Purdue University West Lafayette"
-          ],
-          "preliminary": true
-        }
-      ],
-      "author_institution_indices": [
-        {
-          "author": "João Phillipe Cardenuto",
-          "institution_indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:f4a883f8d9615a43"
-          ]
-        },
-        {
-          "author": "Sara Mandelli",
-          "institution_indices": [
-            2
-          ],
-          "institution_ids": [
-            "institution:1ee9da20656fd88b"
-          ]
-        },
-        {
-          "author": "Daniel Moreira",
-          "institution_indices": [
-            3
-          ],
-          "institution_ids": [
-            "institution:d30e2f168f8ccc03"
-          ]
-        },
-        {
-          "author": "Paolo Bestagini",
-          "institution_indices": [
-            2
-          ],
-          "institution_ids": [
-            "institution:1ee9da20656fd88b"
-          ]
-        },
-        {
-          "author": "Edward J. Delp",
-          "institution_indices": [
-            4
-          ],
-          "institution_ids": [
-            "institution:90b589325857dff0"
-          ]
-        },
-        {
-          "author": "Anderson Rocha",
-          "institution_indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:f4a883f8d9615a43"
-          ]
-        }
-      ],
-      "author_affiliation_indices": [
-        {
-          "author": "João Phillipe Cardenuto",
-          "indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:f4a883f8d9615a43"
-          ],
-          "source": "raw_affiliation",
-          "fallback": false
-        },
-        {
-          "author": "Sara Mandelli",
-          "indices": [
-            2
-          ],
-          "institution_ids": [
-            "institution:1ee9da20656fd88b"
-          ],
-          "source": "raw_affiliation",
-          "fallback": false
-        },
-        {
-          "author": "Daniel Moreira",
-          "indices": [
-            3
-          ],
-          "institution_ids": [
-            "institution:d30e2f168f8ccc03"
-          ],
-          "source": "raw_affiliation",
-          "fallback": false
-        },
-        {
-          "author": "Paolo Bestagini",
-          "indices": [
-            2
-          ],
-          "institution_ids": [
-            "institution:1ee9da20656fd88b"
-          ],
-          "source": "raw_affiliation",
-          "fallback": false
-        },
-        {
-          "author": "Edward J. Delp",
-          "indices": [
-            4
-          ],
-          "institution_ids": [
-            "institution:90b589325857dff0"
-          ],
-          "source": "raw_affiliation",
-          "fallback": false
-        },
-        {
-          "author": "Anderson Rocha",
-          "indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:f4a883f8d9615a43"
-          ],
-          "source": "raw_affiliation",
-          "fallback": false
-        }
-      ],
-      "affiliations": [
-        {
-          "index": 1,
-          "name": "University of Campinas",
-          "canonical_name": "University of Campinas",
-          "institution_id": "institution:f4a883f8d9615a43",
-          "institution_type": "university",
-          "country": "",
-          "country_code": "",
-          "region": "",
-          "location_display": "",
-          "source_institution_names": [
-            "Universidade Estadual de Campinas (UNICAMP)"
-          ],
-          "preliminary": true
-        },
-        {
-          "index": 2,
-          "name": "Politecnico di Milano (POLIMI)",
-          "canonical_name": "Politecnico di Milano",
-          "institution_id": "institution:1ee9da20656fd88b",
-          "institution_type": "university",
-          "country": "",
-          "country_code": "",
-          "region": "",
-          "location_display": "",
-          "source_institution_names": [
-            "Politecnico di Milano"
-          ],
-          "preliminary": true,
-          "canonical_institution_name": "Politecnico di Milano",
-          "abbreviation": "POLIMI"
-        },
-        {
-          "index": 3,
-          "name": "Loyola University Chicago (LUC)",
-          "canonical_name": "Loyola University Chicago",
-          "institution_id": "institution:d30e2f168f8ccc03",
-          "institution_type": "university",
-          "country": "",
-          "country_code": "",
-          "region": "",
-          "location_display": "",
-          "source_institution_names": [
-            "Loyola University Chicago"
-          ],
-          "preliminary": true,
-          "canonical_institution_name": "Loyola University Chicago",
-          "abbreviation": "LUC"
-        },
-        {
-          "index": 4,
-          "name": "Purdue University",
-          "canonical_name": "Purdue University",
-          "institution_id": "institution:90b589325857dff0",
-          "institution_type": "university",
-          "country": "",
-          "country_code": "",
-          "region": "",
-          "location_display": "",
-          "source_institution_names": [
-            "Purdue University West Lafayette"
-          ],
-          "preliminary": true
-        }
-      ],
-      "current_institution": null,
+      "curated_mappings": [],
+      "author_institution_affiliations": [],
+      "author_institution_indices": [],
       "affiliation_review_state": "unreviewed",
       "institution_source": "automatic_fallback",
       "preliminary_affiliations": true,
       "resolution_notes": "Preliminary automatic affiliation evidence; not manually reviewed.",
       "aggregated_locations": [],
-      "aggregated_institution_types": [
-        "university"
-      ],
       "venue_id": "venue:wifs",
       "venue_acronym": "WIFS",
       "venue_track": "Main",
@@ -216227,20 +215575,12 @@
       "ambiguity_status": "unresolved",
       "venue_label": "IEEE International Workshop on Information Forensics and Security (WIFS)",
       "formal_url": "https://doi.org/10.1109/wifs61860.2024.10810680",
-      "search_institution_ids": [
-        "institution:14daf7f722d7d91d",
-        "institution:1ee9da20656fd88b",
-        "institution:d30e2f168f8ccc03",
-        "institution:312d37d9636306c2",
-        "institution:f4a883f8d9615a43",
-        "institution:90b589325857dff0"
-      ],
       "author_affiliation_counts": {
-        "mapped": 6,
+        "mapped": 0,
         "non_institutional": 0,
-        "unresolved": 0
+        "unresolved": 6
       },
-      "affiliation_complete": true,
+      "affiliation_complete": false,
       "venue_review_required": false,
       "metadata_status": {
         "overall": "Verified",
@@ -216277,7 +215617,54 @@
         "research_types": {
           "status": "reviewed"
         }
-      }
+      },
+      "aggregated_institution_types": [],
+      "affiliations": [],
+      "current_institution": null,
+      "author_affiliation_indices": [
+        {
+          "author": "João Phillipe Cardenuto",
+          "indices": [],
+          "institution_ids": [],
+          "source": "unmapped",
+          "fallback": false
+        },
+        {
+          "author": "Sara Mandelli",
+          "indices": [],
+          "institution_ids": [],
+          "source": "unmapped",
+          "fallback": false
+        },
+        {
+          "author": "Daniel Moreira",
+          "indices": [],
+          "institution_ids": [],
+          "source": "unmapped",
+          "fallback": false
+        },
+        {
+          "author": "Paolo Bestagini",
+          "indices": [],
+          "institution_ids": [],
+          "source": "unmapped",
+          "fallback": false
+        },
+        {
+          "author": "Edward J. Delp",
+          "indices": [],
+          "institution_ids": [],
+          "source": "unmapped",
+          "fallback": false
+        },
+        {
+          "author": "Anderson Rocha",
+          "indices": [],
+          "institution_ids": [],
+          "source": "unmapped",
+          "fallback": false
+        }
+      ]
     },
     {
       "title": "Exploring the Adversarial Robustness of CLIP for AI-generated Image Detection",

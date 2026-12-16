@@ -10,7 +10,7 @@ import csv,hashlib,io,json,re,subprocess
 from pathlib import Path
 
 MANIFEST = 'tests/fixtures/release_candidate_successor.json'
-MANIFEST_SHA256 = '9d11fa0c05ef6bd48474653a101a49136a39a21dd68547c5e8d8ae5bd247ae7c'
+MANIFEST_SHA256 = 'c644d137796841bb0f6e90d5a8a664174c7419a11c1f6884b974668b92f52b28'
 BASELINE = 'c3585347f94d2edc5496237744eb86c997559fbd'
 REVIEW = 'data/curated/review_decisions.csv'
 EXCLUSIONS = 'data/curated/paper_exclusions.csv'
@@ -135,7 +135,7 @@ def reviewed_rows(root):
 RELEASE_SOURCES = {
     'scripts/audit_public_institution_consistency.py': '5530159fd90792d38eb78500f46e9e9f96e8c9a06ad7a797323f64db68504783',
     'scripts/curated_export.py': '170129062bd00408a01e15791088eb08ddd915b769592d1d8e87354846f84087',
-    'scripts/export_public_preview.py': '9408a5d3fda1e585a3207dbbbacec61d7bf2540b50b037c1323ac3f5f2e03978',
+    'scripts/export_public_preview.py': '986afe4dd73a229481e10aef6382c9eb6b40249788ad98c1cae6c40709670f02',
     'scripts/report_public_relationship_location_completeness.py': '45f8c3a8f47d5701cd1be58d13eb72cb922a50c400579118d99f7633454c5d75',
     'scripts/serve_admin.py': 'cad20c14cb7e3ba69fb2d9ffd393648827bd829911c64502798b98b7e113f8ce',
     'scripts/venue_audit.py': '4a923daf21f60ef61a7b4b1c021a91448eacadf89f8577a0309886efb4c398e2',

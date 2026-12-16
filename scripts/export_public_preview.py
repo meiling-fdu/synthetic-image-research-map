@@ -29,6 +29,8 @@ try:
         CuratedExportError,
         PaperIdentityCache,
         PaperIdentityIndex,
+        _recalculate_paper_details,
+        _visible_affiliation_mappings,
         enforce_affiliation_source_precedence,
         has_explicit_primary_review,
         integrate_curated_records,
@@ -146,6 +148,8 @@ except ImportError:  # Direct execution from the scripts directory.
         CuratedExportError,
         PaperIdentityCache,
         PaperIdentityIndex,
+        _recalculate_paper_details,
+        _visible_affiliation_mappings,
         enforce_affiliation_source_precedence,
         has_explicit_primary_review,
         integrate_curated_records,
@@ -4590,6 +4594,32 @@ def select_public_curated_mappings(
     return selected, review_only
 
 
+def refresh_preserved_mapping_details(papers, markers, selected_mappings):
+    """Rebuild stale nested affiliations before they can become automatic evidence."""
+    selected_ids = {row.get("mapping_id") for row in selected_mappings}
+    cache = PaperIdentityCache()
+    mappings = PaperIdentityIndex(selected_mappings, cache)
+    locations = PaperIdentityIndex(markers, cache)
+    resolved = {row.get("mapping_id") for row in markers if row.get("mapping_id")}
+    for paper in papers:
+        if not any(row.get("mapping_status") == "needs_review"
+                   and row.get("mapping_id") not in selected_ids
+                   for row in paper.get("curated_mappings") or []):
+            continue
+        visible = _visible_affiliation_mappings(paper, mappings.matches(paper))
+        related = locations.matches(paper)
+        # Legacy numbering and search fields can independently restore a
+        # discarded institution even after the mapping itself is gone.
+        for record in [paper, *related]:
+            for key in ("author_affiliation_indices", "search_institution_ids",
+                        "aggregated_institution_types"):
+                record.pop(key, None)
+        _recalculate_paper_details(
+            paper, markers, selected_mappings, resolved,
+            matching_markers=related, matching_mappings=visible,
+        )
+
+
 def assert_public_mapping_projection(
     records: Sequence[Dict[str, Any]], selected_mappings: Sequence[Dict[str, Any]]
 ) -> None:
@@ -4599,6 +4629,9 @@ def assert_public_mapping_projection(
         if clean_text(row.get("mapping_id"))
     }
     for record in records:
+        for row in record.get("curated_mappings") or []:
+            if clean_text(row.get("mapping_status")) == "needs_review" and clean_text(row.get("mapping_id")) not in selected_ids:
+                raise PreviewExportError("Review-only mapping reached public details: " + clean_text(row.get("mapping_id")))
         if (
             clean_text(record.get("source_database")).casefold() == "curated"
             and clean_text(record.get("mapping_status")) == "needs_review"
@@ -4937,6 +4970,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 exclusion_rows,
             )
         )
+        refresh_preserved_mapping_details(integrated_papers, integrated_maps, curated_mappings)
         # Preservation may restore pre-review copies. Reapply the authoritative
         # curated corrections before rebuilding every derived affiliation field.
         apply_institution_author_overrides(integrated_maps, curated_author_overrides)
@@ -5039,6 +5073,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         preserve_equal_record_key_order(integrated_papers, previous_papers)
         preserve_equal_record_key_order(integrated_maps, previous_maps)
         assert_public_mapping_projection(integrated_maps, curated_mappings)
+        assert_public_mapping_projection(integrated_papers, curated_mappings)
         payload["records"] = integrated_maps
         paper_payload["records"] = integrated_papers
         payload["institution_aliases"] = exported_aliases
