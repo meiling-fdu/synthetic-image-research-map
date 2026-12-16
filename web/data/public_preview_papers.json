@@ -9,7 +9,7 @@
       "preprint",
       "book"
     ],
-    "public_preview_generated_at": "2026-12-14T08:46:29Z"
+    "public_preview_generated_at": "2026-12-16T06:19:19Z"
   },
   "records": [
     {
@@ -7882,9 +7882,11 @@
       "venue_track": "Main",
       "raw_venue": "ArXiv.org",
       "venue_aliases": [
-        "ArXiv.org",
-        "arXiv (Cornell University)",
-        "arXiv"
+        "ACM International Conference on Multimedia",
+        "ACM Multimedia",
+        "ACM MM",
+        "Proceedings of the 1st on Deepfake Forensics Workshop: Detection, Attribution, Recognition, and Adversarial Challenges in the Era of AI-Generated Media",
+        "MM"
       ],
       "ambiguity_status": "resolved",
       "venue_label": "ACM International Conference on Multimedia (ACM MM)",
@@ -7938,7 +7940,7 @@
       "publication_status": "published",
       "preprint_date": "2026-04-18",
       "paper_id": "curated:d611cbd845b6a598c1ac",
-      "metadata_source": "Primary-source review 2026-12-03: https://arxiv.org/abs/2604.16879; arXiv author order has eight names. The current OpenAlex preview has a duplicate/reversed Bingde Hu entry; correct the byline and retain the 2026 preprint year.",
+      "metadata_source": "Primary-source review 2026-12-03: https://arxiv.org/abs/2604.16879; arXiv author order has eight names. The current OpenAlex preview has a duplicate/reversed Bingde Hu entry; correct the byline and retain the 2026 preprint year. | Formal publication supersedes preprint metadata. November reviewed publication_details.json openalex:W7155245437 and https://doi.org/10.1145/3767308.3836052. Retain verified arXiv byline and version link.",
       "curation_status": "confirmed",
       "review_status": "reviewed",
       "affiliations": [
@@ -24857,6 +24859,715 @@
           "status": "reviewed"
         }
       }
+    },
+    {
+      "title": "Code-in-the-Loop Forensics: Agentic Tool Use for Image Forgery Detection",
+      "in_scope": true,
+      "year": 2026,
+      "publication_year": 2026,
+      "publication_date": "2026-09-14",
+      "venue": "European Conference on Computer Vision",
+      "venue_name": "European Conference on Computer Vision",
+      "venue_type": "conference",
+      "publisher": "",
+      "publication_type": "conference",
+      "abstract": "",
+      "abstract_source": "",
+      "ai_summary": "",
+      "doi": "10.1007/978-3-032-37592-6_12",
+      "arxiv_id": "2512.16300",
+      "arxiv_url": "https://arxiv.org/abs/2512.16300",
+      "arxiv_year": null,
+      "has_arxiv_version": true,
+      "paper_url": "https://doi.org/10.1007/978-3-032-37592-6_12",
+      "primary_url": "https://doi.org/10.1007/978-3-032-37592-6_12",
+      "landing_page_url": "http://arxiv.org/abs/2512.16300",
+      "openalex_url": "https://openalex.org/W4417529984",
+      "is_arxiv_preprint": false,
+      "url": "https://doi.org/10.1007/978-3-032-37592-6_12",
+      "authors": [
+        {
+          "name": "Fanrui Zhang",
+          "affiliation_indices": [
+            1,
+            2
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Qiang Zhang",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Sizhuo Zhou",
+          "affiliation_indices": [
+            1,
+            2
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Jianwen Sun",
+          "affiliation_indices": [
+            2
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Chuanhao Li",
+          "affiliation_indices": [
+            3
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Jiaxin Ai",
+          "affiliation_indices": [
+            2
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Yukang Feng",
+          "affiliation_indices": [
+            2
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Yujie Zhang",
+          "affiliation_indices": [
+            2
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Wenjie Li",
+          "affiliation_indices": [
+            2
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Zizhen Li",
+          "affiliation_indices": [
+            2
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Yifan Chang",
+          "affiliation_indices": [
+            1,
+            2
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Jiawei Liu",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Kaipeng Zhang",
+          "affiliation_indices": [
+            2,
+            3
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        }
+      ],
+      "source_database": "openalex",
+      "needs_review": false,
+      "notes": "Imported from next50 missing key-paper OpenAlex strong match; broad paper-level preview eligible; affiliation/location repair may still be needed.",
+      "has_map_location": true,
+      "map_record_count": 3,
+      "missing_affiliation": false,
+      "missing_coordinates": false,
+      "coverage_status": "map_ready",
+      "aggregated_institutions": [
+        "University of Science and Technology of China",
+        "Shanghai Innovation Institute",
+        "Shanghai Artificial Intelligence Laboratory"
+      ],
+      "aggregated_country_names": [
+        "China"
+      ],
+      "aggregated_country_codes": [
+        "CN"
+      ],
+      "aggregated_regions": [
+        "Anhui",
+        "Shanghai"
+      ],
+      "aggregated_region_codes": [],
+      "curated_mappings": [
+        {
+          "mapping_id": "mapping:65553ec031daab2e50c2",
+          "institution_id": "institution:e721b03b6f6c172d",
+          "location_id": "",
+          "institution": "University of Science and Technology of China",
+          "institution_authors": [
+            "Fanrui Zhang",
+            "Qiang Zhang",
+            "Sizhuo Zhou",
+            "Yifan Chang",
+            "Jiawei Liu"
+          ],
+          "raw_affiliation": "University of Science and Technology of China, China",
+          "mapping_status": "active",
+          "affiliation_order": 1
+        },
+        {
+          "mapping_id": "mapping:1040f477944c073d37a5",
+          "institution_id": "institution:9a0d85eff850f04a",
+          "location_id": "",
+          "institution": "Shanghai Innovation Institute",
+          "institution_authors": [
+            "Fanrui Zhang",
+            "Sizhuo Zhou",
+            "Jianwen Sun",
+            "Jiaxin Ai",
+            "Yukang Feng",
+            "Yujie Zhang",
+            "Wenjie Li",
+            "Zizhen Li",
+            "Yifan Chang",
+            "Kaipeng Zhang"
+          ],
+          "raw_affiliation": "Shanghai Innovation Institute, China",
+          "mapping_status": "active",
+          "affiliation_order": 2
+        },
+        {
+          "mapping_id": "mapping:2e324f5c504ec3a87263",
+          "institution_id": "institution:c107a95b6cb53ac5",
+          "location_id": "",
+          "institution": "Shanghai Artificial Intelligence Laboratory",
+          "institution_authors": [
+            "Chuanhao Li",
+            "Kaipeng Zhang"
+          ],
+          "raw_affiliation": "Shanghai Artificial Intelligence Laboratory, China",
+          "mapping_status": "active",
+          "affiliation_order": 3
+        }
+      ],
+      "author_institution_affiliations": [
+        {
+          "index": 1,
+          "institution_id": "institution:e721b03b6f6c172d",
+          "institution": "University of Science and Technology of China",
+          "institution_type": "university",
+          "authors": [
+            "Fanrui Zhang",
+            "Qiang Zhang",
+            "Sizhuo Zhou",
+            "Yifan Chang",
+            "Jiawei Liu"
+          ],
+          "mapping_source": "curated_admin",
+          "mapping_fallback": false
+        },
+        {
+          "index": 2,
+          "institution_id": "institution:9a0d85eff850f04a",
+          "institution": "Shanghai Innovation Institute",
+          "institution_type": "research_unit",
+          "authors": [
+            "Fanrui Zhang",
+            "Sizhuo Zhou",
+            "Jianwen Sun",
+            "Jiaxin Ai",
+            "Yukang Feng",
+            "Yujie Zhang",
+            "Wenjie Li",
+            "Zizhen Li",
+            "Yifan Chang",
+            "Kaipeng Zhang"
+          ],
+          "mapping_source": "curated_admin",
+          "mapping_fallback": false
+        },
+        {
+          "index": 3,
+          "institution_id": "institution:c107a95b6cb53ac5",
+          "institution": "Shanghai Artificial Intelligence Laboratory",
+          "institution_type": "research_unit",
+          "authors": [
+            "Chuanhao Li",
+            "Kaipeng Zhang"
+          ],
+          "mapping_source": "curated_admin",
+          "mapping_fallback": false
+        }
+      ],
+      "author_institution_indices": [
+        {
+          "author": "Fanrui Zhang",
+          "institution_indices": [
+            1,
+            2
+          ],
+          "institution_ids": [
+            "institution:e721b03b6f6c172d",
+            "institution:9a0d85eff850f04a"
+          ]
+        },
+        {
+          "author": "Qiang Zhang",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:e721b03b6f6c172d"
+          ]
+        },
+        {
+          "author": "Sizhuo Zhou",
+          "institution_indices": [
+            1,
+            2
+          ],
+          "institution_ids": [
+            "institution:e721b03b6f6c172d",
+            "institution:9a0d85eff850f04a"
+          ]
+        },
+        {
+          "author": "Jianwen Sun",
+          "institution_indices": [
+            2
+          ],
+          "institution_ids": [
+            "institution:9a0d85eff850f04a"
+          ]
+        },
+        {
+          "author": "Chuanhao Li",
+          "institution_indices": [
+            3
+          ],
+          "institution_ids": [
+            "institution:c107a95b6cb53ac5"
+          ]
+        },
+        {
+          "author": "Jiaxin Ai",
+          "institution_indices": [
+            2
+          ],
+          "institution_ids": [
+            "institution:9a0d85eff850f04a"
+          ]
+        },
+        {
+          "author": "Yukang Feng",
+          "institution_indices": [
+            2
+          ],
+          "institution_ids": [
+            "institution:9a0d85eff850f04a"
+          ]
+        },
+        {
+          "author": "Yujie Zhang",
+          "institution_indices": [
+            2
+          ],
+          "institution_ids": [
+            "institution:9a0d85eff850f04a"
+          ]
+        },
+        {
+          "author": "Wenjie Li",
+          "institution_indices": [
+            2
+          ],
+          "institution_ids": [
+            "institution:9a0d85eff850f04a"
+          ]
+        },
+        {
+          "author": "Zizhen Li",
+          "institution_indices": [
+            2
+          ],
+          "institution_ids": [
+            "institution:9a0d85eff850f04a"
+          ]
+        },
+        {
+          "author": "Yifan Chang",
+          "institution_indices": [
+            1,
+            2
+          ],
+          "institution_ids": [
+            "institution:e721b03b6f6c172d",
+            "institution:9a0d85eff850f04a"
+          ]
+        },
+        {
+          "author": "Jiawei Liu",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:e721b03b6f6c172d"
+          ]
+        },
+        {
+          "author": "Kaipeng Zhang",
+          "institution_indices": [
+            2,
+            3
+          ],
+          "institution_ids": [
+            "institution:9a0d85eff850f04a",
+            "institution:c107a95b6cb53ac5"
+          ]
+        }
+      ],
+      "author_affiliation_indices": [
+        {
+          "author": "Fanrui Zhang",
+          "indices": [
+            1,
+            2
+          ],
+          "institution_ids": [
+            "institution:e721b03b6f6c172d",
+            "institution:9a0d85eff850f04a"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Qiang Zhang",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:e721b03b6f6c172d"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Sizhuo Zhou",
+          "indices": [
+            1,
+            2
+          ],
+          "institution_ids": [
+            "institution:e721b03b6f6c172d",
+            "institution:9a0d85eff850f04a"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Jianwen Sun",
+          "indices": [
+            2
+          ],
+          "institution_ids": [
+            "institution:9a0d85eff850f04a"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Chuanhao Li",
+          "indices": [
+            3
+          ],
+          "institution_ids": [
+            "institution:c107a95b6cb53ac5"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Jiaxin Ai",
+          "indices": [
+            2
+          ],
+          "institution_ids": [
+            "institution:9a0d85eff850f04a"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Yukang Feng",
+          "indices": [
+            2
+          ],
+          "institution_ids": [
+            "institution:9a0d85eff850f04a"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Yujie Zhang",
+          "indices": [
+            2
+          ],
+          "institution_ids": [
+            "institution:9a0d85eff850f04a"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Wenjie Li",
+          "indices": [
+            2
+          ],
+          "institution_ids": [
+            "institution:9a0d85eff850f04a"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Zizhen Li",
+          "indices": [
+            2
+          ],
+          "institution_ids": [
+            "institution:9a0d85eff850f04a"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Yifan Chang",
+          "indices": [
+            1,
+            2
+          ],
+          "institution_ids": [
+            "institution:e721b03b6f6c172d",
+            "institution:9a0d85eff850f04a"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Jiawei Liu",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:e721b03b6f6c172d"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Kaipeng Zhang",
+          "indices": [
+            2,
+            3
+          ],
+          "institution_ids": [
+            "institution:9a0d85eff850f04a",
+            "institution:c107a95b6cb53ac5"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        }
+      ],
+      "affiliation_review_state": "curated",
+      "institution_source": "curated",
+      "preliminary_affiliations": false,
+      "aggregated_locations": [
+        {
+          "institution_name": "University of Science and Technology of China",
+          "institution_id": "institution:e721b03b6f6c172d",
+          "institution_type": "university",
+          "country": "China",
+          "country_code": "CN",
+          "region": "Anhui",
+          "region_code": "",
+          "location_display": "Anhui, China"
+        },
+        {
+          "institution_name": "Shanghai Innovation Institute",
+          "institution_id": "institution:9a0d85eff850f04a",
+          "institution_type": "research_unit",
+          "country": "China",
+          "country_code": "CN",
+          "region": "Shanghai",
+          "region_code": "",
+          "location_display": "Shanghai, China"
+        },
+        {
+          "institution_name": "Shanghai Artificial Intelligence Laboratory",
+          "institution_id": "institution:c107a95b6cb53ac5",
+          "institution_type": "research_unit",
+          "country": "China",
+          "country_code": "CN",
+          "region": "Shanghai",
+          "region_code": "",
+          "location_display": "Shanghai, China"
+        }
+      ],
+      "aggregated_institution_types": [
+        "university",
+        "research_unit"
+      ],
+      "venue_id": "venue:eccv",
+      "venue_acronym": "ECCV",
+      "venue_track": "Main",
+      "raw_venue": "ArXiv.org",
+      "venue_aliases": [
+        "European Conference on Computer Vision (ECCV)",
+        "European Conference on Computer Vision",
+        "European Conference on Computer Vision (ECCV) Workshops",
+        "Computer Vision – ECCV 2024 Workshops",
+        "ECCV"
+      ],
+      "ambiguity_status": "resolved",
+      "venue_label": "European Conference on Computer Vision (ECCV)",
+      "formal_url": "https://doi.org/10.1007/978-3-032-37592-6_12",
+      "search_institution_ids": [
+        "institution:e721b03b6f6c172d",
+        "institution:9a0d85eff850f04a",
+        "institution:c107a95b6cb53ac5"
+      ],
+      "author_affiliation_counts": {
+        "mapped": 13,
+        "non_institutional": 0,
+        "unresolved": 0
+      },
+      "affiliation_complete": true,
+      "venue_review_required": false,
+      "metadata_status": {
+        "overall": "Verified",
+        "default_field_status": "Verified",
+        "field_overrides": {
+          "affiliations": {
+            "status": "Curated",
+            "source": "Manual curation"
+          }
+        },
+        "source": "arXiv"
+      },
+      "tasks": [
+        "detection"
+      ],
+      "image_scopes": [
+        "fully_generated",
+        "generative_editing"
+      ],
+      "research_types": [
+        "method",
+        "dataset",
+        "benchmark"
+      ],
+      "taxonomy_status": "reviewed",
+      "taxonomy_review": {
+        "tasks": {
+          "status": "reviewed"
+        },
+        "image_scopes": {
+          "status": "reviewed"
+        },
+        "research_types": {
+          "status": "reviewed"
+        }
+      },
+      "publication_status": "published",
+      "preprint_date": "2025-12-18",
+      "paper_id": "curated:4a8b400b8df00495aa56",
+      "metadata_source": "Primary-source review 2026-12-03: https://arxiv.org/abs/2512.16300; Official arXiv record gives this ordered byline; baseline orders the last ten contributors incorrectly. | Formal publication supersedes preprint metadata. November reviewed publication_details.json openalex:W4417529984 and https://doi.org/10.1007/978-3-032-37592-6_12. Retain verified arXiv byline and version link.",
+      "curation_status": "confirmed",
+      "review_status": "reviewed",
+      "affiliations": [
+        {
+          "index": 1,
+          "name": "University of Science and Technology of China",
+          "canonical_name": "University of Science and Technology of China",
+          "institution_id": "institution:e721b03b6f6c172d",
+          "institution_type": "university",
+          "country": "China",
+          "country_code": "",
+          "region": "Anhui",
+          "location_display": "Anhui, China"
+        },
+        {
+          "index": 2,
+          "name": "Shanghai Innovation Institute",
+          "canonical_name": "Shanghai Innovation Institute",
+          "institution_id": "institution:9a0d85eff850f04a",
+          "institution_type": "research_unit",
+          "country": "China",
+          "country_code": "",
+          "region": "Shanghai",
+          "location_display": "Shanghai, China"
+        },
+        {
+          "index": 3,
+          "name": "Shanghai Artificial Intelligence Laboratory",
+          "canonical_name": "Shanghai Artificial Intelligence Laboratory",
+          "institution_id": "institution:c107a95b6cb53ac5",
+          "institution_type": "research_unit",
+          "country": "China",
+          "country_code": "",
+          "region": "Shanghai",
+          "location_display": "Shanghai, China"
+        }
+      ],
+      "current_institution": null
     },
     {
       "paper_id": "curated:ba0669dd843c9defd483",
@@ -109060,6 +109771,400 @@
       }
     },
     {
+      "title": "Take Fake as Real: Realistic-Like Robust Black-Box Adversarial Attack to Evade AIGC Detection",
+      "in_scope": true,
+      "year": 2026,
+      "publication_year": 2026,
+      "publication_date": "",
+      "venue": "IEEE Transactions on Circuits and Systems for Video Technology",
+      "venue_name": "IEEE Transactions on Circuits and Systems for Video Technology",
+      "venue_type": "journal",
+      "publisher": "Cornell University",
+      "publication_type": "journal",
+      "abstract": "",
+      "abstract_source": "",
+      "ai_summary": "",
+      "doi": "10.1109/tcsvt.2025.3642768",
+      "arxiv_id": "2412.06727",
+      "arxiv_url": "https://arxiv.org/abs/2412.06727",
+      "arxiv_year": null,
+      "has_arxiv_version": true,
+      "paper_url": "https://doi.org/10.1109/tcsvt.2025.3642768",
+      "primary_url": "https://doi.org/10.1109/tcsvt.2025.3642768",
+      "landing_page_url": "http://arxiv.org/abs/2412.06727",
+      "openalex_url": "https://openalex.org/W4405254427",
+      "is_arxiv_preprint": false,
+      "url": "https://doi.org/10.1109/tcsvt.2025.3642768",
+      "authors": [
+        {
+          "name": "Caiyun Xie",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Dengpan Ye",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Yunming Zhang",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Long Tang",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Yunna Lv",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Jiacheng Deng",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        },
+        {
+          "name": "Jiawei Song",
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": false,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
+          "affiliation_status": "mapped"
+        }
+      ],
+      "source_database": "openalex",
+      "needs_review": false,
+      "notes": "Automatically extracted OpenAlex candidate; all metadata and preliminary labels require manual review. Imported from a manual import-ready CSV. Strong OpenAlex title match; ready for broad paper-level import. Marker depends on affiliation/coordinates.",
+      "has_map_location": true,
+      "map_record_count": 1,
+      "missing_affiliation": false,
+      "missing_coordinates": false,
+      "coverage_status": "map_ready",
+      "aggregated_institutions": [
+        "Wuhan University"
+      ],
+      "aggregated_country_names": [
+        "China"
+      ],
+      "aggregated_country_codes": [
+        "CN"
+      ],
+      "aggregated_regions": [
+        "Hubei"
+      ],
+      "aggregated_region_codes": [],
+      "curated_mappings": [
+        {
+          "mapping_id": "mapping:acf672a05f9b2a094a94",
+          "institution_id": "institution:f23b95ce92de4591",
+          "location_id": "",
+          "institution": "Wuhan University",
+          "institution_authors": [
+            "Caiyun Xie",
+            "Dengpan Ye",
+            "Yunming Zhang",
+            "Long Tang",
+            "Yunna Lv",
+            "Jiacheng Deng",
+            "Jiawei Song"
+          ],
+          "raw_affiliation": "Key Laboratory of Aerospace Information Security and Trusted Computing, Ministry of Education, School of Cyber Science and Engineering, Wuhan University, China, 430072",
+          "mapping_status": "active",
+          "affiliation_order": 1
+        }
+      ],
+      "author_institution_affiliations": [
+        {
+          "index": 1,
+          "institution_id": "institution:f23b95ce92de4591",
+          "institution": "Wuhan University",
+          "institution_type": "university",
+          "authors": [
+            "Caiyun Xie",
+            "Dengpan Ye",
+            "Yunming Zhang",
+            "Long Tang",
+            "Yunna Lv",
+            "Jiacheng Deng",
+            "Jiawei Song"
+          ],
+          "mapping_source": "curated_admin",
+          "mapping_fallback": false
+        }
+      ],
+      "author_institution_indices": [
+        {
+          "author": "Caiyun Xie",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:f23b95ce92de4591"
+          ]
+        },
+        {
+          "author": "Dengpan Ye",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:f23b95ce92de4591"
+          ]
+        },
+        {
+          "author": "Yunming Zhang",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:f23b95ce92de4591"
+          ]
+        },
+        {
+          "author": "Long Tang",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:f23b95ce92de4591"
+          ]
+        },
+        {
+          "author": "Yunna Lv",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:f23b95ce92de4591"
+          ]
+        },
+        {
+          "author": "Jiacheng Deng",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:f23b95ce92de4591"
+          ]
+        },
+        {
+          "author": "Jiawei Song",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:f23b95ce92de4591"
+          ]
+        }
+      ],
+      "author_affiliation_indices": [
+        {
+          "author": "Caiyun Xie",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:f23b95ce92de4591"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Dengpan Ye",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:f23b95ce92de4591"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Yunming Zhang",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:f23b95ce92de4591"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Long Tang",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:f23b95ce92de4591"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Yunna Lv",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:f23b95ce92de4591"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Jiacheng Deng",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:f23b95ce92de4591"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        },
+        {
+          "author": "Jiawei Song",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:f23b95ce92de4591"
+          ],
+          "source": "curated_admin",
+          "fallback": false
+        }
+      ],
+      "affiliation_review_state": "curated",
+      "institution_source": "curated",
+      "preliminary_affiliations": false,
+      "aggregated_locations": [
+        {
+          "institution_name": "Wuhan University",
+          "institution_id": "institution:f23b95ce92de4591",
+          "institution_type": "university",
+          "country": "China",
+          "country_code": "CN",
+          "region": "Hubei",
+          "region_code": "",
+          "location_display": "Hubei, China"
+        }
+      ],
+      "aggregated_institution_types": [
+        "university"
+      ],
+      "venue_id": "venue:ieee-transactions-on-circuits-and-systems-for-video-technology",
+      "venue_acronym": "IEEE Trans. Circuits Syst. Video Technol.",
+      "venue_track": "",
+      "raw_venue": "arXiv (Cornell University)",
+      "venue_aliases": [
+        "IEEE Transactions on Circuits and Systems for Video Technology",
+        "IEEE Trans. Circuits Syst. Video Technol."
+      ],
+      "ambiguity_status": "resolved",
+      "venue_label": "IEEE Transactions on Circuits and Systems for Video Technology (IEEE Trans. Circuits Syst. Video Technol.)",
+      "formal_url": "https://doi.org/10.1109/tcsvt.2025.3642768",
+      "search_institution_ids": [
+        "institution:f23b95ce92de4591"
+      ],
+      "author_affiliation_counts": {
+        "mapped": 7,
+        "non_institutional": 0,
+        "unresolved": 0
+      },
+      "affiliation_complete": true,
+      "venue_review_required": false,
+      "metadata_status": {
+        "overall": "Verified",
+        "default_field_status": "Verified",
+        "field_overrides": {
+          "affiliations": {
+            "status": "Curated",
+            "source": "Manual curation"
+          }
+        },
+        "source": "arXiv"
+      },
+      "tasks": [
+        "detection"
+      ],
+      "image_scopes": [
+        "fully_generated"
+      ],
+      "research_types": [
+        "method",
+        "analysis_study"
+      ],
+      "taxonomy_status": "reviewed",
+      "taxonomy_review": {
+        "tasks": {
+          "status": "reviewed"
+        },
+        "image_scopes": {
+          "status": "reviewed"
+        },
+        "research_types": {
+          "status": "reviewed"
+        }
+      },
+      "publication_status": "published",
+      "preprint_date": "2024-12-09",
+      "paper_id": "curated:de43dcc3144fd95996b7",
+      "metadata_source": "Primary-source review 2026-12-03: https://arxiv.org/abs/2412.06727; Official arXiv record verifies title, ordered byline, preprint status and posting year; optional publisher DOI is not required. | Formal publication supersedes preprint metadata. November reviewed publication_details.json openalex:W4405254427 and https://doi.org/10.1109/tcsvt.2025.3642768. Retain verified arXiv byline and version link.",
+      "curation_status": "confirmed",
+      "review_status": "reviewed",
+      "affiliations": [
+        {
+          "index": 1,
+          "name": "Wuhan University",
+          "canonical_name": "Wuhan University",
+          "institution_id": "institution:f23b95ce92de4591",
+          "institution_type": "university",
+          "country": "China",
+          "country_code": "",
+          "region": "Hubei",
+          "location_display": "Hubei, China"
+        }
+      ],
+      "current_institution": null
+    },
+    {
       "paper_id": "curated:98977aa8b726ead071fe",
       "title": "TAP Into the Patch Tokens: Leveraging Vision Foundation Model Features for AI-Generated Image Detection",
       "in_scope": true,
@@ -139592,713 +140697,6 @@
           "status": "reviewed"
         }
       }
-    },
-    {
-      "title": "Code-in-the-Loop Forensics: Agentic Tool Use for Image Forgery Detection",
-      "in_scope": true,
-      "year": 2026,
-      "publication_year": 2026,
-      "publication_date": "2026-09-14",
-      "venue": "European Conference on Computer Vision",
-      "venue_name": "European Conference on Computer Vision",
-      "venue_type": "conference",
-      "publisher": "",
-      "publication_type": "conference",
-      "abstract": "",
-      "abstract_source": "",
-      "ai_summary": "",
-      "doi": "10.1007/978-3-032-37592-6_12",
-      "arxiv_id": "2512.16300",
-      "arxiv_url": "https://arxiv.org/abs/2512.16300",
-      "arxiv_year": null,
-      "has_arxiv_version": true,
-      "paper_url": "https://doi.org/10.1007/978-3-032-37592-6_12",
-      "primary_url": "https://doi.org/10.1007/978-3-032-37592-6_12",
-      "landing_page_url": "http://arxiv.org/abs/2512.16300",
-      "openalex_url": "https://openalex.org/W4417529984",
-      "is_arxiv_preprint": false,
-      "url": "https://doi.org/10.1007/978-3-032-37592-6_12",
-      "authors": [
-        {
-          "name": "Fanrui Zhang",
-          "affiliation_indices": [
-            1,
-            2
-          ],
-          "is_current_marker_author": false,
-          "affiliation_source": "curated_admin",
-          "affiliation_fallback": false,
-          "affiliation_status": "mapped"
-        },
-        {
-          "name": "Qiang Zhang",
-          "affiliation_indices": [
-            1
-          ],
-          "is_current_marker_author": false,
-          "affiliation_source": "curated_admin",
-          "affiliation_fallback": false,
-          "affiliation_status": "mapped"
-        },
-        {
-          "name": "Sizhuo Zhou",
-          "affiliation_indices": [
-            1,
-            2
-          ],
-          "is_current_marker_author": false,
-          "affiliation_source": "curated_admin",
-          "affiliation_fallback": false,
-          "affiliation_status": "mapped"
-        },
-        {
-          "name": "Jianwen Sun",
-          "affiliation_indices": [
-            2
-          ],
-          "is_current_marker_author": false,
-          "affiliation_source": "curated_admin",
-          "affiliation_fallback": false,
-          "affiliation_status": "mapped"
-        },
-        {
-          "name": "Chuanhao Li",
-          "affiliation_indices": [
-            3
-          ],
-          "is_current_marker_author": false,
-          "affiliation_source": "curated_admin",
-          "affiliation_fallback": false,
-          "affiliation_status": "mapped"
-        },
-        {
-          "name": "Jiaxin Ai",
-          "affiliation_indices": [
-            2
-          ],
-          "is_current_marker_author": false,
-          "affiliation_source": "curated_admin",
-          "affiliation_fallback": false,
-          "affiliation_status": "mapped"
-        },
-        {
-          "name": "Yukang Feng",
-          "affiliation_indices": [
-            2
-          ],
-          "is_current_marker_author": false,
-          "affiliation_source": "curated_admin",
-          "affiliation_fallback": false,
-          "affiliation_status": "mapped"
-        },
-        {
-          "name": "Yujie Zhang",
-          "affiliation_indices": [
-            2
-          ],
-          "is_current_marker_author": false,
-          "affiliation_source": "curated_admin",
-          "affiliation_fallback": false,
-          "affiliation_status": "mapped"
-        },
-        {
-          "name": "Wenjie Li",
-          "affiliation_indices": [
-            2
-          ],
-          "is_current_marker_author": false,
-          "affiliation_source": "curated_admin",
-          "affiliation_fallback": false,
-          "affiliation_status": "mapped"
-        },
-        {
-          "name": "Zizhen Li",
-          "affiliation_indices": [
-            2
-          ],
-          "is_current_marker_author": false,
-          "affiliation_source": "curated_admin",
-          "affiliation_fallback": false,
-          "affiliation_status": "mapped"
-        },
-        {
-          "name": "Yifan Chang",
-          "affiliation_indices": [
-            1,
-            2
-          ],
-          "is_current_marker_author": false,
-          "affiliation_source": "curated_admin",
-          "affiliation_fallback": false,
-          "affiliation_status": "mapped"
-        },
-        {
-          "name": "Jiawei Liu",
-          "affiliation_indices": [
-            1
-          ],
-          "is_current_marker_author": false,
-          "affiliation_source": "curated_admin",
-          "affiliation_fallback": false,
-          "affiliation_status": "mapped"
-        },
-        {
-          "name": "Kaipeng Zhang",
-          "affiliation_indices": [
-            2,
-            3
-          ],
-          "is_current_marker_author": false,
-          "affiliation_source": "curated_admin",
-          "affiliation_fallback": false,
-          "affiliation_status": "mapped"
-        }
-      ],
-      "source_database": "openalex",
-      "needs_review": false,
-      "notes": "Imported from next50 missing key-paper OpenAlex strong match; broad paper-level preview eligible; affiliation/location repair may still be needed.",
-      "has_map_location": true,
-      "map_record_count": 3,
-      "missing_affiliation": false,
-      "missing_coordinates": false,
-      "coverage_status": "map_ready",
-      "aggregated_institutions": [
-        "University of Science and Technology of China",
-        "Shanghai Innovation Institute",
-        "Shanghai Artificial Intelligence Laboratory"
-      ],
-      "aggregated_country_names": [
-        "China"
-      ],
-      "aggregated_country_codes": [
-        "CN"
-      ],
-      "aggregated_regions": [
-        "Anhui",
-        "Shanghai"
-      ],
-      "aggregated_region_codes": [],
-      "curated_mappings": [
-        {
-          "mapping_id": "mapping:65553ec031daab2e50c2",
-          "institution_id": "institution:e721b03b6f6c172d",
-          "location_id": "",
-          "institution": "University of Science and Technology of China",
-          "institution_authors": [
-            "Fanrui Zhang",
-            "Qiang Zhang",
-            "Sizhuo Zhou",
-            "Yifan Chang",
-            "Jiawei Liu"
-          ],
-          "raw_affiliation": "University of Science and Technology of China, China",
-          "mapping_status": "active",
-          "affiliation_order": 1
-        },
-        {
-          "mapping_id": "mapping:1040f477944c073d37a5",
-          "institution_id": "institution:9a0d85eff850f04a",
-          "location_id": "",
-          "institution": "Shanghai Innovation Institute",
-          "institution_authors": [
-            "Fanrui Zhang",
-            "Sizhuo Zhou",
-            "Jianwen Sun",
-            "Jiaxin Ai",
-            "Yukang Feng",
-            "Yujie Zhang",
-            "Wenjie Li",
-            "Zizhen Li",
-            "Yifan Chang",
-            "Kaipeng Zhang"
-          ],
-          "raw_affiliation": "Shanghai Innovation Institute, China",
-          "mapping_status": "active",
-          "affiliation_order": 2
-        },
-        {
-          "mapping_id": "mapping:2e324f5c504ec3a87263",
-          "institution_id": "institution:c107a95b6cb53ac5",
-          "location_id": "",
-          "institution": "Shanghai Artificial Intelligence Laboratory",
-          "institution_authors": [
-            "Chuanhao Li",
-            "Kaipeng Zhang"
-          ],
-          "raw_affiliation": "Shanghai Artificial Intelligence Laboratory, China",
-          "mapping_status": "active",
-          "affiliation_order": 3
-        }
-      ],
-      "author_institution_affiliations": [
-        {
-          "index": 1,
-          "institution_id": "institution:e721b03b6f6c172d",
-          "institution": "University of Science and Technology of China",
-          "institution_type": "university",
-          "authors": [
-            "Fanrui Zhang",
-            "Qiang Zhang",
-            "Sizhuo Zhou",
-            "Yifan Chang",
-            "Jiawei Liu"
-          ],
-          "mapping_source": "curated_admin",
-          "mapping_fallback": false
-        },
-        {
-          "index": 2,
-          "institution_id": "institution:9a0d85eff850f04a",
-          "institution": "Shanghai Innovation Institute",
-          "institution_type": "research_unit",
-          "authors": [
-            "Fanrui Zhang",
-            "Sizhuo Zhou",
-            "Jianwen Sun",
-            "Jiaxin Ai",
-            "Yukang Feng",
-            "Yujie Zhang",
-            "Wenjie Li",
-            "Zizhen Li",
-            "Yifan Chang",
-            "Kaipeng Zhang"
-          ],
-          "mapping_source": "curated_admin",
-          "mapping_fallback": false
-        },
-        {
-          "index": 3,
-          "institution_id": "institution:c107a95b6cb53ac5",
-          "institution": "Shanghai Artificial Intelligence Laboratory",
-          "institution_type": "research_unit",
-          "authors": [
-            "Chuanhao Li",
-            "Kaipeng Zhang"
-          ],
-          "mapping_source": "curated_admin",
-          "mapping_fallback": false
-        }
-      ],
-      "author_institution_indices": [
-        {
-          "author": "Fanrui Zhang",
-          "institution_indices": [
-            1,
-            2
-          ],
-          "institution_ids": [
-            "institution:e721b03b6f6c172d",
-            "institution:9a0d85eff850f04a"
-          ]
-        },
-        {
-          "author": "Qiang Zhang",
-          "institution_indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:e721b03b6f6c172d"
-          ]
-        },
-        {
-          "author": "Sizhuo Zhou",
-          "institution_indices": [
-            1,
-            2
-          ],
-          "institution_ids": [
-            "institution:e721b03b6f6c172d",
-            "institution:9a0d85eff850f04a"
-          ]
-        },
-        {
-          "author": "Jianwen Sun",
-          "institution_indices": [
-            2
-          ],
-          "institution_ids": [
-            "institution:9a0d85eff850f04a"
-          ]
-        },
-        {
-          "author": "Chuanhao Li",
-          "institution_indices": [
-            3
-          ],
-          "institution_ids": [
-            "institution:c107a95b6cb53ac5"
-          ]
-        },
-        {
-          "author": "Jiaxin Ai",
-          "institution_indices": [
-            2
-          ],
-          "institution_ids": [
-            "institution:9a0d85eff850f04a"
-          ]
-        },
-        {
-          "author": "Yukang Feng",
-          "institution_indices": [
-            2
-          ],
-          "institution_ids": [
-            "institution:9a0d85eff850f04a"
-          ]
-        },
-        {
-          "author": "Yujie Zhang",
-          "institution_indices": [
-            2
-          ],
-          "institution_ids": [
-            "institution:9a0d85eff850f04a"
-          ]
-        },
-        {
-          "author": "Wenjie Li",
-          "institution_indices": [
-            2
-          ],
-          "institution_ids": [
-            "institution:9a0d85eff850f04a"
-          ]
-        },
-        {
-          "author": "Zizhen Li",
-          "institution_indices": [
-            2
-          ],
-          "institution_ids": [
-            "institution:9a0d85eff850f04a"
-          ]
-        },
-        {
-          "author": "Yifan Chang",
-          "institution_indices": [
-            1,
-            2
-          ],
-          "institution_ids": [
-            "institution:e721b03b6f6c172d",
-            "institution:9a0d85eff850f04a"
-          ]
-        },
-        {
-          "author": "Jiawei Liu",
-          "institution_indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:e721b03b6f6c172d"
-          ]
-        },
-        {
-          "author": "Kaipeng Zhang",
-          "institution_indices": [
-            2,
-            3
-          ],
-          "institution_ids": [
-            "institution:9a0d85eff850f04a",
-            "institution:c107a95b6cb53ac5"
-          ]
-        }
-      ],
-      "author_affiliation_indices": [
-        {
-          "author": "Fanrui Zhang",
-          "indices": [
-            1,
-            2
-          ],
-          "institution_ids": [
-            "institution:e721b03b6f6c172d",
-            "institution:9a0d85eff850f04a"
-          ],
-          "source": "curated_admin",
-          "fallback": false
-        },
-        {
-          "author": "Qiang Zhang",
-          "indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:e721b03b6f6c172d"
-          ],
-          "source": "curated_admin",
-          "fallback": false
-        },
-        {
-          "author": "Sizhuo Zhou",
-          "indices": [
-            1,
-            2
-          ],
-          "institution_ids": [
-            "institution:e721b03b6f6c172d",
-            "institution:9a0d85eff850f04a"
-          ],
-          "source": "curated_admin",
-          "fallback": false
-        },
-        {
-          "author": "Jianwen Sun",
-          "indices": [
-            2
-          ],
-          "institution_ids": [
-            "institution:9a0d85eff850f04a"
-          ],
-          "source": "curated_admin",
-          "fallback": false
-        },
-        {
-          "author": "Chuanhao Li",
-          "indices": [
-            3
-          ],
-          "institution_ids": [
-            "institution:c107a95b6cb53ac5"
-          ],
-          "source": "curated_admin",
-          "fallback": false
-        },
-        {
-          "author": "Jiaxin Ai",
-          "indices": [
-            2
-          ],
-          "institution_ids": [
-            "institution:9a0d85eff850f04a"
-          ],
-          "source": "curated_admin",
-          "fallback": false
-        },
-        {
-          "author": "Yukang Feng",
-          "indices": [
-            2
-          ],
-          "institution_ids": [
-            "institution:9a0d85eff850f04a"
-          ],
-          "source": "curated_admin",
-          "fallback": false
-        },
-        {
-          "author": "Yujie Zhang",
-          "indices": [
-            2
-          ],
-          "institution_ids": [
-            "institution:9a0d85eff850f04a"
-          ],
-          "source": "curated_admin",
-          "fallback": false
-        },
-        {
-          "author": "Wenjie Li",
-          "indices": [
-            2
-          ],
-          "institution_ids": [
-            "institution:9a0d85eff850f04a"
-          ],
-          "source": "curated_admin",
-          "fallback": false
-        },
-        {
-          "author": "Zizhen Li",
-          "indices": [
-            2
-          ],
-          "institution_ids": [
-            "institution:9a0d85eff850f04a"
-          ],
-          "source": "curated_admin",
-          "fallback": false
-        },
-        {
-          "author": "Yifan Chang",
-          "indices": [
-            1,
-            2
-          ],
-          "institution_ids": [
-            "institution:e721b03b6f6c172d",
-            "institution:9a0d85eff850f04a"
-          ],
-          "source": "curated_admin",
-          "fallback": false
-        },
-        {
-          "author": "Jiawei Liu",
-          "indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:e721b03b6f6c172d"
-          ],
-          "source": "curated_admin",
-          "fallback": false
-        },
-        {
-          "author": "Kaipeng Zhang",
-          "indices": [
-            2,
-            3
-          ],
-          "institution_ids": [
-            "institution:9a0d85eff850f04a",
-            "institution:c107a95b6cb53ac5"
-          ],
-          "source": "curated_admin",
-          "fallback": false
-        }
-      ],
-      "affiliation_review_state": "curated",
-      "institution_source": "curated",
-      "preliminary_affiliations": false,
-      "aggregated_locations": [
-        {
-          "institution_name": "University of Science and Technology of China",
-          "institution_id": "institution:e721b03b6f6c172d",
-          "institution_type": "university",
-          "country": "China",
-          "country_code": "CN",
-          "region": "Anhui",
-          "region_code": "",
-          "location_display": "Anhui, China"
-        },
-        {
-          "institution_name": "Shanghai Innovation Institute",
-          "institution_id": "institution:9a0d85eff850f04a",
-          "institution_type": "research_unit",
-          "country": "China",
-          "country_code": "CN",
-          "region": "Shanghai",
-          "region_code": "",
-          "location_display": "Shanghai, China"
-        },
-        {
-          "institution_name": "Shanghai Artificial Intelligence Laboratory",
-          "institution_id": "institution:c107a95b6cb53ac5",
-          "institution_type": "research_unit",
-          "country": "China",
-          "country_code": "CN",
-          "region": "Shanghai",
-          "region_code": "",
-          "location_display": "Shanghai, China"
-        }
-      ],
-      "aggregated_institution_types": [
-        "university",
-        "research_unit"
-      ],
-      "venue_id": "venue:eccv",
-      "venue_acronym": "ECCV",
-      "venue_track": "Main",
-      "raw_venue": "ArXiv.org",
-      "venue_aliases": [
-        "ArXiv.org",
-        "arXiv (Cornell University)",
-        "arXiv"
-      ],
-      "ambiguity_status": "resolved",
-      "venue_label": "European Conference on Computer Vision (ECCV)",
-      "formal_url": "https://doi.org/10.1007/978-3-032-37592-6_12",
-      "search_institution_ids": [
-        "institution:e721b03b6f6c172d",
-        "institution:9a0d85eff850f04a",
-        "institution:c107a95b6cb53ac5"
-      ],
-      "author_affiliation_counts": {
-        "mapped": 13,
-        "non_institutional": 0,
-        "unresolved": 0
-      },
-      "affiliation_complete": true,
-      "venue_review_required": false,
-      "metadata_status": {
-        "overall": "Verified",
-        "default_field_status": "Verified",
-        "field_overrides": {
-          "affiliations": {
-            "status": "Curated",
-            "source": "Manual curation"
-          }
-        },
-        "source": "arXiv"
-      },
-      "tasks": [
-        "detection"
-      ],
-      "image_scopes": [
-        "fully_generated",
-        "generative_editing"
-      ],
-      "research_types": [
-        "method",
-        "dataset",
-        "benchmark"
-      ],
-      "taxonomy_status": "reviewed",
-      "taxonomy_review": {
-        "tasks": {
-          "status": "reviewed"
-        },
-        "image_scopes": {
-          "status": "reviewed"
-        },
-        "research_types": {
-          "status": "reviewed"
-        }
-      },
-      "publication_status": "published",
-      "preprint_date": "2025-12-18",
-      "paper_id": "curated:4a8b400b8df00495aa56",
-      "metadata_source": "Primary-source review 2026-12-03: https://arxiv.org/abs/2512.16300; Official arXiv record gives this ordered byline; baseline orders the last ten contributors incorrectly.",
-      "curation_status": "confirmed",
-      "review_status": "reviewed",
-      "affiliations": [
-        {
-          "index": 1,
-          "name": "University of Science and Technology of China",
-          "canonical_name": "University of Science and Technology of China",
-          "institution_id": "institution:e721b03b6f6c172d",
-          "institution_type": "university",
-          "country": "China",
-          "country_code": "",
-          "region": "Anhui",
-          "location_display": "Anhui, China"
-        },
-        {
-          "index": 2,
-          "name": "Shanghai Innovation Institute",
-          "canonical_name": "Shanghai Innovation Institute",
-          "institution_id": "institution:9a0d85eff850f04a",
-          "institution_type": "research_unit",
-          "country": "China",
-          "country_code": "",
-          "region": "Shanghai",
-          "location_display": "Shanghai, China"
-        },
-        {
-          "index": 3,
-          "name": "Shanghai Artificial Intelligence Laboratory",
-          "canonical_name": "Shanghai Artificial Intelligence Laboratory",
-          "institution_id": "institution:c107a95b6cb53ac5",
-          "institution_type": "research_unit",
-          "country": "China",
-          "country_code": "",
-          "region": "Shanghai",
-          "location_display": "Shanghai, China"
-        }
-      ],
-      "current_institution": null
     },
     {
       "title": "Combating Dataset Misalignment for Robust AI-Generated Image Detection in the Real World",
@@ -231445,401 +231843,6 @@
         },
         "source": "DOI / Crossref"
       }
-    },
-    {
-      "title": "Take Fake as Real: Realistic-Like Robust Black-Box Adversarial Attack to Evade AIGC Detection",
-      "in_scope": true,
-      "year": 2026,
-      "publication_year": 2026,
-      "publication_date": "",
-      "venue": "IEEE Transactions on Circuits and Systems for Video Technology",
-      "venue_name": "IEEE Transactions on Circuits and Systems for Video Technology",
-      "venue_type": "journal",
-      "publisher": "Cornell University",
-      "publication_type": "journal",
-      "abstract": "",
-      "abstract_source": "",
-      "ai_summary": "",
-      "doi": "10.1109/tcsvt.2025.3642768",
-      "arxiv_id": "2412.06727",
-      "arxiv_url": "https://arxiv.org/abs/2412.06727",
-      "arxiv_year": null,
-      "has_arxiv_version": true,
-      "paper_url": "https://doi.org/10.1109/tcsvt.2025.3642768",
-      "primary_url": "https://doi.org/10.1109/tcsvt.2025.3642768",
-      "landing_page_url": "http://arxiv.org/abs/2412.06727",
-      "openalex_url": "https://openalex.org/W4405254427",
-      "is_arxiv_preprint": false,
-      "url": "https://doi.org/10.1109/tcsvt.2025.3642768",
-      "authors": [
-        {
-          "name": "Caiyun Xie",
-          "affiliation_indices": [
-            1
-          ],
-          "is_current_marker_author": false,
-          "affiliation_source": "curated_admin",
-          "affiliation_fallback": false,
-          "affiliation_status": "mapped"
-        },
-        {
-          "name": "Dengpan Ye",
-          "affiliation_indices": [
-            1
-          ],
-          "is_current_marker_author": false,
-          "affiliation_source": "curated_admin",
-          "affiliation_fallback": false,
-          "affiliation_status": "mapped"
-        },
-        {
-          "name": "Yunming Zhang",
-          "affiliation_indices": [
-            1
-          ],
-          "is_current_marker_author": false,
-          "affiliation_source": "curated_admin",
-          "affiliation_fallback": false,
-          "affiliation_status": "mapped"
-        },
-        {
-          "name": "Long Tang",
-          "affiliation_indices": [
-            1
-          ],
-          "is_current_marker_author": false,
-          "affiliation_source": "curated_admin",
-          "affiliation_fallback": false,
-          "affiliation_status": "mapped"
-        },
-        {
-          "name": "Yunna Lv",
-          "affiliation_indices": [
-            1
-          ],
-          "is_current_marker_author": false,
-          "affiliation_source": "curated_admin",
-          "affiliation_fallback": false,
-          "affiliation_status": "mapped"
-        },
-        {
-          "name": "Jiacheng Deng",
-          "affiliation_indices": [
-            1
-          ],
-          "is_current_marker_author": false,
-          "affiliation_source": "curated_admin",
-          "affiliation_fallback": false,
-          "affiliation_status": "mapped"
-        },
-        {
-          "name": "Jiawei Song",
-          "affiliation_indices": [
-            1
-          ],
-          "is_current_marker_author": false,
-          "affiliation_source": "curated_admin",
-          "affiliation_fallback": false,
-          "affiliation_status": "mapped"
-        }
-      ],
-      "source_database": "openalex",
-      "needs_review": false,
-      "notes": "Automatically extracted OpenAlex candidate; all metadata and preliminary labels require manual review. Imported from a manual import-ready CSV. Strong OpenAlex title match; ready for broad paper-level import. Marker depends on affiliation/coordinates.",
-      "has_map_location": true,
-      "map_record_count": 1,
-      "missing_affiliation": false,
-      "missing_coordinates": false,
-      "coverage_status": "map_ready",
-      "aggregated_institutions": [
-        "Wuhan University"
-      ],
-      "aggregated_country_names": [
-        "China"
-      ],
-      "aggregated_country_codes": [
-        "CN"
-      ],
-      "aggregated_regions": [
-        "Hubei"
-      ],
-      "aggregated_region_codes": [],
-      "curated_mappings": [
-        {
-          "mapping_id": "mapping:acf672a05f9b2a094a94",
-          "institution_id": "institution:f23b95ce92de4591",
-          "location_id": "",
-          "institution": "Wuhan University",
-          "institution_authors": [
-            "Caiyun Xie",
-            "Dengpan Ye",
-            "Yunming Zhang",
-            "Long Tang",
-            "Yunna Lv",
-            "Jiacheng Deng",
-            "Jiawei Song"
-          ],
-          "raw_affiliation": "Key Laboratory of Aerospace Information Security and Trusted Computing, Ministry of Education, School of Cyber Science and Engineering, Wuhan University, China, 430072",
-          "mapping_status": "active",
-          "affiliation_order": 1
-        }
-      ],
-      "author_institution_affiliations": [
-        {
-          "index": 1,
-          "institution_id": "institution:f23b95ce92de4591",
-          "institution": "Wuhan University",
-          "institution_type": "university",
-          "authors": [
-            "Caiyun Xie",
-            "Dengpan Ye",
-            "Yunming Zhang",
-            "Long Tang",
-            "Yunna Lv",
-            "Jiacheng Deng",
-            "Jiawei Song"
-          ],
-          "mapping_source": "curated_admin",
-          "mapping_fallback": false
-        }
-      ],
-      "author_institution_indices": [
-        {
-          "author": "Caiyun Xie",
-          "institution_indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:f23b95ce92de4591"
-          ]
-        },
-        {
-          "author": "Dengpan Ye",
-          "institution_indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:f23b95ce92de4591"
-          ]
-        },
-        {
-          "author": "Yunming Zhang",
-          "institution_indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:f23b95ce92de4591"
-          ]
-        },
-        {
-          "author": "Long Tang",
-          "institution_indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:f23b95ce92de4591"
-          ]
-        },
-        {
-          "author": "Yunna Lv",
-          "institution_indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:f23b95ce92de4591"
-          ]
-        },
-        {
-          "author": "Jiacheng Deng",
-          "institution_indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:f23b95ce92de4591"
-          ]
-        },
-        {
-          "author": "Jiawei Song",
-          "institution_indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:f23b95ce92de4591"
-          ]
-        }
-      ],
-      "author_affiliation_indices": [
-        {
-          "author": "Caiyun Xie",
-          "indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:f23b95ce92de4591"
-          ],
-          "source": "curated_admin",
-          "fallback": false
-        },
-        {
-          "author": "Dengpan Ye",
-          "indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:f23b95ce92de4591"
-          ],
-          "source": "curated_admin",
-          "fallback": false
-        },
-        {
-          "author": "Yunming Zhang",
-          "indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:f23b95ce92de4591"
-          ],
-          "source": "curated_admin",
-          "fallback": false
-        },
-        {
-          "author": "Long Tang",
-          "indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:f23b95ce92de4591"
-          ],
-          "source": "curated_admin",
-          "fallback": false
-        },
-        {
-          "author": "Yunna Lv",
-          "indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:f23b95ce92de4591"
-          ],
-          "source": "curated_admin",
-          "fallback": false
-        },
-        {
-          "author": "Jiacheng Deng",
-          "indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:f23b95ce92de4591"
-          ],
-          "source": "curated_admin",
-          "fallback": false
-        },
-        {
-          "author": "Jiawei Song",
-          "indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:f23b95ce92de4591"
-          ],
-          "source": "curated_admin",
-          "fallback": false
-        }
-      ],
-      "affiliation_review_state": "curated",
-      "institution_source": "curated",
-      "preliminary_affiliations": false,
-      "aggregated_locations": [
-        {
-          "institution_name": "Wuhan University",
-          "institution_id": "institution:f23b95ce92de4591",
-          "institution_type": "university",
-          "country": "China",
-          "country_code": "CN",
-          "region": "Hubei",
-          "region_code": "",
-          "location_display": "Hubei, China"
-        }
-      ],
-      "aggregated_institution_types": [
-        "university"
-      ],
-      "venue_id": "venue:ieee-transactions-on-circuits-and-systems-for-video-technology",
-      "venue_acronym": "IEEE Trans. Circuits Syst. Video Technol.",
-      "venue_track": "",
-      "raw_venue": "arXiv (Cornell University)",
-      "venue_aliases": [
-        "ArXiv.org",
-        "arXiv (Cornell University)",
-        "arXiv"
-      ],
-      "ambiguity_status": "resolved",
-      "venue_label": "IEEE Transactions on Circuits and Systems for Video Technology (IEEE Trans. Circuits Syst. Video Technol.)",
-      "formal_url": "https://doi.org/10.1109/tcsvt.2025.3642768",
-      "search_institution_ids": [
-        "institution:f23b95ce92de4591"
-      ],
-      "author_affiliation_counts": {
-        "mapped": 7,
-        "non_institutional": 0,
-        "unresolved": 0
-      },
-      "affiliation_complete": true,
-      "venue_review_required": false,
-      "metadata_status": {
-        "overall": "Verified",
-        "default_field_status": "Verified",
-        "field_overrides": {
-          "affiliations": {
-            "status": "Curated",
-            "source": "Manual curation"
-          }
-        },
-        "source": "arXiv"
-      },
-      "tasks": [
-        "detection"
-      ],
-      "image_scopes": [
-        "fully_generated"
-      ],
-      "research_types": [
-        "method",
-        "analysis_study"
-      ],
-      "taxonomy_status": "reviewed",
-      "taxonomy_review": {
-        "tasks": {
-          "status": "reviewed"
-        },
-        "image_scopes": {
-          "status": "reviewed"
-        },
-        "research_types": {
-          "status": "reviewed"
-        }
-      },
-      "publication_status": "published",
-      "preprint_date": "2024-12-09",
-      "paper_id": "curated:de43dcc3144fd95996b7",
-      "metadata_source": "Primary-source review 2026-12-03: https://arxiv.org/abs/2412.06727; Official arXiv record verifies title, ordered byline, preprint status and posting year; optional publisher DOI is not required.",
-      "curation_status": "confirmed",
-      "review_status": "reviewed",
-      "affiliations": [
-        {
-          "index": 1,
-          "name": "Wuhan University",
-          "canonical_name": "Wuhan University",
-          "institution_id": "institution:f23b95ce92de4591",
-          "institution_type": "university",
-          "country": "China",
-          "country_code": "",
-          "region": "Hubei",
-          "location_display": "Hubei, China"
-        }
-      ],
-      "current_institution": null
     },
     {
       "title": "Text Modality Oriented Image Feature Extraction for Detecting Diffusion-Based DeepFake",
