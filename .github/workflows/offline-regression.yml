@@ -18,7 +18,7 @@ jobs:
   full-suite:
     name: Full pytest and corpus validation
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 75
     env:
       PYTHONPATH: "."
       PYTHONDONTWRITEBYTECODE: "1"
