@@ -103,7 +103,7 @@ class AdminPaperTaxonomyFrontendTests(unittest.TestCase):
 const elements = {{}};
 function group(values) {{
   const inputs = values.map((value) => ({{ value, checked: false }}));
-  return {{ inputs, querySelectorAll: () => inputs }};
+  return {{ inputs, dataset: {{}}, querySelectorAll: () => inputs }};
 }}
 elements["metadata-tasks"] = group(["detection", "source_attribution", "localization"]);
 {helpers}

@@ -1,6 +1,7 @@
 """Exact candidate append acceptance without changing historical B5-05 truth."""
 import csv
 import io
+import subprocess
 from pathlib import Path
 import pytest
 from scripts import b4_08_ledger as ledger
@@ -20,7 +21,14 @@ def test_exact_historical_and_candidate_checks_remain_distinct():
     old=ledger.historical_ledger(ROOT)
     current=(ROOT/ledger.LEDGER).read_bytes()
     assert len(ledger.rows(old))==171
-    assert len(ledger.rows(current))==180
+    remote = subprocess.check_output(
+        ['git', '--no-optional-locks', 'show',
+         'c3585347f94d2edc5496237744eb86c997559fbd:data/curated/review_decisions.csv'],
+        cwd=ROOT)
+    assert len(ledger.rows(remote))==180
+    assert ledger.verify_candidate(ROOT,remote)==old
+    assert len(ledger.rows(current))==204
+    assert current.startswith(remote)
     assert ledger.verify_candidate(ROOT,current)==old
     assert history.actual_ledger(ROOT)==current
     assert history.sha256(old)==history.authorization()["actual_ledger_sha256"]

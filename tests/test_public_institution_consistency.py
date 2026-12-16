@@ -227,6 +227,10 @@ def test_production_frontend_normalizer_matches_every_curated_paper():
     script = r"""
 const fs = require('fs');
 const root = process.argv[1];
+const prior = JSON.parse(require('child_process').execFileSync('git', [
+  'show', 'c3585347f94d2edc5496237744eb86c997559fbd:web/data/public_preview_map_data.json'
+], {cwd: root, maxBuffer: 64 * 1024 * 1024}));
+const inherited = new Set(prior.records.map(row => row.mapping_id).filter(Boolean));
 const PaperDetailsHelpers = require(root + '/web/paper_details_helpers.js');
 const InstitutionDisplay = require(root + '/web/institution_display.js');
 const InstitutionTypeLabels = require(root + '/web/institution_type_labels.js');
@@ -244,7 +248,8 @@ let checked = 0;
 for (const paper of papers.filter(p => p.affiliation_review_state === 'curated')) {
   const related = markers.filter(m => paper.paper_id ? m.paper_id === paper.paper_id : m.title === paper.title);
   const visibleMappings = paper.curated_mappings.filter(m => m.mapping_status === 'active'
-    || (paper.curation_status === 'needs_review' && m.mapping_status === 'needs_review'));
+    || (m.mapping_status === 'needs_review' &&
+        (paper.curation_status === 'needs_review' || inherited.has(m.mapping_id))));
   const expected = [...new Set(visibleMappings.map(m => m.institution_id))].sort();
   const summaryIds = paper.aggregated_locations.map(a => a.institution_id).sort();
   if (JSON.stringify(expected) !== JSON.stringify(summaryIds)) throw new Error(paper.title + ': summary mismatch');

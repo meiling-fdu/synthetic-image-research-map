@@ -37,6 +37,12 @@ def audit_consistency(papers, markers, mappings):
     fallback remains allowed for papers with no accepted affiliation curation.
     """
     cache = PaperIdentityCache()
+    # Reuse the exporter policy without importing it during module initialization.
+    if __package__:
+        from .export_public_preview import select_public_curated_mappings
+    else:
+        from export_public_preview import select_public_curated_mappings
+    mappings, _ = select_public_curated_mappings(mappings, papers, markers)
     mapping_index = PaperIdentityIndex(mappings, cache)
     marker_index = PaperIdentityIndex(markers, cache)
     counts = Counter()

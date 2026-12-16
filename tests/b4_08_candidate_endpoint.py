@@ -28,7 +28,7 @@ def authenticate(root):
     if mismatched:
         # This named successor authenticates every changed/current file and
         # preserves the exact B4-08 descriptor and review-decision chain.
-        from tests.three_paper_candidate_endpoint import verify
+        from tests.release_candidate_successor import current_successor as verify
         successor = verify(root)
         assert set(mismatched) <= set(successor["files"]), "Unreviewed B4-08 operand"
     verify_candidate(root,(root/"data/curated/review_decisions.csv").read_bytes())
@@ -41,7 +41,7 @@ def predecessor_operand(root, path, observed, expected):
     assert observed==path.read_bytes(), "Injected historical rollback or candidate mutation"
     observed_sha = hashlib.sha256(observed).hexdigest()
     if relative not in PATHS or observed_sha != value["sha256"][relative]:
-        from tests.three_paper_candidate_endpoint import verify
+        from tests.release_candidate_successor import current_successor as verify
         successor = verify(root)
         assert relative in successor["files"], "Unreviewed successor operand"
         assert observed_sha == successor["files"][relative]["candidate_sha256"]

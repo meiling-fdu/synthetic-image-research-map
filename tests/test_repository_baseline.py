@@ -19,7 +19,7 @@ from tests.baseline_expectations import (
     PUBLIC_PAPERS_WITHOUT_MAP,
     RELEASE_REPOSITORY_BASELINE,
 )
-from tests.november_live_expectations import (
+from tests.release_live_expectations import (
     CURRENT_REPOSITORY_BASELINE,
     CURATED_PAPERS_AWAITING_COORDINATES,
     BIBLIOGRAPHY_ONLY_PENDING_AFFILIATIONS,

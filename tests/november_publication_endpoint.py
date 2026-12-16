@@ -53,6 +53,16 @@ def operands(root):
                 raise AssertionError('Changed actual B5-04 operand: ' + relative) from error
             current = observed
         versions[root / relative] = current, historical
+    # Later derived reports are authenticated by the complete release successor.
+    # The original seven November operands and their manifest remain unchanged.
+    from tests.release_candidate_successor import verify as release_verify
+    release = release_verify(root)
+    for relative in ('data/manual/missing_author_mappings_report.csv',
+                     'docs/missing_author_mappings_report.md'):
+        assert relative in release['files'], relative
+        historical = git('show', f'{PREDECESSOR}:{relative}')
+        assert b504.sha256(historical) == historical_hashes[relative], relative
+        versions[root / relative] = (root / relative).read_bytes(), historical
     return versions
 
 
@@ -70,6 +80,8 @@ def versioned_guard(original, live_root):
             current, historical = versions[path]
             # Authenticate the live checkout even when the caller supplies a reader.
             if observed != current or (reader is not None and path.read_bytes() != current):
+                if path.relative_to(root).as_posix() not in VERSIONED:
+                    raise AssertionError('Changed actual B5-04 operand: ' + str(path.relative_to(root)))
                 try:
                     from tests.b4_08_candidate_endpoint import predecessor_operand
                     observed = predecessor_operand(root, path, observed, current)

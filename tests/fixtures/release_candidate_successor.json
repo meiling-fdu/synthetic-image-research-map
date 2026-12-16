@@ -1,0 +1,172 @@
+{
+  "schema": "curation_release_candidate_successor_v1",
+  "baseline_commit": "c3585347f94d2edc5496237744eb86c997559fbd",
+  "files": {
+    "data/curated/papers.csv": {
+      "baseline_sha256": "ad09c755c08968c85b0e8881a80a1fe9902cafa1f7700c8088caa5d128654fad",
+      "candidate_sha256": "8ffc2ceacb50c715b8d134d6ea085acc3769c108545c5a7925b2068256e70bef"
+    },
+    "data/curated/paper_taxonomy.csv": {
+      "baseline_sha256": "8f24175364fda6a25f0eb94f57c514a12c78247f49756137bbb7bd67ec9657e5",
+      "candidate_sha256": "8f24175364fda6a25f0eb94f57c514a12c78247f49756137bbb7bd67ec9657e5"
+    },
+    "data/curated/author_institution_mappings.csv": {
+      "baseline_sha256": "490d4c29e860dcb8435bfe22ad9786e21df3bfbac3886a281118104ba39f2769",
+      "candidate_sha256": "1f047c48d8346f27c79edf8fe54b2b5ec5b37b7f8306cebda96a6a1bb2f74c60"
+    },
+    "data/curated/paper_exclusions.csv": {
+      "baseline_sha256": "74f24f663e3824770650af8c9d008e543c57bd4e5a903aae716440de3f565efe",
+      "candidate_sha256": "82a15218c031697e45931a733296d6b6437fbbdfdd0f7e1d8f7163026d9888fc"
+    },
+    "data/curated/review_decisions.csv": {
+      "baseline_sha256": "5cb0334b6e7cebb4301dc2d0fb6c74874dd62fc51b01fcb49258448cef98416c",
+      "candidate_sha256": "5b3f3a7e39883e6e5d8bf49dc9c080e62eba73a04b857a8bf5f54621c29e6dee"
+    },
+    "data/curated/venue_aliases.csv": {
+      "baseline_sha256": "c1a7480647dfc898d98bb93cfd0c43a263889295fc19d29122c0ed86c59d5513",
+      "candidate_sha256": "3ce907751a80445be2491b68c1d4a7df723216456bf6682df3f4943a6f04775f"
+    },
+    "web/data/public_preview_papers.json": {
+      "baseline_sha256": "6ebf691440d81a4741756dc182eb3f38ab47ff59ef2d6af16ab1531a7d6327e6",
+      "candidate_sha256": "dbc9fe291a20981cbe1d75e94bfb488365dc94a158059480663c281a2864649d"
+    },
+    "web/data/public_preview_map_data.json": {
+      "baseline_sha256": "8c8aa0d926469cb7fb7ae9617a2c6f62e20ccea907fda653b5752444031e2066",
+      "candidate_sha256": "2b101fa7ce18a8b2b63808969907eaa214f94116c753ac03f36853e19188aabc"
+    },
+    "data/processed/key_paper_coverage_report.csv": {
+      "baseline_sha256": "e605f3c397e5850fd70e30f48b4bf7adddc1bf12e7e144d5c74587115cb79e79",
+      "candidate_sha256": "8745ce35f31b3d504be9c97f8bfbf1c3884ea507a279dcafce65716db788d97d"
+    },
+    "data/manual/missing_author_mappings_report.csv": {
+      "baseline_sha256": "5c750b3b623804aae23168c8ff734332006eaee25463fc4d7f03d293525ad26e",
+      "candidate_sha256": "c22a276aab8dbfbc199bc3d84ef94f1823950c9a29f8f19a9f49f49175492022"
+    },
+    "docs/key_paper_coverage_report.md": {
+      "baseline_sha256": "69b2f4cea829fb3a2f9b03f052ce13fdd8e64423d47609d25bd0f233b9c606ac",
+      "candidate_sha256": "733f7e9613775799b94016c51ee1709e91d500bc745b7baf6daf90fedfeeb219"
+    },
+    "docs/missing_author_mappings_report.md": {
+      "baseline_sha256": "37d7455e8b0b0ef3d0c46e261a35bbc11f0b862b313e1ec77b5f65acdb01e11d",
+      "candidate_sha256": "164abdeaca7c5ded6473592b3fe3ed5e73d167347fa8e8b51808ca3e433e6bd3"
+    },
+    "docs/public_preview_report.md": {
+      "baseline_sha256": "5ff737301579b469f67ed19ef64f9d4b49837ec8f9664194d3f1e023a5af4edb",
+      "candidate_sha256": "aa56ae4e6a381309bf5fdffaad3a470c250a03c12aba80e8a61f45578f8c9b78"
+    },
+    "web/admin.js": {
+      "baseline_sha256": "72ea924abc7457639a2ee62d6478f8b5911b5f673e0d0426b07bbe42f9810c71",
+      "candidate_sha256": "d8cad848303ed46aae7fe52acf17e2e26ace318edee8c26b1ae8d38b76409016"
+    }
+  },
+  "review_decisions": {
+    "schema": "release_review_successor_v1",
+    "remote_head": "c3585347f94d2edc5496237744eb86c997559fbd",
+    "remote_sha256": "5cb0334b6e7cebb4301dc2d0fb6c74874dd62fc51b01fcb49258448cef98416c",
+    "candidate_sha256": "5b3f3a7e39883e6e5d8bf49dc9c080e62eba73a04b857a8bf5f54621c29e6dee",
+    "remote_row_count": 180,
+    "candidate_row_count": 204,
+    "local_only_ids": [
+      "review:1e348cac53a7e72d2023",
+      "review:96b15a3699e603afb3c2",
+      "review:ca60c920b7868da6d87b",
+      "review:ddeaf61a88f042720f4f",
+      "review:bde9c0213fae03bc483c",
+      "review:3a0a48d86974f2a0d7b7",
+      "review:480abe2b70a8c7b56e1e",
+      "review:cc28c64d8626162692f1",
+      "review:8dd523a517e458b1ee8c",
+      "review:e59d9f62eb2f02647e75",
+      "review:55c3bba7c52931de84da",
+      "review:e21418df7d7d0c8c8e58",
+      "review:0720eab5f3263abc16d6",
+      "review:388b5e668044623c0710",
+      "review:6f0a8fd133f7c02bc6a9",
+      "review:e26e5c30b54b616dd2db",
+      "review:811d1841f3acee4498e7",
+      "review:386fe4bbbfcd69365341",
+      "review:6fa5ef5e7e1056ffc3d1"
+    ],
+    "conflict_successors": [
+      {
+        "prior_id": "review:60280bb5fd3f6d14a510",
+        "successor_id": "review:09f96fd027d70c2944b9",
+        "action": "no_action_after_review",
+        "review_queue": "publication_venues",
+        "local_note_sha256": "fc81a85aa27eabd252fa5620451fba4817b2769c471552503b4dc27fab648783"
+      },
+      {
+        "prior_id": "review:8e7c592bf5b3920ed952",
+        "successor_id": "review:eed67a21fccdb298c5d5",
+        "action": "no_action_after_review",
+        "review_queue": "publication_venues",
+        "local_note_sha256": "6e1494cd04be27644fc893c58564631b61c76a44073039e141d1b7ed657b697b"
+      },
+      {
+        "prior_id": "review:9f0d774714f7c178eff4",
+        "successor_id": "review:8e93ca0b0b0c858cfffc",
+        "action": "no_action_after_review",
+        "review_queue": "publication_venues",
+        "local_note_sha256": "15097704ffcdc85aef09d6e6941766606b8f00a4ad8a07bf7aecf87ed315adb6"
+      },
+      {
+        "prior_id": "review:d8e6166bd21581fdf6c9",
+        "successor_id": "review:8f10a3876fbd249f4368",
+        "action": "exclude_paper_scope",
+        "review_queue": "other",
+        "local_note_sha256": "34f6e89b162fa03461dfa52469a4cc20ffbe6a6fedd540da934b38f0d219e206"
+      }
+    ],
+    "appended_rows_sha256": "d9d5b61c4d674f1f70de16c888f9a165e070ede80dd871665b50579234266225",
+    "deduplicated_exclusion_successor": {
+      "excluded_id": "exclusion-212b8c6b1f6d452d9b17d5ed472de992",
+      "decision_id": "review:421ca4d3a5438dddbd69",
+      "review_note_sha256": "f736ab274b9df76b7afff016ab4bfc260d9bb7a44d9fd017f456d1514b4f678e"
+    }
+  },
+  "public": {
+    "remote_papers": 709,
+    "candidate_papers": 706,
+    "removed_paper_titles": [
+      "Deep Learning applied to Road Accident Detection with Transfer Learning and Synthetic Images",
+      "Detecting soybean leaf disease from synthetic image using multi-feature fusion faster R-CNN",
+      "Image Tampering Localization Using a Dense Fully Convolutional Network"
+    ],
+    "remote_markers": 1444,
+    "candidate_markers": 1439,
+    "removed_marker_ids": [
+      "openalex-candidate-44f2e87e16c0c81c",
+      "openalex-candidate-81685857ecba6955",
+      "openalex-candidate-a0538efb5ffe3edf",
+      "openalex-candidate-e7d1518cdffdcc4f",
+      "openalex-candidate-e7f65cf54291a0ae"
+    ],
+    "public_mapping_ids": 1190,
+    "preserved_three_paper_ids": [
+      "curated:ec395d1c6feb7d43c033",
+      "curated:93715a222560a16a3add",
+      "curated:22ed9c750bcf1ff3c80c"
+    ]
+  },
+  "scope_exclusions": {
+    "remote_row_count": 107,
+    "candidate_row_count": 110,
+    "added_ids": [
+      "exclusion-325c8f4c2e9e4972bbad893c499cca16",
+      "exclusion-17ce4a37ceea4f90aaf6cad29f570c58",
+      "exclusion-8e2b38549b8645aca069d6e8e3152cef"
+    ],
+    "duplicate_ids_reconciled": [
+      {
+        "local_exclusion_id": "exclusion-212b8c6b1f6d452d9b17d5ed472de992",
+        "remote_exclusion_id": "exclusion:4976b3d405f97f81e049",
+        "review_note_sha256": "f736ab274b9df76b7afff016ab4bfc260d9bb7a44d9fd017f456d1514b4f678e"
+      },
+      {
+        "local_exclusion_id": "exclusion-c5f1ba24a8fb441aa5ad730e761020be",
+        "remote_exclusion_id": "exclusion:a7a9f3fbfd186f60dfd4",
+        "review_note_sha256": "34f6e89b162fa03461dfa52469a4cc20ffbe6a6fedd540da934b38f0d219e206"
+      }
+    ]
+  }
+}

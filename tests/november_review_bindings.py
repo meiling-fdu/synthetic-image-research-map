@@ -175,6 +175,7 @@ def bind_refinement(scope, module, nodeid):
     scope.setattr(frozen, 'PUBLISHED_FRONTEND_SUCCESSORS', (
         *frozen.PUBLISHED_FRONTEND_SUCCESSORS, (FRONTEND_COMMIT, tuple(sorted(WEB_ASSETS))),
         (OPENREVIEW_LINK_COMMIT, ('web/app.js',)),
+        ('a2f8ba2cf55c48983560a2725e58acfdf03ca3d8', ('web/admin.js',)),
     ))
     if nodeid in SOURCE_INVENTORY_CASES:
         check_integrity = frozen.assert_historical_integrity_with_public_refinement
@@ -256,7 +257,8 @@ def pytest_runtest_call(item):
                 scope.setattr(module, 'current', lambda path: historical_bytes(path) if path == module.MAP else original(path))
                 scope.setattr(module, 'load_context', lambda root: published_context(PREDECESSOR))
             elif binding == 'institution_type_totals':
-                scope.setattr(module, 'PUBLIC_PAPER_INSTITUTION_TYPE_TOTALS', current.PUBLIC_PAPER_INSTITUTION_TYPE_TOTALS)
+                from tests.release_live_expectations import PUBLIC_PAPER_INSTITUTION_TYPE_TOTALS
+                scope.setattr(module, 'PUBLIC_PAPER_INSTITUTION_TYPE_TOTALS', PUBLIC_PAPER_INSTITUTION_TYPE_TOTALS)
             elif binding == 'live_dimensions':
                 scope.setattr(module, 'TASK_TOTALS', current.TASK_TOTALS)
                 scope.setattr(module, 'RESEARCH_TYPE_TOTALS', current.RESEARCH_TYPE_TOTALS)

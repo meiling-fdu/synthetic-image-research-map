@@ -67,6 +67,7 @@ try:
         canonical_author_names,
         public_relationship_key,
     )
+    from .curated_schema import normalize_curation_status
     from .curated_schema_migrations import migrate_obsolete_location_schema
     from .curated_locations import (
         DEFAULT_INSTITUTION_LOCATIONS_PATH,
@@ -183,6 +184,7 @@ except ImportError:  # Direct execution from the scripts directory.
         canonical_author_names,
         public_relationship_key,
     )
+    from curated_schema import normalize_curation_status
     from curated_schema_migrations import migrate_obsolete_location_schema
     from curated_locations import (
         DEFAULT_INSTITUTION_LOCATIONS_PATH,
@@ -4569,7 +4571,7 @@ def select_public_curated_mappings(
             selected.append(mapping)
             continue
         paper = paper_by_id.get(clean_text(mapping.get("paper_id")))
-        if not paper or clean_text(paper.get("curation_status")) != "confirmed":
+        if not paper or normalize_curation_status(paper.get("curation_status")) != "confirmed":
             selected.append(mapping)
             continue
         prior = prior_by_id.get(clean_text(mapping.get("mapping_id")), [])

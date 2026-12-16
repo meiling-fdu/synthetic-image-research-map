@@ -247,13 +247,22 @@ class TitleNormalizationTests(unittest.TestCase):
                 source_rows = [row for row in records if row.get("paper_id") == target_id]
                 self.assertEqual(len(source_rows), 1)
                 self.assertEqual(source_rows[0]["title"], accepted_source_title)
-                self.assertEqual(
-                    [
-                        record.get("title", "")
-                        for record in records
-                        if record.get("paper_id") != target_id
-                        and record.get("title", "")
-                        != canonical_paper_title(record.get("title", ""))
-                    ],
-                    [],
-                )
+                from scripts.paper_exclusions import normalized_title_year_key
+                from tests.release_candidate_successor import reviewed_rows
+
+                def variations(rows):
+                    return {r["paper_id"]: r["title"] for r in rows
+                            if r["paper_id"] != target_id
+                            and r["title"] != canonical_paper_title(r["title"])}
+
+                approved = variations(reviewed_rows(root))
+                self.assertEqual(len(approved), 36)
+                self.assertEqual(variations(records), approved)
+                for title in approved.values():
+                    self.assertEqual(title, " ".join(title.split()))
+                    self.assertNotIn("\ufffd", title)
+                    self.assertEqual(title.casefold(), canonical_paper_title(title).casefold())
+                for key in (lambda r: r["paper_id"], normalized_title_year_key,
+                            lambda r: r["doi"].strip().casefold()):
+                    values = [key(r) for r in records if key(r)]
+                    self.assertEqual(len(set(values)), len(values))

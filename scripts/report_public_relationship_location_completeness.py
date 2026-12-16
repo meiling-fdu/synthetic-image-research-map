@@ -203,11 +203,19 @@ def repository_report():
     curated = ROOT / "data/curated"
     public = ROOT / "web/data"
     map_payload = json.loads((public / "public_preview_map_data.json").read_text())
+    # Reuse the exporter policy without importing it during module initialization.
+    if __package__:
+        from .export_public_preview import select_public_curated_mappings
+    else:
+        from export_public_preview import select_public_curated_mappings
+    papers = json.loads((public / "public_preview_papers.json").read_text())["records"]
+    mappings, _ = select_public_curated_mappings(
+        read_csv(curated / "author_institution_mappings.csv"), papers, map_payload["records"]
+    )
     return build_report(
-        json.loads((public / "public_preview_papers.json").read_text())["records"],
-        map_payload["records"],
+        papers, map_payload["records"], mappings,
         *(read_csv(curated / (name + ".csv")) for name in (
-            "author_institution_mappings", "institutions", "institution_locations", "institution_location_review", "paper_exclusions", "institution_audit_log",
+            "institutions", "institution_locations", "institution_location_review", "paper_exclusions", "institution_audit_log",
         )),
         redirects=map_payload.get("institution_id_redirects", {}),
     )

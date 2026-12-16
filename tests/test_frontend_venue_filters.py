@@ -579,7 +579,7 @@ process.stdout.write(JSON.stringify({{
         matching = [paper for paper in self.papers if (
             paper.get("venue_id") == "venue:wifs"
             and paper.get("venue_type") == "conference"
-            and paper.get("venue_track") == "Workshop"
+            and paper.get("venue_track") == "Main"
             and paper.get("year") == 2024
         )]
         self.assertTrue(matching)
@@ -588,6 +588,15 @@ process.stdout.write(JSON.stringify({{
             for paper in matching
         }
         self.assertEqual(len(matching), len(identities))
+        self.assertEqual(identities, {
+            "10.1109/wifs61860.2024." + suffix
+            for suffix in ("10810680", "10810719", "10810696", "10810686")
+        })
+        self.assertIn("curated:c84b04cb8e921be753db", {
+            p.get("paper_id") for p in self.papers
+            if p.get("venue_type") == "conference" and p.get("venue_track") == "Workshop"
+            and p.get("year") == 2026
+        })
         self.assertIn("matchesMinimumYear", self.app)
         self.assertIn("matchesMaximumYear", self.app)
 

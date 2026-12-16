@@ -309,3 +309,11 @@ def test_active_and_eligible_preliminary_mappings_coexist_and_deduplicate():
     assert papers[0]["map_record_count"] == 2
     assert papers[0]["curation_status"] == "needs_review"
     assert papers[0]["review_status"] == "pending"
+
+
+def test_confirmed_aliases_do_not_release_new_pending_affiliations():
+    paper, mapping, _, _ = fixture()
+    for status in ("confirmed", "manually_confirmed", "corrected_by_admin", "manually_added"):
+        record = {**paper, "curation_status": status}
+        assert select_public_curated_mappings([mapping], [record], []) == ([], 1)
+    assert select_public_curated_mappings([mapping], [paper], []) == ([mapping], 0)

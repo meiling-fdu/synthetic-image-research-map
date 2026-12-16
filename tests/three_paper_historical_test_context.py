@@ -11,7 +11,8 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-from tests.three_paper_candidate_endpoint import BASELINE, verify
+from tests.three_paper_candidate_endpoint import BASELINE
+from tests.release_candidate_successor import current_successor as verify, BASELINE as RELEASE_BASELINE
 
 RESTRICTED = (
     'data/manual/key_papers.csv',
@@ -45,7 +46,7 @@ def title_test_successor(root):
 def predecessor_view(root, revision=BASELINE):
     root = Path(root).resolve()
     verify(root)
-    assert revision in (BASELINE, TARGETED_RELEASE), 'Unapproved historical revision'
+    assert revision in (BASELINE, TARGETED_RELEASE, RELEASE_BASELINE), 'Unapproved historical revision'
     with TemporaryDirectory(prefix='three-paper-b408-predecessor-') as directory:
         snapshot = Path(directory).resolve() / 'checkout'
         subprocess.run(['git', 'clone', '--shared', '--no-checkout', str(root), str(snapshot)],
