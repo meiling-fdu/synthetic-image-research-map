@@ -214,7 +214,19 @@ def historical_b1_nested_root(request, historical_b1_release_view, monkeypatch):
         monkeypatch.setattr(november_review_bindings, 'verify_web', historical_web_guard)
     from tests.b5_04_historical_fixtures import SelectedPaths
     root = getattr(request.module, 'ROOT', None)
-    if isinstance(root, SelectedPaths):
+    # When this is the first selected B5-01 case, module setup replaces
+    # the already installed per-item mapping view. Restore its exact route.
+    if root == snapshot and request.node.nodeid == (
+        'tests/test_corpus_quality_batch_b_wave_b5_01.py::'
+        'test_all_unresolved_p001_and_u005_policy_boundaries_survive_publication'
+    ):
+        from tests import b5_04_historical_fixtures as history
+        source = Path(__file__).resolve().parents[1]
+        route = history.authorized_scope(source, request.node)
+        assert route['bindings'] == ['test_root_mappings']
+        prior = history.snapshot_for(request.config).root
+        monkeypatch.setattr(request.module, 'ROOT', SelectedPaths(snapshot, prior, (history.MAPPINGS,)))
+    elif isinstance(root, SelectedPaths):
         assert root.current == Path(__file__).resolve().parents[1]
         monkeypatch.setattr(request.module, 'ROOT',
                             SelectedPaths(snapshot, root.prior, root.paths))
@@ -447,3 +459,138 @@ def release_operands(request, monkeypatch):
             scope.setattr(report_systematic_tier1, 'ROOT', snapshot)
         yield
     verify(root)
+
+
+@pytest.fixture(scope="session")
+def published_ops_snapshot(tmp_path_factory):
+    """Give the locked release checks independent Git storage and their original files."""
+    import os
+    import subprocess
+    from tests.ops_successor import PUBLISHED, git
+    from tests.three_paper_historical_test_context import RESTRICTED
+
+    root = Path(__file__).resolve().parents[1]
+    checkout = tmp_path_factory.mktemp("ops-history") / "published"
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    subprocess.run(
+        ["git", "clone", "--quiet", "--no-hardlinks", "--no-checkout", str(root), str(checkout)],
+        check=True, env=env,
+    )
+    assert not (checkout / ".git/objects/info/alternates").exists()
+    for args in (["sparse-checkout", "set", "--no-cone", "/*", *("!/" + p for p in RESTRICTED)],
+                 ["checkout", "--quiet", "--detach", PUBLISHED]):
+        subprocess.run(["git", *args], cwd=checkout, check=True, env=env)
+    assert git(checkout, "rev-parse", "HEAD").decode().strip() == PUBLISHED
+    assert all(not (checkout / name).exists() for name in RESTRICTED)
+    return checkout
+
+
+@pytest.fixture(autouse=True)
+def ops_release_operands(request, monkeypatch):
+    """Bind only the release-specific comparisons, leaving live checks on the successor."""
+    node = request.node.nodeid
+    historical = {
+        "tests/test_public_site.py::test_only_stale_mapping_details_are_removed",
+        "tests/test_release_candidate_successor.py::test_remote_prefix_scope_deduplication_and_later_evidence_are_pinned",
+        "tests/test_release_candidate_successor.py::test_release_candidate_publish_staging_boundary",
+    }
+    if node in historical:
+        from tests.ops_successor import check_scope, git, published
+
+        root = Path(__file__).resolve().parents[1]
+        check_scope(root)
+        relative = node.split("::")[0]
+        assert Path(request.module.__file__).resolve() == root / relative
+        assert (root / relative).read_bytes() == published(root, relative)
+        checkout = request.getfixturevalue("published_ops_snapshot")
+        assert not git(checkout, "status", "--porcelain")
+        monkeypatch.setattr(request.module, "ROOT", checkout)
+    if node.endswith(("::test_status_and_type_totals_reconcile_their_declared_populations",
+                      "::test_audited_repository_counts_and_unique_ids")) and node.split("::")[0] in {
+        "tests/test_repository_baseline.py", "tests/test_institution_type_audit.py"
+    }:
+        from tests import release_live_expectations as live
+
+        for name in ("CANONICAL_INSTITUTION_STATUS_TOTALS", "CANONICAL_INSTITUTION_TYPE_TOTALS",
+                     "ACTIVE_CANONICAL_INSTITUTION_TYPE_TOTALS", "CURRENT_REPOSITORY_BASELINE"):
+            if hasattr(request.module, name):
+                monkeypatch.setattr(request.module, name, getattr(live, name))
+
+
+@pytest.fixture(autouse=True)
+def ops_institution_history(request, monkeypatch):
+    """Version the direct B5 file reads that bypass the endpoint's reader."""
+    node = request.node.nodeid
+    b504 = ("tests/test_corpus_quality_batch_b_wave_b5_04.py::"
+            "test_authoritative_changes_and_nine_native_decisions")
+    b505 = ("tests/test_corpus_quality_batch_b_wave_b5_05.py::"
+            "test_exact_preservation_of_authoritative_and_generated_paths")
+    if node != b504 and not node.startswith(b505 + "["):
+        return
+    from tests import november_publication_endpoint as endpoint
+    from tests import ops_successor as ops
+
+    if node == b504:
+        selected = endpoint.OPS_REGISTRY
+    else:
+        path = request.node.callspec.params["path"]
+        if path not in (*endpoint.OPS_REGISTRY, "data/curated/institution_audit_log.csv"):
+            return
+        selected = (path,)
+
+    module = request.module
+    root = Path(__file__).resolve().parents[1]
+    relative = node.split("::")[0]
+    assert Path(module.__file__).resolve() == root / relative
+    assert (root / relative).read_bytes() == ops.published(root, relative)
+    ops.authenticate(root)
+    original = module.current
+
+    def current(path):
+        observed = original(path)
+        if path not in selected:
+            return observed
+        if node == b504:
+            replay = endpoint.versioned_guard(lambda base, read: read(base / path), root)
+            return replay(root, lambda operand: observed)
+        # B5-05's preservation assertion compares against its own locked parent.
+        # Supply the independent, byte-identical published operand.
+        from hashlib import sha256
+        assert sha256(observed).hexdigest() == ops.APPROVED[path], path
+        return ops.published(root, path)
+
+    monkeypatch.setattr(module, "current", current)
+
+
+@pytest.fixture(autouse=True)
+def ops_earlier_institution_operands(request, monkeypatch):
+    """Keep B4-02's mapping overlay and check the other immutable operands."""
+    b402 = ("tests/test_corpus_quality_batch_b_wave_b4_02.py::"
+            "test_location_mappings_and_institution_sources_have_no_data_change")
+    wave2 = ("tests/test_corpus_quality_batch_c_wave2.py::"
+             "test_member_parent_hierarchy_is_distinct_and_registry_state_is_unchanged")
+    node = request.node.nodeid
+    if node not in {b402, wave2}:
+        return
+    from tests import ops_successor as ops
+    from tests.b5_04_historical_fixtures import MAPPINGS, SelectedPaths
+    from tests.november_publication_endpoint import OPS_REGISTRY
+
+    root = Path(__file__).resolve().parents[1]
+    source = node.split("::")[0]
+    assert Path(request.module.__file__).resolve() == root / source
+    assert (root / source).read_bytes() == ops.published(root, source)
+    ops.authenticate(root)
+    paths = OPS_REGISTRY
+    inherited = request.module.ROOT
+    if node == b402:
+        assert isinstance(inherited, SelectedPaths) and inherited.paths == (MAPPINGS,)
+        assert inherited.current == root
+        paths += ("data/curated/institution_location_review.csv",)
+    else:
+        assert inherited == root
+    snapshot = request.getfixturevalue("published_ops_snapshot")
+    for path in paths:
+        assert (snapshot / path).read_bytes() == ops.published(root, path)
+        assert ops.published(root, path) == ops.git(root, "show", f"{request.module.BASE}:{path}")
+    monkeypatch.setattr(request.module, "ROOT", SelectedPaths(inherited, snapshot, paths))

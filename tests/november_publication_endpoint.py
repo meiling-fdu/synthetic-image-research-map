@@ -13,6 +13,7 @@ INITIAL_RELEASE = '420cb057131e0675036601d93f3634f66fb364e7'
 NOVEMBER_RELEASE = '4eb486028ef3897bfa56315a362dc67071f70d01'
 TWO_PAPER_RELEASE = '9d7236be9c9cd148466aad86ca9ef3c8e5c5134c'
 RELEASE = 'bb5c544fea9b54ea78c88738631b48b8a68c1402'
+OPS_REGISTRY = ('data/curated/institutions.csv', 'data/curated/institution_locations.csv')
 VERSIONED = (
     'data/curated/papers.csv',
     'data/curated/author_institution_mappings.csv',
@@ -57,6 +58,15 @@ def operands(root):
     # The original seven November operands and their manifest remain unchanged.
     from tests.release_candidate_successor import verify as release_verify
     release = release_verify(root)
+    # The two Gansu additions are the first successors to these B5-04 inputs.
+    # Require both the approved current digest and the original fixture digest.
+    from tests.ops_successor import APPROVED, published
+    for relative in OPS_REGISTRY:
+        current = (root / relative).read_bytes()
+        historical = published(root, relative)
+        assert b504.sha256(current) == APPROVED[relative], relative
+        assert b504.sha256(historical) == historical_hashes[relative], relative
+        versions[root / relative] = current, historical
     for relative in ('data/manual/missing_author_mappings_report.csv',
                      'docs/missing_author_mappings_report.md'):
         assert relative in release['files'], relative

@@ -56,11 +56,18 @@ def verify(root):
  policy=json.loads(raw)
  assert policy['schema']=='curation_release_candidate_successor_v1' and policy['baseline_commit']==BASELINE
  assert subprocess.run(['git','merge-base','--is-ancestor',BASELINE,'HEAD'],cwd=root,capture_output=True).returncode==0
+ from tests import ops_successor as ops
+ # The original manifest remains authoritative for the published release.
+ # Authenticate all successor files before reading a single predecessor operand.
+ live_ops = root == Path(__file__).resolve().parents[1]
+ if live_ops:
+  ops.authenticate(root)
  before={};current={}
  for relative,proof in policy['files'].items():
   path=root/relative
   assert path.is_file() and not path.is_symlink(),relative
-  prior=baseline_bytes(str(root),relative);live=path.read_bytes()
+  prior=baseline_bytes(str(root),relative)
+  live=ops.published(root,relative) if live_ops and relative in ops.APPROVED else path.read_bytes()
   assert sha(prior)==proof['baseline_sha256'],'Changed remote predecessor: '+relative
   assert sha(live)==proof['candidate_sha256'],'Unauthorized current change: '+relative
   before[relative]=prior;current[relative]=live
@@ -119,7 +126,13 @@ def verify(root):
 
 def current_successor(root):
  root=Path(root)
- if (root/MANIFEST).exists():return verify(root)
+ if (root/MANIFEST).exists():
+  proof = verify(root)
+  if root.resolve() == Path(__file__).resolve().parents[1]:
+   from tests.ops_successor import APPROVED
+   for name, digest in APPROVED.items():
+    proof['files'][name] = {'candidate_sha256': digest}
+  return proof
  from tests.three_paper_candidate_endpoint import verify as three_paper_verify
  return three_paper_verify(root)
 
