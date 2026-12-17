@@ -9,7 +9,7 @@
       "preprint",
       "book"
     ],
-    "public_preview_generated_at": "2026-12-16T09:00:34Z"
+    "public_preview_generated_at": "2026-12-17T07:40:17Z"
   },
   "records": [
     {
@@ -23984,7 +23984,7 @@
       "publisher": "",
       "publication_type": "journal",
       "venue_review_required": false,
-      "abstract": "",
+      "abstract": "Description (primary-source summary): CLIP-BCP combines intermediate CLS-token features from a frozen CLIP encoder with a bright-channel branch that captures multiscale image statistics. The detector is evaluated on AIGCDetect-Benchmark and GenImage, including unseen generators, cross-dataset transfer, image postprocessing, and ablations.",
       "abstract_source": "Primary-source review 2026-11-28: https://doi.org/10.1109/tifs.2026.3744649",
       "ai_summary": "",
       "doi": "10.1109/tifs.2026.3744649",
@@ -24002,19 +24002,23 @@
       "authors": [
         {
           "name": "Lei Chen",
-          "affiliation_indices": [],
+          "affiliation_indices": [
+            1
+          ],
           "is_current_marker_author": false,
-          "affiliation_source": "unmapped",
+          "affiliation_source": "curated_admin",
           "affiliation_fallback": false,
-          "affiliation_status": "unresolved"
+          "affiliation_status": "mapped"
         },
         {
           "name": "Yaojun Ding",
-          "affiliation_indices": [],
+          "affiliation_indices": [
+            1
+          ],
           "is_current_marker_author": false,
-          "affiliation_source": "unmapped",
+          "affiliation_source": "curated_admin",
           "affiliation_fallback": false,
-          "affiliation_status": "unresolved"
+          "affiliation_status": "mapped"
         }
       ],
       "source_database": "manual",
@@ -24022,19 +24026,27 @@
       "curation_status": "confirmed",
       "review_status": "reviewed",
       "needs_review": false,
-      "has_map_location": false,
-      "map_record_count": 0,
-      "missing_affiliation": true,
+      "has_map_location": true,
+      "map_record_count": 1,
+      "missing_affiliation": false,
       "missing_coordinates": false,
-      "coverage_status": "missing_affiliation",
-      "aggregated_institutions": [],
-      "aggregated_country_names": [],
-      "aggregated_country_codes": [],
-      "aggregated_regions": [],
+      "coverage_status": "map_ready",
+      "aggregated_institutions": [
+        "Gansu University of Political Science and Law"
+      ],
+      "aggregated_country_names": [
+        "China"
+      ],
+      "aggregated_country_codes": [
+        "CN"
+      ],
+      "aggregated_regions": [
+        "Gansu"
+      ],
       "aggregated_region_codes": [],
-      "affiliation_review_state": "unreviewed",
-      "institution_source": "automatic_fallback",
-      "preliminary_affiliations": true,
+      "affiliation_review_state": "curated",
+      "institution_source": "curated",
+      "preliminary_affiliations": false,
       "resolution_notes": "Preliminary automatic affiliation evidence; not manually reviewed.",
       "venue_label": "IEEE Transactions on Information Forensics and Security (TIFS)",
       "venue_aliases": [
@@ -24043,34 +24055,85 @@
         "IEEE TIFS"
       ],
       "ambiguity_status": "resolved",
-      "aggregated_locations": [],
-      "aggregated_institution_types": [],
+      "aggregated_locations": [
+        {
+          "institution_name": "Gansu University of Political Science and Law",
+          "institution_id": "institution:2ebe2829700ba07c",
+          "institution_type": "university",
+          "country": "China",
+          "country_code": "CN",
+          "region": "Gansu",
+          "region_code": "",
+          "location_display": "Gansu, China"
+        }
+      ],
+      "aggregated_institution_types": [
+        "university"
+      ],
       "author_affiliation_counts": {
-        "mapped": 0,
+        "mapped": 2,
         "non_institutional": 0,
-        "unresolved": 2
+        "unresolved": 0
       },
-      "affiliation_complete": false,
-      "affiliations": [],
-      "current_institution": null,
-      "author_institution_affiliations": [],
+      "affiliation_complete": true,
+      "author_institution_affiliations": [
+        {
+          "index": 1,
+          "institution_id": "institution:2ebe2829700ba07c",
+          "institution": "Gansu University of Political Science and Law",
+          "institution_type": "university",
+          "authors": [
+            "Lei Chen",
+            "Yaojun Ding"
+          ],
+          "mapping_source": "curated_admin",
+          "mapping_fallback": false
+        }
+      ],
       "author_affiliation_indices": [
         {
           "author": "Lei Chen",
-          "indices": [],
-          "institution_ids": [],
-          "source": "unmapped",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:2ebe2829700ba07c"
+          ],
+          "source": "curated_admin",
           "fallback": false
         },
         {
           "author": "Yaojun Ding",
-          "indices": [],
-          "institution_ids": [],
-          "source": "unmapped",
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:2ebe2829700ba07c"
+          ],
+          "source": "curated_admin",
           "fallback": false
         }
       ],
-      "author_institution_indices": [],
+      "author_institution_indices": [
+        {
+          "author": "Lei Chen",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:2ebe2829700ba07c"
+          ]
+        },
+        {
+          "author": "Yaojun Ding",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:2ebe2829700ba07c"
+          ]
+        }
+      ],
       "publication_status": "published",
       "taxonomy_status": "reviewed",
       "taxonomy_review": {
@@ -24092,11 +24155,44 @@
         "default_field_status": "Verified",
         "field_overrides": {
           "affiliations": {
-            "status": "Needs review"
+            "status": "Curated",
+            "source": "DOI / Crossref"
           }
         },
         "source": "Manual curation"
-      }
+      },
+      "curated_mappings": [
+        {
+          "mapping_id": "mapping:316bff79b6b0c815edde",
+          "institution_id": "institution:2ebe2829700ba07c",
+          "location_id": "location:4b08595925e67cd775a7",
+          "institution": "Gansu University of Political Science and Law",
+          "institution_authors": [
+            "Lei Chen",
+            "Yaojun Ding"
+          ],
+          "raw_affiliation": "Gansu University of Political Science and Law, Lanzhou, Gansu, China",
+          "mapping_status": "active",
+          "affiliation_order": 1
+        }
+      ],
+      "affiliations": [
+        {
+          "index": 1,
+          "name": "Gansu University of Political Science and Law",
+          "canonical_name": "Gansu University of Political Science and Law",
+          "institution_id": "institution:2ebe2829700ba07c",
+          "institution_type": "university",
+          "country": "China",
+          "country_code": "",
+          "region": "Gansu",
+          "location_display": "Gansu, China"
+        }
+      ],
+      "current_institution": null,
+      "search_institution_ids": [
+        "institution:2ebe2829700ba07c"
+      ]
     },
     {
       "paper_id": "curated:9b7e6c57a9f75e06fddf",
@@ -258383,7 +258479,7 @@
       "venue_type": "conference",
       "publisher": "Cornell University",
       "publication_type": "conference",
-      "abstract": "",
+      "abstract": "CNN-based generative modelling has evolved to produce synthetic images indistinguishable from real images in the RGB pixel space. Recent works have observed that CNN-generated images share a systematic shortcoming in replicating high frequency Fourier spectrum decay attributes. Furthermore, these works have successfully exploited this systematic shortcoming to detect CNN-generated images reporting up to 99% accuracy across multiple state-of-the-art GAN models.In this work, we investigate the validity of assertions claiming that CNN-generated images are unable to achieve high frequency spectral decay consistency. We meticulously construct a counterexample space of high frequency spectral decay consistent CNN-generated images emerging from our handcrafted experiments using DCGAN, LSGAN, WGAN-GP and StarGAN, where we empirically show that this frequency discrepancy can be avoided by a minor architecture change in the last upsampling operation. We subsequently use images from this counterexample space to successfully bypass the recently proposed forensics detector which leverages on high frequency Fourier spectrum decay attributes for CNN-generated image detection.Through this study, we show that high frequency Fourier spectrum decay discrepancies are not inherent characteristics for existing CNN-based generative models—contrary to the belief of some existing work—, and such features are not robust to perform synthetic image detection. Our results prompt re-thinking of using high frequency Fourier spectrum decay attributes for CNN-generated image detection. Code and models are available at https://keshik6.github.io/Fourier-Discrepancies-CNN-Detection/",
       "abstract_source": "",
       "ai_summary": "",
       "doi": "10.1109/cvpr46437.2021.00712",
@@ -258404,8 +258500,8 @@
             1
           ],
           "is_current_marker_author": false,
-          "affiliation_source": "canonical_author_mapping",
-          "affiliation_fallback": true,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
           "affiliation_status": "mapped"
         },
         {
@@ -258414,8 +258510,8 @@
             1
           ],
           "is_current_marker_author": false,
-          "affiliation_source": "canonical_author_mapping",
-          "affiliation_fallback": true,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
           "affiliation_status": "mapped"
         },
         {
@@ -258424,13 +258520,13 @@
             1
           ],
           "is_current_marker_author": false,
-          "affiliation_source": "canonical_author_mapping",
-          "affiliation_fallback": true,
+          "affiliation_source": "curated_admin",
+          "affiliation_fallback": false,
           "affiliation_status": "mapped"
         }
       ],
-      "source_database": "OpenAlex",
-      "needs_review": true,
+      "source_database": "openalex",
+      "needs_review": false,
       "notes": "Automatically extracted OpenAlex candidate; all metadata and preliminary labels require manual review. Imported from a manual import-ready CSV. Strong OpenAlex title match; ready for broad paper-level import. Marker depends on affiliation/coordinates.",
       "has_map_location": true,
       "map_record_count": 1,
@@ -258446,23 +258542,10 @@
       "aggregated_country_codes": [
         "SG"
       ],
-      "aggregated_regions": [],
-      "aggregated_region_codes": [],
-      "affiliations": [
-        {
-          "index": 1,
-          "name": "Singapore University of Technology and Design",
-          "canonical_name": "Singapore University of Technology and Design",
-          "institution_id": "institution:6dd3ce9e0d5fd1ab",
-          "institution_type": "university",
-          "country": "Singapore",
-          "country_code": "",
-          "region": "",
-          "location_display": "Singapore",
-          "preliminary": true
-        }
+      "aggregated_regions": [
+        "Singapore"
       ],
-      "current_institution": null,
+      "aggregated_region_codes": [],
       "author_institution_affiliations": [
         {
           "index": 1,
@@ -258472,11 +258555,10 @@
           "authors": [
             "Keshigeyan Chandrasegaran",
             "Ngoc-Trung Tran",
-            "Ngai‐Man Cheung"
+            "Ngai-Man Cheung"
           ],
-          "mapping_source": "raw_affiliation",
-          "mapping_fallback": true,
-          "preliminary": true
+          "mapping_source": "curated_admin",
+          "mapping_fallback": false
         }
       ],
       "author_institution_indices": [
@@ -258517,8 +258599,8 @@
           "institution_ids": [
             "institution:6dd3ce9e0d5fd1ab"
           ],
-          "source": "canonical_author_mapping",
-          "fallback": true
+          "source": "curated_admin",
+          "fallback": false
         },
         {
           "author": "Ngoc-Trung Tran",
@@ -258528,8 +258610,8 @@
           "institution_ids": [
             "institution:6dd3ce9e0d5fd1ab"
           ],
-          "source": "canonical_author_mapping",
-          "fallback": true
+          "source": "curated_admin",
+          "fallback": false
         },
         {
           "author": "Ngai‐Man Cheung",
@@ -258539,13 +258621,13 @@
           "institution_ids": [
             "institution:6dd3ce9e0d5fd1ab"
           ],
-          "source": "canonical_author_mapping",
-          "fallback": true
+          "source": "curated_admin",
+          "fallback": false
         }
       ],
-      "affiliation_review_state": "unreviewed",
-      "institution_source": "automatic_fallback",
-      "preliminary_affiliations": true,
+      "affiliation_review_state": "curated",
+      "institution_source": "curated",
+      "preliminary_affiliations": false,
       "resolution_notes": "Preliminary automatic affiliation evidence; not manually reviewed.",
       "aggregated_locations": [
         {
@@ -258554,7 +258636,7 @@
           "institution_type": "university",
           "country": "Singapore",
           "country_code": "SG",
-          "region": "",
+          "region": "Singapore",
           "region_code": "",
           "location_display": "Singapore"
         }
@@ -258589,15 +258671,16 @@
       "affiliation_complete": true,
       "venue_review_required": false,
       "metadata_status": {
-        "overall": "Source metadata",
-        "default_field_status": "Source metadata",
+        "overall": "Verified",
+        "default_field_status": "Verified",
         "field_overrides": {
           "arxiv": {
-            "status": "Source metadata",
+            "status": "Verified",
             "source": "arXiv"
           },
           "affiliations": {
-            "status": "Needs review"
+            "status": "Curated",
+            "source": "Manual curation"
           }
         },
         "source": "OpenAlex"
@@ -258622,7 +258705,44 @@
         "research_types": {
           "status": "reviewed"
         }
-      }
+      },
+      "paper_id": "curated:fa2ec2d48c2c711dae62",
+      "metadata_source": "openalex",
+      "curation_status": "confirmed",
+      "review_status": "reviewed",
+      "curated_mappings": [
+        {
+          "mapping_id": "mapping:cee3b8a21d3fbd081c42",
+          "institution_id": "institution:6dd3ce9e0d5fd1ab",
+          "location_id": "location:6dd3ce9e0d5fd1abf889",
+          "institution": "Singapore University of Technology and Design",
+          "institution_authors": [
+            "Keshigeyan Chandrasegaran",
+            "Ngoc-Trung Tran",
+            "Ngai-Man Cheung"
+          ],
+          "raw_affiliation": "",
+          "mapping_status": "active",
+          "affiliation_order": 1
+        }
+      ],
+      "affiliations": [
+        {
+          "index": 1,
+          "name": "Singapore University of Technology and Design",
+          "canonical_name": "Singapore University of Technology and Design",
+          "institution_id": "institution:6dd3ce9e0d5fd1ab",
+          "institution_type": "university",
+          "country": "Singapore",
+          "country_code": "",
+          "region": "Singapore",
+          "location_display": "Singapore"
+        }
+      ],
+      "current_institution": null,
+      "search_institution_ids": [
+        "institution:6dd3ce9e0d5fd1ab"
+      ]
     },
     {
       "title": "A Novel Neural Model based Framework for Detection of GAN Generated Fake Images",
@@ -281112,6 +281232,19 @@
       ],
       "normalized_names": [
         "china southern power grid electric power research institute"
+      ]
+    },
+    "institution:2ebe2829700ba07c": {
+      "canonical_name": "Gansu University of Political Science and Law",
+      "institution_type": "university",
+      "parent_institution_id": "",
+      "parent_institution_name": "",
+      "parent_institution_type": "",
+      "names": [
+        "Gansu University of Political Science and Law"
+      ],
+      "normalized_names": [
+        "gansu university of political science and law"
       ]
     }
   },
