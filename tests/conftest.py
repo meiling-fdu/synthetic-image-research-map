@@ -490,6 +490,7 @@ def ops_release_operands(request, monkeypatch):
     """Bind only the release-specific comparisons, leaving live checks on the successor."""
     node = request.node.nodeid
     historical = {
+        "tests/test_b4_08_ledger_compatibility.py::test_exact_historical_and_candidate_checks_remain_distinct",
         "tests/test_public_site.py::test_only_stale_mapping_details_are_removed",
         "tests/test_release_candidate_successor.py::test_remote_prefix_scope_deduplication_and_later_evidence_are_pinned",
         "tests/test_release_candidate_successor.py::test_release_candidate_publish_staging_boundary",
@@ -515,6 +516,32 @@ def ops_release_operands(request, monkeypatch):
                      "ACTIVE_CANONICAL_INSTITUTION_TYPE_TOTALS", "CURRENT_REPOSITORY_BASELINE"):
             if hasattr(request.module, name):
                 monkeypatch.setattr(request.module, name, getattr(live, name))
+
+
+@pytest.fixture(autouse=True)
+def ops_b502_export_pair(request, monkeypatch):
+    """Compare B5-02's original paired exports before the approved Gansu addition."""
+    if request.node.nodeid != (
+        "tests/test_corpus_quality_batch_b_wave_b5_02.py::"
+        "test_paired_export_metadata_preserves_every_nontimestamp_field"
+    ):
+        yield
+        return
+    from tests import b5_02_historical_fixtures as history
+    from tests import ops_successor as ops
+
+    root = Path(__file__).resolve().parents[1]
+    relative = request.node.nodeid.split("::")[0]
+    assert Path(request.module.__file__).resolve() == root / relative
+    digest = history.authenticated_endpoint()["original_test_sha256"][relative]
+    assert history.live.sha((root / relative).read_bytes()) == digest
+    ops.authenticate(root)
+    view = request.getfixturevalue("b5_02_published_view")
+    view.verify()
+    with history.route_root(request.module, "R", view.root, monkeypatch):
+        yield
+    view.verify()
+    ops.authenticate(root)
 
 
 @pytest.fixture(autouse=True)

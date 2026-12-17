@@ -45,6 +45,50 @@ def test_only_approved_transactions_changed_the_corpus():
                and not row["resolution_action"] for row in new[len(old):])
 
 
+def test_live_ledger_appends_only_the_fourier_venue_confirmation():
+    from scripts import b4_08_ledger as ledger
+    from tests import b5_05_historical_fixtures as history
+
+    ops.authenticate(ROOT)
+    before = ops.published(ROOT, ledger.LEDGER)
+    current = (ROOT / ledger.LEDGER).read_bytes()
+    assert len(ledger.rows(before)) == 204 and current.startswith(before)
+    decisions = ledger.rows(current)
+    assert len(decisions) == len({row["decision_id"] for row in decisions}) == 205
+    new = decisions[-1]
+    assert new["decision_id"] == "review:99d84e269d28b281f877"
+    assert new["doi"] == "10.1109/cvpr46437.2021.00712"
+    assert new["review_queue"] == "publication_venues"
+    assert new["action"] == "no_action_after_review"
+    fingerprint = "ac428e358ef7a5cb30fa5eb16259a120a07d98cbe49f000a6eb493f36ee63930"
+    assert new["review_note"].endswith(f"[venue-state:{fingerprint}]")
+    assert ledger.verify_candidate(ROOT, current) == ledger.historical_ledger(ROOT)
+    assert history.actual_ledger(ROOT) == current
+    with pytest.raises(AssertionError, match="Changed actual B5-05 ledger"):
+        history.actual_ledger(ROOT, lambda path: before if path == ROOT / ledger.LEDGER else path.read_bytes())
+
+
+def test_live_paired_exports_add_only_gansu_to_the_search_index():
+    from scripts.public_export_metadata import is_utc_timestamp
+
+    ops.authenticate(ROOT)
+    times = []
+    for path in (site.PAPERS, site.MAP):
+        prior = json.loads(ops.published(ROOT, path))
+        current = json.loads((ROOT / path).read_bytes())
+        for export in (prior, current):
+            del export["records"]  # Verified by the identity and affiliation guard below.
+        old_time = prior["metadata"].pop("public_preview_generated_at")
+        new_time = current["metadata"].pop("public_preview_generated_at")
+        assert is_utc_timestamp(new_time) and new_time >= old_time
+        times.append(new_time)
+        entry = current["canonical_institution_search_index"].pop("institution:2ebe2829700ba07c")
+        assert entry["canonical_name"] == "Gansu University of Political Science and Law"
+        assert entry["institution_type"] == "university"
+        assert current == prior
+    assert times[0] == times[1]
+
+
 def test_ops_public_identities_and_affiliations():
     def pair(name):
         return [json.loads(raw)["records"] for raw in
