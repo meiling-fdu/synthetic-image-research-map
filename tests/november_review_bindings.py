@@ -257,7 +257,7 @@ def pytest_runtest_call(item):
                 scope.setattr(module, 'current', lambda path: historical_bytes(path) if path == module.MAP else original(path))
                 scope.setattr(module, 'load_context', lambda root: published_context(PREDECESSOR))
             elif binding == 'institution_type_totals':
-                from tests.release_live_expectations import PUBLIC_PAPER_INSTITUTION_TYPE_TOTALS
+                from tests.seven_paper_live_expectations import PUBLIC_PAPER_INSTITUTION_TYPE_TOTALS
                 scope.setattr(module, 'PUBLIC_PAPER_INSTITUTION_TYPE_TOTALS', PUBLIC_PAPER_INSTITUTION_TYPE_TOTALS)
             elif binding == 'live_dimensions':
                 scope.setattr(module, 'TASK_TOTALS', current.TASK_TOTALS)

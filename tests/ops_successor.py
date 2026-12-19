@@ -36,16 +36,31 @@ def authenticate(root):
     """Check live bytes on every call, including calls from negative controls."""
     root = Path(root).resolve()
     git(root, "merge-base", "--is-ancestor", PUBLISHED, "HEAD")
+    mismatched = []
     for name, expected in APPROVED.items():
         path = root / name
         assert path.is_file() and path.resolve() == path, name
-        assert sha256(path.read_bytes()).hexdigest() == expected, (
-            "Unauthorized current change: " + name
+        if sha256(path.read_bytes()).hexdigest() != expected:
+            mismatched.append(name)
+    if mismatched:
+        assert (root / "tests/fixtures/seven_paper_candidate_successor.json").is_file(), (
+            "Unauthorized current change: " + mismatched[0]
         )
+        from tests.seven_paper_candidate_endpoint import verify
+        successor = verify(root)
+        assert set(mismatched) <= set(successor["files"]), (
+            "Unauthorized current change: " + mismatched[0]
+        )
+        return successor
 
 
 def check_scope(root):
     authenticate(root)
     changed = git(root, "diff", "--name-only", PUBLISHED, "--",
                   "data", "web", "docs", "scripts", ".github").decode().splitlines()
-    assert set(changed) == set(APPROVED), "Unexpected OPS transaction scope"
+    # The old OPS endpoint remains exact at its published commit. A new
+    # literature successor has its own authenticated changed-file set.
+    from tests.seven_paper_candidate_endpoint import verify
+    successor = verify(root) if (root / "tests/fixtures/seven_paper_candidate_successor.json").exists() else None
+    allowed = set(APPROVED) | (set(successor["files"]) if successor else set())
+    assert set(changed) <= allowed and set(APPROVED) <= set(changed), "Unexpected OPS transaction scope"

@@ -1,0 +1,79 @@
+{
+  "schema": "december-literature-successor-v1",
+  "baseline_commit": "c158068ae618a69aaf1f52de23ea17613faec80c",
+  "baseline_tree": "2015788ffcd7e9747220d62b2abc5c1d7c8ccf95",
+  "paper_ids": [
+    "curated:aca41ddb71b6e72e7693",
+    "curated:30e9161b076c6588fae2",
+    "curated:6e0e6183190d2de7fb57",
+    "curated:c716a861cf2c9782a440"
+  ],
+  "mapping_ids": [
+    "mapping:270803487bd9854f718a",
+    "mapping:6bbe649b3c525f6cac72",
+    "mapping:5a44f4b6b41966701be3",
+    "mapping:a9977adbe66e5136cfed"
+  ],
+  "files": {
+    "data/curated/papers.csv": {
+      "baseline_sha256": "fafe4ccd11a58e8708d776c087591262d686c94d48370d992fe64122d1466eea",
+      "candidate_sha256": "b7daf1ed3882cad576073413ce7fdb30a820321efb557fc9aa1204ce292351a0"
+    },
+    "data/curated/paper_taxonomy.csv": {
+      "baseline_sha256": "8f24175364fda6a25f0eb94f57c514a12c78247f49756137bbb7bd67ec9657e5",
+      "candidate_sha256": "d20bfa7c6d1dea1ea7d9abd64cdfa81b1da7a553bdb4d5d8a9bd45070da9e56f"
+    },
+    "data/curated/author_institution_mappings.csv": {
+      "baseline_sha256": "cad8e33101a12ac934c0a4428fe797cebd02e8de3f895a265d72796f363b07e6",
+      "candidate_sha256": "2d45ba66c92426fd7d1b3cb97a495fcc8933494bbd3d60ab31d72b851fdb263b"
+    },
+    "data/curated/venue_aliases.csv": {
+      "baseline_sha256": "3ce907751a80445be2491b68c1d4a7df723216456bf6682df3f4943a6f04775f",
+      "candidate_sha256": "54346e13a6dd356fed565565df50be5f92c1a6022cc8a2ea317c14cced915d7c"
+    },
+    "data/curated/publication_details.json": {
+      "baseline_sha256": "143528d674be37958c4760a5bb34b5e38fd1ca31a72037fb50c29128047146c2",
+      "candidate_sha256": "474c05b261eac83ee7cf09f0d7214c2ae9d8a0c26da6a111b11ad89f5d24849d"
+    },
+    "data/curated/review_decisions.csv": {
+      "baseline_sha256": "ec973a1d2114be6ca213c064a2450262df4fda0bf3e683adef18ff1e96d35715",
+      "candidate_sha256": "ec973a1d2114be6ca213c064a2450262df4fda0bf3e683adef18ff1e96d35715"
+    },
+    "web/data/public_preview_papers.json": {
+      "baseline_sha256": "523331e7514c4d19a6cfc8bbbb1d9d53879d0cce4d9ff923d6e614f4a18c50a6",
+      "candidate_sha256": "f70de0117bfa10be738bb42e3a04d556f183617475ca435f926342f1872cd182"
+    },
+    "web/data/public_preview_map_data.json": {
+      "baseline_sha256": "4aa435149bf32e74ae5949856b169519ca3afa49fc81865c5a290227425ebe70",
+      "candidate_sha256": "96542ac5d384dc40491e27a6f3a474f349c422a06f75e138a372805459548507"
+    },
+    "docs/key_paper_coverage_report.md": {
+      "baseline_sha256": "517d92d471d2b1961df13360217f30077d6e54a4e08462a4829af8551b08471c",
+      "candidate_sha256": "8ca1e9c62edd1446e22e0ede64e4fc562847a6dfd5679eceac993d9a0ea628c5"
+    },
+    "docs/public_preview_report.md": {
+      "baseline_sha256": "473568b4a4a851a17e15f584251f583522194b35966d97657b40d70cd7c4d6c3",
+      "candidate_sha256": "731c9b3c0f34517071434f1e842e0c92058716eafd85933a53ca7862a65271c7"
+    },
+    "tests/test_repository_baseline.py": {
+      "baseline_sha256": "6f142d75c7500c14318b2ba67256ea4b22fe59cb28e2265768742305747be306",
+      "candidate_sha256": "c7c0a40fcc67ee3b0d5b6fcc3e1dbb9b9598f6f9cc7717c6b4c888547fd86a16"
+    },
+    "tests/test_frontend_published_only_filter.py": {
+      "baseline_sha256": "1dee710d7c68c698a2299206ce07fdbbd39a4aa27d4a7ed22964177b2ad8dd34",
+      "candidate_sha256": "ae8e41ec46c05bfcee6b1288e2e911c71e06595e0dc867d8784e12b14e3b7af2"
+    },
+    "tests/test_november_publication_versions.py": {
+      "baseline_sha256": "ebc5cf2c0685b4e4ec230c7931c0c3ec33f527286f2be8008f23efa64ab661b0",
+      "candidate_sha256": "c37aed74e4b2de67f5bf45a3f14dacd6bb61628cfa15c1d9f7f457f984089edd"
+    },
+    "tests/test_paper_metadata_consistency_audit.py": {
+      "baseline_sha256": "3ce3851e795efbd7769ca52152361790484d42adb717695138fdc4a81c697bcc",
+      "candidate_sha256": "413faa5584a4dc88633a8f22440c25872ab1c9927d68c5e40901413122d53888"
+    },
+    "tests/november_review_bindings.py": {
+      "baseline_sha256": "2a3ffb069090067cf2c7d26358f1619bb010118ae69d452773efdb11819579a4",
+      "candidate_sha256": "c5f209a05ce8c2eb2048f6689f9f3b678f89b44ab7733fc3c8e3877f6615650e"
+    }
+  }
+}

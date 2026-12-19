@@ -11,7 +11,7 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 | --- | --- |
 | dataset_type | mixed_candidate_and_curated_public_preview |
 | generated_from | OpenAlex candidate metadata and maintainer-confirmed curated mappings |
-| public_preview_generated_at | 2026-12-16T09:00:34Z |
+| public_preview_generated_at | 2026-12-19T12:18:42Z |
 | venue_type_order | ["conference", "journal", "preprint", "book"] |
 | warning | Contains automatically generated candidate records plus explicitly identified maintainer-confirmed curated markers. |
 
@@ -19,13 +19,13 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 
 | Metric | Count |
 | --- | ---: |
-| Map records | 1439 |
-| Unique mapped papers | 629 |
-| Unique institutions | 561 |
+| Map records | 1444 |
+| Unique mapped papers | 632 |
+| Unique institutions | 562 |
 | Countries | 46 |
-| arXiv/preprint records | 798 |
-| Records with DOI | 1139 |
-| Records with venue | 1435 |
+| arXiv/preprint records | 802 |
+| Records with DOI | 1140 |
+| Records with venue | 1440 |
 | Records missing venue | 4 |
 | Records missing paper URL | 0 |
 | Records missing institution | 0 |
@@ -36,8 +36,8 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 
 | Task | Records |
 | --- | ---: |
-| detection | 579 |
-| source_attribution | 82 |
+| detection | 580 |
+| source_attribution | 84 |
 | localization | 37 |
 
 ## Records by Year
@@ -45,7 +45,7 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 | Year | Records |
 | --- | ---: |
 | 2027 | 5 |
-| 2026 | 258 |
+| 2026 | 261 |
 | 2025 | 173 |
 | 2024 | 98 |
 | 2023 | 41 |
@@ -74,9 +74,9 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 
 | Country | Records |
 | --- | ---: |
-| China | 755 |
+| China | 759 |
 | United States | 190 |
-| Italy | 91 |
+| Italy | 92 |
 | India | 56 |
 | Germany | 44 |
 | South Korea | 39 |
@@ -98,14 +98,14 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 | University of Naples Federico II | 21 |
 | Tsinghua University | 20 |
 | University of Science and Technology of China | 20 |
-| Fudan University | 18 |
+| Fudan University | 19 |
 
 ## Records by Resolution Confidence
 
 | Confidence | Records |
 | --- | ---: |
-| high | 1353 |
-| medium | 86 |
+| high | 1359 |
+| medium | 85 |
 
 ## Potential quality issues
 

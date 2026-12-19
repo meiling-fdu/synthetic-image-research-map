@@ -123,7 +123,8 @@ def test_public_export_agrees_with_version_receipts_and_reported_totals():
     assert not predecessor - states
     assert sum(states.values()) == len(baseline) + 3
     # Three published exclusions and one preprint upgraded to proceedings.
-    assert status_counts(papers) == states + Counter(published=-2, preprint=-1)
+    from tests.seven_paper_live_expectations import STATUS_ADDITIONS
+    assert status_counts(papers) == states + Counter(published=-2, preprint=-1) + Counter(STATUS_ADDITIONS)
 
 
 def test_online_journal_date_and_later_issue_year_match_independent_evidence():
@@ -141,7 +142,8 @@ def test_online_journal_date_and_later_issue_year_match_independent_evidence():
     row, = [r for r in rows if r['paper_id'] == evidence['record_id'] and r['field'] == 'publication_date']
     assert row['classification'] == INTENTIONAL_TRANSFORMATION
     from tests.november_live_expectations import PREDECESSOR_CORPUS_COUNTS
-    assert stats['published_only_papers'] == PREDECESSOR_CORPUS_COUNTS['formal'] + 2 - 3 + 1
+    from tests.seven_paper_live_expectations import STATUS_ADDITIONS
+    assert stats['published_only_papers'] == PREDECESSOR_CORPUS_COUNTS['formal'] + 2 - 3 + 1 + STATUS_ADDITIONS['published']
 
 
 def test_deepfakegenome_acceptance_has_manuscript_without_formal_proceedings():

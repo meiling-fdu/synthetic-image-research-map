@@ -1,4 +1,4 @@
-from tests.release_live_expectations import (
+from tests.seven_paper_live_expectations import (
     CURRENT_CORPUS_COUNTS,
 )
 

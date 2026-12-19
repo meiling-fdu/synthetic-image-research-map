@@ -1,0 +1,95 @@
+"""Authenticate the scoped December literature candidate and its predecessor."""
+from collections import Counter
+import csv,hashlib,io,json,subprocess
+from functools import lru_cache
+from pathlib import Path
+
+BASELINE='c158068ae618a69aaf1f52de23ea17613faec80c'
+MANIFEST='tests/fixtures/seven_paper_candidate_successor.json'
+MANIFEST_SHA256='f17324a705b9a9509a686be0d73f422ef29841d76d7d59c9d9f92cc4e6927d19'
+PAPERS=frozenset({'curated:aca41ddb71b6e72e7693','curated:30e9161b076c6588fae2','curated:6e0e6183190d2de7fb57','curated:c716a861cf2c9782a440'})
+MAPPED=frozenset({'curated:aca41ddb71b6e72e7693','curated:30e9161b076c6588fae2'})
+MAP_IDS=frozenset({'mapping:270803487bd9854f718a','mapping:6bbe649b3c525f6cac72','mapping:5a44f4b6b41966701be3','mapping:a9977adbe66e5136cfed'})
+_SEMANTICS_VERIFIED=set()
+ALLOWED_CHANGED=frozenset({
+ 'data/curated/papers.csv','data/curated/paper_taxonomy.csv','data/curated/author_institution_mappings.csv',
+ 'data/curated/venue_aliases.csv','data/curated/publication_details.json',
+ 'web/data/public_preview_papers.json','web/data/public_preview_map_data.json',
+ 'docs/key_paper_coverage_report.md','docs/public_preview_report.md',
+ 'docs/seven_paper_literature_integration_2026_12_19.md',
+ 'scripts/integrate_december_2026_attribution_papers.py','scripts/integrate_december_2026_bibliography_papers.py',
+ 'scripts/seven_paper_scoped_export.py','tests/seven_paper_candidate_endpoint.py',
+ 'tests/fixtures/seven_paper_candidate_successor.json','tests/ops_successor.py',
+ 'tests/release_candidate_successor.py','tests/three_paper_historical_test_context.py','tests/conftest.py',
+ 'tests/test_seven_paper_candidate_endpoint.py',
+ 'tests/seven_paper_live_expectations.py','tests/test_repository_baseline.py',
+ 'tests/test_frontend_published_only_filter.py','tests/november_review_bindings.py',
+ 'tests/test_november_publication_versions.py','tests/test_paper_metadata_consistency_audit.py',
+})
+
+def sha(b):return hashlib.sha256(b).hexdigest()
+def git(root,*args):return subprocess.check_output(['git','--no-optional-locks',*args],cwd=root)
+@lru_cache(maxsize=None)
+def baseline_bytes(root,path):
+ # Git objects at the pinned commit are immutable; only live candidate files
+ # need to be reread and rehashed on every authentication call.
+ return git(root,'show',BASELINE+':'+path)
+def rows(b):return list(csv.DictReader(io.StringIO(b.decode('utf-8-sig'))))
+def records(b):return json.loads(b)['records']
+def identity(r):return r.get('paper_id') or r.get('doi') or r.get('arxiv_id') or (r.get('title'),r.get('year') or r.get('publication_year'))
+def relationship(r):return identity(r),r.get('institution_id'),r.get('location_id')
+
+def verify_semantics(before,after,policy):
+ assert before['data/curated/review_decisions.csv']==after['data/curated/review_decisions.csv'],'Changed historical review decisions'
+ for name,number,key in [('papers.csv',4,'paper_id'),('paper_taxonomy.csv',4,'paper_id'),('author_institution_mappings.csv',4,'mapping_id'),('venue_aliases.csv',1,'venue_id')]:
+  path='data/curated/'+name;old=rows(before[path]);new=rows(after[path])
+  assert after[path].startswith(before[path]) and new[:len(old)]==old and len(new)-len(old)==number,path
+  added=new[len(old):]
+  if name=='author_institution_mappings.csv':assert {r['mapping_id'] for r in added}==MAP_IDS and {r['paper_id'] for r in added}==MAPPED
+  elif name=='venue_aliases.csv':assert added[0]['venue_id']=='venue:iconip'
+  else:assert {r['paper_id'] for r in added}==PAPERS
+ facts=json.loads(after['data/curated/publication_details.json']);prior=json.loads(before['data/curated/publication_details.json'])
+ assert facts[:len(prior)]==prior and len(facts)==len(prior)+1
+ assert facts[-1]['identity']['paper_id']=='curated:c716a861cf2c9782a440' and facts[-1]['fields']['publication_status']=='accepted' and facts[-1]['acceptance_source']=='https://neurips.cc/Downloads/2026'
+ for path,expected,ids,key in [('web/data/public_preview_papers.json',4,PAPERS,identity),('web/data/public_preview_map_data.json',4,MAPPED,relationship)]:
+  old=records(before[path]);new=records(after[path]);oldkeys=Counter(map(key,old));newkeys=Counter(map(key,new))
+  assert not oldkeys-newkeys,'Removed predecessor public record'
+  added=newkeys-oldkeys
+  assert sum(added.values())==expected and {k[0] if path.endswith('map_data.json') else k for k in added}==ids
+  current={key(r):r for r in new}
+  assert all(current[key(r)]==r for r in old),'Changed unrelated public record'
+  assert {k:v for k,v in json.loads(before[path]).items() if k not in ('records','metadata')}=={k:v for k,v in json.loads(after[path]).items() if k not in ('records','metadata')},'Changed public header'
+  a=json.loads(before[path])['metadata'];b=json.loads(after[path])['metadata']
+  assert {k:v for k,v in a.items() if k!='public_preview_generated_at'}=={k:v for k,v in b.items() if k!='public_preview_generated_at'},'Changed public metadata'
+ papers=records(after['web/data/public_preview_papers.json']);maps=records(after['web/data/public_preview_map_data.json'])
+ assert len(papers)==710 and len(maps)==1444
+ targets={r['paper_id']:r for r in papers if r.get('paper_id') in PAPERS};assert set(targets)==PAPERS
+ assert targets['curated:c716a861cf2c9782a440']['publication_status']=='accepted'
+ assert all(not targets[p].get('has_map_location') for p in PAPERS-MAPPED)
+ assert {r['mapping_id'] for r in maps if r.get('paper_id') in MAPPED}==MAP_IDS
+ assert len(rows(after['data/curated/review_decisions.csv']))==205
+
+def verify(root):
+ root=Path(root).resolve();raw=(root/MANIFEST).read_bytes();assert sha(raw)==MANIFEST_SHA256,'Changed literature successor evidence'
+ policy=json.loads(raw);assert policy['schema']=='december-literature-successor-v1' and policy['baseline_commit']==BASELINE
+ changed=set(git(root,'diff','--name-only',BASELINE).decode().splitlines())
+ generated_reports={'ci-results/pytest.xml','ci-results/fr3-policy.json'}
+ changed.update(name for name in git(root,'ls-files','--others','--exclude-standard').decode().splitlines()
+                if name not in generated_reports)
+ assert changed==ALLOWED_CHANGED,'Unauthorized literature successor changed-file scope'
+ assert git(root,'rev-parse',BASELINE+'^{tree}').decode().strip()==policy['baseline_tree']
+ git(root,'merge-base','--is-ancestor',BASELINE,'HEAD')
+ assert set(policy['paper_ids'])==PAPERS and set(policy['mapping_ids'])==MAP_IDS
+ before={};after={}
+ for path,proof in policy['files'].items():
+  live=root/path;assert live.is_file() and not live.is_symlink(),path
+  before[path]=baseline_bytes(str(root),path);after[path]=live.read_bytes()
+  assert sha(before[path])==proof['baseline_sha256'],'Changed predecessor Git object: '+path
+  assert sha(after[path])==proof['candidate_sha256'],'Unauthorized current change: '+path
+ # Every call rehashes live bytes. Immutable Git operands and parsed semantics
+ # need only be checked once for that exact authenticated byte signature.
+ signature=(str(root),sha(raw),tuple((path,proof['candidate_sha256']) for path,proof in policy['files'].items()))
+ if signature not in _SEMANTICS_VERIFIED:
+  verify_semantics(before,after,policy)
+  _SEMANTICS_VERIFIED.add(signature)
+ return policy

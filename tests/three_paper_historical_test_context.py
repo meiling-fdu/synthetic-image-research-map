@@ -46,7 +46,8 @@ def title_test_successor(root):
 def predecessor_view(root, revision=BASELINE):
     root = Path(root).resolve()
     verify(root)
-    assert revision in (BASELINE, TARGETED_RELEASE, RELEASE_BASELINE), 'Unapproved historical revision'
+    from tests.seven_paper_candidate_endpoint import BASELINE as LITERATURE_BASELINE
+    assert revision in (BASELINE, TARGETED_RELEASE, RELEASE_BASELINE, LITERATURE_BASELINE), 'Unapproved historical revision'
     with TemporaryDirectory(prefix='three-paper-b408-predecessor-') as directory:
         snapshot = Path(directory).resolve() / 'checkout'
         subprocess.run(['git', 'clone', '--shared', '--no-checkout', str(root), str(snapshot)],

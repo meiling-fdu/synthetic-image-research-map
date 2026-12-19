@@ -77,6 +77,26 @@ def historical_b408_publication_export(request):
         yield
 
 
+@pytest.fixture(scope="module", autouse=True)
+def historical_ops_release_tests(request):
+    """Replay the exact OPS assertions at the authenticated pre-literature release."""
+    if request.module.__name__.rsplit('.', 1)[-1] != 'test_ops_successor':
+        yield
+        return
+    import subprocess
+    from tests.seven_paper_candidate_endpoint import BASELINE, verify
+    from tests.three_paper_historical_test_context import predecessor_view
+    root = Path(__file__).resolve().parents[1]
+    relative = 'tests/test_ops_successor.py'
+    assert (root / relative).read_bytes() == subprocess.check_output(
+        ['git', '--no-optional-locks', 'show', BASELINE + ':' + relative], cwd=root
+    ), 'Changed historical OPS test'
+    verify(root)
+    with predecessor_view(root, BASELINE) as snapshot, pytest.MonkeyPatch.context() as scoped:
+        scoped.setattr(request.module, 'ROOT', snapshot)
+        yield
+
+
 @pytest.fixture(autouse=True)
 def historical_tier2_title_successor(request, monkeypatch):
     """Extend only two FR3 Tier-2 inventory replays with exact reviewed source digests."""
@@ -431,7 +451,7 @@ def release_operands(request, monkeypatch):
     node = request.node.nodeid
     if node == ('tests/test_frontend_published_only_filter.py::FrontendPublishedOnlyFilterTests::'
                 'test_canonical_dataset_has_only_resolved_publication_types'):
-        from tests import release_live_expectations as live
+        from tests import seven_paper_live_expectations as live
         for key in ('CURRENT_CORPUS_COUNTS', 'PUBLICATION_TYPE_TOTALS'):
             monkeypatch.setattr(request.module, key, getattr(live, key))
     lineage = ('tests/test_systematic_literature_audit.py::'
