@@ -91,7 +91,11 @@ def test_direct_urls_serve_only_the_approved_artifact(tmp_path):
     destination = tmp_path / "site"
     site.build_site(destination)
     files = {p.relative_to(destination).as_posix() for p in destination.rglob("*") if p.is_file()}
-    assert files == set(site.PUBLIC_FILES)
+    runtime, raw, html = site.runtime_files(
+        (ROOT / "web/index.html").read_bytes(), (ROOT / site.MAP).read_bytes(),
+        (ROOT / site.PAPERS).read_bytes())
+    generated = {runtime: raw, "web/index.html": html}
+    assert files == set(site.PUBLIC_FILES) | {runtime}
     assert {p for p in files if p.startswith("web/data/")} == {site.PAPERS, site.MAP}
     assert all(not p.startswith(("data/", ".", "scripts/", "tests/", "web/admin")) for p in files)
     with pytest.raises(FileExistsError):
@@ -105,7 +109,8 @@ def test_direct_urls_serve_only_the_approved_artifact(tmp_path):
             for route in (*files, "web/", "web/?dataset=preview"):
                 with urlopen(url + route, timeout=15) as response:
                     source = route if route in files else "web/index.html"
-                    assert response.read() == (ROOT / source).read_bytes()
+                    expected = generated[source] if source in generated else (ROOT / source).read_bytes()
+                    assert response.read() == expected
             for route in ("data/curated/author_institution_mappings.csv", "data/curated/papers.csv",
                           "data/curated/review_decisions.csv", "data/curated/institution_review_queue.csv",
                           "data/manual/key_papers.csv", "web/admin.html", "web/admin.js",

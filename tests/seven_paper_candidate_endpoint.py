@@ -169,7 +169,7 @@ def verify(root):
 
 # Public performance successor
 PERFORMANCE_BASE = "85a13685798cb7c7476f08a50269c3c204b39dc7"
-PERFORMANCE_FILES = {
+PHASE_TWO_FILES = {
     "index.html": "41c333879a168af828b4f3a6fd4f9ca097b7000ee763238a5c53791b8b8eda9a",
     "scripts/build_public_site.py": "dc9d06181324b9b980245e99679c309a80be57b66c20150567c4f7f3d19bbf3a",
     "scripts/version_public_assets.py": "79e8fe9f822ce1b568b89a3caed15c2f7b2047783ae527e817019021f36d15de",
@@ -203,6 +203,26 @@ PERFORMANCE_FILES = {
 }
 
 
+# The local clone tests also exercise the exact, published Phase 2 checkout.
+PHASE_TWO = "6acbeb35f7a69849ab0b43dd342e683b7f643126"
+PERFORMANCE_FILES = {
+    **PHASE_TWO_FILES,
+    "docs/public_runtime.md": "1442b1e16af73adac26dc239d8e22c3cf2b85c34699732cad6b1da40e75bd97b",
+    "index.html": "9ac832485488ce2a1c6d6d4dd3c7e3af53e3ba39743b15e34b5f8bf71d376ad1",
+    "scripts/build_public_site.py": "942593dc6c4a1c8357e7951dd9c9afb9d1e2f39d0f106ab961524a195162d3ef",
+    "scripts/public_runtime.py": "aee6431c8bd59ee3c6e1abcfcea5ce09874f10e6b3d6b2dbdfee3aa8ae954482",
+    "scripts/version_public_assets.py": "3f8b54f5d1cb5f5d0c72736f8e9e2e94795e801fadf3b3eb851ecec3142440ee",
+    "tests/conftest.py": "c36419d8f37d3a39ed5a634497d2d035ab9a601a6bc833611815d4ef20680904",
+    "tests/public_performance_benchmark.cjs": "b84b0511ed0c1494b9a435230e8e02021ebe0407562ff20f92fc546d5b4177fa",
+    "tests/public_performance_browser.cjs": "94b0985077b5bf136ff717c514506b2e7de8dc83ac70dd495b31739b96352f91",
+    "tests/test_public_runtime.py": "d07c0fed17c106664c0c07bcfa5ec5cf23cba8d01582f002a5d1ac130371b164",
+    "tests/test_public_site.py": "7aef4a112c320349836899d35bdf36a984b9aa79c9fbaf6cc90a3bcf9495bea8",
+    "web/app.js": "088d5e6a17dbd7bcab36b9eb89a68d02cddbc6122089c650207fac862565715f",
+    "web/index.html": "84016373d9423075247758c0ae036c8eda2180e8191ad1c70d7e6730313353d7",
+    "web/methodology.html": "e169574d244fe6e65580f40b19af38a8a9ded432fbe4fd47f40f44e369400e63",
+}
+
+
 def performance_predecessor(root, relative):
     """Require the reviewed live file before replaying its original bytes."""
     path = Path(root) / relative
@@ -218,11 +238,16 @@ def verify_performance_scope(root, changed):
         assert git(root, 'rev-parse', 'HEAD').decode().strip() == PERFORMANCE_BASE, (
             'Unauthorized literature successor changed-file scope')
         return {}
-    assert changed == ALLOWED_CHANGED | PERFORMANCE_FILES.keys(), (
+    previous = changed == ALLOWED_CHANGED | PHASE_TWO_FILES.keys()
+    if previous:
+        assert git(root, 'rev-parse', 'HEAD').decode().strip() == PHASE_TWO, (
+            'Unauthorized literature successor changed-file scope')
+    expected = PHASE_TWO_FILES if previous else PERFORMANCE_FILES
+    assert changed == ALLOWED_CHANGED | expected.keys(), (
         'Unauthorized literature successor changed-file scope')
-    git(root, 'merge-base', '--is-ancestor', PERFORMANCE_BASE, 'HEAD')
-    for name, digest in PERFORMANCE_FILES.items():
+    git(root, 'merge-base', '--is-ancestor', PHASE_TWO, 'HEAD')
+    for name, digest in expected.items():
         path = root / name
         assert path.is_file() and path.resolve() == path and sha(path.read_bytes()) == digest, (
             'Unauthorized current change: ' + name)
-    return PERFORMANCE_FILES
+    return expected

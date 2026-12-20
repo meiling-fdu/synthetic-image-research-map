@@ -545,7 +545,13 @@ def ops_release_operands(request, monkeypatch):
         check_scope(root)
         relative = node.split("::")[0]
         assert Path(request.module.__file__).resolve() == root / relative
-        assert (root / relative).read_bytes() == published(root, relative)
+        if relative == "tests/test_public_site.py":
+            # The direct URL test now checks the generated artifact too. Pin its
+            # live source and verify the original OPS test before replay.
+            from tests.seven_paper_candidate_endpoint import performance_predecessor
+            assert performance_predecessor(root, relative) == published(root, relative)
+        else:
+            assert (root / relative).read_bytes() == published(root, relative)
         checkout = request.getfixturevalue("published_ops_snapshot")
         assert not git(checkout, "status", "--porcelain")
         monkeypatch.setattr(request.module, "ROOT", checkout)

@@ -11,6 +11,9 @@ const tile = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQV
 const ready = page => page.waitForFunction(() =>
   !document.querySelector("#keyword-filter")?.disabled &&
   document.querySelector("#results-list")?.getAttribute("aria-busy") === "false");
+const generated = fs.readdirSync(path.join(staged, "web/runtime"));
+assert.equal(generated.length, 1);
+const runtime = "/web/runtime/" + generated[0];
 const queries = [
   "", "keyword=CLIP", "keyword=diffusion", "keyword=source+attribution",
   "keyword=University+of+Siena", "keyword=zxq_no_match",
@@ -24,6 +27,62 @@ const queries = [
   "venue=venue:cvpr&view=institutions&year_start=2024",
   "keyword=University+of+Siena&country=Italy&institution_type=university",
 ];
+// Fixed seed keeps every random intersection reproducible.
+let seed = 1847;
+function pick(values) {
+  seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+  return values[seed % values.length];
+}
+for (let i = 0; i < 48; i++) {
+  const params = new URLSearchParams();
+  for (const [name, choices] of Object.entries({
+    tasks: ["detection", "source_attribution,localization", "detection,localization"],
+    year_start: ["2019", "2023", "2025"], country: ["China", "Italy", "United States"],
+    institution_type: ["company", "university"], keyword: ["CLIP", "image", "diffusion"],
+    published_only: ["1"], version: ["has-arxiv", "no-arxiv"],
+    research_types: ["method", "benchmark,dataset"], image_scopes: ["fully_generated", "deepfake"],
+  })) if (pick([0, 0, 1]) === 1) params.set(name, pick(choices));
+  params.set("sort", pick(["title-asc", "year-asc", "venue-asc", "title-desc", "year-desc"]));
+  params.set("view", pick(["papers", "institutions", "papers"]));
+  queries.push(params.toString());
+}
+
+async function compareCorpus(before, after) {
+  // Canonicalize object keys only, retaining all values, array order and absent keys.
+  const capture = page => page.evaluate(async () => {
+    const hash = async value => {
+      const text = JSON.stringify(value, (key, item) =>
+        item && typeof item === "object" && !Array.isArray(item)
+          ? Object.fromEntries(Object.keys(item).sort().map(k => [k, item[k]])) : item);
+      const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(bytes));
+    };
+    return {
+      sizes: [paperRecords.length, records.length, paperRecords.filter(isFormallyPublished).length],
+      papers: await hash(paperRecords), relationships: await hash(records),
+      details: await hash(paperRecords.map(paper => [
+        paperIdentity(paper), paperCitation(paper),
+        paperDetailsHtml(paper, (mapRecordsByPaperIdentity.get(paperIdentity(paper)) || []).map(record => ({record}))),
+      ])),
+      institutions: await hash([...institutionFilterIndexes().search].map(([k, v]) => [k, [...v]])),
+      text: await hash([...paperRecords, ...records].map(recordSearchText)),
+    };
+  });
+  const expected = await capture(before);
+  assert.deepEqual(expected.sizes, [710,1444,587]);
+  const actual = await capture(after);
+  for (const key of Object.keys(expected)) assert.deepEqual(actual[key], expected[key], key);
+  console.log("Exact normalized papers, map rows, detail HTML, citations, aliases and search text", actual.sizes);
+  const extra = await before.evaluate(() => {
+    const term = paperRecords.flatMap(r => (r.abstract || "").match(/[a-z]{11,}/gi) || [])
+      .find(w => !paperRecords.some(p => recordTitle(p).toLowerCase().includes(w.toLowerCase())));
+    const fallback = paperRecords.find(r => !r.has_map_location);
+    return [term, institutionAliases[0].alias_name, "Indiana University", "Jinan University",
+      recordAuthors(paperRecords[0])[0], recordTitle(fallback), paperRecords.find(p => p.doi).doi];
+  });
+  assert(extra.every(Boolean));
+  queries.push(...extra.map(keyword => new URLSearchParams({keyword}).toString()));
+}
 async function snapshot(page, query) {
   await page.evaluate(search => {
     history.replaceState(null, "", "?" + search);
@@ -33,7 +92,9 @@ async function snapshot(page, query) {
   const {csv, ...result} = await page.evaluate(() => ({
     ids: currentDisplayedResults.map(row => [paperIdentity(row), row.id, row.location_id]),
     map: currentFilteredRecords.map(row => [paperIdentity(row), markerInstitutionIdentity(row)]),
-    markers: visibleMarkerEntries.map(e => [e.institutionKey, e.paperCount, e.taskKey, e.taskBreakdown]),
+    markers: visibleMarkerEntries.map(e => [e.institutionKey, e.paperCount, e.taskKey, e.taskBreakdown,
+      e.marker.getLatLng().lat, e.marker.getLatLng().lng, e.marker.getRadius(), e.marker.options.fillColor,
+      e.marker.options.color, e.marker.options.fillOpacity]),
     facets: [taskFilter, imageScopeFilter, entryTypeFilter, publishedOnlyFilter, venueFilter,
       venueTypeFilter, countryFilter, institutionTypeFilter, preprintFilter].map(control =>
       [...control.options].map(option => [option.value, option.text, option.selected])),
@@ -64,6 +125,24 @@ async function snapshot(page, query) {
           if (inject === "tiles") return route.abort();
           return route.fulfill({contentType: "image/png", body: tile});
         }
+        const future = JSON.stringify({schema: 2});
+        if (inject === "schema" && pathname === "/web/") {
+          // Valid SRI for a future schema exercises decoding, independently of corruption.
+          const html = fs.readFileSync(path.join(root, "web/index.html"), "utf8");
+          const integrity = "sha256-" + createHash("sha256").update(future).digest("base64");
+          return route.fulfill({contentType: "text/html",
+            body: html.replace(/"integrity":"[^"]+"/, '"integrity":"' + integrity + '"')});
+        }
+        if (pathname === runtime) {
+          if (inject === "schema") return route.fulfill({contentType: "application/json", body: future});
+          if (["missing","transition"].includes(inject)) return route.fulfill({status:404});
+          if (inject === "interrupt") return route.abort("connectionreset");
+          if (inject === "wrong") return route.fulfill({json:{schema:2}});
+        }
+        if (inject === "transition" && pathname.endsWith("papers.json")) {
+          return route.fulfill({json:{records:[{paper_id:"wrong-release"}]}});
+        }
+        if (inject.endsWith(".json") && pathname === runtime) return route.abort();
         if (inject && pathname.endsWith(inject)) return route.abort();
         if (inject === "slow" && pathname.endsWith("/leaflet.js")) {
           await new Promise(resolve => setTimeout(resolve, 2200));
@@ -86,6 +165,7 @@ async function snapshot(page, query) {
     const original = (await open(baseline)).page;
     const {page, counts} = await open(staged);
     await Promise.all([ready(page), ready(original)]);
+    await compareCorpus(original, page);
     for (const query of queries) {
       const expected = await snapshot(original, query);
       const actual = await snapshot(page, query);
@@ -138,14 +218,46 @@ async function snapshot(page, query) {
     await page.waitForTimeout(250);
     await ready(page);
     assert.equal(await page.evaluate(() => currentDisplayedResults.length), 710);
-    for (const file of ["map_data","papers"]) assert.equal(counts.get("/web/data/public_preview_"+file+".json"), 1);
+    assert.equal(counts.get(runtime), 1);
+    assert(![...counts.keys()].some(name => name.startsWith("/web/data/")));
+    const unmapped = await page.evaluate(() => paperIdentity(paperRecords.find(p => !p.has_map_location)));
+    await page.goto("http://localhost/?paper="+encodeURIComponent(unmapped));
+    await ready(page);
+    assert.equal(await page.evaluate(() => interactionState.selectedPaperId), unmapped);
+    await page.evaluate(() => {
+      for (const record of paperRecords.slice(0,4)) selectPaper(paperIdentity(record));
+    });
+    await page.waitForTimeout(200);
+    assert(await page.evaluate(() => interactionState.selectedPaperId===paperIdentity(paperRecords[3])));
+    assert(await page.evaluate(async () => {
+      let copied;
+      Object.defineProperty(navigator, "clipboard", {value: {writeText: text => { copied = text; }}});
+      const button = paperDetailsContent.querySelector("[data-copy-citation]");
+      await copyPaperCitation(button);
+      return copied === paperCitation(paperRecords[3]) && button.textContent === "Copied";
+    }));
+    assert.equal(counts.get(runtime), 2);
+    assert(![...counts.keys()].some(name => name.startsWith("/web/data/")));
+    assert(await page.evaluate(() => {
+      try { decodePublicRuntime({schema: -1}); } catch { return true; }
+      return false;
+    }));
     await page.close();
-    for (const fault of ["leaflet.js","leaflet.css","tiles","slow","papers.json","map_data.json"]) {
+    for (const fault of ["leaflet.js","leaflet.css","tiles","slow","papers.json","map_data.json","missing","interrupt","wrong","schema","transition"]) {
       const {page, recover, counts} = await open(staged, fault, "http://localhost/?keyword=CLIP&view=papers");
-      if (fault.endsWith(".json")) {
+      if (["missing","interrupt","wrong","schema"].includes(fault)) {
+        await ready(page);
+        assert.equal(await page.evaluate(() => currentDisplayedResults.length),71);
+        for (const part of ["map_data","papers"]) assert.equal(counts.get("/web/data/public_preview_"+part+".json"),1);
+      } else if (fault.endsWith(".json") || fault === "transition") {
         await page.getByText("Data unavailable", {exact:true}).waitFor();
         assert(await page.locator("#results-loading").isHidden());
         assert(await page.locator("#results-empty").isVisible());
+        assert.equal(await page.evaluate(() => currentDisplayedResults.length), 0);
+        recover();
+        await page.getByRole("button",{name:"Retry loading papers"}).click();
+        await ready(page);
+        assert.equal(await page.evaluate(() => currentDisplayedResults.length),71);
       } else {
         await ready(page);
         assert.equal(new URL(page.url()).searchParams.get("keyword"), "CLIP");
@@ -162,7 +274,7 @@ async function snapshot(page, query) {
         if (fault !== "slow") await page.locator("#map-warning button").click();
         await page.waitForFunction(() => visibleMarkerEntries[0]?.marker?.getElement());
         await page.locator("#map-warning").waitFor({state:"hidden"});
-        assert.equal(counts.get("/web/data/public_preview_papers.json"),1);
+        assert.equal(counts.get(runtime),1);
       }
       await page.close();
       console.log(fault, "passed");

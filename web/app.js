@@ -564,11 +564,15 @@ function formatPublicTask(task) {
 
 function canonicalMultiValues(record, field, labels) {
   const raw = record?.[field] ?? [];
+  const cached = canonicalMultiValues.index?.get(raw);
+  if (cached) return cached;
   const values = Array.isArray(raw) ? raw : String(raw).split(";");
   const selected = new Set(values.map((value) => String(value).trim().toLowerCase()).filter(Boolean));
   const unknown = [...selected].filter((value) => !Object.hasOwn(labels, value));
   if (unknown.length) throw new Error(`Unknown ${field}: ${unknown.join(", ")}`);
-  return Object.keys(labels).filter((value) => selected.has(value));
+  const ordered = Object.keys(labels).filter((value) => selected.has(value));
+  if (Array.isArray(raw)) canonicalMultiValues.index?.set(raw, ordered);
+  return ordered;
 }
 
 function getTasks(record) {
@@ -1516,6 +1520,8 @@ function normalizedTitle(value) {
 }
 
 function paperIdentity(record) {
+  const cached = paperIdentity.index?.get(record);
+  if (cached) return cached;
   const doi = normalizedDoi(record.doi).toLowerCase();
   if (doi) {
     return `doi:${doi}`;
@@ -1639,7 +1645,7 @@ function normalizedLocationName(value) {
     .replace(/\s+/g, " ");
 }
 
-function normalizeCountryRegionRecord(record) {
+function normalizeCountryRegionRecord(record, locationOnly = false) {
   const country = String(record.country || "").trim();
   const sourceCountryCode = String(record.country_code || "").trim();
   const countryCode = sourceCountryCode.toUpperCase();
@@ -1663,7 +1669,7 @@ function normalizeCountryRegionRecord(record) {
 
   if (normalizedRegionCode) {
     return {
-      ...record,
+      ...(locationOnly === true ? {} : record),
       country: "China",
       country_code: "CN",
       region: CHINA_REGION_BY_CODE[normalizedRegionCode],
@@ -1677,7 +1683,7 @@ function normalizeCountryRegionRecord(record) {
   const normalizedCountryCode = countryCode || countryAsCode;
 
   return {
-    ...record,
+    ...(locationOnly === true ? {} : record),
     country: COUNTRY_NAME_BY_CODE[countryAsCode] || country
       || COUNTRY_NAME_BY_CODE[normalizedCountryCode] || "",
     country_code: normalizedCountryCode,
@@ -1731,7 +1737,7 @@ function countriesForRecord(record, institutionRecord = false) {
     if (name) values.push(name);
   };
   if (institutionRecord) {
-    const normalized = normalizeCountryRegionRecord(record);
+    const normalized = normalizeCountryRegionRecord(record, true);
     add(normalized.country, normalized.country_code);
   } else {
     (record.aggregated_country_names || []).forEach((country) => add(country));
@@ -1983,12 +1989,13 @@ function orderedPaperLocationSummary(institutionRecords) {
     const identity = institutionIdentity(sourceRecord);
     if (seenInstitutions.has(identity)) return;
     seenInstitutions.add(identity);
-    const record = normalizeCountryRegionRecord(sourceRecord);
+    const record = normalizeCountryRegionRecord(sourceRecord, true);
+    record.location_display = sourceRecord.location_display;
     const locationDisplay = recordLocation(record);
     locations.push({
-      institution_name: recordInstitution(record),
-      institution_id: String(record.institution_id || "").trim(),
-      institution_type: normalizeInstitutionType(record.institution_type || record.type),
+      institution_name: recordInstitution(sourceRecord),
+      institution_id: String(sourceRecord.institution_id || "").trim(),
+      institution_type: normalizeInstitutionType(sourceRecord.institution_type || sourceRecord.type),
       country: record.country,
       country_code: record.country_code,
       region: record.region,
@@ -2057,6 +2064,20 @@ function aggregateUniquePapers(institutionRecords) {
 
 function paperListRecordsForDisplay(sourceRecords) {
   if (paperRecords.length || sourceRecords.length) {
+    // The charts and the result pipeline only read these objects. Retain the
+    // legacy defaults for partial records without cloning every complete paper.
+    const complete = sourceRecords.every(record => record.aggregated_institutions
+      && record.aggregated_institution_types && record.aggregated_country_names
+      && record.aggregated_country_codes && record.aggregated_regions
+      && record.aggregated_region_codes && record.coverage_status
+      && record.map_record_count != null && record.has_map_location != null
+      && record.missing_affiliation != null && record.missing_coordinates != null);
+    if (complete) {
+      // Match context is keyed by source object. As in the original display
+      // projection, keep relationship-only match annotations off paper CSVs.
+      return sourceRecords.map(record => institutionMatchContextByRecord.has(record)
+        ? { ...record } : record);
+    }
     return sourceRecords.map((record) => ({
       aggregated_institutions: [],
       aggregated_institution_types: [],
@@ -2102,8 +2123,13 @@ function buildInstitutionSearchIndex(
   canonicalIndex = {},
 ) {
   const identitiesByName = new Map();
+  const keys = new Map();
+  const keyFor = name => {
+    if (!keys.has(name)) keys.set(name, normalizedSearchText(name));
+    return keys.get(name);
+  };
   const add = (name, identity, authoritative = false) => {
-    const key = normalizedSearchText(name);
+    const key = keyFor(name);
     if (!key || !identity) return;
     if (!identitiesByName.has(key)) identitiesByName.set(key, new Set());
     identitiesByName.get(key).add(identity);
@@ -2122,11 +2148,16 @@ function buildInstitutionSearchIndex(
     add(alias.alias_name, identity, true);
     add(alias.canonical_institution_name, identity, true);
   });
+  const seenGraphs = new WeakSet();
   const addRecord = (record) => {
     const identity = institutionIdentity(record);
     const canonicalName = record.canonical_institution_name || recordInstitution(record);
-    if (!identitiesByName.has(normalizedSearchText(canonicalName))) {
+    if (!identitiesByName.has(keyFor(canonicalName))) {
       add(canonicalName, identity);
+    }
+    if (Array.isArray(record.affiliations)) {
+      if (seenGraphs.has(record.affiliations)) return;
+      seenGraphs.add(record.affiliations);
     }
     const affiliations = [
       ...(Array.isArray(record.affiliations) ? record.affiliations : []),
@@ -2146,7 +2177,7 @@ function buildInstitutionSearchIndex(
       };
       const name = affiliationRecord.canonical_institution_name
         || affiliationRecord.institution;
-      if (!identitiesByName.has(normalizedSearchText(name))) {
+      if (!identitiesByName.has(keyFor(name))) {
         add(name, institutionIdentity(affiliationRecord));
       }
     });
@@ -2242,8 +2273,9 @@ function canonicalizeInstitutionObject(value, resolver) {
   const originalId = String(
     value.institution_id || value.canonical_institution_id || "",
   ).trim();
-  const sourceCanonical = resolver.byName.get(normalizedSearchText(value.source_institution));
   const idCanonical = resolver.byId.get(originalId);
+  const sourceCanonical = !idCanonical && value.source_institution
+    ? resolver.byName.get(normalizedSearchText(value.source_institution)) : null;
   let canonical = idCanonical || resolver.byName.get(normalizedSearchText(originalName));
   if (!idCanonical && sourceCanonical && (!canonical || sourceCanonical.id !== canonical.id)) {
     canonical = sourceCanonical;
@@ -2271,7 +2303,7 @@ function canonicalizeInstitutionObject(value, resolver) {
 }
 
 function canonicalizePublicDataset(
-  mapRecords, publicPaperRecords, aliases, canonicalIndex = {}, idRedirects = {},
+  mapRecords, publicPaperRecords, aliases, canonicalIndex = {}, idRedirects = {}, graphByRecord,
 ) {
   const resolver = buildCanonicalInstitutionResolver(aliases, canonicalIndex, idRedirects);
   const mergeInstitutionEvidence = (target, source) => {
@@ -2365,22 +2397,61 @@ function canonicalizePublicDataset(
           return result;
         }, []);
     }
+    return oldToNew;
+  };
+  const canonicalGraphs = new WeakMap();
+  const derivedViews = new WeakMap();
+  // Lazy per-graph views serve details, cards and exports without a second
+  // download or a new request for each marker of a multi-site paper.
+  function mappingViews(shared) {
+    if (!derivedViews.has(shared)) {
+      let entries;
+      const byAuthor = () => entries ??= shared.authors.map(author => ({
+        author: author.name, indices: author.affiliation_indices,
+        institution_ids: author.affiliation_indices
+          .map(i => shared.affiliations[i - 1]?.institution_id).filter(Boolean),
+        source: author.affiliation_source, fallback: author.affiliation_fallback,
+      }));
+      let mapped;
+      derivedViews.set(shared, {
+        author_affiliation_indices: { enumerable: true, get: byAuthor },
+        author_institution_indices: { enumerable: true, get: () => (
+          mapped ??= byAuthor().filter(entry => entry.indices.length)
+            .map(entry => ({ author: entry.author, institution_indices: entry.indices,
+              institution_ids: entry.institution_ids }))
+        ) },
+      });
+    }
+    return derivedViews.get(shared);
+  }
+  const canonicalizeRecord = (record) => {
+    if (recordInstitution(record)) canonicalizeInstitutionObject(record, resolver);
+    canonicalizeInstitutionObject(record.current_institution, resolver);
+    const graph = graphByRecord?.get(record);
+    const shared = graph?.shared || record;
+    if (!canonicalGraphs.has(shared)) {
+      for (const field of ["affiliations", "author_institution_affiliations"]) {
+        if (Array.isArray(shared[field])) {
+          shared[field].forEach(affiliation => canonicalizeInstitutionObject(affiliation, resolver));
+        }
+      }
+      canonicalGraphs.set(shared, deduplicateAffiliations(shared));
+    }
+    if (graph) {
+      Object.assign(record, shared);
+      if (graph.derived) Object.defineProperties(record, mappingViews(shared));
+      if (graph.flags.length) {
+        record.authors = shared.authors.slice();
+        for (const i of graph.flags) {
+          record.authors[i] = { ...shared.authors[i], is_current_marker_author: true };
+        }
+      }
+    }
+    const oldToNew = canonicalGraphs.get(shared);
     const currentIndex = Number(record.current_institution?.index);
     if (Number.isInteger(currentIndex) && oldToNew.has(currentIndex)) {
       record.current_institution.index = oldToNew.get(currentIndex);
     }
-  };
-  const canonicalizeRecord = (record) => {
-    if (recordInstitution(record)) canonicalizeInstitutionObject(record, resolver);
-    ["affiliations", "author_institution_affiliations"].forEach((field) => {
-      if (Array.isArray(record[field])) {
-        record[field].forEach((affiliation) => (
-          canonicalizeInstitutionObject(affiliation, resolver)
-        ));
-      }
-    });
-    canonicalizeInstitutionObject(record.current_institution, resolver);
-    deduplicateAffiliations(record);
     if (Array.isArray(record.aggregated_institutions)) {
       record.aggregated_institutions = [...new Set(
         record.aggregated_institutions.map((name) => (
@@ -2427,9 +2498,19 @@ function canonicalizePublicDataset(
     const related = mapsByPaper.get(paperIdentity(paper)) || [];
     if (["curated", "reviewed_empty"].includes(paper.affiliation_review_state)) {
       const byInstitution = new Map(related.map(record => [record.institution_id, record]));
-      const summaryRecords = (paper.affiliations || []).map(affiliation => ({
-        ...affiliation, ...byInstitution.get(affiliation.institution_id),
-      }));
+      const summaryRecords = (paper.affiliations || []).map(affiliation => {
+        const mapped = byInstitution.get(affiliation.institution_id);
+        if (!mapped) return affiliation;
+        // Restrict the overlay to inputs read by orderedPaperLocationSummary.
+        const location = { ...affiliation };
+        for (const field of ["name", "abbreviation", "preferred_abbreviation", "institution",
+          "institution_id", "canonical_institution_id", "canonical_institution_name",
+          "canonical_name", "institution_name", "institution_type", "type", "location_display",
+          "country", "country_code", "raw_country", "raw_country_code", "region", "region_code"]) {
+          if (Object.hasOwn(mapped, field)) location[field] = mapped[field];
+        }
+        return location;
+      });
       Object.assign(paper, orderedPaperLocationSummary(summaryRecords));
       paper.map_record_count = related.length;
       paper.has_map_location = Boolean(related.length);
@@ -2452,7 +2533,16 @@ function canonicalizePublicDataset(
 }
 
 function recordSearchText(record) {
-  const authors = recordAuthors(record);
+  const group = recordSearchText.groups?.get(record);
+  let prefix = group?.prefix;
+  if (prefix === undefined) {
+    const authors = recordAuthors(record);
+    prefix = normalizedSearchText([
+      TitleMarkup.searchText(recordTitle(record)), ...authors,
+      publicationYear(record), record.abstract,
+    ].filter(Boolean).join(" "));
+    if (group) group.prefix = prefix;
+  }
   const venueTerms = isBookRecord(record) ? [] : [
     record.venue_name,
     record.venue,
@@ -2461,11 +2551,7 @@ function recordSearchText(record) {
     record.venue_type,
     record.venue_track,
   ];
-  return normalizedSearchText([
-    TitleMarkup.searchText(recordTitle(record)),
-    ...authors,
-    publicationYear(record),
-    record.abstract,
+  const suffix = normalizedSearchText([
     record.country,
     record.country_code,
     record.region,
@@ -2479,7 +2565,8 @@ function recordSearchText(record) {
     ...getTasks(record).map(formatPublicTask),
     ...getImageScopes(record).map((scope) => IMAGE_SCOPE_LABELS[scope]),
     ...getPaperCategories(record).map(getEntryTypeLabel),
-  ].filter(Boolean).join(" ")) + " " + PaperSearchHelpers.identifierSearchText(record);
+  ].filter(Boolean).join(" "));
+  return [prefix, suffix].filter(Boolean).join(" ") + " " + PaperSearchHelpers.identifierSearchText(record);
 }
 
 function recordRelevance(record) {
@@ -2942,6 +3029,10 @@ function collectFacets(index, terms, resolved, active) {
   ];
   const matched = new Set();
   const buckets = new Map();
+  if (!index.countries) {
+    index.countries = includeZeroCountOptions(new Map(), rows, row => row.countries);
+    index.types = includeZeroCountOptions(new Map(), rows, row => row.types);
+  }
   const add = (dimension, row) => {
     if (!buckets.has(dimension)) buckets.set(dimension, []);
     buckets.get(dimension).push(row);
@@ -2959,6 +3050,14 @@ function collectFacets(index, terms, resolved, active) {
       }
     },
   };
+  const state = currentFilterConstraintState();
+  if (!terms.length && !required.size && !state.institution && !state.publishedOnly
+      && state.tasks === "all" && state.imageScopes === "all" && state.researchTypes === "all"
+      && state.yearStart === state.yearMinimum && state.yearEnd === state.yearMaximum
+      && [state.country, state.institutionType, state.venue, state.publicationType, state.version]
+        .every(value => value === "all")) {
+    return { matched: new Set(rows.map(row => row.record)), candidates: () => rows, required };
+  }
   for (const row of rows) {
     options.row = row;
     options.institutionRecord = row.institutionRecord;
@@ -6541,17 +6640,68 @@ function displayPublicPreviewDate(metadata) {
   timeElement.textContent = formattedDate;
 }
 
+// The release hash authenticates the whole document. Nested data is shared by
+// exact value. Only marker-specific authors and mutable row fields are copied.
+function decodePublicRuntime(data) {
+  if (data?.schema !== 1 || !data.papers?.length || !data.relationships?.length
+      || data.common?.length !== data.papers.length) throw new Error("Unsupported runtime");
+  const graphByRecord = new WeakMap();
+  const derived = new Set(data.derived.map(i => data.graphs[i]));
+  const normalizedSites = data.sites.map(normalizeCountryRegionRecord);
+  const searchGroups = new WeakMap();
+  const prefixes = data.search.map(([graph, text]) => ({ shared: data.graphs[graph], text }));
+  function row(isMap, index, venue, taxonomy, site, prefix, flags, fields) {
+    const group = prefixes[prefix];
+    const shared = group.shared;
+    if (!shared || !data.venues[venue] || !data.taxonomy[taxonomy] || !data.sites[site]
+        || (index !== -1 && !data.common[index])) throw new Error("Invalid runtime index");
+    const record = Object.assign({}, data.common[index], data.venues[venue],
+      data.taxonomy[taxonomy], isMap ? normalizedSites[site] : data.sites[site],
+      shared, group.text, fields);
+    if (!isMap) {
+      for (const key of ["aggregated_institutions", "aggregated_institution_types",
+        "aggregated_country_names", "aggregated_country_codes", "aggregated_regions",
+        "aggregated_region_codes"]) {
+        if (!Object.hasOwn(record, key)) record[key] = [];
+      }
+    }
+    searchGroups.set(record, group);
+    graphByRecord.set(record, { shared, flags, derived: derived.has(shared) });
+    return record;
+  }
+  const paperRecords = data.papers.map((values, index) => row(false, index, ...values));
+  const mapRecords = data.relationships.map(values => row(true, ...values));
+  if (!mapRecords.every(validateRecord) || !paperRecords.every(validatePaperRecord)) {
+    throw new Error("Invalid runtime records");
+  }
+  return { ...normalizeDatasetPayload({ ...data.context, records: mapRecords }),
+    paperMetadata: data.paperMetadata, paperRecords, graphByRecord, searchGroups };
+}
+
 async function readDataset(name) {
   const config = DATASET_CONFIG[name];
-  // Both public resources are independent; overlap network transfer while
-  // retaining revalidation and the existing validation/normalization order.
+  const runtime = name === "preview" && typeof publicRuntime !== "undefined" && publicRuntime;
+  if (runtime) {
+    try {
+      const pending = datasetRequests.get(runtime.url);
+      datasetRequests.delete(runtime.url);
+      const { response, text } = await pending;
+      if (!response.ok) throw new Error("Runtime unavailable");
+      return decodePublicRuntime(JSON.parse(text));
+    } catch (error) {
+      console.warn("Trying the matching public downloads.", error);
+    }
+  }
+  // Only accept the pair whose hashes were pinned by the same HTML release.
   const readResource = async (url) => {
     if (typeof datasetRequests !== "undefined" && datasetRequests.has(url)) {
       const request = datasetRequests.get(url);
       datasetRequests.delete(url);
       return request;
     }
-    const response = await fetch(url, { cache: "no-cache" });
+    const options = { cache: "no-cache" };
+    if (runtime) options.integrity = runtime.legacy[url === config.url ? 0 : 1];
+    const response = await fetch(url, options);
     return { response, text: response.ok ? await response.text() : "" };
   };
   const mapRequest = readResource(config.url);
@@ -6618,12 +6768,20 @@ function displayDataset(normalizedData) {
       .filter(Boolean);
     if (exportedOrder.length) venueTypeOrder = exportedOrder;
   }
+  // Identities are immutable for the lifetime of this public dataset.
+  recordSearchText.groups = normalizedData.searchGroups;
+  canonicalMultiValues.index = new WeakMap();
+  paperIdentity.index = new WeakMap();
+  for (const record of [...normalizedData.records, ...(normalizedData.paperRecords || [])]) {
+    paperIdentity.index.set(record, paperIdentity(record));
+  }
   const canonicalized = canonicalizePublicDataset(
     normalizedData.records,
     normalizedData.paperRecords || [],
     institutionAliases,
     canonicalInstitutionSearchIndex,
     institutionIdRedirects,
+    normalizedData.graphByRecord,
   );
   records = canonicalized.mapRecords;
   paperRecords = canonicalized.paperRecords;
@@ -6675,6 +6833,12 @@ async function loadData() {
         "Unable to load public data.",
     };
     showDatasetMessage(messages[datasetName], true, true);
+    if (datasetName === "preview") {
+      const retry = document.createElement("button");
+      retry.textContent = "Retry loading papers";
+      retry.addEventListener("click", () => window.location.reload());
+      resultsEmpty.append(" ", retry);
+    }
   }
 }
 

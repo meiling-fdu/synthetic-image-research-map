@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
+    <link rel="icon" type="image/webp" href="assets/mark-96.webp?v=60711f44138a280e">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta
       name="description"
@@ -17,14 +18,20 @@
     <meta name="twitter:title" content="Synthetic Image Forensics Research Map">
     <meta name="twitter:description" content="Explore AI-generated and synthetic-image forensics research: detection, source attribution, and localization, with curated papers and mapped affiliations.">
     <script>
-      // Start both transfers before styles and deferred helpers. Consume each body once.
+      // The Pages builder inserts the content address here. A source checkout
+      // still reads the two original public downloads in parallel.
+      const publicRuntime = /* public-runtime */ null;
       const datasetRequests = new Map();
       if (new URLSearchParams(location.search).get("dataset") !== "openalex") {
-        for (const url of ["data/public_preview_map_data.json", "data/public_preview_papers.json"]) {
-          const request = fetch(url, { cache: "no-cache" }).then(async response => ({
-            response, text: response.ok ? await response.text() : "",
-          }));
-          request.catch(() => {}); // readDataset reports errors in validation order.
+        const urls = publicRuntime ? [publicRuntime.url]
+          : ["data/public_preview_map_data.json", "data/public_preview_papers.json"];
+        for (const url of urls) {
+          const request = fetch(url, publicRuntime
+            ? { integrity: publicRuntime.integrity }
+            : { cache: "no-cache" }).then(async response => ({
+              response, text: response.ok ? await response.text() : "",
+            }));
+          request.catch(() => {}); // readDataset owns recovery and error display.
           datasetRequests.set(url, request);
         }
       }
@@ -47,7 +54,7 @@
     <script defer src="institution_type_labels.js?v=8c3111f6ab6514ad"></script>
     <script defer src="institution_display.js?v=d071208ad288fe8b"></script>
     <script defer src="keyword_suggestions.js?v=55e0117065edeb95"></script>
-    <script defer src="app.js?v=dd90927b9c03714c"></script>
+    <script defer src="app.js?v=088d5e6a17dbd7bc"></script>
   </head>
   <body>
     <nav class="desktop-skip-navigation" aria-label="Skip navigation">
