@@ -21,6 +21,7 @@ def isolated_admin_http_inputs(request, monkeypatch):
         install_publish_fixture_isolation(request.module, monkeypatch)
     if module in {
         "test_paper_metadata_editing",
+        "test_admin_metadata_taxonomy_contract",
         "test_publication_venue_audit",
         "test_workshop_venue_audit",
         "test_admin_http_fixture_isolation",

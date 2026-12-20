@@ -212,7 +212,7 @@ PERFORMANCE_FILES = {
     "scripts/build_public_site.py": "942593dc6c4a1c8357e7951dd9c9afb9d1e2f39d0f106ab961524a195162d3ef",
     "scripts/public_runtime.py": "aee6431c8bd59ee3c6e1abcfcea5ce09874f10e6b3d6b2dbdfee3aa8ae954482",
     "scripts/version_public_assets.py": "3f8b54f5d1cb5f5d0c72736f8e9e2e94795e801fadf3b3eb851ecec3142440ee",
-    "tests/conftest.py": "c36419d8f37d3a39ed5a634497d2d035ab9a601a6bc833611815d4ef20680904",
+    "tests/conftest.py": "f126ac1a0710efa0920c4597a769d6bd04c011183bd01afc2dd22b4354ec7450",
     "tests/public_performance_benchmark.cjs": "b84b0511ed0c1494b9a435230e8e02021ebe0407562ff20f92fc546d5b4177fa",
     "tests/public_performance_browser.cjs": "94b0985077b5bf136ff717c514506b2e7de8dc83ac70dd495b31739b96352f91",
     "tests/test_public_runtime.py": "d07c0fed17c106664c0c07bcfa5ec5cf23cba8d01582f002a5d1ac130371b164",
