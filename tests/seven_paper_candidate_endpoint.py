@@ -1,24 +1,32 @@
 """Authenticate the scoped December literature candidate and its predecessor."""
 from collections import Counter
 import csv,hashlib,io,json,subprocess
+import stat
 from functools import lru_cache
 from pathlib import Path
 
 BASELINE='c158068ae618a69aaf1f52de23ea17613faec80c'
+PUBLISHED_INTEGRATION = 'ee1c0757ded835b72ecddbd509faed5739acdb65'
 MANIFEST='tests/fixtures/seven_paper_candidate_successor.json'
 MANIFEST_SHA256='f17324a705b9a9509a686be0d73f422ef29841d76d7d59c9d9f92cc4e6927d19'
 PAPERS=frozenset({'curated:aca41ddb71b6e72e7693','curated:30e9161b076c6588fae2','curated:6e0e6183190d2de7fb57','curated:c716a861cf2c9782a440'})
 MAPPED=frozenset({'curated:aca41ddb71b6e72e7693','curated:30e9161b076c6588fae2'})
 MAP_IDS=frozenset({'mapping:270803487bd9854f718a','mapping:6bbe649b3c525f6cac72','mapping:5a44f4b6b41966701be3','mapping:a9977adbe66e5136cfed'})
 _SEMANTICS_VERIFIED=set()
+# These new files have no predecessor bytes in the paired-file manifest.
+# OPS sees them in its tracked diff now that the integration is committed.
+INTEGRATION_ADDITIONS = (
+    'docs/seven_paper_literature_integration_2026_12_19.md',
+    'scripts/integrate_december_2026_attribution_papers.py',
+    'scripts/integrate_december_2026_bibliography_papers.py',
+    'scripts/seven_paper_scoped_export.py',
+)
 ALLOWED_CHANGED=frozenset({
  'data/curated/papers.csv','data/curated/paper_taxonomy.csv','data/curated/author_institution_mappings.csv',
  'data/curated/venue_aliases.csv','data/curated/publication_details.json',
  'web/data/public_preview_papers.json','web/data/public_preview_map_data.json',
  'docs/key_paper_coverage_report.md','docs/public_preview_report.md',
- 'docs/seven_paper_literature_integration_2026_12_19.md',
- 'scripts/integrate_december_2026_attribution_papers.py','scripts/integrate_december_2026_bibliography_papers.py',
- 'scripts/seven_paper_scoped_export.py','tests/seven_paper_candidate_endpoint.py',
+ *INTEGRATION_ADDITIONS,'tests/seven_paper_candidate_endpoint.py',
  'tests/fixtures/seven_paper_candidate_successor.json','tests/ops_successor.py',
  'tests/release_candidate_successor.py','tests/three_paper_historical_test_context.py','tests/conftest.py',
  'tests/test_seven_paper_candidate_endpoint.py',
@@ -69,13 +77,65 @@ def verify_semantics(before,after,policy):
  assert {r['mapping_id'] for r in maps if r.get('paper_id') in MAPPED}==MAP_IDS
  assert len(rows(after['data/curated/review_decisions.csv']))==205
 
+STAGING_DIR = 'data/processed/neurips_2026_targeted_gap_fill_2026_10/staged'
+STAGING_INPUTS = frozenset(f'{STAGING_DIR}/{filename}' for filename in (
+    'author_institution_mappings.csv', 'institution_location_review.csv',
+    'institutions.csv', 'paper_taxonomy.csv', 'papers.csv',
+))
+
+
+@lru_cache(maxsize=None)
+def restored_staging_inputs(root):
+    """Read both historical authorities from the pinned predecessor Git tree."""
+    preflight = 'data/processed/literature51_2026_10_16/followup/commit_preflight.json'
+    inputs = json.loads(baseline_bytes(str(root), preflight))['reproduction_inputs']
+    history = json.loads(baseline_bytes(str(root), 'data/raw/systematic_gap_migration_2026_10_03/baseline.json'))
+    protected = history['protected_105'] | history['frozen_sha256']
+    for name in STAGING_INPUTS:
+        assert inputs[name]['kind'] == 'historical_protected_input', name
+        assert inputs[name]['original_sha256'] == protected[name], name
+    return {name: protected[name] for name in STAGING_INPUTS}
+
+
+def verified_staging_paths(root):
+    """Check materialized copies even when local Git exclusions hide them."""
+    expected = restored_staging_inputs(root)
+    assert not git(root, 'ls-files', '--cached', '--', *expected), 'Tracked historical staging input'
+    directory = root
+    for part in Path(STAGING_DIR).parts:
+        directory /= part
+        try:
+            mode = directory.lstat().st_mode
+        except FileNotFoundError:
+            return set()  # Historical replays may omit restoration entirely.
+        assert stat.S_ISDIR(mode), f'Invalid fixture directory: {directory}'
+
+    verified = set()
+    for name, digest in expected.items():
+        path = root / name
+        try:
+            mode = path.lstat().st_mode
+        except FileNotFoundError:
+            continue
+        assert stat.S_ISREG(mode) and sha(path.read_bytes()) == digest, (
+            'Invalid restored literature fixture: ' + name)
+        verified.add(name)
+    return verified
+
+
+@lru_cache(maxsize=None)
+def published_digest(root, name):
+    return sha(git(root, 'show', PUBLISHED_INTEGRATION + ':' + name))
+
+
 def verify(root):
  root=Path(root).resolve();raw=(root/MANIFEST).read_bytes();assert sha(raw)==MANIFEST_SHA256,'Changed literature successor evidence'
  policy=json.loads(raw);assert policy['schema']=='december-literature-successor-v1' and policy['baseline_commit']==BASELINE
  changed=set(git(root,'diff','--name-only',BASELINE).decode().splitlines())
  generated_reports={'ci-results/pytest.xml','ci-results/fr3-policy.json'}
+ restored = verified_staging_paths(root)
  changed.update(name for name in git(root,'ls-files','--others','--exclude-standard').decode().splitlines()
-                if name not in generated_reports)
+                if name not in generated_reports and name not in restored)
  assert changed==ALLOWED_CHANGED,'Unauthorized literature successor changed-file scope'
  assert git(root,'rev-parse',BASELINE+'^{tree}').decode().strip()==policy['baseline_tree']
  git(root,'merge-base','--is-ancestor',BASELINE,'HEAD')
@@ -92,4 +152,11 @@ def verify(root):
  if signature not in _SEMANTICS_VERIFIED:
   verify_semantics(before,after,policy)
   _SEMANTICS_VERIFIED.add(signature)
+ # Extend the returned proof only after verifying the original manifest.
+ for name in INTEGRATION_ADDITIONS:
+  path = root / name
+  digest = published_digest(root, name)
+  assert path.is_file() and path.resolve() == path and sha(path.read_bytes()) == digest, (
+      'Unauthorized current change: ' + name)
+  policy['files'][name] = {'candidate_sha256': digest}
  return policy
