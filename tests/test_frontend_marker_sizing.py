@@ -269,7 +269,7 @@ process.stdout.write(JSON.stringify({
         self.assertIn("reconcilePersistentSelectionAfterFilter(", render_body)
         self.assertIn("filteredSets.matchingPaperIdentities", render_body)
 
-    def test_marker_handlers_are_rebuilt_once_and_ai_summary_is_absent(self):
+    def test_marker_handlers_are_bound_once_and_ai_summary_is_absent(self):
         app_source = (REPOSITORY / "web/app.js").read_text()
         style_source = (REPOSITORY / "web/style.css").read_text()
         render_body = app_source.split(
@@ -279,7 +279,9 @@ process.stdout.write(JSON.stringify({
             "function paperDetailsHtml(record, relatedEntries) {", 1
         )[1].split("\nfunction resultContent", 1)[0]
 
-        self.assertEqual(render_body.count('markerLayer.clearLayers();'), 1)
+        self.assertNotIn("markerLayer.clearLayers()", render_body)
+        self.assertIn("previousMarkers.get(group.key)", render_body)
+        self.assertIn("markerLayer.removeLayer(marker)", render_body)
         self.assertEqual(
             render_body.count("MarkerInteractionHelpers.bindMarkerHandlers"), 1
         )

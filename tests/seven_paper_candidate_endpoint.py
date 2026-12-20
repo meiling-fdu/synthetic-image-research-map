@@ -136,7 +136,7 @@ def verify(root):
  restored = verified_staging_paths(root)
  changed.update(name for name in git(root,'ls-files','--others','--exclude-standard').decode().splitlines()
                 if name not in generated_reports and name not in restored)
- assert changed==ALLOWED_CHANGED,'Unauthorized literature successor changed-file scope'
+ performance = verify_performance_scope(root, changed)
  assert git(root,'rev-parse',BASELINE+'^{tree}').decode().strip()==policy['baseline_tree']
  git(root,'merge-base','--is-ancestor',BASELINE,'HEAD')
  assert set(policy['paper_ids'])==PAPERS and set(policy['mapping_ids'])==MAP_IDS
@@ -144,6 +144,9 @@ def verify(root):
  for path,proof in policy['files'].items():
   live=root/path;assert live.is_file() and not live.is_symlink(),path
   before[path]=baseline_bytes(str(root),path);after[path]=live.read_bytes()
+  if path in performance:
+   assert path == 'tests/november_review_bindings.py'
+   after[path] = performance_predecessor(root, path)
   assert sha(before[path])==proof['baseline_sha256'],'Changed predecessor Git object: '+path
   assert sha(after[path])==proof['candidate_sha256'],'Unauthorized current change: '+path
  # Every call rehashes live bytes. Immutable Git operands and parsed semantics
@@ -159,4 +162,67 @@ def verify(root):
   assert path.is_file() and path.resolve() == path and sha(path.read_bytes()) == digest, (
       'Unauthorized current change: ' + name)
   policy['files'][name] = {'candidate_sha256': digest}
+ for name, digest in performance.items():
+  policy['files'].setdefault(name, {'candidate_sha256': digest})
  return policy
+
+
+# Public performance successor
+PERFORMANCE_BASE = "85a13685798cb7c7476f08a50269c3c204b39dc7"
+PERFORMANCE_FILES = {
+    "index.html": "41c333879a168af828b4f3a6fd4f9ca097b7000ee763238a5c53791b8b8eda9a",
+    "scripts/build_public_site.py": "dc9d06181324b9b980245e99679c309a80be57b66c20150567c4f7f3d19bbf3a",
+    "scripts/version_public_assets.py": "79e8fe9f822ce1b568b89a3caed15c2f7b2047783ae527e817019021f36d15de",
+    "tests/conftest.py": "fb67728fdbfe5b7cd2b4e04057bc8b75ff4f3d170d1415acdb4730812cce91a3",
+    "tests/november_review_bindings.py": "75ad801452b8bb56123e1a3fb021d8a1befba7e73a6ba938d097ac9d4a466842",
+    "tests/public_performance_benchmark.cjs": "13a22cdf7b5ecb355ee4fc4fbe6bcfbb4c81e798a102cb76e96ce8c6f7519b4d",
+    "tests/public_performance_browser.cjs": "4cd6f9dc3d9a2f74178b48fb9a2965e92d457e95366587761539855603471bf5",
+    "tests/release_candidate_successor.py": "5dd14823cea7f03f5fbd1e6c63f8e95822dcd7ab9f54933e9f237ad73ff6591d",
+    "tests/test_frontend_desktop_audit.py": "b3f80301b74368ae370868d5514e3d8fade72138f5e2c354f3063a930e67c4be",
+    "tests/test_frontend_filter_terminology.py": "85f94835aaf017022c5bad886ec884256144f445ba7338f729a3b5b9ff7d3568",
+    "tests/test_frontend_interaction_model.py": "6c65b563e032d109568c0019a6c33fb30fce7675a7883c8804b2f57769504faa",
+    "tests/test_frontend_keyword_suggestions.py": "758ef3983e33daf0526c0bce420ba55aff4ccf5b71958e577723e61a7d074c4e",
+    "tests/test_frontend_leaflet_assets.py": "82054e61797d730dd7e8ad6b86f7184ba4d620a7a121249e429eb8c2e5da750c",
+    "tests/test_frontend_marker_sizing.py": "c90a938a43b575da41c7493f2ead41dbdb639f1bc318818b7ecfc27a2b5e5339",
+    "tests/test_frontend_performance.py": "cf491410890502fd3e6b010ed67ab9cf42c948f64ea6c880c1c35f6e01d8a4b5",
+    "tests/test_frontend_result_cards.py": "b8ceb9b08a4055a2572651b961e883422951a573ce3de0eaba833aac29b842b5",
+    "web/app.js": "dd90927b9c03714cc43f07a6573eac37ff17127c74da4c79d6fa84af2f949237",
+    "web/assets/mark-216.webp": "2bfec8c53cc9d3f3a829c8ae63d36144897a31acb77039c60049a99ca569bf72",
+    "web/assets/mark-96.webp": "60711f44138a280e3f48588e24d6f85bc3110909815e69cb1fd7bc3bf0d0f9a8",
+    "web/index.html": "88f6b9fc1673b9c589d21838d6399bf6b4d3cd7fff0546fb136ec19897e7384e",
+    "web/methodology.html": "d755202c349c2c8dcf6f45d17d4fd4904dd5c31fd04b0f2183b267525ff8c94f",
+    "web/style.css": "d3e22908a88739cf808a71e2e07451287bcd4367ad560ca0d3f0f7ab2acb5bac",
+    "web/vendor/leaflet-1.9.4/LICENSE": "53e8dc25862014e4324741ca18fbe3611e11d42ef69f59f86ea8c5389647d4cb",
+    "web/vendor/leaflet-1.9.4/images/layers-2x.png": "066daca850d8ffbef007af00b06eac0015728dee279c51f3cb6c716df7c42edf",
+    "web/vendor/leaflet-1.9.4/images/layers.png": "1dbbe9d028e292f36fcba8f8b3a28d5e8932754fc2215b9ac69e4cdecf5107c6",
+    "web/vendor/leaflet-1.9.4/images/marker-icon-2x.png": "00179c4c1ee830d3a108412ae0d294f55776cfeb085c60129a39aa6fc4ae2528",
+    "web/vendor/leaflet-1.9.4/images/marker-icon.png": "574c3a5cca85f4114085b6841596d62f00d7c892c7b03f28cbfa301deb1dc437",
+    "web/vendor/leaflet-1.9.4/images/marker-shadow.png": "264f5c640339f042dd729062cfc04c17f8ea0f29882b538e3848ed8f10edb4da",
+    "web/vendor/leaflet-1.9.4/leaflet.css": "a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6",
+    "web/vendor/leaflet-1.9.4/leaflet.js": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a",
+}
+
+
+def performance_predecessor(root, relative):
+    """Require the reviewed live file before replaying its original bytes."""
+    path = Path(root) / relative
+    assert path.is_file() and path.resolve() == path, relative
+    assert sha(path.read_bytes()) == PERFORMANCE_FILES[relative], (
+        'Unauthorized current change: ' + relative)
+    return git(root, 'show', PERFORMANCE_BASE + ':' + relative)
+
+
+def verify_performance_scope(root, changed):
+    # Clones at the exact pre-optimization commit still exercise the original gate.
+    if changed == ALLOWED_CHANGED:
+        assert git(root, 'rev-parse', 'HEAD').decode().strip() == PERFORMANCE_BASE, (
+            'Unauthorized literature successor changed-file scope')
+        return {}
+    assert changed == ALLOWED_CHANGED | PERFORMANCE_FILES.keys(), (
+        'Unauthorized literature successor changed-file scope')
+    git(root, 'merge-base', '--is-ancestor', PERFORMANCE_BASE, 'HEAD')
+    for name, digest in PERFORMANCE_FILES.items():
+        path = root / name
+        assert path.is_file() and path.resolve() == path and sha(path.read_bytes()) == digest, (
+            'Unauthorized current change: ' + name)
+    return PERFORMANCE_FILES

@@ -1537,6 +1537,23 @@ input:disabled {
   min-width: 0;
 }
 
+/* Keep About and the footer below the fold until the first cards replace the skeleton. */
+.results-records-area:has(> .results-loading:not([hidden])) {
+  min-height: max(560px, 100vh);
+}
+
+#map-warning {
+  margin: 0 12px 8px;
+  color: var(--accent-dark);
+  font-size: 0.82rem;
+}
+
+#map .leaflet-control-attribution {
+  color: #233e48;
+  background: rgb(255 255 255 / 95%);
+  font-size: 11px;
+}
+
 .results-loading {
   position: absolute;
   z-index: 1;

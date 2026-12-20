@@ -93,6 +93,22 @@ def historical_ops_release_tests(request):
     ), 'Changed historical OPS test'
     verify(root)
     with predecessor_view(root, BASELINE) as snapshot, pytest.MonkeyPatch.context() as scoped:
+        # The OPS check validates every file of the original 22-file deployment.
+        # Use the builder from that same release, after checking its Git bytes.
+        import importlib.util
+        source = snapshot / 'scripts/build_public_site.py'
+        assert source.read_bytes() == subprocess.check_output(
+            ['git', 'show', BASELINE + ':scripts/build_public_site.py'], cwd=root)
+        spec = importlib.util.spec_from_file_location('scripts.ops_public_site', source)
+        builder = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(builder)
+        extra = {name for name in request.module.site.PUBLIC_FILES
+                 if name not in builder.PUBLIC_FILES}
+        from tests.seven_paper_candidate_endpoint import PERFORMANCE_FILES
+        assert extra == {name for name in PERFORMANCE_FILES
+                         if name.startswith(('web/vendor/', 'web/assets/'))}
+        assert set(request.module.site.PUBLIC_FILES) == set(builder.PUBLIC_FILES) | extra
+        scoped.setattr(request.module, 'site', builder)
         scoped.setattr(request.module, 'ROOT', snapshot)
         yield
 
@@ -119,6 +135,13 @@ def historical_tier2_title_successor(request, monkeypatch):
     verify(current_root)
     assert sha(baseline_bytes(str(current_root), TITLE_TEST)) == TITLE_SUCCESSOR_SHA256
     reviewed = reviewed_sources(current_root)
+    # Both inventories pin the original autocomplete test. Authenticate that
+    # source and the updated timer/selection assertions independently.
+    from tests.seven_paper_candidate_endpoint import PERFORMANCE_FILES, performance_predecessor
+    keyword = 'tests/test_frontend_keyword_suggestions.py'
+    assert sha(performance_predecessor(current_root, keyword)) == (
+        '91cc175433357e78c1399007246f241c7c922f2ffa74bf74bb70d5f8990e4e8c')
+    reviewed[keyword] = PERFORMANCE_FILES[keyword]
     frozen = importlib.import_module('public_refinement_snapshot')
     original = frozen.assert_public_refinement_snapshot
     def with_title():

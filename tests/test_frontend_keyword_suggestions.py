@@ -60,6 +60,8 @@ console.log(JSON.stringify({freeText,selected,last,escaped,cleared}));
         source = app[app.index('function selectKeywordSuggestion'):app.index('\nkeywordFilter.addEventListener("compositionstart"')]
         result = self.run_js('''
 const calls=[];
+let keywordTimer = null;
+function renderRecords(){ calls.push(['flush']); keywordTimer = null; }
 const keywordFilter={value:'',dispatchEvent(e){calls.push(['input',this.value,e.type])}};
 const keywordSuggestions={close(){calls.push(['close'])}};
 const paperDetailsHeading={focus(){}};
@@ -69,11 +71,13 @@ function selectMapMarker(marker){calls.push(['marker',marker])}
 const visibleMarkerEntryByInstitutionKey=new Map([['i','marker-i']]);
 ''' + source + '''
 selectKeywordSuggestion({type:'Papers',id:'p'});
+keywordTimer = 1;
 selectKeywordSuggestion({type:'Institutions',id:'i'});
+keywordTimer = 2;
 selectKeywordSuggestion({type:'Authors',label:'A Name'});
 console.log(JSON.stringify(calls));
 ''')
-        self.assertEqual(result, [['paper', 'p'], ['marker', 'marker-i'], ['input', 'A Name', 'input'], ['close']])
+        self.assertEqual(result, [['paper', 'p'], ['flush'], ['marker', 'marker-i'], ['input', 'A Name', 'input'], ['close']])
 
     def test_reset_url_and_responsive_contract(self):
         app = (ROOT / 'web/app.js').read_text()

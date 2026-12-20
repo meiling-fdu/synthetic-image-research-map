@@ -74,9 +74,9 @@ class FrontendFilterTerminologyTests(unittest.TestCase):
             self.app.index("function recordMatchesActiveFilters"):
             self.app.index("function dimensionPaperCounts")
         ]
-        self.assertIn("const selectedTasks = selectedFilterValues(taskFilter)", matching)
-        self.assertIn("const selectedImageScopes = selectedFilterValues(imageScopeFilter)", matching)
-        self.assertIn("const selectedEntryTypes = selectedFilterValues(entryTypeFilter)", matching)
+        self.assertIn("const selectedTasks = selections.tasks ??= selectedFilterValues(taskFilter)", matching)
+        self.assertIn("const selectedImageScopes = selections.scopes ??= selectedFilterValues(imageScopeFilter)", matching)
+        self.assertIn("const selectedEntryTypes = selections.categories ??= selectedFilterValues(entryTypeFilter)", matching)
         self.assertIn("selectedTasks.some((value) => getTasks(record).includes(value))", matching)
         self.assertIn(
             "selectedImageScopes.some((value) => getImageScopes(record).includes(value))",

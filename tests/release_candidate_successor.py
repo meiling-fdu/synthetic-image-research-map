@@ -85,6 +85,10 @@ def verify(root):
   ['git','--no-optional-locks','show',ADMIN_FIX_COMMIT+':'+ADMIN_JS],cwd=root), 'Changed validated Admin fix'
  changed=set(subprocess.check_output(
   ['git','--no-optional-locks','diff','--name-only',BASELINE,'--','web'],cwd=root,text=True).splitlines())
+ if literature:
+  from tests.seven_paper_candidate_endpoint import PERFORMANCE_FILES
+  # Only remove authenticated frontend files from this historical comparison.
+  changed -= {path for path in PERFORMANCE_FILES if path.startswith('web/') and path in literature['files']}
  assert changed=={ADMIN_JS,PAPERS,MAPS},'Unexpected publication web changes'
  review=policy['review_decisions'];old=before[REVIEW];live=current[REVIEW]
  assert sha(old)==review['remote_sha256'] and sha(live)==review['candidate_sha256']

@@ -1,4 +1,4 @@
-"""Pin the CDN stylesheet to Leaflet's independently verified 1.9.4 digest."""
+"""Pin the local stylesheet to Leaflet's independently verified 1.9.4 digest."""
 from html.parser import HTMLParser
 from pathlib import Path
 import unittest
@@ -27,7 +27,7 @@ class LeafletAssetTests(unittest.TestCase):
         stylesheet = parser.leaflet_stylesheets[0]
         # Verified from CDN bytes and https://leafletjs.com/download.html.
         self.assertEqual(stylesheet["href"],
-                         "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css")
+                         "vendor/leaflet-1.9.4/leaflet.css")
         self.assertEqual(stylesheet["integrity"],
                          "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=")
         self.assertEqual(stylesheet["crossorigin"], "")

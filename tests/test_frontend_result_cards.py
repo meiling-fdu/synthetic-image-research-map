@@ -1,3 +1,4 @@
+import hashlib
 import json
 import subprocess
 import unittest
@@ -113,7 +114,7 @@ process.stdout.write(JSON.stringify({
             self.assertIn(author_name, rendered["detailsHtml"])
             self.assertIn(marker, rendered["detailsHtml"])
 
-    def test_mapping_assets_share_a_current_cache_key(self):
+    def test_mapping_assets_have_content_cache_keys(self):
         versions = {
             asset: self.html.split(f'{asset}?v=', 1)[1].split('"', 1)[0]
             for asset in (
@@ -131,7 +132,8 @@ process.stdout.write(JSON.stringify({
                 "app.js",
             )
         }
-        self.assertEqual(set(versions.values()), {"20261009-desktop-1"})
+        for asset, version in versions.items():
+            self.assertEqual(version, hashlib.sha256((ROOT / "web" / asset).read_bytes()).hexdigest()[:16])
 
     def test_unique_paper_bibliography_precedes_institutions(self):
         paper = self.function("paperResultContent", "setResultsLayoutPending")
@@ -308,20 +310,20 @@ process.stdout.write(JSON.stringify({items, collapsed: items.slice(0, 2), expand
         self.assertIn("cancelAnimationFrame", invalidation)
         self.assertIn("resultsObserver.disconnect()", invalidation)
         self.assertGreaterEqual(self.app.count("generation !== resultsRenderGeneration"), 12)
-        self.assertNotIn("RESULTS_KEYWORD_DEBOUNCE_MS", self.app)
+        self.assertIn("clearTimeout(keywordTimer)", invalidation)
         self.assertIn("const RESULTS_RESIZE_DEBOUNCE_MS = 100", self.app)
         keyword_start = self.app.index("function scheduleKeywordRender")
         keyword = self.app[
             keyword_start:
             self.app.index('taskFilter.addEventListener', keyword_start)
         ]
-        self.assertIn("requestResultsAnimationFrame", keyword)
+        self.assertIn("keywordFilter.value ? 160 : 0", keyword)
         self.assertIn("invalidateResultsRenderPipeline()", keyword)
         self.assertIn("generation !== resultsRenderGeneration", keyword)
         self.assertIn('addEventListener("compositionstart"', keyword)
         self.assertIn('addEventListener("compositionend"', keyword)
         self.assertIn("event.isComposing", keyword)
-        self.assertNotIn("setTimeout", keyword)
+        self.assertIn("setTimeout", keyword)
         self.assertIn("resultsLayoutSignature() !== resultsPipeline.layoutSignature", self.app)
 
     def test_search_text_cache_prewarms_once_after_the_first_viewport_paints(self):
@@ -352,7 +354,7 @@ process.stdout.write(JSON.stringify({items, collapsed: items.slice(0, 2), expand
         )
         script = r'''
 let resultsRenderGeneration = 0;
-let resultsKeywordFrame = null;
+let keywordTimer = null;
 let resultsObserver = null;
 let resultsPipeline = null;
 const resultsMasonryFrames = new Set();
@@ -364,6 +366,11 @@ function requestAnimationFrame(callback) {
   return id;
 }
 function cancelAnimationFrame(id) { callbacks.delete(id); }
+function setTimeout(callback, delay) {
+  if (delay !== 160) throw Error("Unexpected debounce");
+  return requestAnimationFrame(callback);
+}
+const clearTimeout = cancelAnimationFrame;
 const document = {querySelector: () => null};
 const resultsList = {querySelector: () => ({})};
 function setResultsLayoutPending() {}
@@ -390,6 +397,7 @@ process.stdout.write(JSON.stringify({
         result = json.loads(completed.stdout)
         self.assertEqual(result["applied"], ["diffusion"])
         self.assertEqual(result["generation"], 3)
+        self.assertEqual(result["pendingFrames"], 1)
 
     def test_adaptive_content_and_metadata_follow_natural_flow(self):
         adaptive = self.css.split(".result-card-adaptive {", 1)[1].split("}", 1)[0]

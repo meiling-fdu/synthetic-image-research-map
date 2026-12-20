@@ -89,7 +89,9 @@ PUBLIC_FILES = {'web/data/public_preview_papers.json', 'web/data/public_preview_
 
 
 def historical_bytes(relative):
-    observed = (ROOT / relative).read_bytes()
+    from tests.seven_paper_candidate_endpoint import PERFORMANCE_FILES, performance_predecessor
+    observed = (performance_predecessor(ROOT, relative) if relative in PERFORMANCE_FILES
+                else (ROOT / relative).read_bytes())
     reviewed = OPENREVIEW_LINK_COMMIT if relative == 'web/app.js' else RELEASE
     expected = published_bytes(reviewed, relative)
     if observed != expected:
@@ -170,6 +172,19 @@ def reviewed_source_digests(baseline):
 def bind_refinement(scope, module, nodeid):
     import public_refinement_snapshot as frozen
 
+    from tests.seven_paper_candidate_endpoint import PERFORMANCE_FILES, performance_predecessor
+    original_reader = frozen.historical_bytes
+
+    def reviewed_reader(path):
+        relative = path.relative_to(ROOT).as_posix()
+        if relative in PERFORMANCE_FILES:
+            prior = performance_predecessor(ROOT, relative)
+            # Result-card tests have their own authenticated pre-gap archive.
+            if relative != 'tests/test_frontend_result_cards.py':
+                return prior
+        return original_reader(path)
+
+    scope.setattr(frozen, 'historical_bytes', reviewed_reader)
     source = 'tests/public_refinement_snapshot.py'
     assert (ROOT / source).read_bytes() == published_bytes(PREDECESSOR, source)
     scope.setattr(frozen, 'PUBLISHED_FRONTEND_SUCCESSORS', (

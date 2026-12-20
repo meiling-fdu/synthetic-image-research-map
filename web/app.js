@@ -14,6 +14,7 @@ function displayStartupFailure(error) {
     emptyState.textContent = "Unable to load research map data.";
     emptyState.hidden = false;
   }
+  document.querySelector("#results-loading").hidden = true;
   const results = document.querySelector("#results-list");
   if (results) results.hidden = true;
   document.querySelectorAll(".header-chart-content").forEach((container) => {
@@ -22,7 +23,7 @@ function displayStartupFailure(error) {
 }
 
 window.addEventListener("error", (event) => {
-  if (event.error) displayStartupFailure(event.error);
+  if (event.error && !event.filename?.includes("/leaflet.js")) displayStartupFailure(event.error);
 });
 window.addEventListener("unhandledrejection", (event) => {
   displayStartupFailure(event.reason);
@@ -60,8 +61,8 @@ const URL_STATE_PARAMETER_ORDER = [
   "institution_label", "marker", "paper", "view", "sort",
 ];
 const PAPER_ISSUE_URL = "https://github.com/meiling-fdu/synthetic-image-research-map/issues/new";
-const TILE_BOUNDS = L.latLngBounds([[-85, -180], [85, 180]]);
-const DISPLAY_BOUNDS = L.latLngBounds([[-50, -170], [72, 180]]);
+const TILE_BOUNDS = [[-85, -180], [85, 180]];
+const DISPLAY_BOUNDS = [[-50, -170], [72, 180]];
 const BASE_MIN_ZOOM = 1;
 const WORLD_TILE_SIZE = 256;
 const NO_WRAP_HORIZONTAL_BUFFER = 40;
@@ -136,35 +137,97 @@ function noWrapMinZoomForWidth(width) {
 }
 
 const mapElement = document.querySelector("#map");
-const map = L.map(mapElement, {
-  minZoom: noWrapMinZoomForWidth(mapElement.clientWidth),
-  maxBounds: TILE_BOUNDS,
-  maxBoundsViscosity: 1,
-  attributionControl: false,
-  zoomDelta: 0.25,
-  zoomSnap: 0.25,
-  wheelPxPerZoomLevel: 180,
-}).fitBounds(DISPLAY_BOUNDS, { padding: [8, 8], animate: false });
+const mapWarning = document.querySelector("#map-warning");
+let map, tiles, markerLayer, hoverConnectionLayer, selectedConnectionLayer, institutionHoverTooltip;
 
-L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  maxZoom: 18,
-  noWrap: true,
-  bounds: TILE_BOUNDS,
-  attribution:
-    '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-}).addTo(map);
+function warnMap(message) {
+  mapWarning.querySelector("span").textContent = message;
+  mapWarning.hidden = false;
+}
 
-const markerLayer = L.layerGroup().addTo(map);
-const hoverConnectionLayer = L.layerGroup().addTo(map);
-const selectedConnectionLayer = L.layerGroup().addTo(map);
-const institutionHoverTooltip = L.tooltip({
-  className: "institution-marker-tooltip",
-  direction: "top",
-  interactive: false,
-  offset: [0, -4],
-  permanent: false,
-  sticky: false,
-});
+function initializeMap() {
+  map = L.map(mapElement, {
+    minZoom: noWrapMinZoomForWidth(mapElement.clientWidth),
+    maxBounds: TILE_BOUNDS,
+    maxBoundsViscosity: 1,
+    attributionControl: true,
+    zoomDelta: 0.25,
+    zoomSnap: 0.25,
+    wheelPxPerZoomLevel: 180,
+  });
+  map.fitBounds(DISPLAY_BOUNDS, { padding: [8, 8], animate: false });
+  tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 18,
+    noWrap: true,
+    bounds: L.latLngBounds(TILE_BOUNDS),
+    attribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  }).on("tileerror", () => {
+    warnMap("Some map tiles failed to load. Institution markers are still available.");
+  }).addTo(map);
+  markerLayer = L.layerGroup().addTo(map);
+  hoverConnectionLayer = L.layerGroup().addTo(map);
+  selectedConnectionLayer = L.layerGroup().addTo(map);
+  institutionHoverTooltip = L.tooltip({
+    className: "institution-marker-tooltip",
+    direction: "top",
+    interactive: false,
+    offset: [0, -4],
+    permanent: false,
+    sticky: false,
+  });
+  map.on("movestart zoomstart", clearActiveInstitutionHover);
+}
+
+// A slow or failed map must never hold the paper database or its deep links open.
+function startMap(retry = false) {
+  mapWarning.hidden = true;
+  if (map) {
+    tiles.redraw();
+    return;
+  }
+  const assets = ["leaflet-style", "leaflet-script"].map(id => document.getElementById(id));
+  const ready = asset => asset.id === "leaflet-style" ? asset.media === "all" : window.L?.map;
+  const attempt = () => {
+    if (map) return;
+    if (assets.some(asset => asset.dataset.failed)) {
+      warnMap("Map unavailable. You can still browse and export papers.");
+      return;
+    }
+    if (!assets.every(ready)) return;
+    try {
+      initializeMap();
+      // Late loads attach to the latest groups without disturbing input or history.
+      visibleMarkerEntries.forEach(attachMarker);
+      fitResultsButton.disabled = !visibleMarkerEntries.length;
+      resetWorldButton.disabled = false;
+      if (interactionState.detailMode !== "empty") renderActiveSelection({ preserveScroll: true });
+    } catch (error) {
+      map?.remove();
+      map = markerLayer = hoverConnectionLayer = selectedConnectionLayer = null;
+      visibleMarkerEntries.forEach(entry => { entry.marker = null; });
+      warnMap("Map initialization failed. Paper search remains available.");
+      console.warn("Map initialization failed", error);
+    }
+  };
+  assets.forEach((asset, index) => {
+    if (ready(asset)) return;
+    if (retry && asset.dataset.failed) {
+      // A cloned script can retain its already-started flag.
+      const replacement = document.createElement(asset.localName);
+      for (const { name, value } of asset.attributes) {
+        if (name !== "data-failed") replacement.setAttribute(name, value);
+      }
+      assets[index] = replacement;
+      asset.replaceWith(replacement);
+      asset = replacement;
+    }
+    asset.addEventListener("load", attempt, { once: true });
+    asset.addEventListener("error", attempt, { once: true });
+  });
+  attempt();
+}
+
 const keywordFilter = document.querySelector("#keyword-filter");
 const taskFilter = document.querySelector("#task-filter");
 const imageScopeFilter = document.querySelector("#image-scope-filter");
@@ -271,7 +334,7 @@ let filtersDrawerOpen = false;
 const resultsMasonryFrames = new Set();
 let resultsRenderGeneration = 0;
 let resultsObserver = null;
-let resultsKeywordFrame = null;
+let keywordTimer = null;
 let resultsResizeTimeout = null;
 let resultsPipeline = null;
 let keywordCompositionActive = false;
@@ -376,6 +439,7 @@ function updateNoWrapMinZoom() {
 }
 
 function scheduleMapResize(fitWorld = false) {
+  if (!map) return;
   window.clearTimeout(mapResizeTimer);
   mapResizeTimer = window.setTimeout(() => {
     map.invalidateSize({ animate: false, pan: false });
@@ -1532,7 +1596,7 @@ function closeActiveInstitutionTooltip(marker = null) {
   if (marker && activeInstitutionTooltipMarker !== marker) {
     return;
   }
-  institutionHoverTooltip.remove();
+  institutionHoverTooltip?.remove();
   activeInstitutionTooltipMarker = null;
 }
 
@@ -1559,7 +1623,7 @@ function clearActiveInstitutionHover() {
   closeActiveInstitutionTooltip();
 }
 
-map.on("movestart zoomstart", clearActiveInstitutionHover);
+
 mapElement.addEventListener("mouseleave", (event) => {
   if (paperDetails.contains(event.relatedTarget)) {
     return;
@@ -1853,18 +1917,15 @@ function getRecordYear(record) {
 }
 
 function compareTextValues(first, second) {
-  return String(first || "").localeCompare(String(second || ""), undefined, {
-    sensitivity: "base",
-    numeric: true,
-  });
+  compareTextValues.collator ??= new Intl.Collator(undefined, { sensitivity: "base", numeric: true });
+  return compareTextValues.collator.compare(String(first || ""), String(second || ""));
 }
 
 function compareRecordsForSort(first, second, sortMode) {
   if (sortMode === "relevance") {
     const scoreOrder = recordRelevance(second) - recordRelevance(first);
     const yearOrder = (getRecordYear(second) ?? -Infinity) - (getRecordYear(first) ?? -Infinity);
-    const titleOrder = compareTextValues(recordTitle(first), recordTitle(second));
-    return scoreOrder || yearOrder || titleOrder
+    return scoreOrder || yearOrder || compareTextValues(recordTitle(first), recordTitle(second))
       || compareTextValues(paperIdentity(first), paperIdentity(second))
       || compareTextValues(recordSearchCacheId(first), recordSearchCacheId(second));
   }
@@ -2747,13 +2808,8 @@ function refreshInstitutionMatchContexts(
   hierarchyIndex,
 ) {
   institutionMatchContextByRecord = new WeakMap();
-  const recordsByPaper = new Map();
-  records.forEach((record) => {
-    const identity = paperIdentity(record);
-    const related = recordsByPaper.get(identity) || [];
-    related.push(record);
-    recordsByPaper.set(identity, related);
-  });
+  if (!activeInstitutionIdentity && !directlyResolvedInstitutionIdentities.size) return;
+  const recordsByPaper = mapRecordsByPaperIdentity;
   const applyContext = (record) => {
     const sourceRecords = [
       record,
@@ -2849,6 +2905,69 @@ function yearFilterValue(input) {
   return Number.isInteger(value) ? value : null;
 }
 
+function facetRow(record, institutionRecord) {
+  const countries = countriesForRecord(record, institutionRecord);
+  const types = institutionTypesForRecord(record, institutionRecord);
+  const affiliations = institutionRecord ? [] : dimensionAffiliations(record);
+  const sites = affiliations.map(affiliation => ({
+    identity: institutionIdentity({
+      institution: affiliation.name || affiliation.institution,
+      institution_id: affiliation.institution_id || affiliation.canonical_institution_id,
+      canonical_institution_name: affiliation.canonical_name,
+      abbreviation: affiliation.abbreviation,
+    }),
+    countries: countriesForRecord(affiliation, true),
+    types: institutionTypesForRecord(affiliation, true),
+  }));
+  return {
+    record, institutionRecord, countries, types,
+    matches(country, type, required) {
+      if (sites.length) return sites.some(site => (
+        (!required.size || required.has(site.identity))
+        && (country === "all" || site.countries.includes(country))
+        && (type === "all" || site.types.includes(type))
+      ));
+      return (!required.size || recordMatchesInstitutionIdentities(record, required, institutionRecord))
+        && (country === "all" || countries.includes(country))
+        && (type === "all" || types.includes(type));
+    },
+  };
+}
+
+function collectFacets(index, terms, resolved, active) {
+  const required = activeInstitutionFilter ? active : resolved;
+  const rows = index.rows ??= [
+    ...records.map(record => facetRow(record, true)),
+    ...paperRecords.map(record => facetRow(record, false)),
+  ];
+  const matched = new Set();
+  const buckets = new Map();
+  const add = (dimension, row) => {
+    if (!buckets.has(dimension)) buckets.set(dimension, []);
+    buckets.get(dimension).push(row);
+  };
+  const options = {
+    resolvedInstitutionIdentities: resolved, activeInstitutionIdentities: active, required,
+    selections: {},
+    collect(row, siteMatches, missed) {
+      if (missed.length === 1 && siteMatches) add(missed[0], row);
+      if (missed.length) return;
+      if (siteMatches) add("all", row);
+      else {
+        if (row.matches("all", institutionTypeFilter.value, required)) add("ignoreCountry", row);
+        if (row.matches(countryFilter.value, "all", required)) add("ignoreInstitutionType", row);
+      }
+    },
+  };
+  for (const row of rows) {
+    options.row = row;
+    options.institutionRecord = row.institutionRecord;
+    if (recordMatchesActiveFilters(row.record, terms, options)) matched.add(row.record);
+  }
+  const candidates = dimension => (buckets.get("all") || []).concat(buckets.get(dimension) || []);
+  return { matched, candidates, required };
+}
+
 function recordMatchesActiveFilters(record, keywordTerms, options = {}) {
   const institutionRecord = options.institutionRecord === true;
   const resolvedInstitutionIdentities = options.resolvedInstitutionIdentities;
@@ -2860,9 +2979,10 @@ function recordMatchesActiveFilters(record, keywordTerms, options = {}) {
   const matchesKeyword = keywordTerms.length === 0
     || matchesInstitutionKeyword
     || searchTextMatchesTerms(cachedRecordSearchText(record), keywordTerms);
-  const selectedTasks = selectedFilterValues(taskFilter);
-  const selectedImageScopes = selectedFilterValues(imageScopeFilter);
-  const selectedEntryTypes = selectedFilterValues(entryTypeFilter);
+  const selections = options.selections || {};
+  const selectedTasks = selections.tasks ??= selectedFilterValues(taskFilter);
+  const selectedImageScopes = selections.scopes ??= selectedFilterValues(imageScopeFilter);
+  const selectedEntryTypes = selections.categories ??= selectedFilterValues(entryTypeFilter);
   const matchesTask = options.ignoreTask === true || selectedTasks.length === 0
     || selectedTasks.some((value) => getTasks(record).includes(value));
   const matchesImageScope = options.ignoreImageScope === true || selectedImageScopes.length === 0
@@ -2896,7 +3016,10 @@ function recordMatchesActiveFilters(record, keywordTerms, options = {}) {
     || recordMatchesInstitutionIdentities(
       record, activeInstitutionIdentities, institutionRecord,
     );
-  const matchesInstitutionDimensions = recordMatchesInstitutionDimensions(
+  if (!(matchesKeyword && matchesMinimumYear && matchesMaximumYear && matchesInstitution)) return false;
+  const matchesInstitutionDimensions = options.row ? options.row.matches(
+    countryFilter.value, institutionTypeFilter.value, options.required,
+  ) : recordMatchesInstitutionDimensions(
     record,
     options.ignoreCountry === true ? "all" : countryFilter.value,
     options.ignoreInstitutionType === true ? "all" : institutionTypeFilter.value,
@@ -2907,6 +3030,16 @@ function recordMatchesActiveFilters(record, keywordTerms, options = {}) {
         ? resolvedInstitutionIdentities
         : null,
   );
+  // A row missing one constraint can contribute only to that constraint's facet.
+  // Country and type are coupled and must be tested against the same affiliation.
+  if (options.collect) {
+    options.collect(options.row, matchesInstitutionDimensions, [
+      !matchesTask && "ignoreTask", !matchesImageScope && "ignoreImageScope",
+      !matchesEntryType && "ignoreEntryType", !matchesVenue && "ignoreVenue",
+      !matchesVenueType && "ignoreVenueType", !matchesVersion && "ignoreVersion",
+      !matchesPublicationStatus && "ignorePublicationStatus",
+    ].filter(Boolean));
+  }
   return (
     matchesKeyword &&
     matchesTask &&
@@ -2926,7 +3059,7 @@ function recordMatchesActiveFilters(record, keywordTerms, options = {}) {
 function dimensionPaperCounts(papers, valuesForRecord, identityForRecord = (paper) => paper) {
   const identitiesByValue = new Map();
   papers.forEach((paper) => {
-    new Set(valuesForRecord(paper)).forEach((value) => {
+    valuesForRecord(paper).forEach((value) => {
       if (!value) return;
       if (!identitiesByValue.has(value)) identitiesByValue.set(value, new Set());
       identitiesByValue.get(value).add(identityForRecord(paper));
@@ -2947,7 +3080,8 @@ function updateStaticFacetCounts(select, counts) {
   [...select.options].forEach((option) => {
     if (option.value === "all") return;
     const label = option.textContent.replace(/\s+\([\d,]+\)$/, "");
-    option.textContent = `${label} (${counts.get(option.value) || 0})`;
+    const next = `${label} (${counts.get(option.value) || 0})`;
+    if (option.textContent !== next) option.textContent = next;
   });
   syncFilterDropdownForSelect(select);
 }
@@ -3110,6 +3244,9 @@ function syncFilterDropdown(dropdown) {
       : "",
   }));
   const selectedValues = new Set(selectedFilterValues(dropdown.select));
+  const signature = JSON.stringify([dropdown.optionData, ...selectedValues]);
+  if (signature === dropdown.signature) return;
+  dropdown.signature = signature;
   const renderedOptions = dropdown.optionData.flatMap((option, position) => {
     const previousGroup = dropdown.optionData[position - 1]?.group || "";
     const groupHeading = option.group && option.group !== previousGroup
@@ -3315,7 +3452,10 @@ function syncFilterDropdownForSelect(select) {
 function updateInstitutionDimensionFilters(
   countryCounts, typeCounts, allPapers,
 ) {
-  includeZeroCountOptions(countryCounts, allPapers, countriesForRecord);
+  const index = institutionFilterIndexes();
+  index.countries ??= includeZeroCountOptions(new Map(), allPapers, countriesForRecord);
+  index.types ??= includeZeroCountOptions(new Map(), allPapers, institutionTypesForRecord);
+  index.countries.forEach((zero, name) => { if (!countryCounts.has(name)) countryCounts.set(name, zero); });
   replaceCountedFilterOptions(
     countryFilter,
     "All",
@@ -3324,7 +3464,7 @@ function updateInstitutionDimensionFilters(
   );
   syncFilterDropdownForSelect(countryFilter);
 
-  includeZeroCountOptions(typeCounts, allPapers, institutionTypesForRecord);
+  index.types.forEach((zero, type) => { if (!typeCounts.has(type)) typeCounts.set(type, zero); });
   replaceCountedFilterOptions(
     institutionTypeFilter,
     "All",
@@ -4376,7 +4516,8 @@ function invalidateResultsRenderPipeline() {
   document.querySelector(".results-list-staging")?.remove();
   resultsPipeline = null;
   pendingResultReveal = null;
-  resultsKeywordFrame = null;
+  clearTimeout(keywordTimer);
+  keywordTimer = null;
   return resultsRenderGeneration;
 }
 
@@ -5105,7 +5246,7 @@ function showLinkedPaperUnavailable() {
 
 function restoreBaseMarkerStyles() {
   visibleMarkerEntries.forEach(({ marker, taskKey, paperCount }) => {
-    marker.setStyle(markerStyle(taskKey, "base", paperCount));
+    marker?.setStyle(markerStyle(taskKey, "base", paperCount));
   });
 }
 
@@ -5121,8 +5262,8 @@ function clearPaperInteraction(updateStatus = true) {
   interactionState.transientHover = null;
   requestedPaperIdentity = "";
   pendingResultReveal = null;
-  hoverConnectionLayer.clearLayers();
-  selectedConnectionLayer.clearLayers();
+  hoverConnectionLayer?.clearLayers();
+  selectedConnectionLayer?.clearLayers();
   restoreBaseMarkerStyles();
   syncResultHighlights();
   resetPaperDetails();
@@ -5181,6 +5322,7 @@ function markerPapersInCurrentView(markerEntry) {
 
 function renderConnectionSelection(selection, mode) {
   const relatedEntries = selection ? relatedMarkerEntries(selection) : [];
+  if (!map) return { lineCount: 0, visibleCount: 0 };
   hoverConnectionLayer.clearLayers();
   selectedConnectionLayer.clearLayers();
   if (!relatedEntries.length) {
@@ -5238,7 +5380,7 @@ function setMarkerSelectionState() {
       (record) => paperIdentity(record) === selectedPaperId,
     ));
     const isOrigin = entry.institutionKey === contextualMarkerId;
-    const element = entry.marker.getElement?.();
+    const element = entry.marker?.getElement?.();
     element?.classList.toggle("is-paper-pinned", isSelectedPaper);
     element?.classList.toggle("is-paper-selection-origin", isOrigin);
     element?.classList.toggle("is-institution-pinned", isOrigin);
@@ -5360,7 +5502,7 @@ function renderMarkerPreview(markerEntry) {
   closePaperDetailsButton.disabled = false;
   closePaperDetailsButton.setAttribute("aria-label", "Close institution preview");
   restoreBaseMarkerStyles();
-  markerEntry.marker.setStyle(markerStyle(markerEntry.taskKey, "related", markerEntry.paperCount));
+  markerEntry.marker?.setStyle(markerStyle(markerEntry.taskKey, "related", markerEntry.paperCount));
 }
 
 function renderActiveSelection({ preserveScroll = false } = {}) {
@@ -5380,11 +5522,11 @@ function renderActiveSelection({ preserveScroll = false } = {}) {
       interactionState.pinnedMapMarkerId,
     );
     if (markerEntry) {
-      hoverConnectionLayer.clearLayers();
-      selectedConnectionLayer.clearLayers();
+      hoverConnectionLayer?.clearLayers();
+      selectedConnectionLayer?.clearLayers();
       restoreBaseMarkerStyles();
-      markerEntry.marker.setStyle(markerStyle(markerEntry.taskKey, "current", markerEntry.paperCount));
-      markerEntry.marker.bringToFront();
+      markerEntry.marker?.setStyle(markerStyle(markerEntry.taskKey, "current", markerEntry.paperCount));
+      markerEntry.marker?.bringToFront();
       showInstitutionPapers(markerEntry, { preserveScroll });
       mapStatus.classList.add("paper-highlight-active");
       mapStatus.textContent = `${markerEntry.paperCount} unique paper${markerEntry.paperCount === 1 ? "" : "s"} at the selected institution/location marker.`;
@@ -5396,16 +5538,16 @@ function renderActiveSelection({ preserveScroll = false } = {}) {
       interactionState.transientHover.markerId,
     );
     if (markerEntry) {
-      hoverConnectionLayer.clearLayers();
-      selectedConnectionLayer.clearLayers();
+      hoverConnectionLayer?.clearLayers();
+      selectedConnectionLayer?.clearLayers();
       renderMarkerPreview(markerEntry);
       mapStatus.textContent = `Previewing ${recordInstitution(markerEntry.record)}.`;
       return;
     }
   }
 
-  hoverConnectionLayer.clearLayers();
-  selectedConnectionLayer.clearLayers();
+  hoverConnectionLayer?.clearLayers();
+  selectedConnectionLayer?.clearLayers();
   restoreBaseMarkerStyles();
   if (requestedPaperIdentity
       && !canonicalPaperRecordsByIdentity.has(requestedPaperIdentity)) {
@@ -5555,6 +5697,7 @@ function reconcilePersistentSelectionAfterFilter(matchingPaperIdentities) {
 }
 
 function activateHoverPreview(markerEntry) {
+  if (!markerEntry.marker) return;
   if (interactionState.detailMode !== "empty") return;
   markerHoverIntent.schedule(() => {
     if (interactionState.detailMode !== "empty") return;
@@ -5659,23 +5802,38 @@ function showAllInstitutionPapers(markerId) {
   paperDetailsContent.querySelector("[data-show-all-marker-papers]")?.remove();
 }
 
+function sortResults(prior, generation) {
+  const compare = (first, second) => compareRecordsForSort(first, second, sortControl.value);
+  currentFilteredRecords = prior.records.slice().sort(compare);
+  currentFilteredPaperRecords = prior.papers.slice().sort(compare);
+  syncUrlFromState();
+  renderResults(currentFilteredRecords, currentFilteredPaperRecords, generation);
+  renderActiveSelection({ preserveScroll: true });
+}
+
 function renderRecords() {
   return renderRecordsForGeneration();
 }
 
-function renderRecordsForGeneration({ generation = null } = {}) {
+function renderRecordsForGeneration({ generation = null, sortOnly = false } = {}) {
   const activeGeneration = generation ?? invalidateResultsRenderPipeline();
   if (activeGeneration !== resultsRenderGeneration) return;
   syncAutomaticSort();
   relevanceScoresByRecord = new WeakMap();
   syncKnownFilterState();
+  const hadSelection = interactionState.transientHover || interactionState.detailMode !== "empty";
   closeActiveInstitutionTooltip();
   markerHoverIntent.cancel();
   interactionState.transientHover = null;
-  hoverConnectionLayer.clearLayers();
-  selectedConnectionLayer.clearLayers();
+  hoverConnectionLayer?.clearLayers();
+  selectedConnectionLayer?.clearLayers();
   const normalizedKeyword = normalizedSearchText(keywordFilter.value);
   const filterIndexes = institutionFilterIndexes();
+  const prior = filterIndexes.unsorted;
+  if (sortOnly && prior?.signature === filterConstraintSignature(currentFilterConstraintState())) {
+    sortResults(prior, activeGeneration);
+    return;
+  }
   const institutionSearchIndex = filterIndexes.search;
   const directlyResolvedInstitutionIdentities = resolveInstitutionSearchIdentities(
     normalizedKeyword,
@@ -5709,50 +5867,33 @@ function renderRecordsForGeneration({ generation = null } = {}) {
     source: activeInstitutionFilter ? "chip" : "keyword",
   } : null;
   updateMobileFiltersTrigger();
-  const matchesInstitutionRecord = (record) => recordMatchesActiveFilters(
-    record,
-    keywordTerms,
-    { institutionRecord: true, resolvedInstitutionIdentities, activeInstitutionIdentities },
+  // Count from both sources, deduplicating by paper even for repeated affiliations.
+  const { matched, candidates, required } = collectFacets(
+    filterIndexes, keywordTerms, resolvedInstitutionIdentities, activeInstitutionIdentities,
   );
-  const matchesPublicPaper = (record) => recordMatchesActiveFilters(
-    record,
-    keywordTerms,
-    { resolvedInstitutionIdentities, activeInstitutionIdentities },
-  );
-  // Count from both sources, exactly as results matching does. A canonical paper
-  // can lack a value that is present on one of its mapped affiliation records.
-  const facetSources = [
-    ...records.map((record) => ({ record, institutionRecord: true })),
-    ...paperRecords.map((record) => ({ record, institutionRecord: false })),
-  ];
+  const matchesInstitutionRecord = record => matched.has(record);
+  const matchesPublicPaper = matchesInstitutionRecord;
   const facetCounts = (ignoredDimension, valuesForRecord) => dimensionPaperCounts(
-    facetSources.filter(({ record, institutionRecord }) => recordMatchesActiveFilters(
-      record, keywordTerms, {
-        institutionRecord, resolvedInstitutionIdentities, activeInstitutionIdentities,
-        [ignoredDimension]: true,
-      },
-    )),
-    ({ record, institutionRecord }) => valuesForRecord(record, institutionRecord),
+    candidates(ignoredDimension),
+    ({ record }) => valuesForRecord(record),
     ({ record }) => paperIdentity(record),
   );
-  const requiredIdentities = activeInstitutionFilter
-    ? activeInstitutionIdentities : resolvedInstitutionIdentities;
-  const countryCounts = facetCounts("ignoreCountry", (record, institutionRecord) => (
-    countriesForRecord(record, institutionRecord).filter((country) => recordMatchesInstitutionDimensions(
-      record, country, institutionTypeFilter.value, institutionRecord, requiredIdentities,
-    ))
-  ));
-  const institutionTypeCounts = facetCounts("ignoreInstitutionType", (record, institutionRecord) => (
-    institutionTypesForRecord(record, institutionRecord).filter((type) => recordMatchesInstitutionDimensions(
-      record, countryFilter.value, type, institutionRecord, requiredIdentities,
-    ))
-  ));
-  const allFacetRecords = [...paperRecords, ...records];
+  const countryCounts = dimensionPaperCounts(
+    candidates("ignoreCountry"),
+    row => row.countries.filter(country => row.matches(country, institutionTypeFilter.value, required)),
+    row => paperIdentity(row.record),
+  );
+  const institutionTypeCounts = dimensionPaperCounts(
+    candidates("ignoreInstitutionType"),
+    row => row.types.filter(type => row.matches(countryFilter.value, type, required)),
+    row => paperIdentity(row.record),
+  );
+  const allFacetRecords = filterIndexes.allRecords ??= [...paperRecords, ...records];
   updateInstitutionDimensionFilters(countryCounts, institutionTypeCounts, allFacetRecords);
   updateVenueDimensionFilters(
     facetCounts("ignoreVenue", (record) => isBookRecord(record) ? [] : [venueFilterValue(record)]),
     facetCounts("ignoreVenueType", (record) => [recordVenueType(record) || "__unknown__"]),
-    allFacetRecords,
+    allFacetRecords, filterIndexes,
   );
   [
     [taskFilter, "ignoreTask", getTasks],
@@ -5776,6 +5917,11 @@ function renderRecordsForGeneration({ generation = null } = {}) {
     matchesInstitutionRecord,
     matchesPublicPaper,
   );
+  // Stable sorts must start from source order, including ties.
+  filterIndexes.unsorted = {
+    signature: filterConstraintSignature(currentFilterConstraintState()),
+    records: filteredSets.filteredRecords.slice(), papers: filteredSets.filteredPapers.slice(),
+  };
   const visibleRecords = filteredSets.filteredRecords
     .sort((first, second) => compareRecordsForSort(first, second, sortControl.value));
   const visiblePaperRecords = filteredSets.filteredPapers
@@ -5794,10 +5940,8 @@ function renderRecordsForGeneration({ generation = null } = {}) {
   currentFilteredPaperRecords = visiblePaperRecords;
 
   closeActiveInstitutionTooltip();
-  markerLayer.clearLayers();
+  const previousMarkers = new Map(visibleMarkerEntries.map(entry => [entry.institutionKey, entry]));
   clearCardMapHighlights();
-  hoverConnectionLayer.clearLayers();
-  selectedConnectionLayer.clearLayers();
   visibleMarkerEntries = [];
   visibleMarkerEntryByInstitutionKey = new Map();
   visiblePaperSelectionByIdentity = new Map();
@@ -5810,7 +5954,6 @@ function renderRecordsForGeneration({ generation = null } = {}) {
 
   institutionGroups.forEach((group) => {
     const record = group.record;
-    const locationRecord = record;
     const identity = paperIdentity(record);
     const taskCounts = MarkerSizeHelpers.getInstitutionTaskCounts(
       group.records,
@@ -5818,30 +5961,19 @@ function renderRecordsForGeneration({ generation = null } = {}) {
     );
     const taskKey = MarkerSizeHelpers.getDominantInstitutionTask(taskCounts);
     const taskBreakdown = MarkerSizeHelpers.formatTaskBreakdown(taskCounts);
-    const marker = L.circleMarker(
-      [locationRecord.latitude, locationRecord.longitude],
-      markerStyle(taskKey, "base", group.paperCount),
-    )
-      .on("remove", () => closeActiveInstitutionTooltip(marker))
-      .addTo(markerLayer);
-    const markerEntry = {
-      record,
-      records: group.records,
-      marker,
-      identity,
-      institutionKey: group.key,
-      paperCount: group.paperCount,
-      taskBreakdown,
-      taskCounts,
-      taskKey,
-    };
-    MarkerInteractionHelpers.bindMarkerHandlers(marker, {
-      supportsHover: supportsMarkerHover,
-      accessibleLabel: `${recordInstitution(locationRecord) || "Unknown institution"}, ${group.paperCount} paper${group.paperCount === 1 ? "" : "s"} in current view. Open institution papers.`,
-      click: () => selectMapMarker(markerEntry),
-      hover: () => activateHoverPreview(markerEntry),
-      leave: (event) => clearHoverPreview(marker, event),
+    const markerEntry = previousMarkers.get(group.key) || { institutionKey: group.key };
+    previousMarkers.delete(group.key);
+    const changed = markerEntry.taskKey !== taskKey || markerEntry.paperCount !== group.paperCount;
+    Object.assign(markerEntry, {
+      record, records: group.records, identity, paperCount: group.paperCount,
+      taskBreakdown, taskCounts, taskKey,
     });
+    if (map && !markerEntry.marker) attachMarker(markerEntry);
+    else if (changed && markerEntry.marker) {
+      markerEntry.marker.setStyle(markerStyle(taskKey, "base", group.paperCount));
+      markerEntry.marker.getElement()?.setAttribute("aria-label", markerLabel(markerEntry));
+    }
+    const marker = markerEntry.marker;
     visibleMarkerEntries.push(markerEntry);
     visibleMarkerEntryByInstitutionKey.set(group.key, markerEntry);
     const canonicalInstitutionKey = institutionIdentity(record);
@@ -5860,8 +5992,11 @@ function renderRecordsForGeneration({ generation = null } = {}) {
     });
   });
 
-  fitResultsButton.disabled = visibleMarkerEntries.length === 0;
-  resetWorldButton.disabled = false;
+  previousMarkers.forEach(({ marker }) => {
+    if (marker) markerLayer.removeLayer(marker);
+  });
+  fitResultsButton.disabled = visibleMarkerEntries.length === 0 || !map;
+  resetWorldButton.disabled = !map;
   const linkedPaperState = reconcilePersistentSelectionAfterFilter(
     filteredSets.matchingPaperIdentities,
   );
@@ -5876,17 +6011,41 @@ function renderRecordsForGeneration({ generation = null } = {}) {
   if (interactionState.detailMode !== "empty") {
     renderActiveSelection();
   } else if (linkedPaperState === "unavailable") {
+    restoreBaseMarkerStyles();
     setMarkerSelectionState(null);
     syncResultHighlights();
     showLinkedPaperUnavailable();
     mapStatus.classList.toggle("paper-highlight-active", true);
     mapStatus.textContent = "The linked paper was not found. Filters were not changed.";
   } else {
+    if (hadSelection) {
+      restoreBaseMarkerStyles();
+      setMarkerSelectionState();
+    }
     resetPaperDetails();
     mapStatus.classList.toggle("paper-highlight-active", false);
     mapStatus.textContent = baseMapStatusText(visibleRecords);
   }
   scheduleMapResize();
+}
+
+function markerLabel({ record, paperCount }) {
+  return `${recordInstitution(record) || "Unknown institution"}, ${paperCount} paper${paperCount === 1 ? "" : "s"} in current view. Open institution papers.`;
+}
+
+function attachMarker(markerEntry) {
+  const { record, taskKey, paperCount } = markerEntry;
+  const marker = L.circleMarker(
+    [record.latitude, record.longitude], markerStyle(taskKey, "base", paperCount),
+  ).on("remove", () => closeActiveInstitutionTooltip(marker)).addTo(markerLayer);
+  markerEntry.marker = marker;
+  MarkerInteractionHelpers.bindMarkerHandlers(marker, {
+    supportsHover: supportsMarkerHover,
+    accessibleLabel: markerLabel(markerEntry),
+    click: () => selectMapMarker(markerEntry),
+    hover: () => activateHoverPreview(markerEntry),
+    leave: (event) => clearHoverPreview(marker, event),
+  });
 }
 
 // A category is active when its authoritative value differs from its neutral default.
@@ -6147,7 +6306,39 @@ function configureVenueFilter() {
   syncFilterDropdownForSelect(venueTypeFilter);
 }
 
-function updateVenueDimensionFilters(venueCounts, venueTypeCounts, allPapers) {
+function updateVenueDimensionFilters(venueCounts, venueTypeCounts, allPapers, index = {}) {
+  const metadataByVenue = index.venues ??= buildVenueMetadata(allPapers);
+  if (!index.venueTypes) {
+    includeZeroCountOptions(venueCounts, allPapers,
+      record => isBookRecord(record) ? [] : [venueFilterValue(record)]);
+    index.venueTypes = includeZeroCountOptions(new Map(), allPapers,
+      record => [recordVenueType(record) || "__unknown__"]);
+  } else {
+    for (const name of metadataByVenue.keys()) {
+      if (name && !venueCounts.has(name)) venueCounts.set(name, 0);
+    }
+  }
+  index.venueTypes.forEach((zero, type) => {
+    if (!venueTypeCounts.has(type)) venueTypeCounts.set(type, zero);
+  });
+  replaceCountedFilterOptions(
+    venueFilter,
+    "All",
+    sortedVenueCounts(venueCounts, metadataByVenue),
+    (value) => metadataByVenue.get(value)?.label
+      || (value === "__unknown__" ? "Unknown publication venue" : value),
+  );
+  replaceCountedFilterOptions(
+    venueTypeFilter,
+    "All",
+    sortedVenueTypeCounts(venueTypeCounts),
+    (value) => value === "__unknown__" ? "Unknown" : formatTask(value),
+  );
+  syncFilterDropdownForSelect(venueFilter);
+  syncFilterDropdownForSelect(venueTypeFilter);
+}
+
+function buildVenueMetadata(allPapers) {
   const metadataByVenue = new Map();
   allPapers.filter((record) => !isBookRecord(record)).forEach((record) => {
     const value = venueFilterValue(record);
@@ -6173,27 +6364,7 @@ function updateVenueDimensionFilters(venueCounts, venueTypeCounts, allPapers) {
       metadata.track = "";
     }
   });
-  includeZeroCountOptions(venueCounts, allPapers,
-    (record) => isBookRecord(record) ? [] : [venueFilterValue(record)],
-  );
-  includeZeroCountOptions(venueTypeCounts, allPapers,
-    (record) => [recordVenueType(record) || "__unknown__"],
-  );
-  replaceCountedFilterOptions(
-    venueFilter,
-    "All",
-    sortedVenueCounts(venueCounts, metadataByVenue),
-    (value) => metadataByVenue.get(value)?.label
-      || (value === "__unknown__" ? "Unknown publication venue" : value),
-  );
-  replaceCountedFilterOptions(
-    venueTypeFilter,
-    "All",
-    sortedVenueTypeCounts(venueTypeCounts),
-    (value) => value === "__unknown__" ? "Unknown" : formatTask(value),
-  );
-  syncFilterDropdownForSelect(venueFilter);
-  syncFilterDropdownForSelect(venueTypeFilter);
+  return metadataByVenue;
 }
 
 function enableControls() {
@@ -6281,9 +6452,9 @@ function showDatasetMessage(message, isError = false, isLoadFailure = false) {
   currentFilteredPaperRecords = [];
   currentDisplayedResults = [];
   closeActiveInstitutionTooltip();
-  markerLayer.clearLayers();
-  hoverConnectionLayer.clearLayers();
-  selectedConnectionLayer.clearLayers();
+  markerLayer?.clearLayers();
+  hoverConnectionLayer?.clearLayers();
+  selectedConnectionLayer?.clearLayers();
   visibleMarkerEntries = [];
   visibleMarkerEntryByInstitutionKey = new Map();
   markerHoverIntent.cancel();
@@ -6375,6 +6546,11 @@ async function readDataset(name) {
   // Both public resources are independent; overlap network transfer while
   // retaining revalidation and the existing validation/normalization order.
   const readResource = async (url) => {
+    if (typeof datasetRequests !== "undefined" && datasetRequests.has(url)) {
+      const request = datasetRequests.get(url);
+      datasetRequests.delete(url);
+      return request;
+    }
     const response = await fetch(url, { cache: "no-cache" });
     return { response, text: response.ok ? await response.text() : "" };
   };
@@ -6589,11 +6765,11 @@ function requestKeywordUrlSync() {
 function scheduleKeywordRender() {
   const generation = invalidateResultsRenderPipeline();
   setResultsLayoutPending(true, resultsList.querySelector(".result-item") === null);
-  resultsKeywordFrame = requestResultsAnimationFrame(() => {
-    resultsKeywordFrame = null;
+  keywordTimer = setTimeout(() => {
+    keywordTimer = null;
     if (generation !== resultsRenderGeneration) return;
     renderRecordsForGeneration({ generation });
-  });
+  }, keywordFilter.value ? 160 : 0);
 }
 
 function syncAutomaticSort() {
@@ -6718,6 +6894,7 @@ moreFiltersToggle.addEventListener("click", () => {
 });
 
 function selectKeywordSuggestion(entry) {
+  if (keywordTimer !== null && entry.type !== "Authors") renderRecords();
   if (entry.type === "Authors") {
     keywordFilter.value = entry.label;
     keywordFilter.dispatchEvent(new Event("input", {bubbles: true}));
@@ -6737,6 +6914,7 @@ function selectKeywordSuggestion(entry) {
 
 keywordFilter.addEventListener("compositionstart", () => {
   keywordCompositionActive = true;
+  clearTimeout(keywordTimer);
 });
 keywordFilter.addEventListener("compositionend", () => {
   keywordCompositionActive = false;
@@ -6768,7 +6946,8 @@ function handleFilterControlChange(event) {
   const key = filterKeys.get(event.currentTarget);
   if (key) rememberFilterChange(key);
   requestUrlStateSync("push");
-  renderRecords();
+  if (event.currentTarget === sortControl) renderRecordsForGeneration({ sortOnly: true });
+  else renderRecords();
 }
 taskFilter.addEventListener("change", handleFilterControlChange);
 imageScopeFilter.addEventListener("change", handleFilterControlChange);
@@ -6933,7 +7112,7 @@ function highlightCardMarkers(item) {
     : (resultsPipeline?.relatedEntriesByIdentity.get(item.dataset.paperIdentity) || [])
       .map(({record}) => markerInstitutionIdentity(record));
   new Set(keys).forEach(key => {
-    const element = visibleMarkerEntryByInstitutionKey.get(key)?.marker.getElement?.();
+    const element = visibleMarkerEntryByInstitutionKey.get(key)?.marker?.getElement?.();
     if (!element) return;
     element.classList.add("is-card-cross-highlighted");
     cardMapHighlightElements.add(element);
@@ -7142,3 +7321,5 @@ document.addEventListener("pointerdown", (event) => {
 });
 updateDatasetLabels();
 loadData();
+mapWarning.querySelector("button").addEventListener("click", () => startMap(true));
+startMap();

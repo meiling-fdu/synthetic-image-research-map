@@ -1,4 +1,5 @@
 """Desktop-only semantics, year drafts, empty states, and asset regressions."""
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -173,7 +174,8 @@ const fetch=async url=>{
         methodology = (ROOT / 'web/methodology.html').read_text()
         refs = re.findall(r'(?:src|href)="([^"?:]+\.(?:css|js))\?v=([^" ]+)"', index + methodology)
         self.assertGreater(len(refs), 10)
-        self.assertEqual({version for _, version in refs}, {'20261009-desktop-1'})
+        for asset, version in refs:
+            self.assertEqual(version, hashlib.sha256((ROOT / 'web' / asset).read_bytes()).hexdigest()[:16])
         for target in ('research-map', 'paper-results'):
             self.assertIn(f'href="#{target}"', index)
             self.assertRegex(index, rf'<section id="{target}"[^>]*tabindex="-1"')

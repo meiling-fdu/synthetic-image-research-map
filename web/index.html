@@ -16,14 +16,38 @@
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Synthetic Image Forensics Research Map">
     <meta name="twitter:description" content="Explore AI-generated and synthetic-image forensics research: detection, source attribution, and localization, with curated papers and mapped affiliations.">
-    <link rel="preconnect" href="https://cdn.jsdelivr.net">
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+    <script>
+      // Start both transfers before styles and deferred helpers. Consume each body once.
+      const datasetRequests = new Map();
+      if (new URLSearchParams(location.search).get("dataset") !== "openalex") {
+        for (const url of ["data/public_preview_map_data.json", "data/public_preview_papers.json"]) {
+          const request = fetch(url, { cache: "no-cache" }).then(async response => ({
+            response, text: response.ok ? await response.text() : "",
+          }));
+          request.catch(() => {}); // readDataset reports errors in validation order.
+          datasetRequests.set(url, request);
+        }
+      }
+    </script>
+    <link id="leaflet-style" rel="stylesheet" media="print"
+      href="vendor/leaflet-1.9.4/leaflet.css"
       integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-      crossorigin=""
-    >
-    <link rel="stylesheet" href="style.css?v=20261009-desktop-1">
+      crossorigin="" onload="this.media='all'" onerror="this.dataset.failed='true'">
+    <script id="leaflet-script" async src="vendor/leaflet-1.9.4/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin="" onerror="this.dataset.failed='true'"></script>
+    <link rel="stylesheet" href="style.css?v=d3e22908a88739cf">
+    <script defer src="title_markup.js?v=2c79296b55f1473d"></script>
+    <script defer src="paper_details_helpers.js?v=d780d59530ec69b6"></script>
+    <script defer src="paper_link_helpers.js?v=c86261c05b557859"></script>
+    <script defer src="paper_search_helpers.js?v=0a1bf4c5afa9d7c6"></script>
+    <script defer src="marker_size_helpers.js?v=60f165de3da51d54"></script>
+    <script defer src="marker_interaction_helpers.js?v=8c6a4a8efc2b1660"></script>
+    <script defer src="public_metadata.js?v=8eaa01a8a9519fd5"></script>
+    <script defer src="institution_type_labels.js?v=8c3111f6ab6514ad"></script>
+    <script defer src="institution_display.js?v=d071208ad288fe8b"></script>
+    <script defer src="keyword_suggestions.js?v=55e0117065edeb95"></script>
+    <script defer src="app.js?v=dd90927b9c03714c"></script>
   </head>
   <body>
     <nav class="desktop-skip-navigation" aria-label="Skip navigation">
@@ -34,7 +58,7 @@
       <div class="site-header-inner">
       <div class="header-brand">
         <div class="header-lockup">
-          <img class="header-mark" src="assets/synthetic-image-forensics-mark.png" alt="" width="728" height="692">
+          <img class="header-mark" srcset="assets/mark-96.webp?v=60711f44138a280e 1x, assets/mark-216.webp?v=2bfec8c53cc9d3f3 2x" src="assets/synthetic-image-forensics-mark.png" alt="" width="728" height="692">
           <h1 class="header-title">Synthetic Image Forensics <span class="header-title-accent">Research Map</span></h1>
         </div>
         <p class="header-tagline">A curated research map of papers, datasets, benchmarks, and institutions in AI-generated image forensics.</p>
@@ -366,6 +390,9 @@
               <button id="workspace-filter-clear" type="button" aria-label="Clear all active filters">Clear</button>
             </div>
           </div>
+          <div id="map-warning" role="status" hidden>
+            <span></span> <button type="button">Retry map</button>
+          </div>
           <div class="map-workspace details-collapsed">
             <div id="map" aria-label="World map of synthetic-image research institutions"></div>
             <button id="open-paper-details" class="paper-details-handle" type="button"
@@ -439,7 +466,7 @@
             </div>
           </div>
           <div class="results-records-area">
-            <div id="results-loading" class="results-loading" hidden aria-hidden="true">
+            <div id="results-loading" class="results-loading" aria-hidden="true">
               <span class="results-loading-card"></span>
               <span class="results-loading-card"></span>
               <span class="results-loading-card"></span>
@@ -551,21 +578,5 @@
       </span>
     </footer>
 
-    <script
-      src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
-      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-      crossorigin=""
-    ></script>
-    <script src="title_markup.js?v=20261009-desktop-1"></script>
-    <script src="paper_details_helpers.js?v=20261009-desktop-1"></script>
-    <script src="paper_link_helpers.js?v=20261009-desktop-1"></script>
-    <script src="paper_search_helpers.js?v=20261009-desktop-1"></script>
-    <script src="marker_size_helpers.js?v=20261009-desktop-1"></script>
-    <script src="marker_interaction_helpers.js?v=20261009-desktop-1"></script>
-    <script src="public_metadata.js?v=20261009-desktop-1"></script>
-    <script src="institution_type_labels.js?v=20261009-desktop-1"></script>
-    <script src="institution_display.js?v=20261009-desktop-1"></script>
-    <script src="keyword_suggestions.js?v=20261009-desktop-1"></script>
-    <script src="app.js?v=20261009-desktop-1"></script>
   </body>
 </html>

@@ -43,7 +43,7 @@ class FrontendInteractionModelTests(unittest.TestCase):
         self.assertIn('selectionSource = "map-institution"', select_marker)
         self.assertNotIn("paperIdentity(", select_marker)
         self.assertNotIn("clearPersistentSelection", select_marker)
-        binding = self.source("institutionGroups.forEach", "\n  const linkedPaperState")
+        binding = self.source("function attachMarker", "\n// A category is active")
         self.assertIn("click: () => selectMapMarker(markerEntry)", binding)
 
     def test_hover_is_delayed_transient_and_cannot_override_persistent_state(self):

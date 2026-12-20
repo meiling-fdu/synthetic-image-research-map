@@ -15,6 +15,10 @@
     <meta name="twitter:description" content="Explore AI-generated and synthetic-image forensics research: detection, source attribution, and localization, with curated papers and mapped affiliations.">
     <script>
       const destination = new URL("web/?dataset=preview", window.location.href);
+      if (window.location.search) {
+        destination.search = window.location.search;
+        if (!destination.searchParams.has("dataset")) destination.searchParams.set("dataset", "preview");
+      }
       destination.hash = window.location.hash;
       window.location.replace(destination.href);
     </script>
