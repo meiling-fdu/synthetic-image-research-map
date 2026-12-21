@@ -145,7 +145,10 @@ def verify(root):
   live=root/path;assert live.is_file() and not live.is_symlink(),path
   before[path]=baseline_bytes(str(root),path);after[path]=live.read_bytes()
   if path in COUNTRY_FILES and path in performance:
-   after[path] = geography_predecessor(root, path)
+   # The replay can be a clean Phase 4A clone. Use the digest selected
+   # by the verified commit and complete changed-file inventory above.
+   assert sha(after[path]) == performance[path], 'Unauthorized current change: ' + path
+   after[path] = phase_35_bytes(str(root), path)
   elif path in performance:
    assert path == 'tests/november_review_bindings.py'
    after[path] = performance_predecessor(root, path)
@@ -244,7 +247,7 @@ PHASE_35_FILES = {
 
 
 PHASE_35 = "f9cb1abdeda6ba61eb68346f30b2b9c0a7517b4f"
-COUNTRY_FILES = {
+PHASE_4A_FILES = {
     "data/curated/institution_location_audit_log.csv": "29e126593a943115959266e0c9a4090e3eac492ef12fe4baa5c6fcf10d7fa360",
     "data/curated/institution_locations.csv": "d7d86449a7980e2af2831427ad21e1611e70de271b01a47dccca877cb80a5387",
     "docs/key_paper_coverage_report.md": "ce0a9a9a391f931dbb6da02a5e6da3822ddf15db018e972c6f82fcad29569565",
@@ -264,6 +267,25 @@ COUNTRY_FILES = {
     "web/data/public_preview_papers.json": "2cf14a73825f55a34f672426e5cc4139256a695a0b399f7021ac4738399e1776",
     "web/index.html": "4e13f7601ad56422900cb4030ce36b6a442d2c020b1fb2300a0bbb159c97a50c",
 }
+PHASE_4A = "be4d775239016dbd94df31caf6e22d46be4ced0e"
+IDENTITY_FILES = {
+    "data/curated/institution_audit_log.csv": "a50d3683d41cb2bb96a264c2efa760368bcb9dcac9447bd8010214961f14d267",
+    "docs/key_paper_coverage_report.md": "a42f08cb6695a41113be2f43da2c4a023ace5472b8260956d6eef15f4b10e7fe",
+    "docs/public_preview_report.md": "f88f60d144e3978b16a37900260f0699ff4c6f08402d97520ea22eace295866c",
+    "scripts/candidate_identity.py": "45b5532b5921a3cc0a1e8632acd66dbbc7787d8300ffb0d048f6c555f27916c1",
+    "scripts/export_public_preview.py": "2e0284ec575ccd068542ad31a254aec33aba8f3f7406a692795cec6c1590928d",
+    "scripts/validate_curated_database.py": "8ae3a43756aba0f5700bc4c87facd8b7005ed9e74d299112d0a7cee94ffa5a5c",
+    "tests/conftest.py": "976be8aa86779fd1ae77ab1467cb72b2298de7d79cf864f9903080bb200397a3",
+    "tests/release_candidate_successor.py": "27d16e15d68d5843afc4f1554b79f892a0c6c190c0889c496fbec0176f19d682",
+    "tests/test_candidate_affiliation_identity.py": "67e6a54899d2db6f792dae02dedafbbbf228ee209c17623a753b30b8814d223b",
+    "web/app.js": "8c0c0b0d951741ff63d03d43a81c1081e3db817e29a485e0d3fdd33bd08a7a50",
+    "web/data/public_preview_map_data.json": "b6f2a88dc8f2bd61807c8128ec62557d8f2824d363264ce471cb9910add5013c",
+    "web/data/public_preview_papers.json": "406404cae3769b244e48c62c1cf6dce43b40776f3d9bb89ad077c24d6792ff39",
+    "web/index.html": "7ceaa2eb1739707dd79fa5e682b46abf65a0c66d6623df714a935816739b1a98",
+}
+# Keep the country predecessor independently replayable. Identity successor
+# files use the same checked path to the earlier historical operands.
+COUNTRY_FILES = {**PHASE_4A_FILES, **IDENTITY_FILES}
 PERFORMANCE_FILES = {**PHASE_35_FILES, **{name: COUNTRY_FILES[name] for name in
                                        ("web/app.js", "web/index.html")}}
 
@@ -296,16 +318,18 @@ def verify_performance_scope(root, changed):
         assert git(root, 'rev-parse', 'HEAD').decode().strip() == PERFORMANCE_BASE, (
             'Unauthorized literature successor changed-file scope')
         return {}
-    expected = {**PERFORMANCE_FILES, **COUNTRY_FILES}
+    phase_4a = {**PHASE_35_FILES, **PHASE_4A_FILES}
+    expected = {**phase_4a, **IDENTITY_FILES}
     for commit, files in ((PHASE_TWO, PHASE_TWO_FILES), (PHASE_THREE, PHASE_THREE_FILES),
-                          (PHASE_35, PHASE_35_FILES)):
+                          (PHASE_35, PHASE_35_FILES), (PHASE_4A, phase_4a)):
         if changed == ALLOWED_CHANGED | files.keys():
             assert git(root, 'rev-parse', 'HEAD').decode().strip() == commit, (
                 'Unauthorized literature successor changed-file scope')
             expected = files
             break
     else:
-        git(root, 'merge-base', '--is-ancestor', PHASE_35, 'HEAD')
+        git(root, 'merge-base', '--is-ancestor', PHASE_4A, 'HEAD')
+        git(root, 'merge-base', '--is-ancestor', PHASE_35, PHASE_4A)
         git(root, 'merge-base', '--is-ancestor', PHASE_THREE, PHASE_35)
     assert changed == ALLOWED_CHANGED | expected.keys(), (
         'Unauthorized literature successor changed-file scope')

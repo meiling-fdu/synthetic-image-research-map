@@ -189,13 +189,13 @@ RELEASE_SOURCES = {
 def reviewed_sources(root):
     for relative, expected in RELEASE_SOURCES.items():
         path = Path(root) / relative
-        if (relative in {'tests/test_repository_baseline.py',
+        if (relative in {'scripts/export_public_preview.py', 'tests/test_repository_baseline.py',
                          'tests/test_public_institution_consistency.py',
                          'tests/test_paper_metadata_consistency_audit.py'}
                 and Path(root).resolve() == Path(__file__).resolve().parents[1]
                 and (Path(root) / 'tests/fixtures/seven_paper_candidate_successor.json').exists()):
-            # The historical test sources remain pinned at c158068. Their live
-            # successors import December counts or the country helper and are
+            # The historical sources remain pinned at c158068. Their live
+            # successors include the candidate identity review and are
             # byte-authenticated before the older receipt is replayed.
             from tests.seven_paper_candidate_endpoint import BASELINE, verify as verify_literature
             old = subprocess.check_output(['git', '--no-optional-locks', 'show',

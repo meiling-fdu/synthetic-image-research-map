@@ -1364,6 +1364,18 @@ function restoreViewState(state) {
     maxYearFilter.value = String(selection.end);
     syncYearRange();
   }
+  // The pre-reconciliation ICCIT 2023 link used the Nanjing ID at the
+  // Dhaka coordinates. Only this exact marker can carry its filter forward.
+  if (state.marker === "id:institution:592f613084a7ca9d||coordinates:23.7104,90.40744") {
+    const dhaka = records.find(record => record.id === "openalex-candidate-bc20da838ae663dc");
+    if (dhaka && dhaka.institution_id === "institution:16af91b38bb67588") {
+      state = { ...state, marker: markerInstitutionIdentity(dhaka) };
+      if (state.institution === "id:institution:592f613084a7ca9d") {
+        state.institution = institutionIdentity(dhaka);
+        state.institutionLabel = recordInstitution(dhaka);
+      }
+    }
+  }
   if (state.institution) {
     activeInstitutionFilter = {
       identity: state.institution,
@@ -2171,6 +2183,14 @@ function buildInstitutionSearchIndex(
     const canonicalName = record.canonical_institution_name || recordInstitution(record);
     if (!identitiesByName.has(keyFor(canonicalName))) {
       add(canonicalName, identity);
+    }
+    // Keep an exact keyword hit on the shared name searchable across
+    // country-qualified homonyms. This index never rewrites an affiliation.
+    const suffix = record.country && ` (${record.country})`;
+    if (suffix && canonicalName?.endsWith(suffix)
+        && canonicalIndex?.[record.institution_id]?.canonical_name === canonicalName) {
+      const sharedName = canonicalName.slice(0, -suffix.length);
+      if (identitiesByName.has(keyFor(sharedName))) add(sharedName, identity);
     }
     if (Array.isArray(record.affiliations)) {
       if (seenGraphs.has(record.affiliations)) return;

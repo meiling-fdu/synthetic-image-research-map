@@ -82,6 +82,7 @@ try:
         load_institutions,
     )
     from .institution_types import classify_institution_type, resolve_public_institution_type
+    from .candidate_identity import candidate_scope
     from .country_normalization import normalize_country_region, public_location_display
     from .paper_exclusions import (
         exclusions_with_curated_identities,
@@ -201,6 +202,7 @@ except ImportError:  # Direct execution from the scripts directory.
         load_institutions,
     )
     from institution_types import classify_institution_type, resolve_public_institution_type
+    from candidate_identity import candidate_scope
     from country_normalization import normalize_country_region, public_location_display
     from paper_exclusions import (
         exclusions_with_curated_identities,
@@ -3791,6 +3793,51 @@ def preserve_equal_record_key_order(
     return reordered
 
 
+def apply_candidate_identities(records, audits, institutions):
+    """Bind a reviewed candidate before name resolution, including preserved copies."""
+    active = {row["institution_id"]: row for row in institutions
+              if row.get("institution_status") == "active"}
+    decisions = {}
+    for event in audits:
+        try:
+            scope = candidate_scope(event)
+        except ValueError as error:
+            raise PreviewExportError(str(error)) from error
+        if scope is None:
+            continue
+        key = event["mapping_id"]
+        if key in decisions:
+            raise PreviewExportError(f"Conflicting candidate decisions: {key}")
+        decisions[key] = event, scope
+
+    for record in records:
+        key = record.get("id")
+        if key not in decisions:
+            continue
+        event, scope = decisions[key]
+        old = event["previous_institution_id"]
+        target = event["institution_id"]
+        site = {k: record.get(k) for k in scope}
+        site["doi"] = normalize_doi(site["doi"])
+        if not (
+            site == scope
+            and old in active and target in active
+            and record.get("paper_id") == event["paper_id"]
+            and record.get("institution_source") == "automatic_fallback"
+            and not record.get("mapping_id") and not record.get("location_id")
+            and not record.get("source_institution_id")
+            and record.get("institution_id") in (None, "", old, target)
+            and record.get("institution") in (active[old]["canonical_name"],
+                                               active[target]["canonical_name"])
+            and record.get("institution_authors") == event["new_authors"].split("; ")
+        ):
+            raise PreviewExportError(f"Candidate identity evidence requires review: {key}")
+        # The original name and previous ID remain in the authenticated source
+        # and audit. Neither is a global alias of the new institution.
+        record["institution_id"] = target
+        record["institution"] = active[target]["canonical_name"]
+
+
 def canonicalize_public_institutions(
     paper_records: Sequence[Dict[str, Any]],
     map_records: Sequence[Dict[str, Any]],
@@ -3842,7 +3889,11 @@ def canonicalize_public_institutions(
             canonical_by_id[canonical["id"]] = canonical
             add_resolver_name(alias.get("alias_name"), canonical)
             add_resolver_name(canonical["name"], canonical)
+    countries_by_id = defaultdict(set)
     for row in confirmed_locations:
+        country = normalize_country_region(row.get("country"), row.get("country_code"))
+        if country["country_code"]:
+            countries_by_id[row.get("institution_id")].add(country["country_code"])
         name = clean_text(row.get("institution"))
         if name and clean_text(row.get("institution_id")):
             canonical = {
@@ -3888,6 +3939,17 @@ def canonicalize_public_institutions(
         id_canonical = canonical_by_id.get(redirected_id)
         canonical = id_canonical
         name_canonical = resolver.get(normalize_institution_lookup(original_name))
+        # A fallback name is not authority to contradict a confirmed site.
+        # Explicitly identified campuses remain valid across national borders.
+        if (not original_id and not source_id
+                and value.get("institution_source") == "automatic_fallback"):
+            candidates = resolver_candidates.get(normalize_institution_lookup(original_name), {})
+            country = normalize_country_region(value.get("country"), value.get("country_code"))
+            known = countries_by_id.get((name_canonical or {}).get("id"))
+            if len(candidates) > 1 or (
+                known and country["country_code"] and country["country_code"] not in known
+            ):
+                raise PreviewExportError(f"Candidate institution requires review: {original_name}")
         if not canonical:
             canonical = name_canonical
         if source_canonical and source_id and (
@@ -4875,6 +4937,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             institution_search_relationship_rows,
             institution_rows,
         )
+        apply_candidate_identities(integrated_maps, institution_audit_rows, institution_rows)
         integrated_maps = canonicalize_public_institutions(
             integrated_papers,
             integrated_maps,
@@ -4939,6 +5002,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         stale_mapping_markers_excluded += enforce_affiliation_source_precedence(
             integrated_papers, integrated_maps, curated_mappings, curated_papers
         )
+        apply_candidate_identities(integrated_maps, institution_audit_rows, institution_rows)
         integrated_maps = canonicalize_public_institutions(
             integrated_papers, integrated_maps, exported_aliases,
             confirmed_location_rows, institution_rows, exported_id_redirects,

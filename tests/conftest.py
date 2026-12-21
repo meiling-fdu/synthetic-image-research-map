@@ -143,9 +143,14 @@ def historical_tier2_title_successor(request, monkeypatch):
     assert sha(performance_predecessor(current_root, keyword)) == (
         '91cc175433357e78c1399007246f241c7c922f2ffa74bf74bb70d5f8990e4e8c')
     reviewed[keyword] = PERFORMANCE_FILES[keyword]
-    # Only these four source changes extend the inventory. The existing
+    # Authenticate the country and candidate export changes. The existing
     # curated-data successor already covers the location audit history.
     from tests.seven_paper_candidate_endpoint import COUNTRY_FILES, geography_predecessor
+    # The exporter already had a reviewed post-baseline version. Preserve
+    # that exact intermediate digest before extending the current inventory.
+    exporter = 'scripts/export_public_preview.py'
+    assert sha(geography_predecessor(current_root, exporter)) == reviewed[exporter]
+    reviewed[exporter] = COUNTRY_FILES[exporter]
     country_paths = (
         'scripts/country_normalization.py', 'scripts/report_public_preview.py',
         'scripts/validate_curated_database.py', 'scripts/validate_public_preview.py',
