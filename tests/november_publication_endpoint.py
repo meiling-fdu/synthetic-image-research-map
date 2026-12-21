@@ -64,7 +64,12 @@ def operands(root):
     for relative in OPS_REGISTRY:
         current = (root / relative).read_bytes()
         historical = published(root, relative)
-        assert b504.sha256(current) == APPROVED[relative], relative
+        from tests.seven_paper_candidate_endpoint import COUNTRY_FILES, geography_predecessor
+        # The OPS negative controls use their own authenticated checkout.
+        operand = current
+        if relative in COUNTRY_FILES and root == Path(__file__).resolve().parents[1]:
+            operand = geography_predecessor(root, relative)
+        assert b504.sha256(operand) == APPROVED[relative], relative
         assert b504.sha256(historical) == historical_hashes[relative], relative
         versions[root / relative] = current, historical
     for relative in ('data/manual/missing_author_mappings_report.csv',

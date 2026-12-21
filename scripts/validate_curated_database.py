@@ -14,6 +14,7 @@ from dataclasses import dataclass
 from typing import DefaultDict, Dict, Iterable, List, Mapping, Sequence, Tuple
 
 try:
+    from .country_normalization import country_identity_issue
     from .author_affiliation_reviews import ACTION as AUTHOR_REVIEW_ACTION, review_payload, review_mapping_conflicts
     from .curated_schema import (
         ALLOWED_COORDINATE_STATUSES,
@@ -57,6 +58,7 @@ try:
     from .curated_schema_migrations import migrate_obsolete_location_schema
     from .curated_mappings import canonical_institution_authors, paper_identity_keys
 except ImportError:  # Support direct execution from the repository root.
+    from country_normalization import country_identity_issue
     from author_affiliation_reviews import ACTION as AUTHOR_REVIEW_ACTION, review_payload, review_mapping_conflicts
     from curated_schema import (
         ALLOWED_COORDINATE_STATUSES,
@@ -638,6 +640,10 @@ def validate_confirmed_locations(
                 "country_code must be two uppercase letters",
                 row_number,
             )
+        elif country_code:
+            problem = country_identity_issue(row.get("country"), country_code)
+            if problem:
+                add_issue(issues, "ERROR", "institution_locations.csv", problem, row_number)
         try:
             latitude = float(clean(row.get("lat")))
             longitude = float(clean(row.get("lon")))

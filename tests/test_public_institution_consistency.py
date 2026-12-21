@@ -214,7 +214,8 @@ def test_production_frontend_normalizer_matches_every_curated_paper():
     names = ["normalizePaperDetailsRecord", "affiliationIdentity", "institutionIdentity",
              "recordInstitution", "recordInstitutionAuthors", "normalizedAuthorName",
              "matchingAuthorMapValue", "uniqueTextValues", "normalizeInstitutionType",
-             "recordLocation", "normalizeCountryRegionRecord", "normalizedLocationName",
+             "recordLocation", "normalizeCountryRegionRecord", "canonicalCountryName",
+             "normalizedLocationName",
              "normalizedTitle", "normalizedDoi", "normalizedIdentityValue", "paperIdentity",
              "recordPaperUrl", "recordTitle", "normalizedSearchText",
              "buildCanonicalInstitutionResolver", "canonicalizeInstitutionObject",
@@ -234,10 +235,7 @@ const inherited = new Set(prior.records.map(row => row.mapping_id).filter(Boolea
 const PaperDetailsHelpers = require(root + '/web/paper_details_helpers.js');
 const InstitutionDisplay = require(root + '/web/institution_display.js');
 const InstitutionTypeLabels = require(root + '/web/institution_type_labels.js');
-const CHINA_REGION_BY_CODE = {HK: 'Hong Kong', MO: 'Macao', TW: 'Taiwan'};
-const CHINA_REGION_CODE_BY_NAME = {'hong kong': 'HK', macao: 'MO', taiwan: 'TW'};
-const COUNTRY_NAME_BY_CODE = {};
-""" + functions + r"""
+""" + app[app.index("const CHINA_REGION_BY_CODE"):app.index("function noWrapMinZoomForWidth")] + functions + r"""
 const payload = JSON.parse(fs.readFileSync(root + '/web/data/public_preview_papers.json'));
 const mapPayload = JSON.parse(fs.readFileSync(root + '/web/data/public_preview_map_data.json'));
 const dataset = canonicalizePublicDataset(mapPayload.records, payload.records,

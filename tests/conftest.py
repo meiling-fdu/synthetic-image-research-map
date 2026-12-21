@@ -143,6 +143,16 @@ def historical_tier2_title_successor(request, monkeypatch):
     assert sha(performance_predecessor(current_root, keyword)) == (
         '91cc175433357e78c1399007246f241c7c922f2ffa74bf74bb70d5f8990e4e8c')
     reviewed[keyword] = PERFORMANCE_FILES[keyword]
+    # Only these four source changes extend the inventory. The existing
+    # curated-data successor already covers the location audit history.
+    from tests.seven_paper_candidate_endpoint import COUNTRY_FILES, geography_predecessor
+    country_paths = (
+        'scripts/country_normalization.py', 'scripts/report_public_preview.py',
+        'scripts/validate_curated_database.py', 'scripts/validate_public_preview.py',
+    )
+    for path in country_paths:
+        assert geography_predecessor(current_root, path) == baseline_bytes(str(current_root), path)
+        reviewed[path] = COUNTRY_FILES[path]
     frozen = importlib.import_module('public_refinement_snapshot')
     original = frozen.assert_public_refinement_snapshot
     def with_title():
@@ -633,6 +643,10 @@ def ops_institution_history(request, monkeypatch):
         # B5-05's preservation assertion compares against its own locked parent.
         # Supply the independent, byte-identical published operand.
         from hashlib import sha256
+        from tests.seven_paper_candidate_endpoint import COUNTRY_FILES, geography_predecessor
+        if path in COUNTRY_FILES:
+            assert observed == (root / path).read_bytes()
+            observed = geography_predecessor(root, path)
         assert sha256(observed).hexdigest() == ops.APPROVED[path], path
         return ops.published(root, path)
 

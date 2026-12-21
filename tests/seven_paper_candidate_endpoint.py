@@ -144,7 +144,9 @@ def verify(root):
  for path,proof in policy['files'].items():
   live=root/path;assert live.is_file() and not live.is_symlink(),path
   before[path]=baseline_bytes(str(root),path);after[path]=live.read_bytes()
-  if path in performance:
+  if path in COUNTRY_FILES and path in performance:
+   after[path] = geography_predecessor(root, path)
+  elif path in performance:
    assert path == 'tests/november_review_bindings.py'
    after[path] = performance_predecessor(root, path)
   assert sha(before[path])==proof['baseline_sha256'],'Changed predecessor Git object: '+path
@@ -163,7 +165,10 @@ def verify(root):
       'Unauthorized current change: ' + name)
   policy['files'][name] = {'candidate_sha256': digest}
  for name, digest in performance.items():
-  policy['files'].setdefault(name, {'candidate_sha256': digest})
+  if name in COUNTRY_FILES and name in policy['files']:
+   policy['files'][name]['candidate_sha256'] = digest
+  else:
+   policy['files'].setdefault(name, {'candidate_sha256': digest})
  return policy
 
 
@@ -224,7 +229,7 @@ PHASE_THREE_FILES = {
 
 
 PHASE_THREE = "02b1475863ad7a7a267acd5bfbe4460ef698127c"
-PERFORMANCE_FILES = {
+PHASE_35_FILES = {
     **PHASE_THREE_FILES,
     "docs/public_runtime.md": "4203896d1a27aa37dcabdaaa0b270dbcb8c5d71bdfaea0458f289828169f058a",
     "scripts/build_public_site.py": "39114d3fe88546fe2904c51ceb8365444fafb693f823e7d8b0d10e011b12337f",
@@ -236,6 +241,44 @@ PERFORMANCE_FILES = {
     "web/app.js": "66a387e406f2debc6ad226e5bf678dacaf31800e6282c75bb5b11a12fd858df6",
     "web/index.html": "c5d3fc1a1fc4619aadcf4b1fc3242a1dc6fd8a6b38dbc5e8aa0d0852067ff758",
 }
+
+
+PHASE_35 = "f9cb1abdeda6ba61eb68346f30b2b9c0a7517b4f"
+COUNTRY_FILES = {
+    "data/curated/institution_location_audit_log.csv": "29e126593a943115959266e0c9a4090e3eac492ef12fe4baa5c6fcf10d7fa360",
+    "data/curated/institution_locations.csv": "d7d86449a7980e2af2831427ad21e1611e70de271b01a47dccca877cb80a5387",
+    "docs/key_paper_coverage_report.md": "ce0a9a9a391f931dbb6da02a5e6da3822ddf15db018e972c6f82fcad29569565",
+    "docs/public_preview_report.md": "6aa3f1f457b1eda483f24e71449c42d8c5708a721a1266b660b0aa9dcef49c8f",
+    "scripts/country_normalization.py": "bcaedb436336f4bc491c099f0790393c6195226e31127efb39abd5d1880e453d",
+    "scripts/report_public_preview.py": "72cb5ea5d7be72f6a4db19f2d07e70c4f91b930d30dc2fab87fa7844178ad789",
+    "scripts/validate_curated_database.py": "0c7c00265a509fd865c77d4bc6f9c5d43b11d08ba6b8dc908bc929cbf855499c",
+    "scripts/validate_public_preview.py": "3b2cb5f0728e39764db286f1844438b3d02ec47b2628b9b9e0f77f6f259acd96",
+    "tests/conftest.py": "c89f89addb002debb05eca944dedd902894dff63206abdbb84a35fde0012ad26",
+    "tests/november_publication_endpoint.py": "3d9b78a4f45a9b3856e07c2d1e2d5e1fe6224232c4d7aa2f4195474548c4f5b5",
+    "tests/release_candidate_successor.py": "e69827f322f16909e23319c72be7dcbc82d1be4f3a0d2420072f00b9baa4081c",
+    "tests/test_country_identity.py": "d99e2a2a2a4808645625b1d43878892b76f894a4acdccba414c240c3570fcbf8",
+    "tests/test_public_institution_consistency.py": "66a7839a06c5fa949335cdd5e40c8cd8f6fccc5936a8ba02f05676de0b71f10c",
+    "tests/test_seven_paper_candidate_endpoint.py": "9cf30452047c663ad51da04743381d51e86246c11512f211f6bcb9680f3d26df",
+    "web/app.js": "619f1fa898d64a1dae8c59ffd96905c64bb234e0667d0ed49776f2aa4cc75ee9",
+    "web/data/public_preview_map_data.json": "e4d897bd08c6d8741edeab9fa5a638414f5564e1d2e27174de0243aee286fbcd",
+    "web/data/public_preview_papers.json": "2cf14a73825f55a34f672426e5cc4139256a695a0b399f7021ac4738399e1776",
+    "web/index.html": "4e13f7601ad56422900cb4030ce36b6a442d2c020b1fb2300a0bbb159c97a50c",
+}
+PERFORMANCE_FILES = {**PHASE_35_FILES, **{name: COUNTRY_FILES[name] for name in
+                                       ("web/app.js", "web/index.html")}}
+
+
+@lru_cache(maxsize=None)
+def phase_35_bytes(root, name):
+    return git(root, 'show', PHASE_35 + ':' + name)
+
+
+def geography_predecessor(root, name):
+    """Authenticate live bytes before replaying the immutable pre-correction file."""
+    path = Path(root) / name
+    assert path.is_file() and path.resolve() == path and sha(path.read_bytes()) == COUNTRY_FILES[name], (
+        'Unauthorized current change: ' + name)
+    return phase_35_bytes(str(root), name)
 
 
 def performance_predecessor(root, relative):
@@ -253,15 +296,17 @@ def verify_performance_scope(root, changed):
         assert git(root, 'rev-parse', 'HEAD').decode().strip() == PERFORMANCE_BASE, (
             'Unauthorized literature successor changed-file scope')
         return {}
-    expected = PERFORMANCE_FILES
-    for commit, files in ((PHASE_TWO, PHASE_TWO_FILES), (PHASE_THREE, PHASE_THREE_FILES)):
+    expected = {**PERFORMANCE_FILES, **COUNTRY_FILES}
+    for commit, files in ((PHASE_TWO, PHASE_TWO_FILES), (PHASE_THREE, PHASE_THREE_FILES),
+                          (PHASE_35, PHASE_35_FILES)):
         if changed == ALLOWED_CHANGED | files.keys():
             assert git(root, 'rev-parse', 'HEAD').decode().strip() == commit, (
                 'Unauthorized literature successor changed-file scope')
             expected = files
             break
-    if expected is PERFORMANCE_FILES:
-        git(root, 'merge-base', '--is-ancestor', PHASE_THREE, 'HEAD')
+    else:
+        git(root, 'merge-base', '--is-ancestor', PHASE_35, 'HEAD')
+        git(root, 'merge-base', '--is-ancestor', PHASE_THREE, PHASE_35)
     assert changed == ALLOWED_CHANGED | expected.keys(), (
         'Unauthorized literature successor changed-file scope')
     git(root, 'merge-base', '--is-ancestor', PHASE_TWO, 'HEAD')

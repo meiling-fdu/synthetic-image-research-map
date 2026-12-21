@@ -17,10 +17,14 @@ from pathlib import Path
 from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Tuple
 
 try:
-    from .country_normalization import normalize_country_region
+    from .country_normalization import (
+        COUNTRY_NAME_BY_CODE, country_identity_issue, normalize_country_region,
+    )
     from .venues import venue_type_rank
 except ImportError:  # Direct execution from the scripts directory.
-    from country_normalization import normalize_country_region
+    from country_normalization import (
+        COUNTRY_NAME_BY_CODE, country_identity_issue, normalize_country_region,
+    )
     from venues import venue_type_rank
 
 
@@ -151,14 +155,18 @@ def institution_identity(record: Dict[str, Any]) -> str:
 
 
 def normalized_country(record: Dict[str, Any]) -> str:
-    return normalize_country_region(
+    location = normalize_country_region(
         record.get("country"),
         record.get("country_code"),
         record.get("region"),
         record.get("region_code"),
         record.get("raw_country") if "raw_country" in record else None,
         record.get("raw_country_code") if "raw_country_code" in record else None,
-    )["country"]
+    )
+    name, code = location["country"], location["country_code"]
+    if code and not country_identity_issue(name, code):
+        return COUNTRY_NAME_BY_CODE[code]
+    return name
 
 
 def has_usable_coordinates(record: Dict[str, Any]) -> bool:
@@ -336,6 +344,10 @@ def build_report(
         if first_text(record, "venue_label", "venue_name", "venue")
     }
     countries = count_present_values(records, normalized_country)
+    country_review = [
+        record for record in records
+        if country_identity_issue(record.get("country"), record.get("country_code"))
+    ]
     institutions = count_present_values(
         records, institution_name
     )
@@ -365,11 +377,7 @@ def build_report(
         for record in records
         if institution_identity(record)
     }
-    unique_countries = {
-        normalized_country(record).casefold()
-        for record in records
-        if normalized_country(record)
-    }
+    unique_countries = {name.casefold() for name in countries}
 
     lines = [
         "# Public Preview Quality Report",
@@ -451,6 +459,8 @@ def build_report(
             "",
             "## Potential quality issues",
             "",
+            *(issue_section("Country identities requiring review", country_review)
+              if country_review else []),
             *issue_section("Records missing venue", missing_venue),
             *issue_section("Records missing URL", missing_url),
             *issue_section("Records missing institution", missing_institution),

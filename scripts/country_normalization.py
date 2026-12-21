@@ -35,7 +35,7 @@ COUNTRY_NAME_BY_CODE = {
     "BE": "Belgium", "CA": "Canada", "CH": "Switzerland", "CN": "China",
     "CO": "Colombia", "CZ": "Czechia",
     "DE": "Germany", "DK": "Denmark", "DZ": "Algeria", "EG": "Egypt",
-    "ES": "Spain", "FI": "Finland", "FR": "France", "GB": "United Kingdom",
+    "ES": "Spain", "FI": "Finland", "FR": "France", "GB": "United Kingdom", "GE": "Georgia",
     "GR": "Greece", "HR": "Croatia", "ID": "Indonesia", "IE": "Ireland",
     "IL": "Israel", "IN": "India", "IQ": "Iraq", "IR": "Iran",
     "IT": "Italy", "JO": "Jordan", "JP": "Japan", "KR": "South Korea",
@@ -76,14 +76,23 @@ def normalized_location_name(value: Any) -> str:
     )
 
 
+_CODE_BY_NAME = {}
+for _code, _name in COUNTRY_NAME_BY_CODE.items():
+    _key = normalized_location_name(_name)
+    # An ambiguous label must never choose whichever code was added last.
+    _CODE_BY_NAME[_key] = "" if _key in _CODE_BY_NAME else _code
+
+
 def country_code_for_name(country: Any) -> str:
     """Return an alpha-2 code for an unambiguous supported country name."""
     value = clean_text(country)
     if len(value) == 2 and value.isalpha():
         code = value.upper()
-        return code if code in COUNTRY_NAME_BY_CODE else ""
+        if code in COUNTRY_NAME_BY_CODE:
+            return code
     normalized = normalized_location_name(value)
     aliases = {
+        "the netherlands": "NL",
         "great britain": "GB",
         "uk": "GB",
         "united states of america": "US",
@@ -95,11 +104,22 @@ def country_code_for_name(country: Any) -> str:
     }
     if normalized in aliases:
         return aliases[normalized]
-    matches = [
-        code for code, name in COUNTRY_NAME_BY_CODE.items()
-        if normalized_location_name(name) == normalized
-    ]
-    return matches[0] if len(matches) == 1 else ""
+    return _CODE_BY_NAME.get(normalized, "")
+
+
+def country_identity_issue(country: Any, code: Any, *, require_code: bool = True) -> str:
+    """Check a structured identity without guessing from free text or coordinates."""
+    name, code = clean_text(country), clean_text(code)
+    if not code and require_code:
+        return "missing country code"
+    if code and code not in COUNTRY_NAME_BY_CODE:
+        return f"unsupported country code {code!r}"
+    inferred = country_code_for_name(name)
+    if name and not inferred:
+        return f"unrecognized country {name!r} requires review"
+    if inferred and code and inferred != code:
+        return f"country {name!r} contradicts country code {code!r}"
+    return ""
 
 
 def canonical_english_location_fields(record: Dict[str, Any]) -> Dict[str, str]:
@@ -115,7 +135,10 @@ def canonical_english_location_fields(record: Dict[str, Any]) -> Dict[str, str]:
     code = clean_text(result.get("country_code")).upper()
     if not code:
         code = country_code_for_name(result.get("country"))
-    if code in COUNTRY_NAME_BY_CODE:
+    # Geocoders may supply a localized label alongside a verified code.
+    # Never overwrite a recognized, contradictory identity (e.g. Germany/GE).
+    named_code = country_code_for_name(result.get("country"))
+    if code in COUNTRY_NAME_BY_CODE and (not named_code or named_code == code):
         result["country_code"] = code
         result["country"] = COUNTRY_NAME_BY_CODE[code]
     return result
@@ -126,9 +149,9 @@ def public_country_name(country: Any, country_code: Any = "") -> str:
     country_text = clean_text(country)
     country_as_code = country_text.upper()
     if len(country_as_code) == 2 and country_as_code.isalpha():
-        return COUNTRY_NAME_BY_CODE.get(country_as_code, "")
+        return COUNTRY_NAME_BY_CODE.get(country_code_for_name(country_text), "")
     if country_text:
-        return country_text
+        return COUNTRY_NAME_BY_CODE.get(country_code_for_name(country_text), country_text)
     return COUNTRY_NAME_BY_CODE.get(clean_text(country_code).upper(), "")
 
 
@@ -197,6 +220,17 @@ def normalize_country_region(
             "raw_country": raw_country_text,
             "raw_country_code": raw_country_code_text,
         }
+
+    # Only recover a missing code from consistent structured alpha-2 evidence.
+    # Name-only affiliation details deliberately have an optional code.
+    if not country_code_text:
+        sources = {text.upper() for text in (country_text, raw_country_text, raw_country_code_text)
+                   if text and text.upper() in COUNTRY_NAME_BY_CODE}
+        if len(sources) == 1:
+            candidate = next(iter(sources))
+            if all(not text or country_code_for_name(text) == candidate
+                   for text in (country_text, raw_country_text, raw_country_code_text)):
+                country_code_text = candidate
 
     normalized_country = public_country_name(country_text, country_code_text)
     return {

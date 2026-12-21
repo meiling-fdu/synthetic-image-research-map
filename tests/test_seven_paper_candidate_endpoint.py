@@ -12,7 +12,11 @@ def payloads():
  policy=endpoint.verify(ROOT)
  before={name:endpoint.git(ROOT,'show',endpoint.BASELINE+':'+name)
          for name,proof in policy['files'].items() if 'baseline_sha256' in proof}
- after={name:(ROOT/name).read_bytes() for name in policy['files']}
+ # verify() first authenticates the live geography successor. Exercise the
+ # original literature transaction and its negative controls on its exact inputs.
+ after={name:(endpoint.geography_predecessor(ROOT,name) if name in endpoint.COUNTRY_FILES
+              and 'baseline_sha256' in proof else (ROOT/name).read_bytes())
+        for name,proof in policy['files'].items()}
  return policy,before,after
 
 def test_exact_candidate_and_predecessor():

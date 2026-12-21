@@ -118,7 +118,7 @@ const COUNTRY_NAME_BY_CODE = {
   BE: "Belgium", BG: "Bulgaria", BR: "Brazil", CA: "Canada", CH: "Switzerland",
   CN: "China", CO: "Colombia", CZ: "Czechia", DE: "Germany", DK: "Denmark",
   DZ: "Algeria", EG: "Egypt", ES: "Spain", FI: "Finland", FR: "France",
-  GB: "United Kingdom", GR: "Greece", HR: "Croatia", ID: "Indonesia",
+  GB: "United Kingdom", GE: "Georgia", GR: "Greece", HR: "Croatia", ID: "Indonesia",
   IE: "Ireland", IL: "Israel", IN: "India", IQ: "Iraq", IR: "Iran",
   IT: "Italy", JO: "Jordan", JP: "Japan", KR: "South Korea", LB: "Lebanon",
   ME: "Montenegro", MT: "Malta", MX: "Mexico", MY: "Malaysia",
@@ -1266,7 +1266,7 @@ function parseViewState(search) {
     researchTypes: params.get("research_types") || "all",
     publicationType: params.get("publication_type") || "all",
     venue: params.get("venue") || "all",
-    country: params.get("country") || "all",
+    country: (params.get("country") || "all").replace(/^the netherlands$/i, "Netherlands"),
     institutionType: params.get("institution_type") || "all",
     version: params.get("version") || "all",
     publishedOnly: params.get("published_only") === "1",
@@ -1557,7 +1557,7 @@ function recordInstitution(record) {
 }
 
 function recordCountry(record) {
-  return String(record.country_code || record.country || "").trim();
+  return canonicalCountryName(record.country, record.country_code);
 }
 
 function recordLatLng(record) {
@@ -1684,13 +1684,19 @@ function normalizeCountryRegionRecord(record, locationOnly = false) {
     };
   }
 
-  const countryAsCode = /^[A-Za-z]{2}$/.test(country) ? country.toUpperCase() : "";
-  const normalizedCountryCode = countryCode || countryAsCode;
+  // Preserve optional name-only affiliations. Recover only corroborated alpha-2 values.
+  let normalizedCountryCode = countryCode;
+  if (!countryCode) {
+    const sources = [country, rawCountry, rawCountryCode].filter(Boolean);
+    const code = sources.map(value => value.toUpperCase()).find(value => Object.hasOwn(COUNTRY_NAME_BY_CODE, value));
+    if (code && sources.every(value => canonicalCountryName(value) === COUNTRY_NAME_BY_CODE[code])) {
+      normalizedCountryCode = code;
+    }
+  }
 
   return {
     ...(locationOnly === true ? {} : record),
-    country: COUNTRY_NAME_BY_CODE[countryAsCode] || country
-      || COUNTRY_NAME_BY_CODE[normalizedCountryCode] || "",
+    country: canonicalCountryName(country, normalizedCountryCode),
     country_code: normalizedCountryCode,
     region,
     region_code: regionCode,
@@ -1711,7 +1717,13 @@ function canonicalCountryName(value, countryCode = "") {
   const candidate = String(value || "").trim();
   const code = String(countryCode || "").trim().toUpperCase();
   const candidateCode = /^[A-Za-z]{2}$/.test(candidate) ? candidate.toUpperCase() : "";
-  return COUNTRY_NAME_BY_CODE[candidateCode] || COUNTRY_NAME_BY_CODE[code] || candidate;
+  const name = COUNTRY_NAME_BY_CODE[candidateCode] || candidate;
+  const display = name.replace(/^the netherlands$/i, "Netherlands");
+  if (COUNTRY_NAME_BY_CODE[code]?.toLowerCase() === display.toLowerCase()) {
+    return COUNTRY_NAME_BY_CODE[code];
+  }
+  // A conflicting label needs review. Never silently turn Germany/GE into Georgia.
+  return display || COUNTRY_NAME_BY_CODE[code] || "";
 }
 
 function dimensionAffiliations(record) {

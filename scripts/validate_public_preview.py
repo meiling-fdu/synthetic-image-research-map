@@ -61,11 +61,13 @@ except ImportError:
 try:
     from .country_normalization import (
         CHINA_REGION_BY_CODE,
+        country_identity_issue,
         normalize_country_region,
     )
 except ImportError:  # Direct execution from the scripts directory.
     from country_normalization import (
         CHINA_REGION_BY_CODE,
+        country_identity_issue,
         normalize_country_region,
     )
 
@@ -857,6 +859,45 @@ def add_issue(
     issues.append(Issue(level=level, index=index, title=title, message=message))
 
 
+def validate_country_fields(index, record, issues, *, marker):
+    """Validate map identities and their denormalized paper projections."""
+    title = record_title(record)
+
+    def check(site, where, require_code):
+        if not isinstance(site, dict):
+            return
+        name, code = clean_text(site.get("country")), clean_text(site.get("country_code"))
+        if not (name or code) and where != "map":
+            return
+        problem = country_identity_issue(name, code, require_code=require_code)
+        if not problem:
+            canonical = normalize_country_region(name, code, site.get("region"), site.get("region_code"))
+            if name != canonical["country"] or (code and code != canonical["country_code"]):
+                problem = "noncanonical country or region identity"
+        if problem:
+            add_issue(issues, "ERROR", index, title, f"{where}: {problem}")
+
+    if marker:
+        check(record, "map", True)
+        check(record.get("current_institution"), "current institution", False)
+    if isinstance(record.get("affiliations"), list):
+        for item in record["affiliations"]:
+            check(item, "affiliation", False)
+    locations = record.get("aggregated_locations")
+    if not isinstance(locations, list):
+        return
+    for site in locations:
+        check(site, "aggregated location", True)
+    for field, key in (("country", "aggregated_country_names"), ("country_code", "aggregated_country_codes")):
+        expected = {clean_text(site[field]) for site in locations
+                    if isinstance(site, dict) and site.get(field)}
+        observed = record.get(key, [])
+        if not isinstance(observed, list) or len(observed) != len(expected) or any(
+            not isinstance(value, str) or value not in expected for value in observed
+        ):
+            add_issue(issues, "ERROR", index, title, f"{key} disagrees with aggregated locations")
+
+
 def validate_paper_detail_schema(
     index: int,
     record: Dict[str, Any],
@@ -865,6 +906,7 @@ def validate_paper_detail_schema(
     marker_record: bool,
 ) -> None:
     title = record_title(record)
+    validate_country_fields(index, record, issues, marker=marker_record)
     affiliations = record.get("affiliations")
     if not isinstance(affiliations, list):
         add_issue(issues, "ERROR", index, title, "affiliations must be an array")
