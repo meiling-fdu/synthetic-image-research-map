@@ -230,11 +230,11 @@ PERFORMANCE_FILES = {
     "scripts/build_public_site.py": "39114d3fe88546fe2904c51ceb8365444fafb693f823e7d8b0d10e011b12337f",
     "scripts/public_runtime.py": "290433568cb0829cd87aeebcdd49c7d82ed82be4706431e9feb78445751c1f83",
     "tests/public_performance_benchmark.cjs": "e5b8ce20e13573442e3a48317f691c31674a46fb5733fdff8f2ff3b9c5780f4c",
-    "tests/public_performance_browser.cjs": "1a65e11193407591dde695dcb23be244030b5901f69b19355f7932160326b82f",
+    "tests/public_performance_browser.cjs": "69c02be858d59cc2ac9f19e00a6e5673d0e5ceb34f2caa4f34abd10aee0111ae",
     "tests/test_critical_loading.py": "69ccfdb59ee9151743cdec3ce644dbec8f8c3f8232644124cf29be9cf1e13d1d",
     "tests/test_public_site.py": "88dd9832ca5d1d9e1e1e17befd56a34ac59801c57b5544c93891a8ccf60b3cb8",
-    "web/app.js": "ed7e9fd2953f4e9d7060384e889db627d7dfe4362a8efa61f9d5873cfe863a18",
-    "web/index.html": "2bb3a53d8f505a00659fbe14a5537164d360b1f4fa8f4e3744054b0a911cee64",
+    "web/app.js": "66a387e406f2debc6ad226e5bf678dacaf31800e6282c75bb5b11a12fd858df6",
+    "web/index.html": "c5d3fc1a1fc4619aadcf4b1fc3242a1dc6fd8a6b38dbc5e8aa0d0852067ff758",
 }
 
 

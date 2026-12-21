@@ -124,6 +124,8 @@ async function snapshot(page, query) {
         const {hostname, pathname} = new URL(route.request().url());
         counts.set(pathname, (counts.get(pathname) || 0) + 1);
         if (hostname.endsWith("tile.openstreetmap.org")) {
+          // Real tile servers reject fractional zoom levels, even on retries.
+          if (!/^\/\d+\/\d+\/\d+\.png$/.test(pathname)) errors.push(pathname);
           if (inject === "pending") await tileGate;
           if (inject === "tiles") return route.abort();
           return route.fulfill({contentType: "image/png", body: tile});
@@ -294,10 +296,20 @@ async function snapshot(page, query) {
         assert(fs.statSync(await (await download).path()).size > 100);
         await page.evaluate(() => selectPaper(paperIdentity(currentDisplayedResults[0])));
         assert(await page.evaluate(() => interactionState.detailMode === "paper"));
+        if (fault === "tiles") {
+          await page.evaluate(() => { map.setZoom(3.5, {animate: false}); });
+          await page.waitForFunction(() => !tiles.isLoading());
+        }
         recover();
         if (fault !== "slow") await page.locator("#map-warning button").click();
         await page.waitForFunction(() => visibleMarkerEntries[0]?.marker?.getElement());
         await page.locator("#map-warning").waitFor({state:"hidden"});
+        if (fault === "tiles") {
+          await page.waitForFunction(() => document.querySelector(".leaflet-tile-loaded") && !tiles.isLoading());
+          assert.equal(await page.evaluate(() => map.getZoom()), 3.5);
+          assert.equal(await page.locator(".leaflet-control-attribution a[href*='openstreetmap']").count(), 1);
+          assert.deepEqual(errors, []);
+        }
         assert.equal(counts.get(runtime),1);
       }
       await page.close();

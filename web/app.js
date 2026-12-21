@@ -183,7 +183,9 @@ function initializeMap() {
 function startMap(retry = false) {
   mapWarning.hidden = true;
   if (map) {
-    tiles.redraw();
+    // Leaflet 1.9 redraw uses the fractional map zoom in tile URLs.
+    // Reattaching the layer rounds the tile level while preserving the view.
+    tiles.remove().addTo(map);
     return;
   }
   const assets = ["leaflet-style", "leaflet-script"].map(id => document.getElementById(id));
