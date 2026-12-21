@@ -205,7 +205,7 @@ PHASE_TWO_FILES = {
 
 # The local clone tests also exercise the exact, published Phase 2 checkout.
 PHASE_TWO = "6acbeb35f7a69849ab0b43dd342e683b7f643126"
-PERFORMANCE_FILES = {
+PHASE_THREE_FILES = {
     **PHASE_TWO_FILES,
     "docs/public_runtime.md": "1442b1e16af73adac26dc239d8e22c3cf2b85c34699732cad6b1da40e75bd97b",
     "index.html": "9ac832485488ce2a1c6d6d4dd3c7e3af53e3ba39743b15e34b5f8bf71d376ad1",
@@ -220,6 +220,21 @@ PERFORMANCE_FILES = {
     "web/app.js": "088d5e6a17dbd7bcab36b9eb89a68d02cddbc6122089c650207fac862565715f",
     "web/index.html": "84016373d9423075247758c0ae036c8eda2180e8191ad1c70d7e6730313353d7",
     "web/methodology.html": "e169574d244fe6e65580f40b19af38a8a9ded432fbe4fd47f40f44e369400e63",
+}
+
+
+PHASE_THREE = "02b1475863ad7a7a267acd5bfbe4460ef698127c"
+PERFORMANCE_FILES = {
+    **PHASE_THREE_FILES,
+    "docs/public_runtime.md": "4203896d1a27aa37dcabdaaa0b270dbcb8c5d71bdfaea0458f289828169f058a",
+    "scripts/build_public_site.py": "39114d3fe88546fe2904c51ceb8365444fafb693f823e7d8b0d10e011b12337f",
+    "scripts/public_runtime.py": "290433568cb0829cd87aeebcdd49c7d82ed82be4706431e9feb78445751c1f83",
+    "tests/public_performance_benchmark.cjs": "e5b8ce20e13573442e3a48317f691c31674a46fb5733fdff8f2ff3b9c5780f4c",
+    "tests/public_performance_browser.cjs": "1a65e11193407591dde695dcb23be244030b5901f69b19355f7932160326b82f",
+    "tests/test_critical_loading.py": "69ccfdb59ee9151743cdec3ce644dbec8f8c3f8232644124cf29be9cf1e13d1d",
+    "tests/test_public_site.py": "88dd9832ca5d1d9e1e1e17befd56a34ac59801c57b5544c93891a8ccf60b3cb8",
+    "web/app.js": "ed7e9fd2953f4e9d7060384e889db627d7dfe4362a8efa61f9d5873cfe863a18",
+    "web/index.html": "2bb3a53d8f505a00659fbe14a5537164d360b1f4fa8f4e3744054b0a911cee64",
 }
 
 
@@ -238,11 +253,15 @@ def verify_performance_scope(root, changed):
         assert git(root, 'rev-parse', 'HEAD').decode().strip() == PERFORMANCE_BASE, (
             'Unauthorized literature successor changed-file scope')
         return {}
-    previous = changed == ALLOWED_CHANGED | PHASE_TWO_FILES.keys()
-    if previous:
-        assert git(root, 'rev-parse', 'HEAD').decode().strip() == PHASE_TWO, (
-            'Unauthorized literature successor changed-file scope')
-    expected = PHASE_TWO_FILES if previous else PERFORMANCE_FILES
+    expected = PERFORMANCE_FILES
+    for commit, files in ((PHASE_TWO, PHASE_TWO_FILES), (PHASE_THREE, PHASE_THREE_FILES)):
+        if changed == ALLOWED_CHANGED | files.keys():
+            assert git(root, 'rev-parse', 'HEAD').decode().strip() == commit, (
+                'Unauthorized literature successor changed-file scope')
+            expected = files
+            break
+    if expected is PERFORMANCE_FILES:
+        git(root, 'merge-base', '--is-ancestor', PHASE_THREE, 'HEAD')
     assert changed == ALLOWED_CHANGED | expected.keys(), (
         'Unauthorized literature successor changed-file scope')
     git(root, 'merge-base', '--is-ancestor', PHASE_TWO, 'HEAD')

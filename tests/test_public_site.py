@@ -94,8 +94,8 @@ def test_direct_urls_serve_only_the_approved_artifact(tmp_path):
     runtime, raw, html = site.runtime_files(
         (ROOT / "web/index.html").read_bytes(), (ROOT / site.MAP).read_bytes(),
         (ROOT / site.PAPERS).read_bytes())
-    generated = {runtime: raw, "web/index.html": html}
-    assert files == set(site.PUBLIC_FILES) | {runtime}
+    generated = {runtime: raw, **site.application_files(ROOT, html)}
+    assert files == set(site.PUBLIC_FILES) | {runtime, "web/helpers.js"}
     assert {p for p in files if p.startswith("web/data/")} == {site.PAPERS, site.MAP}
     assert all(not p.startswith(("data/", ".", "scripts/", "tests/", "web/admin")) for p in files)
     with pytest.raises(FileExistsError):
@@ -106,9 +106,9 @@ def test_direct_urls_serve_only_the_approved_artifact(tmp_path):
         worker.start()
         url = f"http://127.0.0.1:{server.server_port}/"
         try:
-            for route in (*files, "web/", "web/?dataset=preview"):
+            for route in (*files, "", "?dataset=preview", "web/", "web/?dataset=preview"):
                 with urlopen(url + route, timeout=15) as response:
-                    source = route if route in files else "web/index.html"
+                    source = route if route in files else ("web/index.html" if route.startswith("web/") else "index.html")
                     expected = generated[source] if source in generated else (ROOT / source).read_bytes()
                     assert response.read() == expected
             for route in ("data/curated/author_institution_mappings.csv", "data/curated/papers.csv",

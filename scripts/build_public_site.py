@@ -10,11 +10,11 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 if __package__:
-    from .public_runtime import FIELDS, SCHEMA, runtime_files
+    from .public_runtime import FIELDS, SCHEMA, integrity, runtime_files
     from .curated_export import load_curated_mappings, load_curated_papers
     from .export_public_preview import select_public_curated_mappings
 else:
-    from public_runtime import FIELDS, SCHEMA, runtime_files
+    from public_runtime import FIELDS, SCHEMA, integrity, runtime_files
     from curated_export import load_curated_mappings, load_curated_papers
     from export_public_preview import select_public_curated_mappings
 
@@ -23,6 +23,12 @@ ROOT = Path(__file__).resolve().parents[1]
 PRIOR_PUBLICATION = "c3585347f94d2edc5496237744eb86c997559fbd"
 MAP = "web/data/public_preview_map_data.json"
 PAPERS = "web/data/public_preview_papers.json"
+HELPERS = (
+    "web/title_markup.js", "web/paper_details_helpers.js", "web/paper_link_helpers.js",
+    "web/paper_search_helpers.js", "web/marker_size_helpers.js", "web/marker_interaction_helpers.js",
+    "web/public_metadata.js", "web/institution_type_labels.js", "web/institution_display.js",
+    "web/keyword_suggestions.js",
+)
 PUBLIC_FILES = (
     "index.html", "CITATION.cff",
     "docs/data_collection.md", "docs/data_schema.md", "docs/public_preview_report.md",
@@ -36,10 +42,7 @@ PUBLIC_FILES = (
     "web/vendor/leaflet-1.9.4/images/marker-icon.png",
     "web/vendor/leaflet-1.9.4/images/marker-icon-2x.png",
     "web/vendor/leaflet-1.9.4/images/marker-shadow.png",
-    "web/title_markup.js", "web/paper_details_helpers.js", "web/paper_link_helpers.js",
-    "web/paper_search_helpers.js", "web/marker_size_helpers.js", "web/marker_interaction_helpers.js",
-    "web/public_metadata.js", "web/institution_type_labels.js", "web/institution_display.js",
-    "web/keyword_suggestions.js", MAP, PAPERS,
+    *HELPERS, MAP, PAPERS,
 )
 
 
@@ -78,6 +81,31 @@ def validate_public_bytes(relative, raw, forbidden):
         raise ValueError(f"Review-only mapping in {relative}")
 
 
+def application_files(stage, page):
+    """Combine only the approved classic helper scripts, in template order."""
+    sources = [(stage / name).read_bytes() for name in HELPERS]
+    scripts = b"\n".join(
+        f'    <script defer src="{name[4:]}?v={hashlib.sha256(raw).hexdigest()[:16]}"></script>'.encode()
+        for name, raw in zip(HELPERS, sources, strict=True)
+    )
+    if page.count(scripts) != 1:
+        raise ValueError("Check helper order and refresh public asset fingerprints")
+    # Separate statements even when the preceding file ends with a line comment.
+    bundle = b"\n;\n".join(sources)
+    version = hashlib.sha256(bundle).hexdigest()[:16]
+    tag = (f'    <script defer fetchpriority="high" src="helpers.js?v={version}" integrity="{integrity(bundle)}" '
+           'onerror="scriptUnavailable()"></script>')
+    web = page.replace(scripts, tag.encode())
+    # Keep document-relative fragments intact. A <base> would break skip links.
+    root = re.sub(rb'((?:href|src|srcset)="|, )(?=(?:assets/|vendor/|data/|style\.css|'
+                  rb'helpers\.js|app\.js|methodology\.html))', rb'\1web/', web)
+    root = root.replace(b'href="../docs/', b'href="docs/')
+    if root.count(b'"url":"runtime/') != 1:
+        raise ValueError("Expected one relative runtime URL")
+    root = root.replace(b'"url":"runtime/', b'"base":"web/","url":"web/runtime/')
+    return {"web/helpers.js": bundle, "web/index.html": web, "index.html": root}
+
+
 def build_site(destination, root=ROOT):
     destination = Path(destination)
     if destination.exists() or destination.is_symlink():
@@ -102,12 +130,13 @@ def build_site(destination, root=ROOT):
         if runtime != f"web/runtime/public-{hashlib.sha256(raw).hexdigest()}.json":
             raise ValueError("Unexpected runtime destination")
         validate_public_bytes(runtime, raw, forbidden)
-        validate_public_bytes("web/index.html", page, forbidden)
         (stage / runtime).parent.mkdir()
         (stage / runtime).write_bytes(raw)
-        home.write_bytes(page)
+        for relative, body in application_files(stage, page).items():
+            validate_public_bytes(relative, body, forbidden)
+            (stage / relative).write_bytes(body)
         stage.rename(destination)
-    print(f"Staged {len(PUBLIC_FILES) + 1} files including {runtime}. "
+    print(f"Staged {len(PUBLIC_FILES) + 2} files including {runtime}. "
           f"Excluded {len(forbidden)} review-only mappings.")
 
 

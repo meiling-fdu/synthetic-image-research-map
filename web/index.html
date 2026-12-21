@@ -21,6 +21,20 @@
       // The Pages builder inserts the content address here. A source checkout
       // still reads the two original public downloads in parallel.
       const publicRuntime = /* public-runtime */ null;
+      function scriptUnavailable() {
+        document.addEventListener("DOMContentLoaded", () => {
+          document.querySelector("#results-loading").hidden = true;
+          const status = document.querySelector("#results-empty");
+          status.removeAttribute("aria-labelledby");
+          status.setAttribute("role", "alert");
+          status.hidden = false;
+          status.textContent = "Application unavailable. ";
+          const retry = document.createElement("button");
+          retry.textContent = "Reload page";
+          retry.onclick = () => location.reload();
+          status.append(retry);
+        }, { once: true });
+      }
       const datasetRequests = new Map();
       if (new URLSearchParams(location.search).get("dataset") !== "openalex") {
         const urls = publicRuntime ? [publicRuntime.url]
@@ -54,7 +68,7 @@
     <script defer src="institution_type_labels.js?v=8c3111f6ab6514ad"></script>
     <script defer src="institution_display.js?v=d071208ad288fe8b"></script>
     <script defer src="keyword_suggestions.js?v=55e0117065edeb95"></script>
-    <script defer src="app.js?v=088d5e6a17dbd7bc"></script>
+    <script defer fetchpriority="high" onerror="scriptUnavailable()" src="app.js?v=ed7e9fd2953f4e9d"></script>
   </head>
   <body>
     <nav class="desktop-skip-navigation" aria-label="Skip navigation">

@@ -113,6 +113,8 @@ async function snapshot(page, query) {
       const page = await browser.newPage({viewport: {width: 1440, height: 1000}});
       const counts = new Map();
       let inject = fault;
+      let allowTiles;
+      const tileGate = new Promise(resolve => { allowTiles = resolve; });
       page.on("pageerror", error => errors.push(error.message));
       page.on("console", message => {
         if (message.type() === "error" && !fault) errors.push(message.text());
@@ -122,13 +124,14 @@ async function snapshot(page, query) {
         const {hostname, pathname} = new URL(route.request().url());
         counts.set(pathname, (counts.get(pathname) || 0) + 1);
         if (hostname.endsWith("tile.openstreetmap.org")) {
+          if (inject === "pending") await tileGate;
           if (inject === "tiles") return route.abort();
           return route.fulfill({contentType: "image/png", body: tile});
         }
         const future = JSON.stringify({schema: 2});
-        if (inject === "schema" && pathname === "/web/") {
+        if (inject === "schema" && pathname === "/") {
           // Valid SRI for a future schema exercises decoding, independently of corruption.
-          const html = fs.readFileSync(path.join(root, "web/index.html"), "utf8");
+          const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
           const integrity = "sha256-" + createHash("sha256").update(future).digest("base64");
           return route.fulfill({contentType: "text/html",
             body: html.replace(/"integrity":"[^"]+"/, '"integrity":"' + integrity + '"')});
@@ -160,7 +163,7 @@ async function snapshot(page, query) {
         return route.fulfill({path: file});
       });
       await page.goto(target, {waitUntil: "domcontentloaded"});
-      return {page, counts, recover: () => { inject = ""; }};
+      return {page, counts, allowTiles, recover: () => { inject = ""; }};
     }
     const original = (await open(baseline)).page;
     const {page, counts} = await open(staged);
@@ -221,8 +224,10 @@ async function snapshot(page, query) {
     assert.equal(counts.get(runtime), 1);
     assert(![...counts.keys()].some(name => name.startsWith("/web/data/")));
     const unmapped = await page.evaluate(() => paperIdentity(paperRecords.find(p => !p.has_map_location)));
-    await page.goto("http://localhost/?paper="+encodeURIComponent(unmapped));
+    await page.goto("http://localhost/?paper="+encodeURIComponent(unmapped)+"#paper-results");
     await ready(page);
+    assert.equal(new URL(page.url()).pathname, "/");
+    assert.equal(new URL(page.url()).hash, "#paper-results");
     assert.equal(await page.evaluate(() => interactionState.selectedPaperId), unmapped);
     await page.evaluate(() => {
       for (const record of paperRecords.slice(0,4)) selectPaper(paperIdentity(record));
@@ -243,6 +248,25 @@ async function snapshot(page, query) {
       return false;
     }));
     await page.close();
+    // Readiness and marker interaction cannot require a successful tile response.
+    const blocked = await open(staged, "pending", url + "?dataset=preview");
+    await ready(blocked.page);
+    await blocked.page.waitForFunction(() => visibleMarkerEntries[0]?.marker?.getElement());
+    assert.equal(await blocked.page.evaluate(() => currentDisplayedResults.length), 710);
+    assert.equal(await blocked.page.locator(".leaflet-tile-loaded").count(), 0);
+    const marker = blocked.page.locator("#map .leaflet-interactive[role=button]").first();
+    await marker.press("Enter");
+    const markerUrl = new URL(blocked.page.url());
+    assert(markerUrl.searchParams.has("marker"));
+    blocked.allowTiles();
+    await blocked.page.waitForLoadState("load");
+    await blocked.page.goto("http://localhost/" + markerUrl.search + "#research-map");
+    await ready(blocked.page);
+    assert.equal(await blocked.page.evaluate(() => interactionState.pinnedMapMarkerId),
+      markerUrl.searchParams.get("marker"));
+    assert.equal(new URL(blocked.page.url()).hash, "#research-map");
+    await blocked.page.close();
+    console.log("pending tiles and marker deep link passed");
     for (const fault of ["leaflet.js","leaflet.css","tiles","slow","papers.json","map_data.json","missing","interrupt","wrong","schema","transition"]) {
       const {page, recover, counts} = await open(staged, fault, "http://localhost/?keyword=CLIP&view=papers");
       if (["missing","interrupt","wrong","schema"].includes(fault)) {

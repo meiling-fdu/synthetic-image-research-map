@@ -438,10 +438,13 @@ function updateNoWrapMinZoom() {
   return minZoom;
 }
 
-function scheduleMapResize(fitWorld = false) {
+function scheduleMapResize(fitWorld = false, initial = false) {
   if (!map) return;
   window.clearTimeout(mapResizeTimer);
   mapResizeTimer = window.setTimeout(() => {
+    // initializeMap already fitted the world. Preserve pans during slow data loads.
+    if (initial && map.getSize().x === mapElement.clientWidth
+        && map.getSize().y === mapElement.clientHeight) return;
     map.invalidateSize({ animate: false, pan: false });
     const minZoom = updateNoWrapMinZoom();
     if (fitWorld) {
@@ -1388,7 +1391,7 @@ function requestUrlStateSync(mode = "push") {
 
 function syncUrlFromState() {
   if (!urlStateReady || restoringUrlState) return;
-  const nextUrl = canonicalViewUrl();
+  const nextUrl = canonicalViewUrl() + (window.location.hash || "");
   if (nextUrl === window.location.href || nextUrl === lastCanonicalViewUrl) {
     lastCanonicalViewUrl = nextUrl;
     pendingUrlHistoryMode = "replace";
@@ -1730,7 +1733,7 @@ function dimensionAffiliations(record) {
   return [...unique.values()];
 }
 
-function countriesForRecord(record, institutionRecord = false) {
+function countriesForRecord(record, institutionRecord = false, affiliations) {
   const values = [];
   const add = (country, code = "") => {
     const name = canonicalCountryName(country, code);
@@ -1742,8 +1745,8 @@ function countriesForRecord(record, institutionRecord = false) {
   } else {
     (record.aggregated_country_names || []).forEach((country) => add(country));
     (record.aggregated_country_codes || []).forEach((code) => add("", code));
-    dimensionAffiliations(record).forEach((affiliation) => {
-      const normalized = normalizeCountryRegionRecord(affiliation);
+    (affiliations || dimensionAffiliations(record)).forEach((affiliation) => {
+      const normalized = normalizeCountryRegionRecord(affiliation, true);
       add(normalized.country, normalized.country_code);
     });
     if (!values.length && recordInstitution(record)) {
@@ -1754,14 +1757,14 @@ function countriesForRecord(record, institutionRecord = false) {
   return uniqueTextValues(values);
 }
 
-function institutionTypesForRecord(record, institutionRecord = false) {
+function institutionTypesForRecord(record, institutionRecord = false, affiliations) {
   const values = [];
   const add = (value) => values.push(normalizeInstitutionType(value));
   if (institutionRecord) {
     add(record.institution_type || record.type);
   } else {
     (record.aggregated_institution_types || []).forEach(add);
-    dimensionAffiliations(record).forEach((affiliation) => (
+    (affiliations || dimensionAffiliations(record)).forEach((affiliation) => (
       add(affiliation.institution_type || affiliation.type)
     ));
     if (!values.length && recordInstitution(record)) {
@@ -2353,10 +2356,17 @@ function canonicalizePublicDataset(
     });
     if (affiliations.length) record.affiliations = deduplicated;
 
-    const remap = (values) => [...new Set((Array.isArray(values) ? values : [])
-      .map(Number)
-      .filter((index) => Number.isInteger(index) && index > 0)
-      .map((index) => oldToNew.get(index) || index))].sort((first, second) => first - second);
+    const remap = (values) => {
+      if (!Array.isArray(values)) return [];
+      // Most author lists are already ordered and need no affiliation changes.
+      if (values.every((index, i) => Number.isInteger(index) && index > 0
+          && (!i || values[i - 1] < index) && (oldToNew.get(index) || index) === index)) {
+        return values;
+      }
+      return [...new Set(values.map(Number)
+        .filter(index => Number.isInteger(index) && index > 0)
+        .map(index => oldToNew.get(index) || index))].sort((a, b) => a - b);
+    };
     (Array.isArray(record.authors) ? record.authors : []).forEach((author) => {
       if (author && typeof author === "object") {
         author.affiliation_indices = remap(author.affiliation_indices);
@@ -2461,20 +2471,22 @@ function canonicalizePublicDataset(
     }
     return record;
   };
-  mapRecords.forEach(canonicalizeRecord);
-  publicPaperRecords.forEach(canonicalizeRecord);
-
   const canonicalMapRecords = new Map();
+  const mapsByPaper = new Map();
   mapRecords.forEach((record) => {
+    canonicalizeRecord(record);
+    const identity = paperIdentity(record);
     // A canonical institution can have multiple paper-specific campus markers.
     const site = record.location_id || [
       record.lat ?? record.latitude ?? "",
       record.lon ?? record.longitude ?? "",
     ].join(",");
-    const key = `${paperIdentity(record)}||${institutionIdentity(record)}||${site}`;
+    const key = `${identity}||${institutionIdentity(record)}||${site}`;
     const existing = canonicalMapRecords.get(key);
     if (!existing) {
       canonicalMapRecords.set(key, record);
+      if (!mapsByPaper.has(identity)) mapsByPaper.set(identity, []);
+      mapsByPaper.get(identity).push(record);
       return;
     }
     existing.institution_authors = [...new Set([
@@ -2488,13 +2500,8 @@ function canonicalizePublicDataset(
     ])];
   });
   const canonicalMaps = [...canonicalMapRecords.values()];
-  const mapsByPaper = new Map();
-  canonicalMaps.forEach((record) => {
-    const identity = paperIdentity(record);
-    if (!mapsByPaper.has(identity)) mapsByPaper.set(identity, []);
-    mapsByPaper.get(identity).push(record);
-  });
   publicPaperRecords.forEach((paper) => {
+    canonicalizeRecord(paper);
     const related = mapsByPaper.get(paperIdentity(paper)) || [];
     if (["curated", "reviewed_empty"].includes(paper.affiliation_review_state)) {
       const byInstitution = new Map(related.map(record => [record.institution_id, record]));
@@ -2993,9 +3000,9 @@ function yearFilterValue(input) {
 }
 
 function facetRow(record, institutionRecord) {
-  const countries = countriesForRecord(record, institutionRecord);
-  const types = institutionTypesForRecord(record, institutionRecord);
   const affiliations = institutionRecord ? [] : dimensionAffiliations(record);
+  const countries = countriesForRecord(record, institutionRecord, affiliations);
+  const types = institutionTypesForRecord(record, institutionRecord, affiliations);
   const sites = affiliations.map(affiliation => ({
     identity: institutionIdentity({
       institution: affiliation.name || affiliation.institution,
@@ -6632,9 +6639,9 @@ function displayPublicPreviewDate(metadata) {
   const timeElement = document.querySelector("#data-updated-time");
   if (!element || !timeElement) return;
   const timestamp = metadata.public_preview_generated_at;
-  const formattedDate = PublicExportMetadata.formatPublicPreviewDate(
-    timestamp,
-  );
+  const compiled = typeof publicRuntime !== "undefined" && publicRuntime?.date;
+  const formattedDate = compiled && timestamp === compiled.timestamp
+    ? compiled.label : PublicExportMetadata.formatPublicPreviewDate(timestamp);
   element.hidden = !formattedDate;
   timeElement.dateTime = formattedDate ? timestamp.slice(0, 10) : "";
   timeElement.textContent = formattedDate;
@@ -6701,7 +6708,8 @@ async function readDataset(name) {
     }
     const options = { cache: "no-cache" };
     if (runtime) options.integrity = runtime.legacy[url === config.url ? 0 : 1];
-    const response = await fetch(url, options);
+    const base = typeof publicRuntime !== "undefined" && publicRuntime?.base;
+    const response = await fetch((base || "") + url, options);
     return { response, text: response.ok ? await response.text() : "" };
   };
   const mapRequest = readResource(config.url);
@@ -6787,25 +6795,25 @@ function displayDataset(normalizedData) {
   paperRecords = canonicalized.paperRecords;
   mapRecordsByPaperIdentity = canonicalized.mapRecordsByPaperIdentity;
   invalidateFilteringDataCaches();
-  canonicalPaperRecordsByIdentity = new Map(
-    [
-      ...records.map((record) => [paperIdentity(record), record]),
-      ...paperRecords.map((record) => [paperIdentity(record), record]),
-    ],
-  );
+  canonicalPaperRecordsByIdentity = new Map();
+  for (const [id, related] of mapRecordsByPaperIdentity) {
+    canonicalPaperRecordsByIdentity.set(id, related.at(-1));
+  }
+  for (const paper of paperRecords) canonicalPaperRecordsByIdentity.set(paperIdentity(paper), paper);
   displayPublicPreviewDate(normalizedData.metadata);
-  keywordSuggestions.setEntries([
-    ...[...canonicalPaperRecordsByIdentity].flatMap(([id, record]) => [
-      {type: "Papers", id, label: recordTitle(record)},
-      ...recordAuthors(record).map(label => ({type: "Authors", label})),
-    ]),
-    ...records.map(record => ({
-      type: "Institutions", id: institutionIdentity(record),
-      markerKey: markerInstitutionIdentity(record),
-      label: recordInstitution(record), paper: paperIdentity(record),
-      context: institutionIdentity(record),
-    })),
-  ]);
+  const suggestions = [];
+  for (const [id, record] of canonicalPaperRecordsByIdentity) {
+    suggestions.push({ type: "Papers", id, label: recordTitle(record) });
+    for (const label of recordAuthors(record)) suggestions.push({ type: "Authors", label });
+  }
+  for (const record of records) {
+    const id = institutionIdentity(record);
+    suggestions.push({
+      type: "Institutions", id, markerKey: markerInstitutionIdentity(record),
+      label: recordInstitution(record), paper: paperIdentity(record), context: id,
+    });
+  }
+  keywordSuggestions.setEntries(suggestions);
   configureYearRange();
   configureVenueFilter();
   enableControls();
@@ -6813,7 +6821,7 @@ function displayDataset(normalizedData) {
   urlStateReady = true;
   pendingUrlHistoryMode = "replace";
   renderRecords();
-  scheduleMapResize(true);
+  scheduleMapResize(true, true);
 }
 
 async function loadData() {

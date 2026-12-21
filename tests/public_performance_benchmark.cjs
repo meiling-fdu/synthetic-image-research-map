@@ -19,7 +19,7 @@ function asset(url) {
     .replace(/https:\/\/(?:\{s\}\.)?tile\.openstreetmap\.org/g,'/tile')
     .replace('async function loadData()',`
       for (const name of ['normalizeDatasetPayload','canonicalizePublicDataset','buildInstitutionSearchIndex',
-        'configureYearRange','configureVenueFilter','renderResults','collectFacets','displayDataset','decodePublicRuntime']) {
+        'configureYearRange','configureVenueFilter','initializeMap','renderRecordsForGeneration','renderResults','collectFacets','displayDataset','decodePublicRuntime']) {
         const fn = window[name];
         if (fn) window[name] = function(...args) {
           const t = performance.now();
@@ -27,6 +27,11 @@ function asset(url) {
         };
       }
       async function loadData()`)
+    .replace('paperIdentity.index = new WeakMap()', 'const identityStart=performance.now(); $&')
+    .replace('const canonicalized = canonicalizePublicDataset', 'stats.identity=performance.now()-identityStart; $&')
+    .replace('displayPublicPreviewDate(normalizedData.metadata);', '$& const suggestionsStart=performance.now();')
+    .replace('  configureYearRange();\n  configureVenueFilter();\n  enableControls();',
+      '  stats.suggestions=performance.now()-suggestionsStart; $&')
     .replace('normalizedData.records = normalizedData.records.map','const normStart=performance.now(); normalizedData.records = normalizedData.records.map')
     .replace('if (config.paperUrl) {','stats.mapNormalization=performance.now()-normStart; if (config.paperUrl) {')
     .replace('normalizedPaperData.records = normalizedPaperData.records.map','const paperStart=performance.now(); normalizedPaperData.records = normalizedPaperData.records.map')

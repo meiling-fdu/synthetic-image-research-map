@@ -15,9 +15,19 @@ set. The only runtime inputs are the exact staged bytes of
 Their generation timestamps and shared search context must agree. The builder
 checks reconstruction against every original record and checks the generated
 JSON for excluded IDs, including unreferenced entries and escaped values.
-It adds exactly one file, `web/runtime/public-<sha256>.json`, and inserts the
-relative URL and SHA-256 integrity values into the staged `web/index.html`.
-No generated runtime files belong in Git. Never publish a checkout or a runtime
+It generates two files. The compact data lives at
+`web/runtime/public-<sha256>.json`. The ten approved classic scripts are joined
+in dependency order in `web/helpers.js`, with a content fingerprint and SHA-256
+integrity check. Both deferred scripts have high fetch priority. The application
+script retains its own cache key. Standalone
+helper URLs remain available for older pages and checkout previews.
+
+The builder renders both `index.html` and `web/index.html` from the same
+`web/index.html` template. Both start the same integrity-checked fetch and carry
+the UTC date label for this export. The root uses project-relative paths,
+retains fragment navigation and skips the checkout redirect. The canonical URL
+remains `web/`. Use the trailing slash on project links to avoid a hosting
+redirect. No generated runtime files belong in Git. Never publish a checkout or a runtime
 directory glob.
 
 ## Schema 1
@@ -64,14 +74,19 @@ or browser storage cleanup is necessary.
 
 ## Reproducing the comparisons
 
-Stage the Phase 2 commit `6acbeb35f7a69849ab0b43dd342e683b7f643126` separately.
+Stage the Phase 3 commit `02b1475863ad7a7a267acd5bfbe4460ef698127c` separately.
 With Playwright available to Node and Chrome installed, run the following from
 the candidate checkout, using the two staging directories as arguments.
 
 ```sh
 node tests/public_performance_browser.cjs /tmp/map-baseline /tmp/map-site
-node tests/public_performance_benchmark.cjs /tmp/map-baseline 5
-node tests/public_performance_benchmark.cjs /tmp/map-site 5
+for run in 1 2 3 4 5 6 7 8; do
+  sites="map-baseline map-site"
+  if [ $((run % 2)) = 0 ]; then sites="map-site map-baseline"; fi
+  for site in $sites; do
+    node tests/public_performance_benchmark.cjs "/tmp/$site" 1 >> "/tmp/$site.jsonl"
+  done
+done
 ```
 
 Run the benchmarks sequentially without concurrent CPU-heavy tests. The browser

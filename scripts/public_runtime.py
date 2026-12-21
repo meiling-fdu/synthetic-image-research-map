@@ -4,6 +4,7 @@ import base64
 import hashlib
 import json
 from collections import defaultdict
+from datetime import datetime
 
 SCHEMA = 1
 SLOT = b"/* public-runtime */ null"
@@ -203,8 +204,13 @@ def runtime_files(html, map_bytes, paper_bytes):
     raw = encode(bundle)
     validate_projection(json.loads(raw), maps, papers)
     name = "runtime/public-" + hashlib.sha256(raw).hexdigest() + ".json"
-    descriptor = encode({"url": name, "integrity": integrity(raw),
-                         "legacy": [integrity(map_bytes), integrity(paper_bytes)]})
+    descriptor = {"url": name, "integrity": integrity(raw),
+                  "legacy": [integrity(map_bytes), integrity(paper_bytes)]}
+    # Same UTC en-GB label as public_metadata.js, independent of the build locale.
+    date = datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%SZ")
+    months = "January February March April May June July August September October November December"
+    descriptor["date"] = {"timestamp": stamp,
+                          "label": f"{date.day} {months.split()[date.month - 1]} {date.year}"}
     if html.count(SLOT) != 1:
         raise ValueError("Expected one public runtime slot")
-    return "web/" + name, raw, html.replace(SLOT, descriptor)
+    return "web/" + name, raw, html.replace(SLOT, encode(descriptor))
