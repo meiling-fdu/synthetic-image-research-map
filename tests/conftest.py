@@ -575,7 +575,7 @@ def ops_release_operands(request, monkeypatch):
                       "::test_audited_repository_counts_and_unique_ids")) and node.split("::")[0] in {
         "tests/test_repository_baseline.py", "tests/test_institution_type_audit.py"
     }:
-        from tests import release_live_expectations as live
+        from tests import seven_paper_live_expectations as live
 
         for name in ("CANONICAL_INSTITUTION_STATUS_TOTALS", "CANONICAL_INSTITUTION_TYPE_TOTALS",
                      "ACTIVE_CANONICAL_INSTITUTION_TYPE_TOTALS", "CURRENT_REPOSITORY_BASELINE"):

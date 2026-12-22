@@ -285,7 +285,26 @@ IDENTITY_FILES = {
 }
 # Keep the country predecessor independently replayable. Identity successor
 # files use the same checked path to the earlier historical operands.
-COUNTRY_FILES = {**PHASE_4A_FILES, **IDENTITY_FILES}
+PHASE_4B1 = "cdffebc4a2b6253b78058e4f065a22beea15f35d"
+AFFILIATION_FILES = {
+    "data/curated/author_institution_mappings.csv": "f65c70e43eda67aeb6b193dbd9c2eecbabeb57821d1bdfce21c198de607fe9e0",
+    "data/curated/institution_location_review.csv": "2e11e9f57f3a5c5273462b242a72f388c32b06a15a363342308e0904a2fb4fba",
+    "data/curated/institution_locations.csv": "decf9811e2ee16a9f11ed17028df63adf364b2ca42bfe6f83ac68a91638ad984",
+    "data/curated/institutions.csv": "1575faab4584353a18fcf4c5414cea010d68ee70a84d2d82dbf1d03affb6e748",
+    "data/processed/key_paper_coverage_report.csv": "cf6956c55cd632b5f0b5e63c171094128703af28eebba6af09d01a625c8146da",
+    "docs/key_paper_coverage_report.md": "dd345b0bab6ff04780fb49cfa9b7f3a34eb2bb0a67981b8362824d72277c0ef4",
+    "docs/public_preview_report.md": "f986467614f80b6d5edd9085b97546d64e78af928c4039615ae6544a6b0cd230",
+    "tests/conftest.py": "b15c6904195cc45ceb967ab994d037ca21c0007de08668caa0b8e9578fdff2b4",
+    "tests/public_performance_browser.cjs": "68ae96ab96c5cad6deeb1814a41611b2df04976f3fd59bd764748bc56a2198ee",
+    "tests/seven_paper_live_expectations.py": "af7cec690499a8cf9c6cf0541aabbc0289fcb228efec2bd118ffcfb66052a161",
+    "tests/test_manual_location_audit_20260827.py": "b9bada46807ef608083c3c38a4cdecaa1484660f951bf9637bd5937e4091cc64",
+    "tests/test_primary_paper_curation.py": "96f50648c7b143476138073b78b0f6b3cbbb66e23a67ca782e993ffcf1a8862c",
+    "tests/test_public_runtime.py": "67842e698f4a471753d05ff2ba05e4c7368728e1d9ce28875f13b7c26074a9c4",
+    "tests/test_verified_affiliations.py": "b8990ad6f9e4fc9c5ee15c63855a9bc98707de66c95658828d69288e29dea0c5",
+    "web/data/public_preview_map_data.json": "a8dfd33552203fb90642bfec3949dfbd70d83ebb2dc2afd8c262dec8a10278f7",
+    "web/data/public_preview_papers.json": "7e6b6c9360050875ec62db262e7924790b15d2b7610f9c0865b412a785d89f68",
+}
+COUNTRY_FILES = {**PHASE_4A_FILES, **IDENTITY_FILES, **AFFILIATION_FILES}
 PERFORMANCE_FILES = {**PHASE_35_FILES, **{name: COUNTRY_FILES[name] for name in
                                        ("web/app.js", "web/index.html")}}
 
@@ -319,16 +338,19 @@ def verify_performance_scope(root, changed):
             'Unauthorized literature successor changed-file scope')
         return {}
     phase_4a = {**PHASE_35_FILES, **PHASE_4A_FILES}
-    expected = {**phase_4a, **IDENTITY_FILES}
+    phase_4b1 = {**phase_4a, **IDENTITY_FILES}
+    expected = {**phase_4b1, **AFFILIATION_FILES}
     for commit, files in ((PHASE_TWO, PHASE_TWO_FILES), (PHASE_THREE, PHASE_THREE_FILES),
-                          (PHASE_35, PHASE_35_FILES), (PHASE_4A, phase_4a)):
+                          (PHASE_35, PHASE_35_FILES), (PHASE_4A, phase_4a),
+                          (PHASE_4B1, phase_4b1)):
         if changed == ALLOWED_CHANGED | files.keys():
             assert git(root, 'rev-parse', 'HEAD').decode().strip() == commit, (
                 'Unauthorized literature successor changed-file scope')
             expected = files
             break
     else:
-        git(root, 'merge-base', '--is-ancestor', PHASE_4A, 'HEAD')
+        git(root, 'merge-base', '--is-ancestor', PHASE_4B1, 'HEAD')
+        git(root, 'merge-base', '--is-ancestor', PHASE_4A, PHASE_4B1)
         git(root, 'merge-base', '--is-ancestor', PHASE_35, PHASE_4A)
         git(root, 'merge-base', '--is-ancestor', PHASE_THREE, PHASE_35)
     assert changed == ALLOWED_CHANGED | expected.keys(), (

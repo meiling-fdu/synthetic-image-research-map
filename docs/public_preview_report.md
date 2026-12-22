@@ -11,7 +11,7 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 | --- | --- |
 | dataset_type | mixed_candidate_and_curated_public_preview |
 | generated_from | OpenAlex candidate metadata and maintainer-confirmed curated mappings |
-| public_preview_generated_at | 2026-12-21T14:02:41Z |
+| public_preview_generated_at | 2026-12-22T11:38:28Z |
 | venue_type_order | ["conference", "journal", "preprint", "book"] |
 | warning | Contains automatically generated candidate records plus explicitly identified maintainer-confirmed curated markers. |
 
@@ -19,13 +19,13 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 
 | Metric | Count |
 | --- | ---: |
-| Map records | 1444 |
-| Unique mapped papers | 632 |
-| Unique institutions | 563 |
-| Countries | 45 |
-| arXiv/preprint records | 802 |
-| Records with DOI | 1140 |
-| Records with venue | 1440 |
+| Map records | 1439 |
+| Unique mapped papers | 631 |
+| Unique institutions | 559 |
+| Countries | 44 |
+| arXiv/preprint records | 801 |
+| Records with DOI | 1135 |
+| Records with venue | 1435 |
 | Records missing venue | 4 |
 | Records missing paper URL | 0 |
 | Records missing institution | 0 |
@@ -36,7 +36,7 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 
 | Task | Records |
 | --- | ---: |
-| detection | 580 |
+| detection | 579 |
 | source_attribution | 84 |
 | localization | 37 |
 
@@ -46,7 +46,7 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 | --- | ---: |
 | 2027 | 5 |
 | 2026 | 261 |
-| 2025 | 173 |
+| 2025 | 172 |
 | 2024 | 98 |
 | 2023 | 41 |
 | 2022 | 16 |
@@ -74,8 +74,8 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 
 | Country | Records |
 | --- | ---: |
-| China | 759 |
-| United States | 190 |
+| China | 756 |
+| United States | 189 |
 | Italy | 92 |
 | India | 56 |
 | Germany | 44 |
@@ -105,7 +105,7 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 | Confidence | Records |
 | --- | ---: |
 | high | 1359 |
-| medium | 85 |
+| medium | 80 |
 
 ## Potential quality issues
 

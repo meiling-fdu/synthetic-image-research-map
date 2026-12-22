@@ -1,0 +1,111 @@
+"""Publisher superscripts are the closed set for these four reviewed papers."""
+import csv
+import json
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from scripts.curated_export import enforce_affiliation_source_precedence
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = "cdffebc4a2b6253b78058e4f065a22beea15f35d"
+# Author slots are one-based and follow the final byline, including unmapped labs.
+BYLINES = {
+    "10.1609/aaai.v40i13.38060": [
+        ("Fudan University", range(1, 11), "Shanghai"),
+        ("Shanghai Key Laboratory of Intelligent Information Processing", range(1, 11), None),
+        ("IEIT System Co., Ltd.", [10], None),
+    ],
+    "10.21203/rs.3.rs-4259468/v1": [
+        ("VISIMO, LLC", [1, 2], "Carnegie"),
+        ("Haemonetics (United States)", [3], "Boston"),
+    ],
+    "10.1109/jiot.2025.3531053": [
+        ("Beijing Information Science & Technology University", range(1, 5), None),
+    ],
+    "10.1109/cvpr52729.2023.01165": [
+        ("Beijing Jiaotong University", [1, 2, 3, 5], "Beijing"),
+        ("Beijing Key Laboratory of Advanced Information Science and Network Technology",
+         [1, 2, 3, 5], None),
+        ("Yanshan University", [4], "Qinhuangdao"),
+        ("Hebei Key Laboratory of Information Transmission and Signal Processing", [4], None),
+    ],
+}
+
+
+def curated(name):
+    with (ROOT / "data/curated" / (name + ".csv")).open(encoding="utf-8-sig") as stream:
+        return list(csv.DictReader(stream))
+
+
+def records(kind, old=False):
+    name = f"web/data/public_preview_{kind}.json"
+    data = (subprocess.check_output(["git", "show", f"{BASE}:{name}"], cwd=ROOT)
+            if old else (ROOT / name).read_bytes())
+    return json.loads(data)["records"]
+
+
+@pytest.fixture(scope="module")
+def corpus():
+    return [(records(k, True), records(k)) for k in ("papers", "map_data")]
+
+
+def test_scope_and_replayed_candidate_precedence(corpus):
+    (old, papers), (candidates, markers) = corpus
+    for before, after in corpus:
+        def unaffected(rows):
+            return [r for r in rows if r.get("doi") not in BYLINES]
+        assert unaffected(before) == unaffected(after)
+    assert [p.get("doi") for p in old] == [p.get("doi") for p in papers]
+    # Replay the stale automatic evidence, including fragments and the city
+    # homonym, through the same precedence gate as the incremental exporter.
+    selected = [dict(p) for p in old if p.get("doi") in BYLINES]
+    stale = [dict(m) for m in candidates if m.get("doi") in BYLINES]
+    assert {m["doi"] for m in stale} == BYLINES.keys()
+    enforce_affiliation_source_precedence(
+        selected, stale, curated("author_institution_mappings"), curated("papers")
+    )
+    assert stale == []
+
+
+@pytest.mark.parametrize("doi", BYLINES)
+def test_author_indices_locations_and_search(corpus, doi):
+    (old, papers), (_, markers) = corpus
+    previous, = [r for r in old if r.get("doi") == doi]
+    paper, = [r for r in papers if r.get("doi") == doi]
+    names = [a["name"] for a in previous["authors"]]
+    expected = BYLINES[doi]
+    rows = [r for r in curated("author_institution_mappings") if r["doi"] == doi]
+    assert [r["institution"] for r in rows] == [name for name, _, _ in expected]
+    ids = [r["institution_id"] for r in rows]
+    assert paper["search_institution_ids"] == ids
+    sites = [m for m in markers if m.get("doi") == doi]
+    assert paper["map_record_count"] == len(sites)
+    assert sorted((m["institution"], m["city"]) for m in sites) == sorted(
+        (name, city) for name, _, city in expected if city)
+    for index, (name, slots, city) in enumerate(expected):
+        authors = [names[i-1] for i in slots]
+        row = rows[index]
+        assert row["institution_authors"].split("; ") == authors
+        assert row["provenance_source"].startswith("https://") and row["raw_affiliation"]
+        if city:
+            site, = [m for m in sites if m["institution"] == name]
+            assert site["institution_authors"] == authors
+            assert site["institution_id"] == ids[index]
+            assert site["location_id"] == row["location_id"]
+        else:
+            assert not row["location_id"]
+            assert any(r["institution_id"] == ids[index] and r["review_status"] == "pending_review"
+                       for r in curated("institution_location_review"))
+    for record in [paper, *sites]:
+        assert [a["name"] for a in record["authors"]] == names
+        assert [v["institution_id"] for v in record["affiliations"]] == ids
+        assert [v["authors"] for v in record["author_institution_affiliations"]] == [
+            [names[i-1] for i in slots] for _, slots, _ in expected]
+        for i, author in enumerate(record["authors"]):
+            indices = [j for j, (_, slots, _) in enumerate(expected, 1) if i+1 in slots]
+            assert not author["affiliation_fallback"]
+            assert author["affiliation_indices"] == indices
+            assert record["author_affiliation_indices"][i]["indices"] == indices
+            assert record["author_institution_indices"][i]["institution_indices"] == indices

@@ -49,3 +49,28 @@ CURATED_PAPERS_AWAITING_COORDINATES = prior.CURATED_PAPERS_AWAITING_COORDINATES
 # One published conference paper, one accepted conference paper, and two
 # preprints. Accepted is excluded from the formal-publication count.
 STATUS_ADDITIONS = {"published": 1, "accepted": 1, "preprint": 2}
+
+# Four publisher bylines supersede ten automatic candidates. Only five
+# confirmed geographic relationships survive. BISTU awaits a campus decision.
+CURRENT_REPOSITORY_BASELINE = plus(CURRENT_REPOSITORY_BASELINE, {
+    "public_map_source_papers": -1, "public_papers_with_map": -1,
+    "public_papers_without_map": 1, "public_paper_institution_relationships": -5,
+    "total_institution_registry_rows": 6, "active_canonical_institutions": 6,
+})
+CURRENT_CORPUS_COUNTS = plus(CURRENT_CORPUS_COUNTS, {
+    "mapped": -1, "unmapped": 1, "relationship_rows": -5,
+    "unique_paper_institution_pairs": -5,
+})
+PUBLIC_PAPER_INSTITUTION_TYPE_TOTALS = plus(
+    PUBLIC_PAPER_INSTITUTION_TYPE_TOTALS, {"research_unit": 1, "company": 2, "other": -4}
+)
+CURATED_PAPERS_AWAITING_COORDINATES = CURATED_PAPERS_AWAITING_COORDINATES | {
+    "Optimized Frequency Collaborative Strategy Drives AI Image Detection"
+}
+CANONICAL_INSTITUTION_STATUS_TOTALS = plus(prior.CANONICAL_INSTITUTION_STATUS_TOTALS, {"active": 6})
+CANONICAL_INSTITUTION_TYPE_TOTALS = plus(
+    prior.CANONICAL_INSTITUTION_TYPE_TOTALS, {"research_unit": 3, "company": 3}
+)
+ACTIVE_CANONICAL_INSTITUTION_TYPE_TOTALS = plus(
+    prior.ACTIVE_CANONICAL_INSTITUTION_TYPE_TOTALS, {"research_unit": 3, "company": 3}
+)

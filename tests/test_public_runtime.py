@@ -31,7 +31,9 @@ def test_deterministic_runtime_and_complete_reconstruction(sources):
     for body in [*sources, data]:
         assert runtime.integrity(body).encode() in page
     bundle = json.loads(data)
-    assert len(bundle["papers"]) == 710 and len(bundle["relationships"]) == 1444
+    from tests.seven_paper_live_expectations import CURRENT_CORPUS_COUNTS as counts
+    assert len(bundle["papers"]) == counts["public"]
+    assert len(bundle["relationships"]) == counts["relationship_rows"]
     assert all(row[0] >= 0 for row in bundle["relationships"])
     assert len(bundle["graphs"]) < len(bundle["relationships"])
     assert len(data) < 10_000_000 and len(gzip.compress(data)) < 1_300_000

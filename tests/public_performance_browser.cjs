@@ -69,7 +69,8 @@ async function compareCorpus(before, after) {
     };
   });
   const expected = await capture(before);
-  assert.deepEqual(expected.sizes, [710,1444,587]);
+  const source = JSON.parse(fs.readFileSync(path.join(staged, "web/data/public_preview_map_data.json")));
+  assert.deepEqual(expected.sizes, [710, source.records.length, 587]);
   const actual = await capture(after);
   for (const key of Object.keys(expected)) assert.deepEqual(actual[key], expected[key], key);
   console.log("Exact normalized papers, map rows, detail HTML, citations, aliases and search text", actual.sizes);

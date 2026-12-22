@@ -143,7 +143,16 @@ def test_prior_supported_records_and_current_review_candidates_preserved():
                if row['review_status'] == 'pending_review'}
     assert {('institution:bee736a063ba04b8', 'curated:15bf88ecaf61cad7b226'),
             ('institution:ac88e2afb065388b', 'curated:f61eebe4b68c1e731e8c')} <= pending
-    assert payload["summary"]["pending_review"] == 60
+    # Publisher-confirmed affiliations do not establish separate sites.
+    awaiting_site = {
+        ("institution:9051c4bb5c203d18", "curated:c8f01b1619ed3c0d7c18"),
+        ("institution:d49b4c8ef9227aa7", "curated:c8f01b1619ed3c0d7c18"),
+        ("institution:ea6661ca99f0c1aa", "curated:22b2aec732ed88f2c8e6"),
+        ("institution:b6d622c4af5b087d", "curated:4e6e6349b04dec9fbb51"),
+        ("institution:190b28fcb2e9e422", "curated:4e6e6349b04dec9fbb51"),
+    }
+    assert awaiting_site <= pending
+    assert payload["summary"]["pending_review"] == 60 + len(awaiting_site)
     for iid in ("institution:ea7b31bae9ab636d", "institution:251314027de80424"):
         assert any(r["institution_id"] == iid and r["review_status"] == "pending_review"
                    for r in payload["records"])
