@@ -57,7 +57,8 @@ def test_scope_and_replayed_candidate_precedence(corpus):
     # subsequent Amity split against the published affiliation release.
     amity = {"curated:33bd6349b5be2bb00bbd", "curated:5f78c98d7638d38894e9",
              "curated:e523c83dfd233af9e91c", "curated:616984c24ff3792431e6"}
-    for kind, (before, after) in zip(("papers", "map_data"), corpus):
+    for kind, (before, _) in zip(("papers", "map_data"), corpus):
+        after = records(kind, "f239a36389698de52459eee5875111a23d4350d4")
         released = records(kind, "d4558ccc393ac06afedceda6000821285e8acbda")
         assert [r for r in before if r.get("doi") not in BYLINES] == [
             r for r in released if r.get("doi") not in BYLINES]

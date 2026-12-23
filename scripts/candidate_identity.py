@@ -43,3 +43,51 @@ def candidate_scope(event):
                        for k in ("latitude", "longitude"))):
         raise ValueError("Incomplete candidate identity scope")
     return scope
+
+
+def reviewed_candidate_scope(event):
+    """Validate an automatic credit removal, site selection or byline repair."""
+    if event.get("evidence_source") != "publisher_candidate_review":
+        return None
+    key = event.get("mapping_id", "")
+    old = event.get("previous_institution_id")
+    authors = event.get("previous_authors", "").split("; ")
+    if not (
+        re.fullmatch(r"openalex-candidate-[0-9a-f]{16}", key)
+        and key == event.get("previous_mapping_id")
+        and event.get("paper_id") and old and all(authors)
+        and not event.get("previous_location_id")
+        and event.get("evidence_url", "").startswith("https://")
+    ):
+        raise ValueError("Invalid automatic relationship evidence")
+    scope = json.loads(event.get("confirmation_text") or "null")
+    fields = {"doi", "institution", "country_code", "city", "latitude", "longitude"}
+    if not isinstance(scope, dict) or not all(
+        isinstance(scope.get(k), str) and scope[k].strip()
+        for k in ("doi", "country_code", "city", "institution")
+    ) or not all(type(scope.get(k)) in (int, float) and math.isfinite(scope[k])
+                 for k in ("latitude", "longitude")):
+        raise ValueError("Incomplete automatic relationship scope")
+    if event.get("action") == "mapping_removed":
+        retained = scope.get("retained_id")
+        if (event.get("institution_id") or event.get("new_authors") or event.get("location_id")
+                or not isinstance(retained, str) or retained == key
+                or not re.fullmatch(r"openalex-candidate-[0-9a-f]{16}", retained)):
+            raise ValueError("Invalid automatic credit removal")
+        fields.add("retained_id")
+    elif event.get("action") == "mapping_replaced" and event.get("institution_id") == old:
+        if event.get("location_id"):
+            if event["previous_authors"] != event.get("new_authors"):
+                raise ValueError("Site change cannot change authors")
+        else:
+            fields.add("author_position")
+            position = scope.get("author_position")
+            new = event.get("new_authors", "").split("; ")
+            if (type(position) is not int or position < 1 or len(authors) != len(new)
+                    or not all(new) or sum(a != b for a, b in zip(authors, new)) != 1):
+                raise ValueError("Expected one publisher byline correction")
+    else:
+        raise ValueError("Unsupported automatic relationship review")
+    if set(scope) != fields:
+        raise ValueError("Unexpected automatic relationship fields")
+    return scope

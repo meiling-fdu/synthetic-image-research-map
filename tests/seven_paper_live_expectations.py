@@ -84,3 +84,21 @@ CANONICAL_INSTITUTION_TYPE_TOTALS = plus(CANONICAL_INSTITUTION_TYPE_TOTALS, {"un
 ACTIVE_CANONICAL_INSTITUTION_TYPE_TOTALS = plus(
     ACTIVE_CANONICAL_INSTITUTION_TYPE_TOTALS, {"university": 1}
 )
+
+# Register three existing public IDs. Two redundant credits leave the map.
+CURRENT_REPOSITORY_BASELINE = plus(CURRENT_REPOSITORY_BASELINE, {
+    "total_institution_registry_rows": 3, "active_canonical_institutions": 3,
+    "public_paper_institution_relationships": -2, "institution_aliases": 4,
+})
+CURRENT_CORPUS_COUNTS = plus(CURRENT_CORPUS_COUNTS, {
+    "relationship_rows": -2, "unique_paper_institution_pairs": -2,
+})
+CANONICAL_INSTITUTION_STATUS_TOTALS = plus(CANONICAL_INSTITUTION_STATUS_TOTALS, {"active": 3})
+REGISTERED_TYPES = {"university": 1, "research_unit": 2}
+CANONICAL_INSTITUTION_TYPE_TOTALS = plus(CANONICAL_INSTITUTION_TYPE_TOTALS, REGISTERED_TYPES)
+ACTIVE_CANONICAL_INSTITUTION_TYPE_TOTALS = plus(
+    ACTIVE_CANONICAL_INSTITUTION_TYPE_TOTALS, REGISTERED_TYPES
+)
+PUBLIC_PAPER_INSTITUTION_TYPE_TOTALS = plus(
+    PUBLIC_PAPER_INSTITUTION_TYPE_TOTALS, {"research_unit": 1, "other": -2}
+)

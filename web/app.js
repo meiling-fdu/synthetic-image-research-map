@@ -1390,12 +1390,19 @@ function restoreViewState(state) {
       }
     }
   }
+  // The Springer paper moved from the Chandigarh fallback to the existing campus.
+  if (state.marker === "id:institution:b98073e3070abd17||coordinates:30.73629,76.7884") {
+    const campus = records.find(record => record.id === "openalex-candidate-c369f3370b218388"
+      && record.institution_id === "institution:b98073e3070abd17"
+      && record.location_id === "location:b92f02b30f8fbda75e16");
+    if (campus) state = { ...state, marker: markerInstitutionIdentity(campus) };
+  }
   // Resolve historical IDs even when the active target has no mapped papers.
   const rawId = state.institution?.replace(/^id:/, "");
   const targetId = canonicalInstitutionSearchIndex[rawId] ? rawId : institutionIdRedirects[rawId];
   const target = canonicalInstitutionSearchIndex[targetId];
   if (target && (rawId !== targetId || rawId === state.institution
-      || !state.institutionLabel || rawId === "institution:f7126dbda09b4f9a")) {
+      || !state.institutionLabel || ["institution:f7126dbda09b4f9a", "institution:78c149de84a6c7d7"].includes(rawId))) {
     state = { ...state, institution: `id:${targetId}`, institutionLabel: target.canonical_name };
   }
   if (state.institution) {

@@ -11,7 +11,7 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 | --- | --- |
 | dataset_type | mixed_candidate_and_curated_public_preview |
 | generated_from | OpenAlex candidate metadata and maintainer-confirmed curated mappings |
-| public_preview_generated_at | 2026-12-23T00:59:55Z |
+| public_preview_generated_at | 2026-12-23T08:13:16Z |
 | venue_type_order | ["conference", "journal", "preprint", "book"] |
 | warning | Contains automatically generated candidate records plus explicitly identified maintainer-confirmed curated markers. |
 
@@ -19,13 +19,13 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 
 | Metric | Count |
 | --- | ---: |
-| Map records | 1439 |
+| Map records | 1437 |
 | Unique mapped papers | 631 |
-| Unique institutions | 560 |
+| Unique institutions | 558 |
 | Countries | 44 |
 | arXiv/preprint records | 801 |
-| Records with DOI | 1135 |
-| Records with venue | 1435 |
+| Records with DOI | 1133 |
+| Records with venue | 1433 |
 | Records missing venue | 4 |
 | Records missing paper URL | 0 |
 | Records missing institution | 0 |
@@ -74,14 +74,14 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 
 | Country | Records |
 | --- | ---: |
-| China | 756 |
+| China | 755 |
 | United States | 189 |
 | Italy | 92 |
 | India | 56 |
 | Germany | 44 |
 | South Korea | 39 |
 | Singapore | 33 |
-| France | 31 |
+| France | 30 |
 | United Kingdom | 30 |
 | Australia | 25 |
 
@@ -104,7 +104,7 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 
 | Confidence | Records |
 | --- | ---: |
-| high | 1359 |
+| high | 1357 |
 | medium | 80 |
 
 ## Potential quality issues

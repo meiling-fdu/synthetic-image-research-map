@@ -9,7 +9,7 @@
       "preprint",
       "book"
     ],
-    "public_preview_generated_at": "2026-12-23T00:59:55Z"
+    "public_preview_generated_at": "2026-12-23T08:13:16Z"
   },
   "records": [
     {
@@ -6103,8 +6103,7 @@
         {
           "name": "Mohamed Aymen Labiod",
           "affiliation_indices": [
-            2,
-            3
+            2
           ],
           "is_current_marker_author": false,
           "affiliation_source": "raw_affiliation",
@@ -6114,7 +6113,7 @@
         {
           "name": "Stavros Shiaeles",
           "affiliation_indices": [
-            4
+            3
           ],
           "is_current_marker_author": false,
           "affiliation_source": "raw_affiliation",
@@ -6174,7 +6173,9 @@
       ],
       "ambiguity_status": "resolved",
       "venue_review_required": false,
-      "institution_type": "other",
+      "institution_type": "university",
+      "canonical_name": "University Frères Mentouri Constantine 1",
+      "canonical_institution_name": "University Frères Mentouri Constantine 1",
       "institution_id": "institution:ae98978d5c148689",
       "author_affiliation_counts": {
         "mapped": 5,
@@ -6188,7 +6189,7 @@
           "name": "University Frères Mentouri Constantine 1",
           "canonical_name": "University Frères Mentouri Constantine 1",
           "institution_id": "institution:ae98978d5c148689",
-          "institution_type": "other",
+          "institution_type": "university",
           "country": "Algeria",
           "country_code": "",
           "region": "",
@@ -6210,17 +6211,6 @@
         },
         {
           "index": 3,
-          "name": "Paris-Est Sup",
-          "canonical_name": "Paris-Est Sup",
-          "institution_id": "institution:1ffa1eeecc9396a4",
-          "institution_type": "other",
-          "country": "France",
-          "country_code": "",
-          "region": "",
-          "location_display": "France"
-        },
-        {
-          "index": 4,
           "name": "University of Portsmouth",
           "canonical_name": "University of Portsmouth",
           "institution_id": "institution:e0847a88faaa305e",
@@ -6236,7 +6226,7 @@
         "name": "University Frères Mentouri Constantine 1",
         "canonical_name": "University Frères Mentouri Constantine 1",
         "institution_id": "institution:ae98978d5c148689",
-        "institution_type": "other",
+        "institution_type": "university",
         "country": "Algeria",
         "country_code": "",
         "region": "",
@@ -6247,7 +6237,7 @@
           "index": 1,
           "institution_id": "institution:ae98978d5c148689",
           "institution": "University Frères Mentouri Constantine 1",
-          "institution_type": "other",
+          "institution_type": "university",
           "authors": [
             "Yasmine Namani",
             "Ikram Reghioua",
@@ -6272,17 +6262,6 @@
         },
         {
           "index": 3,
-          "institution_id": "institution:1ffa1eeecc9396a4",
-          "institution": "Paris-Est Sup",
-          "institution_type": "other",
-          "authors": [
-            "Mohamed Aymen Labiod"
-          ],
-          "mapping_source": "raw_affiliation",
-          "mapping_fallback": false
-        },
-        {
-          "index": 4,
           "institution_id": "institution:e0847a88faaa305e",
           "institution": "University of Portsmouth",
           "institution_type": "university",
@@ -6330,12 +6309,10 @@
         {
           "author": "Mohamed Aymen Labiod",
           "indices": [
-            2,
-            3
+            2
           ],
           "institution_ids": [
-            "institution:eb0a1398c50d0281",
-            "institution:1ffa1eeecc9396a4"
+            "institution:eb0a1398c50d0281"
           ],
           "source": "raw_affiliation",
           "fallback": false
@@ -6343,7 +6320,7 @@
         {
           "author": "Stavros Shiaeles",
           "indices": [
-            4
+            3
           ],
           "institution_ids": [
             "institution:e0847a88faaa305e"
@@ -6383,18 +6360,16 @@
         {
           "author": "Mohamed Aymen Labiod",
           "institution_indices": [
-            2,
-            3
+            2
           ],
           "institution_ids": [
-            "institution:eb0a1398c50d0281",
-            "institution:1ffa1eeecc9396a4"
+            "institution:eb0a1398c50d0281"
           ]
         },
         {
           "author": "Stavros Shiaeles",
           "institution_indices": [
-            4
+            3
           ],
           "institution_ids": [
             "institution:e0847a88faaa305e"
@@ -6402,7 +6377,6 @@
         }
       ],
       "aggregated_institution_types": [
-        "other",
         "university"
       ],
       "arxiv_id": "",
@@ -16770,11 +16744,13 @@
       "authors": [
         {
           "name": "Alireza Hajabdollah Javaheri",
-          "affiliation_indices": [],
-          "is_current_marker_author": false,
-          "affiliation_source": "unmapped",
-          "affiliation_fallback": false,
-          "affiliation_status": "unresolved"
+          "affiliation_indices": [
+            1
+          ],
+          "is_current_marker_author": true,
+          "affiliation_source": "raw_affiliation",
+          "affiliation_fallback": true,
+          "affiliation_status": "mapped"
         },
         {
           "name": "Hossein Motamednia",
@@ -16798,7 +16774,7 @@
         }
       ],
       "institution_authors": [
-        "Alireza Javaheri",
+        "Alireza Hajabdollah Javaheri",
         "Ahmad Mahmoudi-Azanveh"
       ],
       "institution": "Shahid Beheshti University",
@@ -16833,11 +16809,11 @@
       "canonical_institution_name": "Shahid Beheshti University",
       "institution_id": "institution:2e47d59ad1e8d5a4",
       "author_affiliation_counts": {
-        "mapped": 2,
+        "mapped": 3,
         "non_institutional": 0,
-        "unresolved": 1
+        "unresolved": 0
       },
-      "affiliation_complete": false,
+      "affiliation_complete": true,
       "affiliations": [
         {
           "index": 1,
@@ -16853,7 +16829,7 @@
         },
         {
           "index": 2,
-          "name": "Institute for Research in Fundamental Sciences",
+          "name": "Institute for Research in Fundamental Sciences (IPM)",
           "canonical_name": "Institute for Research in Fundamental Sciences",
           "institution_id": "institution:23824a2aff1dfd72",
           "institution_type": "research_unit",
@@ -16861,7 +16837,12 @@
           "country_code": "",
           "region": "",
           "location_display": "Iran",
-          "preliminary": true
+          "source_institution_names": [
+            "Institute for Research in Fundamental Sciences"
+          ],
+          "preliminary": true,
+          "canonical_institution_name": "Institute for Research in Fundamental Sciences",
+          "abbreviation": "IPM"
         }
       ],
       "current_institution": {
@@ -16883,7 +16864,7 @@
           "institution": "Shahid Beheshti University",
           "institution_type": "university",
           "authors": [
-            "Alireza Javaheri",
+            "Alireza Hajabdollah Javaheri",
             "Ahmad Mahmoudi-Azanveh"
           ],
           "mapping_source": "raw_affiliation",
@@ -16893,23 +16874,33 @@
         {
           "index": 2,
           "institution_id": "institution:23824a2aff1dfd72",
-          "institution": "Institute for Research in Fundamental Sciences",
+          "institution": "Institute for Research in Fundamental Sciences (IPM)",
           "institution_type": "research_unit",
           "authors": [
             "Hossein Motamednia"
           ],
           "mapping_source": "raw_affiliation",
           "mapping_fallback": true,
-          "preliminary": true
+          "source_institution_names": [
+            "Institute for Research in Fundamental Sciences"
+          ],
+          "preliminary": true,
+          "canonical_name": "Institute for Research in Fundamental Sciences",
+          "canonical_institution_name": "Institute for Research in Fundamental Sciences",
+          "abbreviation": "IPM"
         }
       ],
       "author_affiliation_indices": [
         {
           "author": "Alireza Hajabdollah Javaheri",
-          "indices": [],
-          "institution_ids": [],
-          "source": "unmapped",
-          "fallback": false
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:2e47d59ad1e8d5a4"
+          ],
+          "source": "raw_affiliation",
+          "fallback": true
         },
         {
           "author": "Hossein Motamednia",
@@ -16935,6 +16926,15 @@
         }
       ],
       "author_institution_indices": [
+        {
+          "author": "Alireza Hajabdollah Javaheri",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:2e47d59ad1e8d5a4"
+          ]
+        },
         {
           "author": "Hossein Motamednia",
           "institution_indices": [
@@ -36330,13 +36330,13 @@
       "institution": "Chitkara University",
       "country": "India",
       "country_code": "IN",
-      "region": "",
+      "region": "Punjab",
       "region_code": "",
       "raw_country": "IN",
       "raw_country_code": "IN",
-      "city": "Chandigarh",
-      "latitude": 30.73629,
-      "longitude": 76.7884,
+      "city": "Rajpura",
+      "latitude": 30.51613,
+      "longitude": 76.65974,
       "source_database": "openalex",
       "resolution_method": "ror_id",
       "resolution_confidence": "high",
@@ -36352,7 +36352,7 @@
       "research_types": [
         "analysis_study"
       ],
-      "location_display": "India",
+      "location_display": "Punjab, India",
       "paper_id": "curated:517a2cc4ca3690f3fc44",
       "venue_id": "venue:international-conference-on-cyber-intelligence-and-information-retrieval",
       "venue_acronym": "CIIR",
@@ -36378,6 +36378,7 @@
       "canonical_name": "Chitkara University",
       "canonical_institution_name": "Chitkara University",
       "institution_id": "institution:b98073e3070abd17",
+      "location_id": "location:b92f02b30f8fbda75e16",
       "author_affiliation_counts": {
         "mapped": 5,
         "non_institutional": 0,
@@ -36393,8 +36394,8 @@
           "institution_type": "university",
           "country": "India",
           "country_code": "",
-          "region": "",
-          "location_display": "India"
+          "region": "Punjab",
+          "location_display": "Punjab, India"
         },
         {
           "index": 2,
@@ -36427,8 +36428,8 @@
         "institution_type": "university",
         "country": "India",
         "country_code": "",
-        "region": "",
-        "location_display": "India"
+        "region": "Punjab",
+        "location_display": "Punjab, India"
       },
       "author_institution_affiliations": [
         {
@@ -36667,8 +36668,7 @@
         {
           "name": "Weijin Fu",
           "affiliation_indices": [
-            4,
-            5
+            4
           ],
           "is_current_marker_author": false,
           "affiliation_source": "raw_affiliation",
@@ -36795,17 +36795,6 @@
         },
         {
           "index": 4,
-          "name": "Guangxi Medical University",
-          "canonical_name": "Guangxi Medical University",
-          "institution_id": "institution:d1de2b99104f99ed",
-          "institution_type": "university",
-          "country": "China",
-          "country_code": "",
-          "region": "",
-          "location_display": "China"
-        },
-        {
-          "index": 5,
           "name": "First Affiliated Hospital of GuangXi Medical University",
           "canonical_name": "First Affiliated Hospital of GuangXi Medical University",
           "institution_id": "institution:2f6dd59c6afca61d",
@@ -36870,17 +36859,6 @@
         },
         {
           "index": 4,
-          "institution_id": "institution:d1de2b99104f99ed",
-          "institution": "Guangxi Medical University",
-          "institution_type": "university",
-          "authors": [
-            "Weijin Fu"
-          ],
-          "mapping_source": "raw_affiliation",
-          "mapping_fallback": false
-        },
-        {
-          "index": 5,
           "institution_id": "institution:2f6dd59c6afca61d",
           "institution": "First Affiliated Hospital of GuangXi Medical University",
           "institution_type": "other",
@@ -36941,11 +36919,9 @@
         {
           "author": "Weijin Fu",
           "indices": [
-            4,
-            5
+            4
           ],
           "institution_ids": [
-            "institution:d1de2b99104f99ed",
             "institution:2f6dd59c6afca61d"
           ],
           "source": "raw_affiliation",
@@ -37016,11 +36992,9 @@
         {
           "author": "Weijin Fu",
           "institution_indices": [
-            4,
-            5
+            4
           ],
           "institution_ids": [
-            "institution:d1de2b99104f99ed",
             "institution:2f6dd59c6afca61d"
           ]
         },
@@ -38580,14 +38554,19 @@
         },
         {
           "index": 3,
-          "name": "Scientific Research Group in Egypt",
-          "canonical_name": "Scientific Research Group in Egypt",
+          "name": "Scientific Research School of Egypt (SRSEG)",
+          "canonical_name": "Scientific Research School of Egypt",
           "institution_id": "institution:78c149de84a6c7d7",
-          "institution_type": "other",
+          "institution_type": "research_unit",
           "country": "Egypt",
           "country_code": "",
           "region": "",
-          "location_display": "Egypt"
+          "location_display": "Egypt",
+          "source_institution_names": [
+            "Scientific Research Group in Egypt"
+          ],
+          "canonical_institution_name": "Scientific Research School of Egypt",
+          "abbreviation": "SRSEG"
         }
       ],
       "current_institution": {
@@ -38631,13 +38610,19 @@
         {
           "index": 3,
           "institution_id": "institution:78c149de84a6c7d7",
-          "institution": "Scientific Research Group in Egypt",
-          "institution_type": "other",
+          "institution": "Scientific Research School of Egypt (SRSEG)",
+          "institution_type": "research_unit",
           "authors": [
             "Sara Abdelghafar"
           ],
           "mapping_source": "raw_affiliation",
-          "mapping_fallback": false
+          "mapping_fallback": false,
+          "source_institution_names": [
+            "Scientific Research Group in Egypt"
+          ],
+          "canonical_name": "Scientific Research School of Egypt",
+          "canonical_institution_name": "Scientific Research School of Egypt",
+          "abbreviation": "SRSEG"
         }
       ],
       "author_affiliation_indices": [
@@ -38754,7 +38739,7 @@
       ],
       "aggregated_institution_types": [
         "university",
-        "other"
+        "research_unit"
       ],
       "arxiv_id": "",
       "arxiv_url": "",
@@ -44864,8 +44849,7 @@
         {
           "name": "Mohamed Aymen Labiod",
           "affiliation_indices": [
-            2,
-            3
+            2
           ],
           "is_current_marker_author": true,
           "affiliation_source": "raw_affiliation",
@@ -44875,7 +44859,7 @@
         {
           "name": "Stavros Shiaeles",
           "affiliation_indices": [
-            4
+            3
           ],
           "is_current_marker_author": false,
           "affiliation_source": "raw_affiliation",
@@ -44953,7 +44937,7 @@
           "name": "University Frères Mentouri Constantine 1",
           "canonical_name": "University Frères Mentouri Constantine 1",
           "institution_id": "institution:ae98978d5c148689",
-          "institution_type": "other",
+          "institution_type": "university",
           "country": "Algeria",
           "country_code": "",
           "region": "",
@@ -44975,17 +44959,6 @@
         },
         {
           "index": 3,
-          "name": "Paris-Est Sup",
-          "canonical_name": "Paris-Est Sup",
-          "institution_id": "institution:1ffa1eeecc9396a4",
-          "institution_type": "other",
-          "country": "France",
-          "country_code": "",
-          "region": "",
-          "location_display": "France"
-        },
-        {
-          "index": 4,
           "name": "University of Portsmouth",
           "canonical_name": "University of Portsmouth",
           "institution_id": "institution:e0847a88faaa305e",
@@ -45015,7 +44988,7 @@
           "index": 1,
           "institution_id": "institution:ae98978d5c148689",
           "institution": "University Frères Mentouri Constantine 1",
-          "institution_type": "other",
+          "institution_type": "university",
           "authors": [
             "Yasmine Namani",
             "Ikram Reghioua",
@@ -45040,17 +45013,6 @@
         },
         {
           "index": 3,
-          "institution_id": "institution:1ffa1eeecc9396a4",
-          "institution": "Paris-Est Sup",
-          "institution_type": "other",
-          "authors": [
-            "Mohamed Aymen Labiod"
-          ],
-          "mapping_source": "raw_affiliation",
-          "mapping_fallback": false
-        },
-        {
-          "index": 4,
           "institution_id": "institution:e0847a88faaa305e",
           "institution": "University of Portsmouth",
           "institution_type": "university",
@@ -45098,12 +45060,10 @@
         {
           "author": "Mohamed Aymen Labiod",
           "indices": [
-            2,
-            3
+            2
           ],
           "institution_ids": [
-            "institution:eb0a1398c50d0281",
-            "institution:1ffa1eeecc9396a4"
+            "institution:eb0a1398c50d0281"
           ],
           "source": "raw_affiliation",
           "fallback": false
@@ -45111,7 +45071,7 @@
         {
           "author": "Stavros Shiaeles",
           "indices": [
-            4
+            3
           ],
           "institution_ids": [
             "institution:e0847a88faaa305e"
@@ -45151,18 +45111,16 @@
         {
           "author": "Mohamed Aymen Labiod",
           "institution_indices": [
-            2,
-            3
+            2
           ],
           "institution_ids": [
-            "institution:eb0a1398c50d0281",
-            "institution:1ffa1eeecc9396a4"
+            "institution:eb0a1398c50d0281"
           ]
         },
         {
           "author": "Stavros Shiaeles",
           "institution_indices": [
-            4
+            3
           ],
           "institution_ids": [
             "institution:e0847a88faaa305e"
@@ -45170,389 +45128,6 @@
         }
       ],
       "aggregated_institution_types": [
-        "other",
-        "university"
-      ],
-      "arxiv_id": "",
-      "arxiv_url": "",
-      "taxonomy_status": "reviewed",
-      "taxonomy_review": {
-        "tasks": {
-          "status": "reviewed"
-        },
-        "image_scopes": {
-          "status": "reviewed"
-        },
-        "research_types": {
-          "status": "reviewed"
-        }
-      },
-      "metadata_status": {
-        "overall": "Verified",
-        "default_field_status": "Verified",
-        "field_overrides": {
-          "affiliations": {
-            "status": "Needs review"
-          }
-        },
-        "source": "DOI / Crossref"
-      }
-    },
-    {
-      "id": "openalex-candidate-357117c58029fe9f",
-      "title": "DeepGuard: Identification and Attribution of AI-Generated Synthetic Images",
-      "in_scope": true,
-      "year": 2025,
-      "publication_year": 2025,
-      "publication_date": "2025-02-08",
-      "venue": "Electronics",
-      "venue_name": "Electronics",
-      "venue_type": "journal",
-      "publisher": "Multidisciplinary Digital Publishing Institute",
-      "publication_type": "journal",
-      "abstract": "Text-to-image (T2I) synthesis, driven by advancements in deep learning and generative models, has seen significant improvements, enabling the creation of highly realistic images from textual descriptions. However, this rapid development brings challenges in distinguishing synthetic images from genuine ones, raising concerns in critical areas such as security, privacy, and digital forensics. To address these concerns and ensure the reliability and authenticity of data, this paper conducts a systematic study on detecting fake images generated by text-to-image synthesis models. Specifically, it evaluates the effectiveness of deep learning methods that leverage ensemble learning for detecting fake images. Additionally, it introduces a multi-classification technique to attribute fake images to their source models, thereby enabling accountability for model misuse. The effectiveness of these methods is assessed through extensive simulations and proof-of-concept experiments. The results reveal that these methods can effectively detect fake images and associate them with their respective generation models, achieving impressive accuracy rates ranging from 98.00% to 99.87% on our custom dataset, “DeepGuardDB”. These findings highlight the potential of the proposed techniques to mitigate synthetic media risks, ensuring a safer digital space with preserved authenticity across various domains, including journalism, legal forensics, and public safety.",
-      "abstract_source": "OpenAlex local raw cache",
-      "ai_summary": "",
-      "doi": "10.3390/electronics14040665",
-      "arxiv_year": null,
-      "has_arxiv_version": false,
-      "primary_url": "https://doi.org/10.3390/electronics14040665",
-      "landing_page_url": "https://doi.org/10.3390/electronics14040665",
-      "openalex_url": "https://openalex.org/W4407408001",
-      "is_arxiv_preprint": false,
-      "url": "https://doi.org/10.3390/electronics14040665",
-      "authors": [
-        {
-          "name": "Yasmine Namani",
-          "affiliation_indices": [
-            1
-          ],
-          "is_current_marker_author": false,
-          "affiliation_source": "raw_affiliation",
-          "affiliation_fallback": false,
-          "affiliation_status": "mapped"
-        },
-        {
-          "name": "Ikram Reghioua",
-          "affiliation_indices": [
-            1
-          ],
-          "is_current_marker_author": false,
-          "affiliation_source": "raw_affiliation",
-          "affiliation_fallback": false,
-          "affiliation_status": "mapped"
-        },
-        {
-          "name": "Gueltoum Bendiab",
-          "affiliation_indices": [
-            1
-          ],
-          "is_current_marker_author": false,
-          "affiliation_source": "raw_affiliation",
-          "affiliation_fallback": false,
-          "affiliation_status": "mapped"
-        },
-        {
-          "name": "Mohamed Aymen Labiod",
-          "affiliation_indices": [
-            2,
-            3
-          ],
-          "is_current_marker_author": true,
-          "affiliation_source": "raw_affiliation",
-          "affiliation_fallback": false,
-          "affiliation_status": "mapped"
-        },
-        {
-          "name": "Stavros Shiaeles",
-          "affiliation_indices": [
-            4
-          ],
-          "is_current_marker_author": false,
-          "affiliation_source": "raw_affiliation",
-          "affiliation_fallback": false,
-          "affiliation_status": "mapped"
-        }
-      ],
-      "institution_authors": [
-        "Mohamed Aymen Labiod"
-      ],
-      "institution": "Paris-Est Sup",
-      "country": "France",
-      "country_code": "FR",
-      "region": "",
-      "region_code": "",
-      "raw_country": "FR",
-      "raw_country_code": "FR",
-      "city": "Champs-sur-Marne",
-      "latitude": 48.85,
-      "longitude": 2.6,
-      "source_database": "openalex",
-      "resolution_method": "ror_id",
-      "resolution_confidence": "high",
-      "needs_review": false,
-      "notes": "Automatically extracted OpenAlex authorship/affiliation candidate; verify the author, institution, and location manually. | Automatically extracted OpenAlex candidate; all metadata and preliminary labels require manual review. | key-paper checklist export attempt",
-      "tasks": [
-        "detection",
-        "source_attribution"
-      ],
-      "image_scopes": [
-        "fully_generated"
-      ],
-      "research_types": [
-        "analysis_study"
-      ],
-      "location_display": "France",
-      "paper_id": "curated:1645c1f546e2ddc959af",
-      "venue_id": "venue:electronics",
-      "venue_acronym": "ELECTRONICS-SWITZ",
-      "venue_track": "",
-      "raw_venue": "Electronics",
-      "paper_url": "https://doi.org/10.3390/electronics14040665",
-      "metadata_source": "Primary-source review 2026-12-03: https://api.crossref.org/works/10.3390%2Felectronics14040665; Paper-specific DOI registration or official arXiv entry supports recorded bibliographic fields.",
-      "curation_status": "confirmed",
-      "review_status": "reviewed",
-      "formal_url": "https://doi.org/10.3390/electronics14040665",
-      "affiliation_review_state": "unreviewed",
-      "institution_source": "automatic_fallback",
-      "preliminary_affiliations": true,
-      "resolution_notes": "Preliminary automatic affiliation evidence; not manually reviewed.",
-      "venue_label": "Electronics (ELECTRONICS-SWITZ)",
-      "venue_aliases": [
-        "Electronics",
-        "ELECTRONICS-SWITZ"
-      ],
-      "ambiguity_status": "resolved",
-      "venue_review_required": false,
-      "institution_type": "other",
-      "institution_id": "institution:1ffa1eeecc9396a4",
-      "author_affiliation_counts": {
-        "mapped": 5,
-        "non_institutional": 0,
-        "unresolved": 0
-      },
-      "affiliation_complete": true,
-      "affiliations": [
-        {
-          "index": 1,
-          "name": "University Frères Mentouri Constantine 1",
-          "canonical_name": "University Frères Mentouri Constantine 1",
-          "institution_id": "institution:ae98978d5c148689",
-          "institution_type": "other",
-          "country": "Algeria",
-          "country_code": "",
-          "region": "",
-          "location_display": "Algeria"
-        },
-        {
-          "index": 2,
-          "name": "University Paris-Est Créteil",
-          "canonical_name": "University Paris-Est Créteil",
-          "institution_id": "institution:eb0a1398c50d0281",
-          "institution_type": "university",
-          "country": "France",
-          "country_code": "",
-          "region": "",
-          "location_display": "France",
-          "source_institution_names": [
-            "Université Paris-Est Créteil"
-          ]
-        },
-        {
-          "index": 3,
-          "name": "Paris-Est Sup",
-          "canonical_name": "Paris-Est Sup",
-          "institution_id": "institution:1ffa1eeecc9396a4",
-          "institution_type": "other",
-          "country": "France",
-          "country_code": "",
-          "region": "",
-          "location_display": "France"
-        },
-        {
-          "index": 4,
-          "name": "University of Portsmouth",
-          "canonical_name": "University of Portsmouth",
-          "institution_id": "institution:e0847a88faaa305e",
-          "institution_type": "university",
-          "country": "United Kingdom",
-          "country_code": "",
-          "region": "",
-          "location_display": "United Kingdom"
-        }
-      ],
-      "current_institution": {
-        "index": 3,
-        "name": "Paris-Est Sup",
-        "canonical_name": "Paris-Est Sup",
-        "institution_id": "institution:1ffa1eeecc9396a4",
-        "institution_type": "other",
-        "country": "France",
-        "country_code": "",
-        "region": "",
-        "location_display": "France"
-      },
-      "author_institution_affiliations": [
-        {
-          "index": 1,
-          "institution_id": "institution:ae98978d5c148689",
-          "institution": "University Frères Mentouri Constantine 1",
-          "institution_type": "other",
-          "authors": [
-            "Yasmine Namani",
-            "Ikram Reghioua",
-            "Gueltoum Bendiab"
-          ],
-          "mapping_source": "raw_affiliation",
-          "mapping_fallback": false
-        },
-        {
-          "index": 2,
-          "institution_id": "institution:eb0a1398c50d0281",
-          "institution": "University Paris-Est Créteil",
-          "institution_type": "university",
-          "authors": [
-            "Mohamed Aymen Labiod"
-          ],
-          "mapping_source": "raw_affiliation",
-          "mapping_fallback": false,
-          "source_institution_names": [
-            "Université Paris-Est Créteil"
-          ]
-        },
-        {
-          "index": 3,
-          "institution_id": "institution:1ffa1eeecc9396a4",
-          "institution": "Paris-Est Sup",
-          "institution_type": "other",
-          "authors": [
-            "Mohamed Aymen Labiod"
-          ],
-          "mapping_source": "raw_affiliation",
-          "mapping_fallback": false
-        },
-        {
-          "index": 4,
-          "institution_id": "institution:e0847a88faaa305e",
-          "institution": "University of Portsmouth",
-          "institution_type": "university",
-          "authors": [
-            "Stavros Shiaeles"
-          ],
-          "mapping_source": "raw_affiliation",
-          "mapping_fallback": false
-        }
-      ],
-      "author_affiliation_indices": [
-        {
-          "author": "Yasmine Namani",
-          "indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:ae98978d5c148689"
-          ],
-          "source": "raw_affiliation",
-          "fallback": false
-        },
-        {
-          "author": "Ikram Reghioua",
-          "indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:ae98978d5c148689"
-          ],
-          "source": "raw_affiliation",
-          "fallback": false
-        },
-        {
-          "author": "Gueltoum Bendiab",
-          "indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:ae98978d5c148689"
-          ],
-          "source": "raw_affiliation",
-          "fallback": false
-        },
-        {
-          "author": "Mohamed Aymen Labiod",
-          "indices": [
-            2,
-            3
-          ],
-          "institution_ids": [
-            "institution:eb0a1398c50d0281",
-            "institution:1ffa1eeecc9396a4"
-          ],
-          "source": "raw_affiliation",
-          "fallback": false
-        },
-        {
-          "author": "Stavros Shiaeles",
-          "indices": [
-            4
-          ],
-          "institution_ids": [
-            "institution:e0847a88faaa305e"
-          ],
-          "source": "raw_affiliation",
-          "fallback": false
-        }
-      ],
-      "author_institution_indices": [
-        {
-          "author": "Yasmine Namani",
-          "institution_indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:ae98978d5c148689"
-          ]
-        },
-        {
-          "author": "Ikram Reghioua",
-          "institution_indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:ae98978d5c148689"
-          ]
-        },
-        {
-          "author": "Gueltoum Bendiab",
-          "institution_indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:ae98978d5c148689"
-          ]
-        },
-        {
-          "author": "Mohamed Aymen Labiod",
-          "institution_indices": [
-            2,
-            3
-          ],
-          "institution_ids": [
-            "institution:eb0a1398c50d0281",
-            "institution:1ffa1eeecc9396a4"
-          ]
-        },
-        {
-          "author": "Stavros Shiaeles",
-          "institution_indices": [
-            4
-          ],
-          "institution_ids": [
-            "institution:e0847a88faaa305e"
-          ]
-        }
-      ],
-      "aggregated_institution_types": [
-        "other",
         "university"
       ],
       "arxiv_id": "",
@@ -45637,8 +45212,7 @@
         {
           "name": "Mohamed Aymen Labiod",
           "affiliation_indices": [
-            2,
-            3
+            2
           ],
           "is_current_marker_author": false,
           "affiliation_source": "raw_affiliation",
@@ -45648,7 +45222,7 @@
         {
           "name": "Stavros Shiaeles",
           "affiliation_indices": [
-            4
+            3
           ],
           "is_current_marker_author": true,
           "affiliation_source": "raw_affiliation",
@@ -45722,7 +45296,7 @@
           "name": "University Frères Mentouri Constantine 1",
           "canonical_name": "University Frères Mentouri Constantine 1",
           "institution_id": "institution:ae98978d5c148689",
-          "institution_type": "other",
+          "institution_type": "university",
           "country": "Algeria",
           "country_code": "",
           "region": "",
@@ -45744,17 +45318,6 @@
         },
         {
           "index": 3,
-          "name": "Paris-Est Sup",
-          "canonical_name": "Paris-Est Sup",
-          "institution_id": "institution:1ffa1eeecc9396a4",
-          "institution_type": "other",
-          "country": "France",
-          "country_code": "",
-          "region": "",
-          "location_display": "France"
-        },
-        {
-          "index": 4,
           "name": "University of Portsmouth",
           "canonical_name": "University of Portsmouth",
           "institution_id": "institution:e0847a88faaa305e",
@@ -45766,7 +45329,7 @@
         }
       ],
       "current_institution": {
-        "index": 4,
+        "index": 3,
         "name": "University of Portsmouth",
         "canonical_name": "University of Portsmouth",
         "institution_id": "institution:e0847a88faaa305e",
@@ -45781,7 +45344,7 @@
           "index": 1,
           "institution_id": "institution:ae98978d5c148689",
           "institution": "University Frères Mentouri Constantine 1",
-          "institution_type": "other",
+          "institution_type": "university",
           "authors": [
             "Yasmine Namani",
             "Ikram Reghioua",
@@ -45806,17 +45369,6 @@
         },
         {
           "index": 3,
-          "institution_id": "institution:1ffa1eeecc9396a4",
-          "institution": "Paris-Est Sup",
-          "institution_type": "other",
-          "authors": [
-            "Mohamed Aymen Labiod"
-          ],
-          "mapping_source": "raw_affiliation",
-          "mapping_fallback": false
-        },
-        {
-          "index": 4,
           "institution_id": "institution:e0847a88faaa305e",
           "institution": "University of Portsmouth",
           "institution_type": "university",
@@ -45864,12 +45416,10 @@
         {
           "author": "Mohamed Aymen Labiod",
           "indices": [
-            2,
-            3
+            2
           ],
           "institution_ids": [
-            "institution:eb0a1398c50d0281",
-            "institution:1ffa1eeecc9396a4"
+            "institution:eb0a1398c50d0281"
           ],
           "source": "raw_affiliation",
           "fallback": false
@@ -45877,7 +45427,7 @@
         {
           "author": "Stavros Shiaeles",
           "indices": [
-            4
+            3
           ],
           "institution_ids": [
             "institution:e0847a88faaa305e"
@@ -45917,18 +45467,16 @@
         {
           "author": "Mohamed Aymen Labiod",
           "institution_indices": [
-            2,
-            3
+            2
           ],
           "institution_ids": [
-            "institution:eb0a1398c50d0281",
-            "institution:1ffa1eeecc9396a4"
+            "institution:eb0a1398c50d0281"
           ]
         },
         {
           "author": "Stavros Shiaeles",
           "institution_indices": [
-            4
+            3
           ],
           "institution_ids": [
             "institution:e0847a88faaa305e"
@@ -45936,7 +45484,6 @@
         }
       ],
       "aggregated_institution_types": [
-        "other",
         "university"
       ],
       "arxiv_id": "",
@@ -66134,11 +65681,13 @@
       "authors": [
         {
           "name": "Alireza Hajabdollah Javaheri",
-          "affiliation_indices": [],
+          "affiliation_indices": [
+            1
+          ],
           "is_current_marker_author": false,
-          "affiliation_source": "unmapped",
-          "affiliation_fallback": false,
-          "affiliation_status": "unresolved"
+          "affiliation_source": "raw_affiliation",
+          "affiliation_fallback": true,
+          "affiliation_status": "mapped"
         },
         {
           "name": "Hossein Motamednia",
@@ -66164,7 +65713,7 @@
       "institution_authors": [
         "Hossein Motamednia"
       ],
-      "institution": "Institute for Research in Fundamental Sciences",
+      "institution": "Institute for Research in Fundamental Sciences (IPM)",
       "country": "Iran",
       "country_code": "IR",
       "region": "",
@@ -66191,14 +65740,21 @@
       "resolution_notes": "Preliminary automatic affiliation evidence; not manually reviewed.",
       "ambiguity_status": "resolved",
       "venue_review_required": false,
-      "institution_type": "other",
+      "institution_type": "research_unit",
+      "source_institution_names": [
+        "Institute for Research in Fundamental Sciences"
+      ],
+      "source_institution": "Institute for Research in Fundamental Sciences",
+      "canonical_name": "Institute for Research in Fundamental Sciences",
+      "canonical_institution_name": "Institute for Research in Fundamental Sciences",
+      "abbreviation": "IPM",
       "institution_id": "institution:23824a2aff1dfd72",
       "author_affiliation_counts": {
-        "mapped": 2,
+        "mapped": 3,
         "non_institutional": 0,
-        "unresolved": 1
+        "unresolved": 0
       },
-      "affiliation_complete": false,
+      "affiliation_complete": true,
       "affiliations": [
         {
           "index": 1,
@@ -66214,7 +65770,7 @@
         },
         {
           "index": 2,
-          "name": "Institute for Research in Fundamental Sciences",
+          "name": "Institute for Research in Fundamental Sciences (IPM)",
           "canonical_name": "Institute for Research in Fundamental Sciences",
           "institution_id": "institution:23824a2aff1dfd72",
           "institution_type": "research_unit",
@@ -66222,12 +65778,17 @@
           "country_code": "",
           "region": "",
           "location_display": "Iran",
-          "preliminary": true
+          "source_institution_names": [
+            "Institute for Research in Fundamental Sciences"
+          ],
+          "preliminary": true,
+          "canonical_institution_name": "Institute for Research in Fundamental Sciences",
+          "abbreviation": "IPM"
         }
       ],
       "current_institution": {
         "index": 2,
-        "name": "Institute for Research in Fundamental Sciences",
+        "name": "Institute for Research in Fundamental Sciences (IPM)",
         "canonical_name": "Institute for Research in Fundamental Sciences",
         "institution_id": "institution:23824a2aff1dfd72",
         "institution_type": "research_unit",
@@ -66235,7 +65796,12 @@
         "country_code": "",
         "region": "",
         "location_display": "Iran",
-        "preliminary": true
+        "source_institution_names": [
+          "Institute for Research in Fundamental Sciences"
+        ],
+        "preliminary": true,
+        "canonical_institution_name": "Institute for Research in Fundamental Sciences",
+        "abbreviation": "IPM"
       },
       "author_institution_affiliations": [
         {
@@ -66244,7 +65810,7 @@
           "institution": "Shahid Beheshti University",
           "institution_type": "university",
           "authors": [
-            "Alireza Javaheri",
+            "Alireza Hajabdollah Javaheri",
             "Ahmad Mahmoudi-Azanveh"
           ],
           "mapping_source": "raw_affiliation",
@@ -66254,23 +65820,33 @@
         {
           "index": 2,
           "institution_id": "institution:23824a2aff1dfd72",
-          "institution": "Institute for Research in Fundamental Sciences",
+          "institution": "Institute for Research in Fundamental Sciences (IPM)",
           "institution_type": "research_unit",
           "authors": [
             "Hossein Motamednia"
           ],
           "mapping_source": "raw_affiliation",
           "mapping_fallback": true,
-          "preliminary": true
+          "source_institution_names": [
+            "Institute for Research in Fundamental Sciences"
+          ],
+          "preliminary": true,
+          "canonical_name": "Institute for Research in Fundamental Sciences",
+          "canonical_institution_name": "Institute for Research in Fundamental Sciences",
+          "abbreviation": "IPM"
         }
       ],
       "author_affiliation_indices": [
         {
           "author": "Alireza Hajabdollah Javaheri",
-          "indices": [],
-          "institution_ids": [],
-          "source": "unmapped",
-          "fallback": false
+          "indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:2e47d59ad1e8d5a4"
+          ],
+          "source": "raw_affiliation",
+          "fallback": true
         },
         {
           "author": "Hossein Motamednia",
@@ -66296,6 +65872,15 @@
         }
       ],
       "author_institution_indices": [
+        {
+          "author": "Alireza Hajabdollah Javaheri",
+          "institution_indices": [
+            1
+          ],
+          "institution_ids": [
+            "institution:2e47d59ad1e8d5a4"
+          ]
+        },
         {
           "author": "Hossein Motamednia",
           "institution_indices": [
@@ -76637,8 +76222,8 @@
           "institution_type": "university",
           "country": "India",
           "country_code": "",
-          "region": "",
-          "location_display": "India"
+          "region": "Punjab",
+          "location_display": "Punjab, India"
         },
         {
           "index": 2,
@@ -76987,8 +76572,8 @@
           "institution_type": "university",
           "country": "India",
           "country_code": "",
-          "region": "",
-          "location_display": "India"
+          "region": "Punjab",
+          "location_display": "Punjab, India"
         },
         {
           "index": 2,
@@ -77261,8 +76846,7 @@
         {
           "name": "Weijin Fu",
           "affiliation_indices": [
-            4,
-            5
+            4
           ],
           "is_current_marker_author": false,
           "affiliation_source": "raw_affiliation",
@@ -77393,17 +76977,6 @@
         },
         {
           "index": 4,
-          "name": "Guangxi Medical University",
-          "canonical_name": "Guangxi Medical University",
-          "institution_id": "institution:d1de2b99104f99ed",
-          "institution_type": "university",
-          "country": "China",
-          "country_code": "",
-          "region": "",
-          "location_display": "China"
-        },
-        {
-          "index": 5,
           "name": "First Affiliated Hospital of GuangXi Medical University",
           "canonical_name": "First Affiliated Hospital of GuangXi Medical University",
           "institution_id": "institution:2f6dd59c6afca61d",
@@ -77471,17 +77044,6 @@
         },
         {
           "index": 4,
-          "institution_id": "institution:d1de2b99104f99ed",
-          "institution": "Guangxi Medical University",
-          "institution_type": "university",
-          "authors": [
-            "Weijin Fu"
-          ],
-          "mapping_source": "raw_affiliation",
-          "mapping_fallback": false
-        },
-        {
-          "index": 5,
           "institution_id": "institution:2f6dd59c6afca61d",
           "institution": "First Affiliated Hospital of GuangXi Medical University",
           "institution_type": "other",
@@ -77542,11 +77104,9 @@
         {
           "author": "Weijin Fu",
           "indices": [
-            4,
-            5
+            4
           ],
           "institution_ids": [
-            "institution:d1de2b99104f99ed",
             "institution:2f6dd59c6afca61d"
           ],
           "source": "raw_affiliation",
@@ -77617,11 +77177,9 @@
         {
           "author": "Weijin Fu",
           "institution_indices": [
-            4,
-            5
+            4
           ],
           "institution_ids": [
-            "institution:d1de2b99104f99ed",
             "institution:2f6dd59c6afca61d"
           ]
         },
@@ -77742,8 +77300,7 @@
         {
           "name": "Weijin Fu",
           "affiliation_indices": [
-            4,
-            5
+            4
           ],
           "is_current_marker_author": false,
           "affiliation_source": "raw_affiliation",
@@ -77868,17 +77425,6 @@
         },
         {
           "index": 4,
-          "name": "Guangxi Medical University",
-          "canonical_name": "Guangxi Medical University",
-          "institution_id": "institution:d1de2b99104f99ed",
-          "institution_type": "university",
-          "country": "China",
-          "country_code": "",
-          "region": "",
-          "location_display": "China"
-        },
-        {
-          "index": 5,
           "name": "First Affiliated Hospital of GuangXi Medical University",
           "canonical_name": "First Affiliated Hospital of GuangXi Medical University",
           "institution_id": "institution:2f6dd59c6afca61d",
@@ -77943,17 +77489,6 @@
         },
         {
           "index": 4,
-          "institution_id": "institution:d1de2b99104f99ed",
-          "institution": "Guangxi Medical University",
-          "institution_type": "university",
-          "authors": [
-            "Weijin Fu"
-          ],
-          "mapping_source": "raw_affiliation",
-          "mapping_fallback": false
-        },
-        {
-          "index": 5,
           "institution_id": "institution:2f6dd59c6afca61d",
           "institution": "First Affiliated Hospital of GuangXi Medical University",
           "institution_type": "other",
@@ -78014,11 +77549,9 @@
         {
           "author": "Weijin Fu",
           "indices": [
-            4,
-            5
+            4
           ],
           "institution_ids": [
-            "institution:d1de2b99104f99ed",
             "institution:2f6dd59c6afca61d"
           ],
           "source": "raw_affiliation",
@@ -78089,483 +77622,9 @@
         {
           "author": "Weijin Fu",
           "institution_indices": [
-            4,
-            5
+            4
           ],
           "institution_ids": [
-            "institution:d1de2b99104f99ed",
-            "institution:2f6dd59c6afca61d"
-          ]
-        },
-        {
-          "author": "Gaoqi Liang",
-          "institution_indices": [
-            2
-          ],
-          "institution_ids": [
-            "institution:5dbb9ac6a407e079"
-          ]
-        },
-        {
-          "author": "Jing Qiu",
-          "institution_indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:1984e5f97afb62d8"
-          ]
-        }
-      ],
-      "aggregated_institution_types": [
-        "university",
-        "research_unit",
-        "other"
-      ],
-      "arxiv_id": "",
-      "arxiv_url": "",
-      "taxonomy_status": "reviewed",
-      "taxonomy_review": {
-        "tasks": {
-          "status": "reviewed"
-        },
-        "image_scopes": {
-          "status": "reviewed"
-        },
-        "research_types": {
-          "status": "reviewed"
-        }
-      },
-      "metadata_status": {
-        "overall": "Verified",
-        "default_field_status": "Verified",
-        "field_overrides": {
-          "affiliations": {
-            "status": "Needs review"
-          }
-        },
-        "source": "OpenAlex"
-      }
-    },
-    {
-      "id": "openalex-candidate-d28d93ee09defe06",
-      "title": "AI-enabled image fraud in scientific publications",
-      "in_scope": true,
-      "year": 2022,
-      "publication_year": 2022,
-      "publication_date": "2022-07-01",
-      "venue": "Patterns",
-      "venue_name": "Patterns",
-      "venue_type": "journal",
-      "publisher": "Elsevier BV",
-      "publication_type": "journal",
-      "abstract": "Destroying image integrity in scientific papers may result in serious consequences. Inappropriate duplication and fabrication of images are two common misconducts in this aspect. The rapid development of artificial-intelligence technology has brought to us promising image-generation models that can produce realistic fake images. Here, we show that such advanced generative models threaten the publishing system in academia as they may be used to generate fake scientific images that cannot be effectively identified. We demonstrate the disturbing potential of these generative models in synthesizing fake images, plagiarizing existing images, and deliberately modifying images. It is very difficult to identify images generated by these models by visual inspection, image-forensic tools, and detection tools due to the unique paradigm of the generative models for processing images. This perspective reveals vast risks and arouses the vigilance of the scientific community on fake scientific images generated by artificial intelligence (AI) models.",
-      "abstract_source": "OpenAlex local raw cache",
-      "ai_summary": "",
-      "doi": "10.1016/j.patter.2022.100511",
-      "arxiv_year": null,
-      "has_arxiv_version": false,
-      "primary_url": "https://doi.org/10.1016/j.patter.2022.100511",
-      "landing_page_url": "https://doi.org/10.1016/j.patter.2022.100511",
-      "openalex_url": "https://openalex.org/W4284974950",
-      "is_arxiv_preprint": false,
-      "url": "https://doi.org/10.1016/j.patter.2022.100511",
-      "authors": [
-        {
-          "name": "Jinjin Gu",
-          "affiliation_indices": [
-            1
-          ],
-          "is_current_marker_author": false,
-          "affiliation_source": "raw_affiliation",
-          "affiliation_fallback": false,
-          "affiliation_status": "mapped"
-        },
-        {
-          "name": "Xinlei Wang",
-          "affiliation_indices": [
-            1
-          ],
-          "is_current_marker_author": false,
-          "affiliation_source": "raw_affiliation",
-          "affiliation_fallback": false,
-          "affiliation_status": "mapped"
-        },
-        {
-          "name": "Chenang Li",
-          "affiliation_indices": [
-            2
-          ],
-          "is_current_marker_author": false,
-          "affiliation_source": "raw_affiliation",
-          "affiliation_fallback": false,
-          "affiliation_status": "mapped"
-        },
-        {
-          "name": "Junhua Zhao",
-          "affiliation_indices": [
-            2,
-            3
-          ],
-          "is_current_marker_author": false,
-          "affiliation_source": "raw_affiliation",
-          "affiliation_fallback": false,
-          "affiliation_status": "mapped"
-        },
-        {
-          "name": "Weijin Fu",
-          "affiliation_indices": [
-            4,
-            5
-          ],
-          "is_current_marker_author": true,
-          "affiliation_source": "raw_affiliation",
-          "affiliation_fallback": false,
-          "affiliation_status": "mapped"
-        },
-        {
-          "name": "Gaoqi Liang",
-          "affiliation_indices": [
-            2
-          ],
-          "is_current_marker_author": false,
-          "affiliation_source": "raw_affiliation",
-          "affiliation_fallback": false,
-          "affiliation_status": "mapped"
-        },
-        {
-          "name": "Jing Qiu",
-          "affiliation_indices": [
-            1
-          ],
-          "is_current_marker_author": false,
-          "affiliation_source": "raw_affiliation",
-          "affiliation_fallback": false,
-          "affiliation_status": "mapped"
-        }
-      ],
-      "institution_authors": [
-        "Weijin Fu"
-      ],
-      "institution": "Guangxi Medical University",
-      "country": "China",
-      "country_code": "CN",
-      "region": "",
-      "region_code": "",
-      "raw_country": "CN",
-      "raw_country_code": "CN",
-      "city": "Nanning",
-      "latitude": 22.81667,
-      "longitude": 108.31667,
-      "source_database": "openalex",
-      "resolution_method": "ror_id",
-      "resolution_confidence": "high",
-      "needs_review": false,
-      "notes": "Automatically extracted OpenAlex authorship/affiliation candidate; verify the author, institution, and location manually. | Automatically extracted OpenAlex candidate; all metadata and preliminary labels require manual review.",
-      "tasks": [
-        "detection"
-      ],
-      "image_scopes": [
-        "fully_generated"
-      ],
-      "research_types": [
-        "analysis_study"
-      ],
-      "location_display": "China",
-      "paper_id": "curated:c921d0f890393b3cfc3a",
-      "venue_id": "venue:patterns",
-      "venue_acronym": "",
-      "venue_track": "",
-      "raw_venue": "Patterns",
-      "paper_url": "https://doi.org/10.1016/j.patter.2022.100511",
-      "metadata_source": "Primary-source review 2026-12-03: https://www.sciencedirect.com/science/article/pii/S2666389922001039; Patterns 2022 perspective analyzes AI-generated fraudulent scientific images and forensic detection; reviewed analysis-study taxonomy remains plausible and is left intact.",
-      "curation_status": "confirmed",
-      "review_status": "reviewed",
-      "formal_url": "https://doi.org/10.1016/j.patter.2022.100511",
-      "affiliation_review_state": "unreviewed",
-      "institution_source": "automatic_fallback",
-      "preliminary_affiliations": true,
-      "resolution_notes": "Preliminary automatic affiliation evidence; not manually reviewed.",
-      "venue_label": "Patterns",
-      "venue_aliases": [
-        "Patterns"
-      ],
-      "ambiguity_status": "resolved",
-      "venue_review_required": false,
-      "institution_type": "university",
-      "canonical_name": "Guangxi Medical University",
-      "canonical_institution_name": "Guangxi Medical University",
-      "institution_id": "institution:d1de2b99104f99ed",
-      "author_affiliation_counts": {
-        "mapped": 7,
-        "non_institutional": 0,
-        "unresolved": 0
-      },
-      "affiliation_complete": true,
-      "affiliations": [
-        {
-          "index": 1,
-          "name": "The University of Sydney",
-          "canonical_name": "The University of Sydney",
-          "institution_id": "institution:1984e5f97afb62d8",
-          "institution_type": "university",
-          "country": "Australia",
-          "country_code": "",
-          "region": "",
-          "location_display": "Australia"
-        },
-        {
-          "index": 2,
-          "name": "The Chinese University of Hong Kong, Shenzhen",
-          "canonical_name": "The Chinese University of Hong Kong, Shenzhen",
-          "institution_id": "institution:5dbb9ac6a407e079",
-          "institution_type": "university",
-          "country": "China",
-          "country_code": "",
-          "region": "",
-          "location_display": "China",
-          "source_institution_names": [
-            "Chinese University of Hong Kong, Shenzhen"
-          ]
-        },
-        {
-          "index": 3,
-          "name": "Shenzhen Academy of Robotics",
-          "canonical_name": "Shenzhen Academy of Robotics",
-          "institution_id": "institution:0d485839c904b21b",
-          "institution_type": "research_unit",
-          "country": "China",
-          "country_code": "",
-          "region": "",
-          "location_display": "China"
-        },
-        {
-          "index": 4,
-          "name": "Guangxi Medical University",
-          "canonical_name": "Guangxi Medical University",
-          "institution_id": "institution:d1de2b99104f99ed",
-          "institution_type": "university",
-          "country": "China",
-          "country_code": "",
-          "region": "",
-          "location_display": "China"
-        },
-        {
-          "index": 5,
-          "name": "First Affiliated Hospital of GuangXi Medical University",
-          "canonical_name": "First Affiliated Hospital of GuangXi Medical University",
-          "institution_id": "institution:2f6dd59c6afca61d",
-          "institution_type": "other",
-          "country": "China",
-          "country_code": "",
-          "region": "",
-          "location_display": "China"
-        }
-      ],
-      "current_institution": {
-        "index": 4,
-        "name": "Guangxi Medical University",
-        "canonical_name": "Guangxi Medical University",
-        "institution_id": "institution:d1de2b99104f99ed",
-        "institution_type": "university",
-        "country": "China",
-        "country_code": "",
-        "region": "",
-        "location_display": "China"
-      },
-      "author_institution_affiliations": [
-        {
-          "index": 1,
-          "institution_id": "institution:1984e5f97afb62d8",
-          "institution": "The University of Sydney",
-          "institution_type": "university",
-          "authors": [
-            "Jinjin Gu",
-            "Xinlei Wang",
-            "Jing Qiu"
-          ],
-          "mapping_source": "raw_affiliation",
-          "mapping_fallback": false
-        },
-        {
-          "index": 2,
-          "institution_id": "institution:5dbb9ac6a407e079",
-          "institution": "The Chinese University of Hong Kong, Shenzhen",
-          "institution_type": "university",
-          "authors": [
-            "Chenang Li",
-            "Junhua Zhao",
-            "Gaoqi Liang"
-          ],
-          "mapping_source": "raw_affiliation",
-          "mapping_fallback": false,
-          "source_institution_names": [
-            "Chinese University of Hong Kong, Shenzhen"
-          ]
-        },
-        {
-          "index": 3,
-          "institution_id": "institution:0d485839c904b21b",
-          "institution": "Shenzhen Academy of Robotics",
-          "institution_type": "research_unit",
-          "authors": [
-            "Junhua Zhao"
-          ],
-          "mapping_source": "raw_affiliation",
-          "mapping_fallback": false
-        },
-        {
-          "index": 4,
-          "institution_id": "institution:d1de2b99104f99ed",
-          "institution": "Guangxi Medical University",
-          "institution_type": "university",
-          "authors": [
-            "Weijin Fu"
-          ],
-          "mapping_source": "raw_affiliation",
-          "mapping_fallback": false
-        },
-        {
-          "index": 5,
-          "institution_id": "institution:2f6dd59c6afca61d",
-          "institution": "First Affiliated Hospital of GuangXi Medical University",
-          "institution_type": "other",
-          "authors": [
-            "Weijin Fu"
-          ],
-          "mapping_source": "raw_affiliation",
-          "mapping_fallback": false
-        }
-      ],
-      "author_affiliation_indices": [
-        {
-          "author": "Jinjin Gu",
-          "indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:1984e5f97afb62d8"
-          ],
-          "source": "raw_affiliation",
-          "fallback": false
-        },
-        {
-          "author": "Xinlei Wang",
-          "indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:1984e5f97afb62d8"
-          ],
-          "source": "raw_affiliation",
-          "fallback": false
-        },
-        {
-          "author": "Chenang Li",
-          "indices": [
-            2
-          ],
-          "institution_ids": [
-            "institution:5dbb9ac6a407e079"
-          ],
-          "source": "raw_affiliation",
-          "fallback": false
-        },
-        {
-          "author": "Junhua Zhao",
-          "indices": [
-            2,
-            3
-          ],
-          "institution_ids": [
-            "institution:5dbb9ac6a407e079",
-            "institution:0d485839c904b21b"
-          ],
-          "source": "raw_affiliation",
-          "fallback": false
-        },
-        {
-          "author": "Weijin Fu",
-          "indices": [
-            4,
-            5
-          ],
-          "institution_ids": [
-            "institution:d1de2b99104f99ed",
-            "institution:2f6dd59c6afca61d"
-          ],
-          "source": "raw_affiliation",
-          "fallback": false
-        },
-        {
-          "author": "Gaoqi Liang",
-          "indices": [
-            2
-          ],
-          "institution_ids": [
-            "institution:5dbb9ac6a407e079"
-          ],
-          "source": "raw_affiliation",
-          "fallback": false
-        },
-        {
-          "author": "Jing Qiu",
-          "indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:1984e5f97afb62d8"
-          ],
-          "source": "raw_affiliation",
-          "fallback": false
-        }
-      ],
-      "author_institution_indices": [
-        {
-          "author": "Jinjin Gu",
-          "institution_indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:1984e5f97afb62d8"
-          ]
-        },
-        {
-          "author": "Xinlei Wang",
-          "institution_indices": [
-            1
-          ],
-          "institution_ids": [
-            "institution:1984e5f97afb62d8"
-          ]
-        },
-        {
-          "author": "Chenang Li",
-          "institution_indices": [
-            2
-          ],
-          "institution_ids": [
-            "institution:5dbb9ac6a407e079"
-          ]
-        },
-        {
-          "author": "Junhua Zhao",
-          "institution_indices": [
-            2,
-            3
-          ],
-          "institution_ids": [
-            "institution:5dbb9ac6a407e079",
-            "institution:0d485839c904b21b"
-          ]
-        },
-        {
-          "author": "Weijin Fu",
-          "institution_indices": [
-            4,
-            5
-          ],
-          "institution_ids": [
-            "institution:d1de2b99104f99ed",
             "institution:2f6dd59c6afca61d"
           ]
         },
@@ -78686,8 +77745,7 @@
         {
           "name": "Weijin Fu",
           "affiliation_indices": [
-            4,
-            5
+            4
           ],
           "is_current_marker_author": true,
           "affiliation_source": "raw_affiliation",
@@ -78810,17 +77868,6 @@
         },
         {
           "index": 4,
-          "name": "Guangxi Medical University",
-          "canonical_name": "Guangxi Medical University",
-          "institution_id": "institution:d1de2b99104f99ed",
-          "institution_type": "university",
-          "country": "China",
-          "country_code": "",
-          "region": "",
-          "location_display": "China"
-        },
-        {
-          "index": 5,
           "name": "First Affiliated Hospital of GuangXi Medical University",
           "canonical_name": "First Affiliated Hospital of GuangXi Medical University",
           "institution_id": "institution:2f6dd59c6afca61d",
@@ -78832,7 +77879,7 @@
         }
       ],
       "current_institution": {
-        "index": 5,
+        "index": 4,
         "name": "First Affiliated Hospital of GuangXi Medical University",
         "canonical_name": "First Affiliated Hospital of GuangXi Medical University",
         "institution_id": "institution:2f6dd59c6afca61d",
@@ -78885,17 +77932,6 @@
         },
         {
           "index": 4,
-          "institution_id": "institution:d1de2b99104f99ed",
-          "institution": "Guangxi Medical University",
-          "institution_type": "university",
-          "authors": [
-            "Weijin Fu"
-          ],
-          "mapping_source": "raw_affiliation",
-          "mapping_fallback": false
-        },
-        {
-          "index": 5,
           "institution_id": "institution:2f6dd59c6afca61d",
           "institution": "First Affiliated Hospital of GuangXi Medical University",
           "institution_type": "other",
@@ -78956,11 +77992,9 @@
         {
           "author": "Weijin Fu",
           "indices": [
-            4,
-            5
+            4
           ],
           "institution_ids": [
-            "institution:d1de2b99104f99ed",
             "institution:2f6dd59c6afca61d"
           ],
           "source": "raw_affiliation",
@@ -79031,11 +78065,9 @@
         {
           "author": "Weijin Fu",
           "institution_indices": [
-            4,
-            5
+            4
           ],
           "institution_ids": [
-            "institution:d1de2b99104f99ed",
             "institution:2f6dd59c6afca61d"
           ]
         },
@@ -83099,14 +82131,19 @@
         },
         {
           "index": 3,
-          "name": "Scientific Research Group in Egypt",
-          "canonical_name": "Scientific Research Group in Egypt",
+          "name": "Scientific Research School of Egypt (SRSEG)",
+          "canonical_name": "Scientific Research School of Egypt",
           "institution_id": "institution:78c149de84a6c7d7",
-          "institution_type": "other",
+          "institution_type": "research_unit",
           "country": "Egypt",
           "country_code": "",
           "region": "",
-          "location_display": "Egypt"
+          "location_display": "Egypt",
+          "source_institution_names": [
+            "Scientific Research Group in Egypt"
+          ],
+          "canonical_institution_name": "Scientific Research School of Egypt",
+          "abbreviation": "SRSEG"
         }
       ],
       "current_institution": {
@@ -83150,13 +82187,19 @@
         {
           "index": 3,
           "institution_id": "institution:78c149de84a6c7d7",
-          "institution": "Scientific Research Group in Egypt",
-          "institution_type": "other",
+          "institution": "Scientific Research School of Egypt (SRSEG)",
+          "institution_type": "research_unit",
           "authors": [
             "Sara Abdelghafar"
           ],
           "mapping_source": "raw_affiliation",
-          "mapping_fallback": false
+          "mapping_fallback": false,
+          "source_institution_names": [
+            "Scientific Research Group in Egypt"
+          ],
+          "canonical_name": "Scientific Research School of Egypt",
+          "canonical_institution_name": "Scientific Research School of Egypt",
+          "abbreviation": "SRSEG"
         }
       ],
       "author_affiliation_indices": [
@@ -83273,7 +82316,7 @@
       ],
       "aggregated_institution_types": [
         "university",
-        "other"
+        "research_unit"
       ],
       "arxiv_id": "",
       "arxiv_url": "",
@@ -83380,7 +82423,7 @@
       "institution_authors": [
         "Sara Abdelghafar"
       ],
-      "institution": "Scientific Research Group in Egypt",
+      "institution": "Scientific Research School of Egypt (SRSEG)",
       "country": "Egypt",
       "country_code": "EG",
       "region": "",
@@ -83426,7 +82469,14 @@
       ],
       "ambiguity_status": "resolved",
       "venue_review_required": false,
-      "institution_type": "other",
+      "institution_type": "research_unit",
+      "source_institution_names": [
+        "Scientific Research Group in Egypt"
+      ],
+      "source_institution": "Scientific Research Group in Egypt",
+      "canonical_name": "Scientific Research School of Egypt",
+      "canonical_institution_name": "Scientific Research School of Egypt",
+      "abbreviation": "SRSEG",
       "institution_id": "institution:78c149de84a6c7d7",
       "author_affiliation_counts": {
         "mapped": 5,
@@ -83459,26 +82509,36 @@
         },
         {
           "index": 3,
-          "name": "Scientific Research Group in Egypt",
-          "canonical_name": "Scientific Research Group in Egypt",
+          "name": "Scientific Research School of Egypt (SRSEG)",
+          "canonical_name": "Scientific Research School of Egypt",
           "institution_id": "institution:78c149de84a6c7d7",
-          "institution_type": "other",
+          "institution_type": "research_unit",
           "country": "Egypt",
           "country_code": "",
           "region": "",
-          "location_display": "Egypt"
+          "location_display": "Egypt",
+          "source_institution_names": [
+            "Scientific Research Group in Egypt"
+          ],
+          "canonical_institution_name": "Scientific Research School of Egypt",
+          "abbreviation": "SRSEG"
         }
       ],
       "current_institution": {
         "index": 3,
-        "name": "Scientific Research Group in Egypt",
-        "canonical_name": "Scientific Research Group in Egypt",
+        "name": "Scientific Research School of Egypt (SRSEG)",
+        "canonical_name": "Scientific Research School of Egypt",
         "institution_id": "institution:78c149de84a6c7d7",
-        "institution_type": "other",
+        "institution_type": "research_unit",
         "country": "Egypt",
         "country_code": "",
         "region": "",
-        "location_display": "Egypt"
+        "location_display": "Egypt",
+        "source_institution_names": [
+          "Scientific Research Group in Egypt"
+        ],
+        "canonical_institution_name": "Scientific Research School of Egypt",
+        "abbreviation": "SRSEG"
       },
       "author_institution_affiliations": [
         {
@@ -83510,13 +82570,19 @@
         {
           "index": 3,
           "institution_id": "institution:78c149de84a6c7d7",
-          "institution": "Scientific Research Group in Egypt",
-          "institution_type": "other",
+          "institution": "Scientific Research School of Egypt (SRSEG)",
+          "institution_type": "research_unit",
           "authors": [
             "Sara Abdelghafar"
           ],
           "mapping_source": "raw_affiliation",
-          "mapping_fallback": false
+          "mapping_fallback": false,
+          "source_institution_names": [
+            "Scientific Research Group in Egypt"
+          ],
+          "canonical_name": "Scientific Research School of Egypt",
+          "canonical_institution_name": "Scientific Research School of Egypt",
+          "abbreviation": "SRSEG"
         }
       ],
       "author_affiliation_indices": [
@@ -83633,7 +82699,7 @@
       ],
       "aggregated_institution_types": [
         "university",
-        "other"
+        "research_unit"
       ],
       "arxiv_id": "",
       "arxiv_url": "",
@@ -600623,6 +599689,20 @@
       "alias_source": "institution-merge"
     },
     {
+      "alias_name": "Scientific Research Group in Egypt",
+      "canonical_institution_name": "Scientific Research School of Egypt",
+      "canonical_institution_id": "institution:78c149de84a6c7d7",
+      "alias_language": "",
+      "alias_source": "publisher and institutional evidence"
+    },
+    {
+      "alias_name": "SRGE",
+      "canonical_institution_name": "Scientific Research School of Egypt",
+      "canonical_institution_id": "institution:78c149de84a6c7d7",
+      "alias_language": "",
+      "alias_source": "publisher and institutional evidence"
+    },
+    {
       "alias_name": "Shanghai AI Laboratory",
       "canonical_institution_name": "Shanghai Artificial Intelligence Laboratory",
       "canonical_institution_id": "institution:c107a95b6cb53ac5",
@@ -600796,6 +599876,20 @@
       "canonical_institution_id": "institution:612630c2527bff83",
       "alias_language": "",
       "alias_source": "institution-name-audit"
+    },
+    {
+      "alias_name": "University of Frères Mentouri",
+      "canonical_institution_name": "University Frères Mentouri Constantine 1",
+      "canonical_institution_id": "institution:ae98978d5c148689",
+      "alias_language": "",
+      "alias_source": "publisher and institutional evidence"
+    },
+    {
+      "alias_name": "Université Frères Mentouri – Constantine 1",
+      "canonical_institution_name": "University Frères Mentouri Constantine 1",
+      "canonical_institution_id": "institution:ae98978d5c148689",
+      "alias_language": "",
+      "alias_source": "publisher and institutional evidence"
     },
     {
       "alias_name": "Universidade Estadual de Campinas (UNICAMP)",
@@ -609574,10 +608668,12 @@
       "parent_institution_name": "",
       "parent_institution_type": "",
       "names": [
-        "Beijing Institute of Technology"
+        "Beijing Institute of Technology",
+        "BIT"
       ],
       "normalized_names": [
-        "beijing institute of technology"
+        "beijing institute of technology",
+        "bit"
       ]
     },
     "institution:80be56bd7a068816": {
@@ -610805,6 +609901,57 @@
       "normalized_names": [
         "amity university uttar pradesh"
       ]
+    },
+    "institution:ae98978d5c148689": {
+      "canonical_name": "University Frères Mentouri Constantine 1",
+      "institution_type": "university",
+      "parent_institution_id": "",
+      "parent_institution_name": "",
+      "parent_institution_type": "",
+      "names": [
+        "University Frères Mentouri Constantine 1",
+        "University of Frères Mentouri",
+        "Université Frères Mentouri – Constantine 1"
+      ],
+      "normalized_names": [
+        "university freres mentouri constantine 1",
+        "university of freres mentouri",
+        "universite freres mentouri constantine 1"
+      ]
+    },
+    "institution:78c149de84a6c7d7": {
+      "canonical_name": "Scientific Research School of Egypt (SRSEG)",
+      "institution_type": "research_unit",
+      "parent_institution_id": "",
+      "parent_institution_name": "",
+      "parent_institution_type": "",
+      "names": [
+        "Scientific Research School of Egypt (SRSEG)",
+        "SRSEG",
+        "Scientific Research Group in Egypt",
+        "SRGE"
+      ],
+      "normalized_names": [
+        "scientific research school of egypt srseg",
+        "srseg",
+        "scientific research group in egypt",
+        "srge"
+      ]
+    },
+    "institution:23824a2aff1dfd72": {
+      "canonical_name": "Institute for Research in Fundamental Sciences (IPM)",
+      "institution_type": "research_unit",
+      "parent_institution_id": "",
+      "parent_institution_name": "",
+      "parent_institution_type": "",
+      "names": [
+        "Institute for Research in Fundamental Sciences (IPM)",
+        "IPM"
+      ],
+      "normalized_names": [
+        "institute for research in fundamental sciences ipm",
+        "ipm"
+      ]
     }
   },
   "institution_id_redirects": {
@@ -610888,6 +610035,7 @@
     "institution:9a5c09f2398b7bfa": "institution:bce986d0881eaaed",
     "institution:d23557f4721f5de2": "institution:9a733d8202685d10",
     "institution:c90b5912b2a30ef6": "institution:9a733d8202685d10",
+    "institution:54eb2ea926075246": "institution:78c149de84a6c7d7",
     "institution:7546decd6a9f743c": "institution:4bbe21fee76b02a9",
     "institution:69c14969c83dd651": "institution:a7afa880cf905469",
     "institution:58cb811a73a88ea3": "institution:2d64a600151c6a44",
@@ -610897,6 +610045,8 @@
     "institution:d2a4352ce61ef116": "institution:612630c2527bff83",
     "institution:8711db27bd356de1": "institution:612630c2527bff83",
     "institution:255d0bab819b36aa": "institution:612630c2527bff83",
+    "institution:53cfee722a4e2dae": "institution:ae98978d5c148689",
+    "institution:a74b569158a8cfe1": "institution:ae98978d5c148689",
     "institution:ff08943986b5d8db": "institution:98173550d973ced0",
     "institution:17f0aee8b3d29892": "institution:c76018a960d2cd12",
     "institution:a8e2f77acd78514d": "institution:d046d2c57bb3a863",

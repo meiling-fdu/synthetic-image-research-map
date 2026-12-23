@@ -340,9 +340,34 @@ AMITY_FILES = {
     "web/data/public_preview_papers.json": "6442b7de55223aa20d89e23e8c82853160d6e93c37211a1ad01943692f08afc9",
     "web/index.html": "584ff36a186dff54ad39ac2b5590a7c19a5f58f0d14560fa93e64cec64b76a83",
 }
-COUNTRY_FILES = {**PHASE_4A_FILES, **IDENTITY_FILES, **AFFILIATION_FILES, **REDIRECT_FILES, **AMITY_FILES}
+PHASE_4B3B = "f239a36389698de52459eee5875111a23d4350d4"
+REVIEW_FILES = {
+    "data/curated/institution_aliases.csv": "de66114e79d2bd4690642b049e4269faacbcc24cec9123bb642882615bf82e6a",
+    "data/curated/institution_audit_log.csv": "b959ae9b3b819470bc7356a29631428c74feb9ba2ab1ca183b35acb8348d4aae",
+    "data/curated/institutions.csv": "1bccf9364742bef2657c46c78070046d6947c05e0281671068d29c2ee117537f",
+    "data/processed/key_paper_coverage_report.csv": "ea688a8d6f3beb6fb80d97e18a631b762d83e8cbba1ce242540208d4f6a120e9",
+    "docs/key_paper_coverage_report.md": "104ef3db2c9cfbc334ae50326f89bad4fd36294bcad4be43133841d996cd94b1",
+    "docs/public_preview_report.md": "9ccd738a19f6946a828fc608f607f9c69ffcb1872c2bb4fb38e11380b67683e9",
+    "scripts/candidate_identity.py": "2c5498a4204ad2709d3559d6eca238cafe3e8859c682bf5702af589f76fee3a6",
+    "scripts/curated_institutions.py": "39cd02f622e54a597a956e1f41965c92dd41b6a21f2cb5c4005615b49b078d34",
+    "scripts/export_public_preview.py": "40fd15e4767092cc4bacd0c7f16386655fbd4c2da3963f28004784e092bcf269",
+    "scripts/public_export_guard.py": "cca5ade393848b35a7fdc55b1c7ea3a293b3800936a331c953204e8d6ed704a5",
+    "scripts/validate_curated_database.py": "5ad60a1a2d802e507f3786a6aad880d69a9bdd40420e8393332336cd6b1d714c",
+    "tests/conftest.py": "c92ab39a0afc069955ae2b270379f24d9758c3237257589357e9f8b71de0766b",
+    "tests/seven_paper_live_expectations.py": "ca1183735e661873e4bf1aca119e77252ed6343b5177ac5e2451a6771af9f814",
+    "tests/test_frontend_keyword_suggestions.py": "ff765e2f84f754a6654216243013a9a90b5c96372da53f6e1c2c108e446486a4",
+    "tests/test_scoped_candidate_reviews.py": "b21e83531832bc887c7cb7dcf50f5763fedced2f16148bc4b979b1c9781c2302",
+    "tests/test_verified_affiliations.py": "eea9acf0df7ca25ec9e27ebc43009985a0ca82d9c27e171a682742d0d85c7d05",
+    "web/app.js": "789851ea7effd3fad411f7f0c2ce9001366e21b255dc266d8dbdfc4af1e41e1c",
+    "web/data/public_preview_map_data.json": "fad399928549c609e5514108167f9b73ff3af3e340a8eaee7c20033c50f3ebf9",
+    "web/data/public_preview_papers.json": "14a17603ae36fcff0787167484a44ef77162bda7136df0e638a80734857649ff",
+    "web/index.html": "41ae55c1ce21ce5fb9d8dbd60c28b1e750ac8ff2fd32e8b10b5238ed275fe9bf",
+    "web/keyword_suggestions.js": "90b3f0ef09a43d6f10a9d9d74ee6c7b04333003086f7ef5febbb47e1a643e30c",
+}
+COUNTRY_FILES = {**PHASE_4A_FILES, **IDENTITY_FILES, **AFFILIATION_FILES, **REDIRECT_FILES, **AMITY_FILES, **REVIEW_FILES}
 PERFORMANCE_FILES = {**PHASE_35_FILES, **{name: COUNTRY_FILES[name] for name in
-                                       ("web/app.js", "web/index.html", "tests/test_frontend_url_state.py")}}
+                                       ("web/app.js", "web/index.html", "web/keyword_suggestions.js",
+                                        "tests/test_frontend_keyword_suggestions.py", "tests/test_frontend_url_state.py")}}
 
 
 @lru_cache(maxsize=None)
@@ -377,19 +402,22 @@ def verify_performance_scope(root, changed):
     phase_4b1 = {**phase_4a, **IDENTITY_FILES}
     phase_4b3a = {**phase_4b1, **AFFILIATION_FILES}
     sorbonne = {**phase_4b3a, **REDIRECT_FILES}
-    expected = {**sorbonne, **AMITY_FILES}
+    phase_4b3b = {**sorbonne, **AMITY_FILES}
+    expected = {**phase_4b3b, **REVIEW_FILES}
     for commit, files in ((PHASE_TWO, PHASE_TWO_FILES), (PHASE_THREE, PHASE_THREE_FILES),
                           (PHASE_35, PHASE_35_FILES), (PHASE_4A, phase_4a),
                           (PHASE_4B1, phase_4b1),
                           (PHASE_4B3A, phase_4b3a),
-                          (SORBONNE, sorbonne)):
+                          (SORBONNE, sorbonne),
+                          (PHASE_4B3B, phase_4b3b)):
         if changed == ALLOWED_CHANGED | files.keys():
             assert git(root, 'rev-parse', 'HEAD').decode().strip() == commit, (
                 'Unauthorized literature successor changed-file scope')
             expected = files
             break
     else:
-        git(root, 'merge-base', '--is-ancestor', SORBONNE, 'HEAD')
+        git(root, 'merge-base', '--is-ancestor', PHASE_4B3B, 'HEAD')
+        git(root, 'merge-base', '--is-ancestor', SORBONNE, PHASE_4B3B)
         git(root, 'merge-base', '--is-ancestor', PHASE_4B3A, SORBONNE)
         git(root, 'merge-base', '--is-ancestor', PHASE_4B1, PHASE_4B3A)
         git(root, 'merge-base', '--is-ancestor', PHASE_4A, PHASE_4B1)
