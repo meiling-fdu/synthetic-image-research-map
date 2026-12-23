@@ -321,7 +321,7 @@ REDIRECT_FILES = {
 SORBONNE = "975a8f4042280e2864c1cb1f7805c0b15784e5ea"
 AMITY_FILES = {
     "data/curated/author_institution_mappings.csv": "af5c87735ca25eda4e0dda1d9caf75bd6e76ec77930810c502552fffd3feacbe",
-    "data/curated/institution_audit_log.csv": "7be5bdc060af79ae9e34fae11481f4ad0b415fad8b274b825987808162a6f9b0",
+    "data/curated/institution_audit_log.csv": "e06632921945f48fd27cae7f6a3e97ce0b89f2975cf220f389e19a58d18a4366",
     "data/curated/institution_location_audit_log.csv": "7d15bb71400b3670fa4954d2eefadfd84ae79f44082326c4ed67210ec7915985",
     "data/curated/institution_location_review.csv": "2d625dcf26b9d06c7ea8881129b2f9d3c31d5bc19a1f21360c29f2649167aaac",
     "data/curated/institution_locations.csv": "19918b66427342d79065959bae6358a8fb388a962e5f5239895f4ff524d62ddb",
