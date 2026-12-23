@@ -81,6 +81,7 @@ try:
         DEFAULT_AUDIT_PATH,
         DEFAULT_INSTITUTIONS_PATH,
         load_institutions,
+        shared_institution_terms,
     )
     from .institution_types import classify_institution_type, resolve_public_institution_type
     from .candidate_identity import candidate_scope
@@ -202,6 +203,7 @@ except ImportError:  # Direct execution from the scripts directory.
         DEFAULT_AUDIT_PATH,
         DEFAULT_INSTITUTIONS_PATH,
         load_institutions,
+        shared_institution_terms,
     )
     from institution_types import classify_institution_type, resolve_public_institution_type
     from candidate_identity import candidate_scope
@@ -3475,7 +3477,7 @@ def public_institution_aliases(
     targets_by_alias: Dict[str, set[str]] = defaultdict(set)
     for identity, row in active.items():
         for name in (row.get("canonical_name"), institution_display_name(row),
-                     row.get("abbreviation")):
+                     row.get("abbreviation"), *shared_institution_terms(identity)):
             if name:
                 targets_by_alias[normalize_institution_lookup(name)].add(identity)
     selected = {}
@@ -3532,7 +3534,8 @@ def public_canonical_institution_search_index(
     }
     names_by_id: Dict[str, List[str]] = {
         institution_id: [
-            institution["canonical_name"], institution.get("abbreviation", "")
+            institution["canonical_name"], institution.get("abbreviation", ""),
+            *shared_institution_terms(institution_id),
         ]
         for institution_id, institution in active.items()
     }
@@ -3933,6 +3936,8 @@ def canonicalize_public_institutions(
         add_resolver_name(canonical["name"], canonical)
         add_resolver_name(canonical.get("canonical_name"), canonical)
         add_resolver_name(canonical.get("abbreviation"), canonical)
+        for term in shared_institution_terms(canonical["id"]):
+            add_resolver_name(term, canonical)
     for alias in aliases:
         canonical_id = clean_text(alias.get("canonical_institution_id"))
         registered = canonical_by_id.get(canonical_id, {})

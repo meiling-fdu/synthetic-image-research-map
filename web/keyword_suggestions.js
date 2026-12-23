@@ -14,8 +14,10 @@
     const term = normalize(query);
     if (term.length < 2) return [];
     return ['Papers', 'Authors', 'Institutions'].flatMap(type => index
-      .filter(entry => entry.type === type && entry.search.includes(term))
-      .sort((a, b) => Number(b.search.startsWith(term)) - Number(a.search.startsWith(term))
+      .filter(entry => entry.type === type
+        && (entry.search.includes(term) || entry.exactTerms?.includes(term)))
+      .sort((a, b) => Number(!!b.exactTerms?.includes(term)) - Number(!!a.exactTerms?.includes(term))
+        || Number(b.search.startsWith(term)) - Number(a.search.startsWith(term))
         || a.label.localeCompare(b.label))
       .slice(0, 3));
   }
@@ -51,10 +53,15 @@
         option.setAttribute('aria-selected', 'false');
         option.dataset.suggestionIndex = i;
         const start = entry.search.indexOf(normalize(input.value));
-        const length = input.value.trim().length;
-        const mark = document.createElement('mark');
-        mark.textContent = entry.label.slice(start, start + length);
-        option.append(entry.label.slice(0, start), mark, entry.label.slice(start + length));
+        if (start < 0) {
+          // A shared acronym can match an institution without appearing in its label.
+          option.textContent = entry.label;
+        } else {
+          const length = input.value.trim().length;
+          const mark = document.createElement('mark');
+          mark.textContent = entry.label.slice(start, start + length);
+          option.append(entry.label.slice(0, start), mark, entry.label.slice(start + length));
+        }
         group.append(option);
       });
       list.hidden = !matches.length;

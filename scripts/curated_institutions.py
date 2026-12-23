@@ -87,6 +87,14 @@ def institution_match_key(value: Any) -> str:
     return "".join(normalize_institution(value).split())
 
 
+def shared_institution_terms(identifier: str) -> tuple[str, ...]:
+    """Expand ambiguous discovery only, without renaming either institution."""
+    # Both universities use BIT. Birla already displays the abbreviation.
+    if identifier in {"institution:d327df7fd49c7ebb", "institution:ffd387a3478eb9e9"}:
+        return ("BIT",)
+    return ()
+
+
 def exact_institution_matches(
     value: Any,
     institutions: Sequence[Mapping[str, Any]],
@@ -108,6 +116,7 @@ def exact_institution_matches(
         if key in {
             institution_match_key(row.get("canonical_name")),
             institution_match_key(row.get("abbreviation")),
+            *(institution_match_key(term) for term in shared_institution_terms(identifier)),
         }
     }
     matched.update(

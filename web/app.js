@@ -6867,6 +6867,8 @@ function displayDataset(normalizedData) {
     suggestions.push({
       type: "Institutions", id, markerKey: markerInstitutionIdentity(record),
       label: recordInstitution(record), paper: paperIdentity(record), context: id,
+      exactTerms: canonicalInstitutionSearchIndex[record.institution_id]?.normalized_names
+        ?.filter(term => term === "bit"),
     });
   }
   // A longer mapped name must not be the only choice for an active
