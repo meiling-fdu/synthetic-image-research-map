@@ -318,7 +318,29 @@ REDIRECT_FILES = {
     "web/data/public_preview_map_data.json": "627d9de4be295c9cf1fd4e6a14ae7edb234275b11423fb4afe8e000ba77c74b6",
     "web/data/public_preview_papers.json": "ee720f0b99e4958244a99509d1f448437406254543cc8f4c6239e1fcca17b840",
 }
-COUNTRY_FILES = {**PHASE_4A_FILES, **IDENTITY_FILES, **AFFILIATION_FILES, **REDIRECT_FILES}
+SORBONNE = "975a8f4042280e2864c1cb1f7805c0b15784e5ea"
+AMITY_FILES = {
+    "data/curated/author_institution_mappings.csv": "af5c87735ca25eda4e0dda1d9caf75bd6e76ec77930810c502552fffd3feacbe",
+    "data/curated/institution_audit_log.csv": "7be5bdc060af79ae9e34fae11481f4ad0b415fad8b274b825987808162a6f9b0",
+    "data/curated/institution_location_audit_log.csv": "7d15bb71400b3670fa4954d2eefadfd84ae79f44082326c4ed67210ec7915985",
+    "data/curated/institution_location_review.csv": "2d625dcf26b9d06c7ea8881129b2f9d3c31d5bc19a1f21360c29f2649167aaac",
+    "data/curated/institution_locations.csv": "19918b66427342d79065959bae6358a8fb388a962e5f5239895f4ff524d62ddb",
+    "data/curated/institutions.csv": "88d3fcf3f92e7b122c6045eeafb9c73a49a6665730ec0f1b18a2ece897a8715b",
+    "docs/key_paper_coverage_report.md": "3f926edb5c481741ed5ea1eeed8937e76805aee18ad935472f8a3a5053f35bcc",
+    "docs/public_preview_report.md": "2150c3a21610833586238333959499dffc689ea3e37f7fb8492ed299f9a62dde",
+    "scripts/candidate_identity.py": "afcc0f4874c49c08e8bc9ea3bfd1792dd2e460fcd14ada122f8385bcef15061f",
+    "scripts/export_public_preview.py": "5e45e17eeec149f79de2615cb5f46d6f99585ef6ed242286d389598652a6d0e7",
+    "tests/identity_browser.cjs": "531e143e9fd9ba5bc3bf31690cac154f650ed78cc4ca1baf90aa16fdbc162e4d",
+    "tests/seven_paper_live_expectations.py": "a69334e5891ec7c22b5a99634b9861191c26892895dcd835d4a0f58b73f60b29",
+    "tests/test_amity_identity.py": "6b30d58bc442869628bd55d03ae48e02f27585baeae998e7de70e2d3c72d64b1",
+    "tests/test_manual_location_audit_20260827.py": "d95bab31b12f65100a48ed8b64bf363fb49aec6971849176b66af0cf4e3a3b9f",
+    "tests/test_verified_affiliations.py": "dbf94c91b8dd986aced7c4697028b858b04aee6577c94cee2de01826b4db2dc7",
+    "web/app.js": "3f0141419eb330610385f176a831a1fce6d72dded2f1e15136291f5e54deeba9",
+    "web/data/public_preview_map_data.json": "43144a4c9db89d8eaa5b435c9513e72ce1b14eff9edda541e82c24efcf183c90",
+    "web/data/public_preview_papers.json": "6442b7de55223aa20d89e23e8c82853160d6e93c37211a1ad01943692f08afc9",
+    "web/index.html": "584ff36a186dff54ad39ac2b5590a7c19a5f58f0d14560fa93e64cec64b76a83",
+}
+COUNTRY_FILES = {**PHASE_4A_FILES, **IDENTITY_FILES, **AFFILIATION_FILES, **REDIRECT_FILES, **AMITY_FILES}
 PERFORMANCE_FILES = {**PHASE_35_FILES, **{name: COUNTRY_FILES[name] for name in
                                        ("web/app.js", "web/index.html", "tests/test_frontend_url_state.py")}}
 
@@ -354,18 +376,21 @@ def verify_performance_scope(root, changed):
     phase_4a = {**PHASE_35_FILES, **PHASE_4A_FILES}
     phase_4b1 = {**phase_4a, **IDENTITY_FILES}
     phase_4b3a = {**phase_4b1, **AFFILIATION_FILES}
-    expected = {**phase_4b3a, **REDIRECT_FILES}
+    sorbonne = {**phase_4b3a, **REDIRECT_FILES}
+    expected = {**sorbonne, **AMITY_FILES}
     for commit, files in ((PHASE_TWO, PHASE_TWO_FILES), (PHASE_THREE, PHASE_THREE_FILES),
                           (PHASE_35, PHASE_35_FILES), (PHASE_4A, phase_4a),
                           (PHASE_4B1, phase_4b1),
-                          (PHASE_4B3A, phase_4b3a)):
+                          (PHASE_4B3A, phase_4b3a),
+                          (SORBONNE, sorbonne)):
         if changed == ALLOWED_CHANGED | files.keys():
             assert git(root, 'rev-parse', 'HEAD').decode().strip() == commit, (
                 'Unauthorized literature successor changed-file scope')
             expected = files
             break
     else:
-        git(root, 'merge-base', '--is-ancestor', PHASE_4B3A, 'HEAD')
+        git(root, 'merge-base', '--is-ancestor', SORBONNE, 'HEAD')
+        git(root, 'merge-base', '--is-ancestor', PHASE_4B3A, SORBONNE)
         git(root, 'merge-base', '--is-ancestor', PHASE_4B1, PHASE_4B3A)
         git(root, 'merge-base', '--is-ancestor', PHASE_4A, PHASE_4B1)
         git(root, 'merge-base', '--is-ancestor', PHASE_35, PHASE_4A)

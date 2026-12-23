@@ -1376,11 +1376,26 @@ function restoreViewState(state) {
       }
     }
   }
+  // Only the old Noida site identifies the reviewed split. The unqualified
+  // institution ID and the confirmed New Town marker still belong to Kolkata.
+  if (state.marker === "id:institution:f7126dbda09b4f9a||coordinates:28.58,77.33") {
+    const noida = records.find(record => record.id === "openalex-candidate-c6ff57a34a3508da"
+      && record.institution_id === "institution:b3a1d9f3d7027ec1"
+      && record.location_id === "location:12924e8f59dd75c4822b");
+    if (noida) {
+      state = { ...state, marker: markerInstitutionIdentity(noida) };
+      if (["id:institution:f7126dbda09b4f9a", "institution:f7126dbda09b4f9a"].includes(state.institution)) {
+        state.institution = institutionIdentity(noida);
+        state.institutionLabel = recordInstitution(noida);
+      }
+    }
+  }
   // Resolve historical IDs even when the active target has no mapped papers.
   const rawId = state.institution?.replace(/^id:/, "");
   const targetId = canonicalInstitutionSearchIndex[rawId] ? rawId : institutionIdRedirects[rawId];
   const target = canonicalInstitutionSearchIndex[targetId];
-  if (target && (rawId !== targetId || rawId === state.institution || !state.institutionLabel)) {
+  if (target && (rawId !== targetId || rawId === state.institution
+      || !state.institutionLabel || rawId === "institution:f7126dbda09b4f9a")) {
     state = { ...state, institution: `id:${targetId}`, institutionLabel: target.canonical_name };
   }
   if (state.institution) {

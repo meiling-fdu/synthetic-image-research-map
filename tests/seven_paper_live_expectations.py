@@ -74,3 +74,13 @@ CANONICAL_INSTITUTION_TYPE_TOTALS = plus(
 ACTIVE_CANONICAL_INSTITUTION_TYPE_TOTALS = plus(
     prior.ACTIVE_CANONICAL_INSTITUTION_TYPE_TOTALS, {"research_unit": 3, "company": 3}
 )
+
+# The reviewed Amity split adds one active university without new relationships.
+CURRENT_REPOSITORY_BASELINE = plus(CURRENT_REPOSITORY_BASELINE, {
+    "total_institution_registry_rows": 1, "active_canonical_institutions": 1,
+})
+CANONICAL_INSTITUTION_STATUS_TOTALS = plus(CANONICAL_INSTITUTION_STATUS_TOTALS, {"active": 1})
+CANONICAL_INSTITUTION_TYPE_TOTALS = plus(CANONICAL_INSTITUTION_TYPE_TOTALS, {"university": 1})
+ACTIVE_CANONICAL_INSTITUTION_TYPE_TOTALS = plus(
+    ACTIVE_CANONICAL_INSTITUTION_TYPE_TOTALS, {"university": 1}
+)

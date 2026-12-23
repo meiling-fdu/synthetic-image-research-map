@@ -73,6 +73,7 @@ try:
     from .curated_schema_migrations import migrate_obsolete_location_schema
     from .curated_locations import (
         DEFAULT_INSTITUTION_LOCATIONS_PATH,
+        is_confirmed_location,
         load_confirmed_locations,
         queue_row_id,
     )
@@ -193,6 +194,7 @@ except ImportError:  # Direct execution from the scripts directory.
     from curated_schema_migrations import migrate_obsolete_location_schema
     from curated_locations import (
         DEFAULT_INSTITUTION_LOCATIONS_PATH,
+        is_confirmed_location,
         load_confirmed_locations,
         queue_row_id,
     )
@@ -3826,10 +3828,11 @@ def preserve_equal_record_key_order(
     return reordered
 
 
-def apply_candidate_identities(records, audits, institutions):
+def apply_candidate_identities(records, audits, institutions, locations=()):
     """Bind a reviewed candidate before name resolution, including preserved copies."""
     active = {row["institution_id"]: row for row in institutions
               if row.get("institution_status") == "active"}
+    sites = {row["location_id"]: row for row in locations if is_confirmed_location(row)}
     decisions = {}
     for event in audits:
         try:
@@ -3843,28 +3846,53 @@ def apply_candidate_identities(records, audits, institutions):
             raise PreviewExportError(f"Conflicting candidate decisions: {key}")
         decisions[key] = event, scope
 
+    # Never infer a retained ID for a new, unreviewed pre-split name.
+    split_names = {normalize_institution_lookup(scope["institution"])
+                   for _, scope in decisions.values() if "institution" in scope}
     for record in records:
         key = record.get("id")
         if key not in decisions:
+            if (record.get("institution_source") == "automatic_fallback"
+                    and normalize_institution_lookup(record.get("institution")) in split_names):
+                raise PreviewExportError(f"Unreviewed split candidate: {key}")
             continue
         event, scope = decisions[key]
         old = event["previous_institution_id"]
         target = event["institution_id"]
-        site = {k: record.get(k) for k in scope}
-        site["doi"] = normalize_doi(site["doi"])
+        location_id = event.get("location_id")
+        site = sites.get(location_id)
+        if location_id and (not site or site["institution_id"] != target
+                            or site["country_code"] != scope["country_code"]
+                            or site["city"] != scope["city"]):
+            raise PreviewExportError(f"Candidate location requires review: {key}")
+        expected = dict(scope)
+        original_name = expected.pop("institution", None)
+        names = {original_name or active.get(old, {}).get("canonical_name"),
+                 active.get(target, {}).get("canonical_name")}
+        # A second export may read the already projected marker. Accept
+        # exactly the historical source or the complete reviewed site.
+        if record.get("location_id"):
+            if (record["location_id"] != location_id or record.get("institution_id") != target
+                    or record.get("institution") != active.get(target, {}).get("canonical_name")):
+                raise PreviewExportError(f"Candidate location requires review: {key}")
+            expected.update(latitude=float(site["lat"]), longitude=float(site["lon"]))
+        actual = {k: record.get(k) for k in expected}
+        actual["doi"] = normalize_doi(actual["doi"])
         if not (
-            site == scope
+            actual == expected
             and old in active and target in active
             and record.get("paper_id") == event["paper_id"]
             and record.get("institution_source") == "automatic_fallback"
-            and not record.get("mapping_id") and not record.get("location_id")
+            and not record.get("mapping_id")
             and not record.get("source_institution_id")
             and record.get("institution_id") in (None, "", old, target)
-            and record.get("institution") in (active[old]["canonical_name"],
-                                               active[target]["canonical_name"])
+            and record.get("institution") in names
             and record.get("institution_authors") == event["new_authors"].split("; ")
         ):
             raise PreviewExportError(f"Candidate identity evidence requires review: {key}")
+        if location_id:
+            record.update(location_id=location_id, latitude=float(site["lat"]),
+                          longitude=float(site["lon"]), region=site["region"])
         # The original name and previous ID remain in the authenticated source
         # and audit. Neither is a global alias of the new institution.
         record["institution_id"] = target
@@ -4957,7 +4985,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             institution_search_relationship_rows,
             institution_rows,
         )
-        apply_candidate_identities(integrated_maps, institution_audit_rows, institution_rows)
+        apply_candidate_identities(integrated_maps, institution_audit_rows, institution_rows,
+                                   confirmed_location_rows)
         integrated_maps = canonicalize_public_institutions(
             integrated_papers,
             integrated_maps,
@@ -5022,7 +5051,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         stale_mapping_markers_excluded += enforce_affiliation_source_precedence(
             integrated_papers, integrated_maps, curated_mappings, curated_papers
         )
-        apply_candidate_identities(integrated_maps, institution_audit_rows, institution_rows)
+        apply_candidate_identities(integrated_maps, institution_audit_rows, institution_rows,
+                                   confirmed_location_rows)
         integrated_maps = canonicalize_public_institutions(
             integrated_papers, integrated_maps, exported_aliases,
             confirmed_location_rows, institution_rows, exported_id_redirects,

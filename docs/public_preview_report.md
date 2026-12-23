@@ -11,7 +11,7 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 | --- | --- |
 | dataset_type | mixed_candidate_and_curated_public_preview |
 | generated_from | OpenAlex candidate metadata and maintainer-confirmed curated mappings |
-| public_preview_generated_at | 2026-12-23T00:53:03Z |
+| public_preview_generated_at | 2026-12-23T00:59:55Z |
 | venue_type_order | ["conference", "journal", "preprint", "book"] |
 | warning | Contains automatically generated candidate records plus explicitly identified maintainer-confirmed curated markers. |
 
@@ -21,7 +21,7 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 | --- | ---: |
 | Map records | 1439 |
 | Unique mapped papers | 631 |
-| Unique institutions | 559 |
+| Unique institutions | 560 |
 | Countries | 44 |
 | arXiv/preprint records | 801 |
 | Records with DOI | 1135 |

@@ -70,6 +70,32 @@ async function check(browser, mobile) {
   assert.match(await download(), /Sorbonne University Abu Dhabi/);
   assert.equal((await visit({marker})).marker, marker);
   assert.equal((await visit({institution: uae, country: "France"})).count, 0);
+  const kolkata = "id:institution:f7126dbda09b4f9a";
+  const noida = "id:institution:b3a1d9f3d7027ec1";
+  const legacy = kolkata + "||coordinates:28.58,77.33";
+  const newTownSite = kolkata + "||location:location:09b6c14fe356ea7bb956";
+  const noidaSite = noida + "||location:location:12924e8f59dd75c4822b";
+  assert.equal((await visit({keyword: "Amity University"})).count, 4);
+  assert.deepEqual(await suggestions("Amity"),
+    ["Amity University Kolkata", "Amity University Uttar Pradesh"]);
+  for (const [institution, marker, count, name] of [
+    [kolkata, newTownSite, 1, "Kolkata"], [noida, noidaSite, 3, "Uttar Pradesh"],
+  ]) {
+    const result = await visit({institution, country: "India"});
+    assert.equal(result.count, count);
+    assert(result.sites.includes(marker));
+    assert(!result.overflow);
+    assert.equal((await visit({marker, institution})).marker, marker);
+    await visit({institution, view: "institutions"});
+    const csv = await download();
+    assert(csv.includes("Amity University " + name));
+    assert(!csv.includes("Amity University " + (count === 1 ? "Uttar Pradesh" : "Kolkata")));
+  }
+  const migrated = await visit({marker: legacy, institution: kolkata});
+  assert.equal(migrated.id, noida);
+  assert.equal(migrated.marker, noidaSite);
+  assert.equal(migrated.count, 3);
+  assert.equal((await visit({marker: legacy})).marker, noidaSite);
   assert.deepEqual(errors, []);
   await page.close();
   console.log(mobile ? "Mobile passed" : "Desktop passed");

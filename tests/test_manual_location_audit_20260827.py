@@ -121,6 +121,13 @@ def test_all_supported_manual_decisions_survive_with_original_identity():
     assert len(preserved) == 7
     for item in preserved:
         old = item["selected_location"]
+        if old["location_id"] == "location:09b6c14fe356ea7bb956":
+            # The same reviewed Kolkata site now carries its qualified name.
+            assert old["institution"] == "Amity University"
+            assert old["institution_id"] == "institution:f7126dbda09b4f9a"
+            old = dict(old, institution="Amity University Kolkata",
+                       normalized_institution="amity university kolkata",
+                       updated_at="2026-12-23T00:58:22Z")
         assert current[old["location_id"]] == old
 
 

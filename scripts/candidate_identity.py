@@ -24,13 +24,19 @@ def candidate_scope(event):
         and event["previous_authors"] == event.get("new_authors")
         and event.get("previous_institution_id") and event.get("institution_id")
         and event["institution_id"] != event["previous_institution_id"]
-        and not event.get("location_id") and not event.get("previous_location_id")
+        and not event.get("previous_location_id")
         and event.get("evidence_url", "").startswith("https://")
     ):
         raise ValueError("Invalid candidate identity transition")
     scope = json.loads(event.get("confirmation_text") or "null")
+    fields = {"doi", "country_code", "city", "latitude", "longitude"}
+    if event.get("location_id"):
+        # A site-qualified split must also authenticate the pre-split name.
+        fields.add("institution")
     if (not isinstance(scope, dict)
-            or set(scope) != {"doi", "country_code", "city", "latitude", "longitude"}
+            or set(scope) != fields
+            or ("institution" in fields and not (
+                isinstance(scope["institution"], str) and scope["institution"].strip()))
             or not all(isinstance(scope[k], str) and scope[k].strip()
                        for k in ("doi", "country_code", "city"))
             or not all(type(scope[k]) in (int, float) and math.isfinite(scope[k])
