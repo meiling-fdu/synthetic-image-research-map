@@ -1376,6 +1376,13 @@ function restoreViewState(state) {
       }
     }
   }
+  // Resolve historical IDs even when the active target has no mapped papers.
+  const rawId = state.institution?.replace(/^id:/, "");
+  const targetId = canonicalInstitutionSearchIndex[rawId] ? rawId : institutionIdRedirects[rawId];
+  const target = canonicalInstitutionSearchIndex[targetId];
+  if (target && (rawId !== targetId || rawId === state.institution || !state.institutionLabel)) {
+    state = { ...state, institution: `id:${targetId}`, institutionLabel: target.canonical_name };
+  }
   if (state.institution) {
     activeInstitutionFilter = {
       identity: state.institution,
@@ -2283,7 +2290,7 @@ function buildCanonicalInstitutionResolver(aliases, canonicalIndex = {}, idRedir
     if (!canonical.name || !canonical.id) return;
     addName(alias.alias_name, canonical);
     addName(canonical.name, canonical);
-    if (canonical.id) byId.set(canonical.id, canonical);
+    if (!byId.has(canonical.id)) byId.set(canonical.id, canonical);
   });
   const byName = new Map();
   candidatesByName.forEach((candidates, key) => {
@@ -2292,7 +2299,7 @@ function buildCanonicalInstitutionResolver(aliases, canonicalIndex = {}, idRedir
   byName.delete("");
   Object.entries(idRedirects || {}).forEach(([sourceId, targetId]) => {
     const canonical = byId.get(String(targetId).trim());
-    if (canonical) byId.set(String(sourceId).trim(), canonical);
+    if (canonical && !byId.has(sourceId.trim())) byId.set(sourceId.trim(), canonical);
   });
   return { byName, byId };
 }
@@ -6847,6 +6854,22 @@ function displayDataset(normalizedData) {
       label: recordInstitution(record), paper: paperIdentity(record), context: id,
     });
   }
+  // A longer mapped name must not be the only choice for an active
+  // namesake without a marker. Select its ID even if it has zero results.
+  const mappedIds = new Set(records.map(record => record.institution_id));
+  const mappedPrefixes = new Set();
+  for (const id of mappedIds) {
+    const name = canonicalInstitutionSearchIndex[id]?.canonical_name || "";
+    for (let pos = name.indexOf(" "); pos >= 0; pos = name.indexOf(" ", pos + 1)) {
+      mappedPrefixes.add(name.slice(0, pos));
+    }
+  }
+  for (const [key, item] of Object.entries(canonicalInstitutionSearchIndex)) {
+    if (!mappedIds.has(key) && mappedPrefixes.has(item.canonical_name)) {
+      suggestions.push({ type: "Institutions", id: institutionIdentity({institution_id: key}),
+        label: item.canonical_name, filterOnly: true });
+    }
+  }
   keywordSuggestions.setEntries(suggestions);
   configureYearRange();
   configureVenueFilter();
@@ -7101,6 +7124,12 @@ moreFiltersToggle.addEventListener("click", () => {
 
 function selectKeywordSuggestion(entry) {
   if (keywordTimer !== null && entry.type !== "Authors") renderRecords();
+  if (entry.filterOnly) {
+    keywordFilter.value = "";
+    keywordSuggestions.close();
+    applyInstitutionFilter(entry.id, entry.label);
+    return;
+  }
   if (entry.type === "Authors") {
     keywordFilter.value = entry.label;
     keywordFilter.dispatchEvent(new Event("input", {bubbles: true}));

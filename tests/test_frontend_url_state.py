@@ -138,6 +138,8 @@ const resultsViewButtons = [
 let resultsView = 'papers';
 let explicitSortSelection = false;
 function syncFilterDropdownForSelect() {{}}
+const canonicalInstitutionSearchIndex = {{test: {{canonical_name: 'Example University'}}}};
+const institutionIdRedirects = {{legacy: 'test', test: 'other'}};
 let activeInstitutionFilter = null;
 let requestedPaperIdentity = '';
 let syncYears = 0;

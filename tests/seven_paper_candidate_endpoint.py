@@ -304,9 +304,23 @@ AFFILIATION_FILES = {
     "web/data/public_preview_map_data.json": "a8dfd33552203fb90642bfec3949dfbd70d83ebb2dc2afd8c262dec8a10278f7",
     "web/data/public_preview_papers.json": "7e6b6c9360050875ec62db262e7924790b15d2b7610f9c0865b412a785d89f68",
 }
-COUNTRY_FILES = {**PHASE_4A_FILES, **IDENTITY_FILES, **AFFILIATION_FILES}
+PHASE_4B3A = "d4558ccc393ac06afedceda6000821285e8acbda"
+REDIRECT_FILES = {
+    "web/index.html": "31fe82f21ae696438612da4fbb1e94006b6bf5b3885bea215c8f05e63cb3ede9",
+    "tests/test_candidate_affiliation_identity.py": "1651b5f7d35b73a50fb1bd113591de20531dbeba7c69b17e2b88dd5fcd65a56c",
+    "docs/key_paper_coverage_report.md": "6ace6a93ae810091a30bd2b9c749a45708f67e869c350a5d3e74b978b08ba364",
+    "docs/public_preview_report.md": "ae34aba075f2e4d30036cf04d85549e5b9ed258780d9404a1ade4680e55a0d5a",
+    "scripts/export_public_preview.py": "fe0b0eebb043df4459d02c17d16d7b5189d2b5a692ffd77ff70d3e1ea4fc00fd",
+    "tests/identity_browser.cjs": "dc29eb9e3cd63a803af085c7b13456ce4e9edfaf72f25546dfbbe1411d39373c",
+    "tests/test_frontend_url_state.py": "b8ca8fdd002c2668eaa97c47d3a826dee6e9777b214c5eeb2915259bf17b647b",
+    "tests/test_registry_redirects.py": "2a97f6a7eb455f5a94da6cc9f212ebbd1065bd2f356243ed6165175f2fe17d34",
+    "web/app.js": "9c6a1c6460bef35ffde575d1f363db612811e8e44d058637307d7f3359de8fd0",
+    "web/data/public_preview_map_data.json": "627d9de4be295c9cf1fd4e6a14ae7edb234275b11423fb4afe8e000ba77c74b6",
+    "web/data/public_preview_papers.json": "ee720f0b99e4958244a99509d1f448437406254543cc8f4c6239e1fcca17b840",
+}
+COUNTRY_FILES = {**PHASE_4A_FILES, **IDENTITY_FILES, **AFFILIATION_FILES, **REDIRECT_FILES}
 PERFORMANCE_FILES = {**PHASE_35_FILES, **{name: COUNTRY_FILES[name] for name in
-                                       ("web/app.js", "web/index.html")}}
+                                       ("web/app.js", "web/index.html", "tests/test_frontend_url_state.py")}}
 
 
 @lru_cache(maxsize=None)
@@ -339,17 +353,20 @@ def verify_performance_scope(root, changed):
         return {}
     phase_4a = {**PHASE_35_FILES, **PHASE_4A_FILES}
     phase_4b1 = {**phase_4a, **IDENTITY_FILES}
-    expected = {**phase_4b1, **AFFILIATION_FILES}
+    phase_4b3a = {**phase_4b1, **AFFILIATION_FILES}
+    expected = {**phase_4b3a, **REDIRECT_FILES}
     for commit, files in ((PHASE_TWO, PHASE_TWO_FILES), (PHASE_THREE, PHASE_THREE_FILES),
                           (PHASE_35, PHASE_35_FILES), (PHASE_4A, phase_4a),
-                          (PHASE_4B1, phase_4b1)):
+                          (PHASE_4B1, phase_4b1),
+                          (PHASE_4B3A, phase_4b3a)):
         if changed == ALLOWED_CHANGED | files.keys():
             assert git(root, 'rev-parse', 'HEAD').decode().strip() == commit, (
                 'Unauthorized literature successor changed-file scope')
             expected = files
             break
     else:
-        git(root, 'merge-base', '--is-ancestor', PHASE_4B1, 'HEAD')
+        git(root, 'merge-base', '--is-ancestor', PHASE_4B3A, 'HEAD')
+        git(root, 'merge-base', '--is-ancestor', PHASE_4B1, PHASE_4B3A)
         git(root, 'merge-base', '--is-ancestor', PHASE_4A, PHASE_4B1)
         git(root, 'merge-base', '--is-ancestor', PHASE_35, PHASE_4A)
         git(root, 'merge-base', '--is-ancestor', PHASE_THREE, PHASE_35)

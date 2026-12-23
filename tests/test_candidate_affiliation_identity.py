@@ -132,6 +132,11 @@ def test_public_search_csv_and_historical_marker():
         const suggestions = require("./web/keyword_suggestions.js");
         const data = require("./web/data/public_preview_map_data.json");
         const records = data.records;
+        const canonicalInstitutionSearchIndex = data.canonical_institution_search_index;
+        const institutionIdRedirects = data.institution_id_redirects;
+        const paris = "id:institution:6688d0d34a3ee58b";
+        assert.equal(restore({institution:paris}).institution,paris);
+        assert.equal(restore({institution:"id:institution:e0677ab73955e8f3"}).institution,paris);
         const rows = records.filter(r => searchTextMatchesTerms(
           recordInstitution(r).toLowerCase(), ["southeast", "university"]));
         const index = suggestions.build(rows.map(r => ({

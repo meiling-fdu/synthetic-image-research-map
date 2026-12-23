@@ -3332,13 +3332,13 @@ def institution_id_redirects(
         )
         for row in institutions if clean_text(row.get("institution_id"))
     }
-    direct = {
-        clean_text(row.get("previous_institution_id")): clean_text(row.get("institution_id"))
-        for row in audit_rows
-        if clean_text(row.get("action")) == "merge"
-        and clean_text(row.get("previous_institution_id"))
-        and clean_text(row.get("institution_id"))
-    }
+    direct: Dict[str, str] = {}
+    for row in audit_rows:
+        source = clean_text(row.get("previous_institution_id"))
+        target = clean_text(row.get("institution_id"))
+        if clean_text(row.get("action")) == "merge" and source and target:
+            if direct.setdefault(source, target) != target:
+                raise PreviewExportError(f"Conflicting institution merges: {source}")
     redirects: Dict[str, str] = {}
     for source in direct:
         # Exact-equivalent consolidation may remove the duplicate row after
@@ -3372,17 +3372,33 @@ def institution_id_redirects(
 
 def confirmed_alias_id_redirects(
     aliases: Sequence[Dict[str, str]],
+    institutions: Sequence[Dict[str, Any]] = (),
+    merges: Optional[Dict[str, str]] = None,
 ) -> Dict[str, str]:
-    """Map legacy deterministic alias IDs to their confirmed canonical IDs."""
-    redirects: Dict[str, str] = {}
+    """Combine legacy IDs and reviewed merges without overriding active IDs."""
+    active = {row["institution_id"] for row in institutions
+              if row.get("institution_status") == "active"}
+    redirects = dict(merges or {})
     for alias in aliases:
         alias_name = clean_text(alias.get("alias_name"))
         canonical_id = clean_text(alias.get("canonical_institution_id"))
         if not alias_name or not canonical_id:
             continue
         alias_id = stable_institution_id(alias_name)
-        if alias_id != canonical_id:
-            redirects[alias_id] = canonical_id
+        if alias_id == canonical_id:
+            continue
+        if alias_id in active:
+            raise PreviewExportError(f"Alias would redirect active institution: {alias_id}")
+        if redirects.setdefault(alias_id, canonical_id) != canonical_id:
+            raise PreviewExportError(f"Conflicting institution redirects: {alias_id}")
+    for source, target in redirects.items():
+        visited = {source}
+        while target in redirects:
+            if target in visited:
+                raise PreviewExportError(f"Institution redirect cycle: {source}")
+            visited.add(target)
+            target = redirects[target]
+        redirects[source] = target
     return redirects
 
 
@@ -3448,21 +3464,38 @@ def public_institution_aliases(
                 "alias_source": "legacy-canonical-name",
             })
     for rows in legacy_targets.values():
-        if len({row["canonical_institution_id"] for row in rows}) == 1:
-            candidates.append(rows[0])
+        candidates.extend(rows)
+
+    # Registry ownership is independent of how many papers currently cite it.
+    # A site review can describe a byline without owning its name globally.
+    active = {row["institution_id"]: row for row in institutions
+              if row.get("institution_status") == "active" and row.get("institution_id")}
     targets_by_alias: Dict[str, set[str]] = defaultdict(set)
+    for identity, row in active.items():
+        for name in (row.get("canonical_name"), institution_display_name(row),
+                     row.get("abbreviation")):
+            if name:
+                targets_by_alias[normalize_institution_lookup(name)].add(identity)
+    selected = {}
     for candidate in candidates:
-        targets_by_alias[normalize_institution_lookup(candidate["alias_name"])].add(
-            candidate["canonical_institution_id"]
-        )
+        name = candidate["alias_name"]
+        key = normalize_institution_lookup(name)
+        targets_by_alias[key].add(candidate["canonical_institution_id"])
+        owner = stable_institution_id(name)
+        if owner in active:
+            targets_by_alias[key].add(owner)
+        # Prefer explicitly reviewed aliases over derived compatibility names.
+        rank = {"institution-location-review": 1, "legacy-canonical-name": 2}
+        priority = (rank.get(candidate["alias_source"], 0), tuple(sorted(candidate.items())))
+        if key not in selected or priority < selected[key][0]:
+            selected[key] = (priority, candidate)
     result = []
-    seen = set()
-    for candidate in candidates:
-        alias_key = normalize_institution_lookup(candidate["alias_name"])
-        key = (alias_key, candidate["canonical_institution_id"])
-        if len(targets_by_alias[alias_key]) != 1 or key in seen:
+    for key, (_, candidate) in sorted(selected.items()):
+        targets = targets_by_alias[key]
+        if len(targets) != 1:
+            print(f"Institution alias requires review: {key} -> {sorted(targets)}",
+                  file=sys.stderr)
             continue
-        seen.add(key)
         result.append(candidate)
     return sorted(
         result,
@@ -3924,7 +3957,8 @@ def canonicalize_public_institutions(
             value.get("institution_id") or value.get("canonical_institution_id")
         )
         source_id = clean_text(value.get("source_institution_id"))
-        redirected_id = (id_redirects or {}).get(original_id, original_id)
+        redirected_id = (original_id if original_id in canonical_by_id else
+                         (id_redirects or {}).get(original_id, original_id))
         source_canonical = resolver.get(normalize_institution_lookup(source_name))
         if source_id:
             source_canonical = canonical_by_id.get(
@@ -3952,11 +3986,7 @@ def canonicalize_public_institutions(
                 raise PreviewExportError(f"Candidate institution requires review: {original_name}")
         if not canonical:
             canonical = name_canonical
-        if source_canonical and source_id and (
-            not canonical or source_canonical["id"] != canonical["id"]
-        ):
-            canonical = source_canonical
-        elif not id_canonical and source_canonical and (
+        if not id_canonical and source_canonical and (
             not canonical or source_canonical["id"] != canonical["id"]
         ):
             canonical = source_canonical
@@ -4908,19 +4938,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             institution_rows,
             institution_audit_rows,
         )
-        exported_id_redirects.update(
-            confirmed_alias_id_redirects(exported_aliases)
+        exported_id_redirects = confirmed_alias_id_redirects(
+            exported_aliases, institution_rows, exported_id_redirects
         )
-        # A global alias is search/provenance evidence, not permission to
-        # overwrite an institution explicitly selected by active curation.
-        active_institution_ids = {
-            clean_text(mapping.get("institution_id")) for mapping in curated_mappings
-            if clean_text(mapping.get("mapping_status")) == "active"
-        }
-        exported_id_redirects = {
-            source: target for source, target in exported_id_redirects.items()
-            if source not in active_institution_ids
-        }
         exported_hierarchy = public_institution_hierarchy(
             institution_hierarchy_rows,
             confirmed_location_rows,
