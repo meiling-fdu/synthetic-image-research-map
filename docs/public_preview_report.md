@@ -11,7 +11,7 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 | --- | --- |
 | dataset_type | mixed_candidate_and_curated_public_preview |
 | generated_from | OpenAlex candidate metadata and maintainer-confirmed curated mappings |
-| public_preview_generated_at | 2026-12-24T02:04:18Z |
+| public_preview_generated_at | 2026-12-24T07:57:43Z |
 | venue_type_order | ["conference", "journal", "preprint", "book"] |
 | warning | Contains automatically generated candidate records plus explicitly identified maintainer-confirmed curated markers. |
 
@@ -77,7 +77,7 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 | China | 759 |
 | United States | 196 |
 | Italy | 92 |
-| India | 56 |
+| India | 57 |
 | Germany | 44 |
 | South Korea | 40 |
 | Singapore | 33 |

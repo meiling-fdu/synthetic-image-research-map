@@ -397,7 +397,25 @@ TARGETED_FILES = {
     "web/data/public_preview_map_data.json": "4540990c1e435f0edde1c40e206d898a1d2f924e7ffb57b52dc339625c537763",
     "web/data/public_preview_papers.json": "24e8be65b4e711df4a636a0a103c6575fa31d736c3ace461a6632f7cbf5848e6"
 }
-COUNTRY_FILES = {**PHASE_4A_FILES, **IDENTITY_FILES, **AFFILIATION_FILES, **REDIRECT_FILES, **AMITY_FILES, **REVIEW_FILES, **TARGETED_FILES, "web/index.html": ARTWORK_FILES["web/index.html"]}
+LITERATURE_RELEASE = "95be6a38f6cd7b877b58666444c10c55eeabaeac"
+ROSTER_FILES = {
+    "data/curated/institution_aliases.csv": "dbdd242b58e8758dd6da85651d6e7ff182bebd9acbd46d651d77f510ed26364a",
+    "data/curated/institution_audit_log.csv": "ec8eb4bae69fb56f557dbde920e28cc95468933dace391ca64e9bb3c5ffb11b9",
+    "data/curated/institution_locations.csv": "ef1d399a7a597ccecd735af644ed6cd47777c3c9ebcc092213f7cee576543cb0",
+    "data/curated/institutions.csv": "618e1fd7c29ec42d6d0d00020a32c6f7309c1e8199591fc08b0f95f349381c7b",
+    "docs/key_paper_coverage_report.md": "6afb8a7ba934ab805f8c210717973805ffe7279068de42d41883b6beff79a9de",
+    "docs/public_preview_report.md": "2aee1c1dc9b032148d7c4a509046c3ca659f184f483216469f89a3fc95e405c5",
+    "scripts/candidate_identity.py": "90cb1f21795c1fb0e7ff503e3270693eeb54e8d69201c51fc42f7f2ab0234a03",
+    "scripts/export_public_preview.py": "7e8d12bdfd7133cbf139eda453e0f0b75f9a5f35214ef650cbf749c3f49bcb65",
+    "scripts/validate_curated_database.py": "ab6f074bf2977fa24957080a56c1d649cf4225a3305e0d1bb0029ef2f7d4f59f",
+    "tests/seven_paper_live_expectations.py": "ef357906a7f4e5a806112f060e0f626ff7fd75b6471210b541d9ace8412419fe",
+    "tests/test_candidate_rosters.py": "87c67446d602135fe4c892ccf9e1a9e158023c854704204d19d34a8c3b4bc3aa",
+    "tests/test_country_identity.py": "f4e9f933c08e81290aae19d0459d266bbfdb317cdb182cfed92908cb125c7acf",
+    "tests/test_targeted_literature.py": "a9b90f6f3b8dc32c6d40e01f10e2a98847597a39f09ad93efee4abc5cdc1ecc2",
+    "web/data/public_preview_map_data.json": "cff3159424ab46c2362a98c016a1b9f0a05b43c1e818cb259be841e60dfe1bfb",
+    "web/data/public_preview_papers.json": "ae59ca6e05e429ca7ed07196328c9f8d479b691c044dbac408429161ae3843ff"
+}
+COUNTRY_FILES = {**PHASE_4A_FILES, **IDENTITY_FILES, **AFFILIATION_FILES, **REDIRECT_FILES, **AMITY_FILES, **REVIEW_FILES, **TARGETED_FILES, **ROSTER_FILES, "web/index.html": ARTWORK_FILES["web/index.html"]}
 PERFORMANCE_FILES = {**PHASE_35_FILES, **ARTWORK_FILES, **{name: COUNTRY_FILES[name] for name in
                                        ("web/app.js", "web/index.html", "web/keyword_suggestions.js",
                                         "tests/test_frontend_keyword_suggestions.py", "tests/test_frontend_url_state.py")}}
@@ -437,21 +455,24 @@ def verify_performance_scope(root, changed):
     sorbonne = {**phase_4b3a, **REDIRECT_FILES}
     phase_4b3b = {**sorbonne, **AMITY_FILES}
     reviewed = {**phase_4b3b, **REVIEW_FILES}
-    expected = {**reviewed, **ARTWORK_FILES, **TARGETED_FILES}
+    literature = {**reviewed, **ARTWORK_FILES, **TARGETED_FILES}
+    expected = {**literature, **ROSTER_FILES}
     for commit, files in ((PHASE_TWO, PHASE_TWO_FILES), (PHASE_THREE, PHASE_THREE_FILES),
                           (PHASE_35, PHASE_35_FILES), (PHASE_4A, phase_4a),
                           (PHASE_4B1, phase_4b1),
                           (PHASE_4B3A, phase_4b3a),
                           (SORBONNE, sorbonne),
                           (PHASE_4B3B, phase_4b3b),
-                          (INSTITUTION_RELEASE, reviewed)):
+                          (INSTITUTION_RELEASE, reviewed),
+                          (LITERATURE_RELEASE, literature)):
         if changed == ALLOWED_CHANGED | files.keys():
             assert git(root, 'rev-parse', 'HEAD').decode().strip() == commit, (
                 'Unauthorized literature successor changed-file scope')
             expected = files
             break
     else:
-        git(root, 'merge-base', '--is-ancestor', INSTITUTION_RELEASE, 'HEAD')
+        git(root, 'merge-base', '--is-ancestor', LITERATURE_RELEASE, 'HEAD')
+        git(root, 'merge-base', '--is-ancestor', INSTITUTION_RELEASE, LITERATURE_RELEASE)
         git(root, 'merge-base', '--is-ancestor', PHASE_4B3B, INSTITUTION_RELEASE)
         git(root, 'merge-base', '--is-ancestor', SORBONNE, PHASE_4B3B)
         git(root, 'merge-base', '--is-ancestor', PHASE_4B3A, SORBONNE)

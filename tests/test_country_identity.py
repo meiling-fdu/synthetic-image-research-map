@@ -79,7 +79,7 @@ def test_public_pair_report_and_runtime():
     for site, index in zip(rows, links):
         assert site["country_code"] in bibliography[index]["aggregated_country_codes"]
         assert site["country"] in bibliography[index]["aggregated_country_names"]
-    for code, totals in {"DE": (44, 29, 39, 24), "IN": (56, 32, 54, 30), "NL": (8, 6, 5, 4)}.items():
+    for code, totals in {"DE": (44, 29, 39, 24), "IN": (57, 33, 54, 30), "NL": (8, 6, 5, 4)}.items():
         hits = [index for row, index in zip(rows, links) if row["country_code"] == code]
         published = [index for index in hits if is_formally_published(bibliography[index])]
         assert (len(hits), len(set(hits)), len(published), len(set(published))) == totals

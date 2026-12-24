@@ -15,6 +15,7 @@ from typing import DefaultDict, Dict, Iterable, List, Mapping, Sequence, Tuple
 
 try:
     from .candidate_identity import candidate_scope, reviewed_candidate_scope
+    from .curated_institutions import stable_institution_id
     from .country_normalization import country_identity_issue
     from .author_affiliation_reviews import ACTION as AUTHOR_REVIEW_ACTION, review_payload, review_mapping_conflicts
     from .curated_schema import (
@@ -60,6 +61,7 @@ try:
     from .curated_mappings import canonical_institution_authors, paper_identity_keys
 except ImportError:  # Support direct execution from the repository root.
     from candidate_identity import candidate_scope, reviewed_candidate_scope
+    from curated_institutions import stable_institution_id
     from country_normalization import country_identity_issue
     from author_affiliation_reviews import ACTION as AUTHOR_REVIEW_ACTION, review_payload, review_mapping_conflicts
     from curated_schema import (
@@ -1210,6 +1212,17 @@ def validate_institution_entities(
         inactive = any(
             ids.get(i, {}).get("institution_status") != "active" for i in (old_id, new_id)
         )
+        if candidate and "reviewed_institution" in candidate:
+            # An automatic source can have only a generated ID. Keep the
+            # missing-old-ID warning and require its exact name-derived key.
+            target = ids.get(new_id, {})
+            inactive = (
+                old_id != stable_institution_id(candidate["institution"])
+                or (old_id in ids and ids[old_id].get("institution_status") != "active")
+                or target.get("institution_status") != "active"
+                or target.get("canonical_name") != candidate["reviewed_institution"]
+                or new_id != stable_institution_id(candidate["reviewed_institution"])
+            )
         if candidate and (current_mapping or (requires_active and inactive)):
             add_issue(issues, "ERROR", "institution_audit_log.csv",
                       "Invalid candidate institution assignment", row_number)

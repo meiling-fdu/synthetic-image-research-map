@@ -125,3 +125,18 @@ CANONICAL_INSTITUTION_TYPE_TOTALS = plus(CANONICAL_INSTITUTION_TYPE_TOTALS, for_
 ACTIVE_CANONICAL_INSTITUTION_TYPE_TOTALS = plus(
     ACTIVE_CANONICAL_INSTITUTION_TYPE_TOTALS, for_new_institutions
 )
+
+# Two reviewed automatic credits now have registry entries. Both previously
+# contributed to the "other" filter. No paper or marker was added.
+CURRENT_REPOSITORY_BASELINE = plus(CURRENT_REPOSITORY_BASELINE, {
+    "total_institution_registry_rows": 2, "active_canonical_institutions": 2,
+    "institution_aliases": 5,
+})
+CANONICAL_INSTITUTION_STATUS_TOTALS = plus(CANONICAL_INSTITUTION_STATUS_TOTALS, {"active": 2})
+CANONICAL_INSTITUTION_TYPE_TOTALS = plus(CANONICAL_INSTITUTION_TYPE_TOTALS, {"university": 2})
+ACTIVE_CANONICAL_INSTITUTION_TYPE_TOTALS = plus(
+    ACTIVE_CANONICAL_INSTITUTION_TYPE_TOTALS, {"university": 2}
+)
+PUBLIC_PAPER_INSTITUTION_TYPE_TOTALS = plus(
+    PUBLIC_PAPER_INSTITUTION_TYPE_TOTALS, {"university": 2, "other": -2}
+)

@@ -83,7 +83,11 @@ def test_preserve_public_and_private():
         raw = (ROOT / path).read_bytes()
         site.validate_public_bytes(path, raw, private | {EXCLUSION})
         marker = path == site.MAP
-        rows = records(path)
+        # Authenticate the original four-paper transition at its published
+        # endpoint. test_candidate_rosters compares every live row to it.
+        release = "95be6a38f6cd7b877b58666444c10c55eeabaeac"
+        rows = json.loads(subprocess.check_output(
+            ["git", "show", release + ":" + path], cwd=ROOT))["records"]
         current = {key(r, marker): r for r in rows}
         assert len(current) == len(rows)
         for old in json.loads(before(path))["records"]:

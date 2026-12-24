@@ -75,6 +75,18 @@ def reviewed_candidate_scope(event):
                 or not re.fullmatch(r"openalex-candidate-[0-9a-f]{16}", retained)):
             raise ValueError("Invalid automatic credit removal")
         fields.add("retained_id")
+    elif event.get("action") == "mapping_replaced" and "reviewed_institution" in scope:
+        # DOI-only, single-credit candidates have no curated paper or mapping ID.
+        fields.update(("openalex_url", "reviewed_institution"))
+        new = event.get("new_authors", "").split("; ")
+        if (event["paper_id"] != "doi:" + scope["doi"]
+                or not re.fullmatch(r"https://openalex[.]org/W[0-9]+", scope.get("openalex_url", ""))
+                or not isinstance(scope["reviewed_institution"], str)
+                or not scope["reviewed_institution"].strip()
+                or not event.get("institution_id")
+                or (old != event["institution_id"]) != bool(event.get("location_id"))
+                or not all(name.strip() for name in new) or len(set(new)) != len(new)):
+            raise ValueError("Invalid reviewed candidate roster")
     elif event.get("action") == "mapping_replaced" and event.get("institution_id") == old:
         if event.get("location_id"):
             if event["previous_authors"] != event.get("new_authors"):

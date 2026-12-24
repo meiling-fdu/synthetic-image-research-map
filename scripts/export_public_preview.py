@@ -3844,6 +3844,59 @@ def preserve_candidate_source_names(records, previous_records):
                 record.update(names)
 
 
+def _apply_reviewed_roster(papers, records, event, scope, sites):
+    """Replay an explicit single-credit byline, never infer one from author count."""
+    doi = scope["doi"]
+    key = event["mapping_id"]
+    roster = [r for r in papers if normalize_doi(r.get("doi")) == doi]
+    pins = [r for r in records if r.get("id") == key or normalize_doi(r.get("doi")) == doi]
+    if not roster and not pins:
+        return
+    if len(roster) != 1 or len(pins) != 1 or pins[0].get("id") != key:
+        raise PreviewExportError(f"Expected one reviewed paper and marker: {key}")
+    paper, marker = roster[0], pins[0]
+    old, target = event["previous_institution_id"], event["institution_id"]
+    previous = event["previous_authors"].split("; ")
+    updated = event["new_authors"].split("; ")
+    name = scope["reviewed_institution"]
+    if old != stable_institution_id(scope["institution"]) or target != stable_institution_id(name):
+        raise PreviewExportError(f"Candidate roster identity changed: {key}")
+    source = {k: scope[k] for k in ("institution", "city", "country_code", "latitude", "longitude")}
+    source.update(institution_id=old, institution_authors=previous)
+    result = dict(source, institution=name, institution_id=target, institution_authors=updated)
+    location = event.get("location_id")
+    if location:
+        site = sites.get(location)
+        if not site or site["institution_id"] != target or site["institution"] != name:
+            raise PreviewExportError(f"Missing reviewed candidate location: {key}")
+        result.update(city=site["city"], country_code=site["country_code"],
+                      latitude=float(site["lat"]), longitude=float(site["lon"]))
+    actual = {k: marker.get(k) for k in source}
+    if (actual not in (source, result)
+            or (marker.get("location_id") or "") != (location if actual == result else "")):
+        raise PreviewExportError(f"Unexpected candidate site or authors: {key}")
+    for row in (paper, marker):
+        if (row.get("paper_id") or row.get("mapping_id") or row.get("source_institution_id")
+                or row.get("institution_source") != "automatic_fallback"
+                or row.get("openalex_url") != scope["openalex_url"]
+                or normalize_doi(row.get("doi")) != doi
+                or _record_authors(row) not in (previous, updated)
+                or any(a.get("institution_id") not in (old, target)
+                       for a in _affiliation_values(row))):
+            raise PreviewExportError(f"Conflicting candidate roster evidence: {key}")
+    marker.update(result, canonical_name=name, canonical_institution_name=name)
+    if location:
+        marker.update(location_id=location, country=site["country"], region=site["region"],
+                      region_code="", raw_country=site["country_code"], raw_country_code="")
+    # Discard only superseded derivatives. The regular detail builder uses
+    # the explicit ordered author list attached to the retained marker.
+    for row in (paper, marker):
+        row["authors"] = updated.copy()
+        for field in ("affiliations", "author_institution_affiliations",
+                      "author_affiliation_indices", "author_institution_indices"):
+            row.pop(field, None)
+
+
 def apply_candidate_reviews(papers, records, audits, locations):
     """Apply narrow publisher decisions after preservation, before rebuilding details."""
     sites = {r["location_id"]: r for r in locations if is_confirmed_location(r)}
@@ -3859,6 +3912,9 @@ def apply_candidate_reviews(papers, records, audits, locations):
         if key in seen:
             raise PreviewExportError(f"Conflicting candidate reviews: {key}")
         seen.add(key)
+        if "reviewed_institution" in scope:
+            _apply_reviewed_roster(papers, records, event, scope, sites)
+            continue
         paper_id = event["paper_id"]
         old = event["previous_institution_id"]
         previous = event["previous_authors"].split("; ")
