@@ -319,6 +319,10 @@ def _exact_reviewed_transition(
             _audit_value(audit, "previous_mapping_id")
             or _audit_value(audit, "mapping_id")
         ).casefold()
+        if (audit.get("evidence_source") == "publisher_candidate_review"
+                and (old_mapping or old.get("id") != evidence_mapping)):
+            closest_failure = "mapping_scope_mismatch"
+            continue
         if old_mapping and evidence_mapping != old_mapping:
             closest_failure = "mapping_scope_mismatch"
             continue

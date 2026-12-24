@@ -107,7 +107,8 @@ def historical_ops_release_tests(request):
                  if name not in builder.PUBLIC_FILES}
         from tests.seven_paper_candidate_endpoint import PERFORMANCE_FILES
         assert extra == {name for name in PERFORMANCE_FILES
-                         if name.startswith(('web/vendor/', 'web/assets/'))}
+                         if name.startswith(('web/vendor/', 'web/assets/'))
+                         and name not in builder.PUBLIC_FILES}
         assert set(request.module.site.PUBLIC_FILES) == set(builder.PUBLIC_FILES) | extra
         scoped.setattr(request.module, 'site', builder)
         scoped.setattr(request.module, 'ROOT', snapshot)
@@ -153,6 +154,7 @@ def historical_tier2_title_successor(request, monkeypatch):
     reviewed[exporter] = COUNTRY_FILES[exporter]
     country_paths = (
         'scripts/country_normalization.py', 'scripts/report_public_preview.py',
+        'scripts/curated_institutions.py', 'web/keyword_suggestions.js',
         'scripts/validate_curated_database.py', 'scripts/validate_public_preview.py',
     )
     for path in country_paths:
@@ -392,6 +394,38 @@ def historical_b505_regenerated_reports(request):
 
 
 @pytest.fixture(autouse=True)
+def historical_df40_exclusion(request, monkeypatch):
+    """Authenticate the restoration before checking the original closeout prefix."""
+    if request.node.nodeid != (
+        'tests/test_corpus_quality_batch_c_closeout.py::'
+        'test_one_durable_exclusion_and_review_decision_preserve_prior_decisions'
+    ):
+        return
+    import csv
+    import io
+    from tests.seven_paper_candidate_endpoint import git, verify
+
+    root = Path(__file__).resolve().parents[1]
+    verify(root)
+    raw = git(root, 'show', 'f239a36389698de52459eee5875111a23d4350d4:data/curated/paper_exclusions.csv')
+    prior = list(csv.DictReader(io.StringIO(raw.decode('utf-8-sig'))))
+    current = request.module.read_exclusion_rows()
+    old, = [r for r in prior if r['exclusion_id'] == 'exclusion-17cc5ae1bdcacbb2fc44c0bd12d68a46']
+    new = current[prior.index(old)]
+    assert new['paper_id'] == 'curated:823b2411b9ed183ad748'
+    assert old['is_active'] == 'true' and new['is_active'] == 'false'
+    assert new['restored_at'] and 'Table 19' in new['restore_note']
+    assert {k for k in old if old[k] != new[k]} == {
+        'paper_id', 'is_active', 'restored_at', 'restore_note'
+    }
+    # Reconstruct only this row for the frozen assertion. Every other row
+    # including T527 is checked against both the live and historical tables.
+    current[prior.index(old)] = old
+    assert current == prior
+    monkeypatch.setattr(request.module, 'read_exclusion_rows', lambda: current)
+
+
+@pytest.fixture(autouse=True)
 def historical_batch_c_closeout_counts(request):
     """Recompute the archived closeout totals on authenticated remote main."""
     if request.node.nodeid != (
@@ -561,7 +595,12 @@ def ops_release_operands(request, monkeypatch):
         check_scope(root)
         relative = node.split("::")[0]
         assert Path(request.module.__file__).resolve() == root / relative
-        if relative == "tests/test_public_site.py":
+        if relative == "tests/test_release_candidate_successor.py":
+            # The DF40 negative control now mutates the authenticated restored
+            # prefix. These two earlier OPS checks still require the old source.
+            from tests.seven_paper_candidate_endpoint import geography_predecessor
+            assert geography_predecessor(root, relative) == published(root, relative)
+        elif relative == "tests/test_public_site.py":
             # The direct URL test now checks the generated artifact too. Pin its
             # live source and verify the original OPS test before replay.
             from tests.seven_paper_candidate_endpoint import performance_predecessor
@@ -572,6 +611,7 @@ def ops_release_operands(request, monkeypatch):
         assert not git(checkout, "status", "--porcelain")
         monkeypatch.setattr(request.module, "ROOT", checkout)
     if node.endswith(("::test_status_and_type_totals_reconcile_their_declared_populations",
+                      "::test_references_still_use_stable_audited_ids",
                       "::test_audited_repository_counts_and_unique_ids")) and node.split("::")[0] in {
         "tests/test_repository_baseline.py", "tests/test_institution_type_audit.py"
     }:
@@ -609,6 +649,19 @@ def ops_b502_export_pair(request, monkeypatch):
     ops.authenticate(root)
 
 
+REVIEWED_ALIASES = "data/curated/institution_aliases.csv"
+
+
+def verify_alias_append(root):
+    """Require the locked OPS aliases, the exact successor and an unchanged prefix."""
+    from tests import ops_successor as ops
+    from tests.seven_paper_candidate_endpoint import geography_predecessor
+    prior = geography_predecessor(root, REVIEWED_ALIASES)
+    assert prior == ops.published(root, REVIEWED_ALIASES)
+    assert (root / REVIEWED_ALIASES).read_bytes().startswith(prior)
+    return prior
+
+
 @pytest.fixture(autouse=True)
 def ops_institution_history(request, monkeypatch):
     """Version the direct B5 file reads that bypass the endpoint's reader."""
@@ -626,7 +679,7 @@ def ops_institution_history(request, monkeypatch):
         selected = endpoint.OPS_REGISTRY
     else:
         path = request.node.callspec.params["path"]
-        if path not in (*endpoint.OPS_REGISTRY, "data/curated/institution_audit_log.csv"):
+        if path not in (*endpoint.OPS_REGISTRY, REVIEWED_ALIASES, "data/curated/institution_audit_log.csv"):
             return
         selected = (path,)
 
@@ -649,6 +702,9 @@ def ops_institution_history(request, monkeypatch):
         # Supply the independent, byte-identical published operand.
         from hashlib import sha256
         from tests.seven_paper_candidate_endpoint import COUNTRY_FILES, geography_predecessor
+        if path == REVIEWED_ALIASES:
+            assert observed == (root / path).read_bytes()
+            return verify_alias_append(root)
         if path in COUNTRY_FILES:
             assert observed == (root / path).read_bytes()
             observed = geography_predecessor(root, path)
@@ -677,7 +733,8 @@ def ops_earlier_institution_operands(request, monkeypatch):
     assert Path(request.module.__file__).resolve() == root / source
     assert (root / source).read_bytes() == ops.published(root, source)
     ops.authenticate(root)
-    paths = OPS_REGISTRY
+    verify_alias_append(root)
+    paths = (*OPS_REGISTRY, REVIEWED_ALIASES)
     inherited = request.module.ROOT
     if node == b402:
         assert isinstance(inherited, SelectedPaths) and inherited.paths == (MAPPINGS,)

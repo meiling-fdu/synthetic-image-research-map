@@ -340,9 +340,67 @@ AMITY_FILES = {
     "web/data/public_preview_papers.json": "6442b7de55223aa20d89e23e8c82853160d6e93c37211a1ad01943692f08afc9",
     "web/index.html": "584ff36a186dff54ad39ac2b5590a7c19a5f58f0d14560fa93e64cec64b76a83",
 }
-COUNTRY_FILES = {**PHASE_4A_FILES, **IDENTITY_FILES, **AFFILIATION_FILES, **REDIRECT_FILES, **AMITY_FILES}
-PERFORMANCE_FILES = {**PHASE_35_FILES, **{name: COUNTRY_FILES[name] for name in
-                                       ("web/app.js", "web/index.html", "tests/test_frontend_url_state.py")}}
+PHASE_4B3B = "f239a36389698de52459eee5875111a23d4350d4"
+REVIEW_FILES = {
+    "data/curated/institution_aliases.csv": "de66114e79d2bd4690642b049e4269faacbcc24cec9123bb642882615bf82e6a",
+    "data/curated/institution_audit_log.csv": "b959ae9b3b819470bc7356a29631428c74feb9ba2ab1ca183b35acb8348d4aae",
+    "data/curated/institutions.csv": "1bccf9364742bef2657c46c78070046d6947c05e0281671068d29c2ee117537f",
+    "data/processed/key_paper_coverage_report.csv": "ea688a8d6f3beb6fb80d97e18a631b762d83e8cbba1ce242540208d4f6a120e9",
+    "docs/key_paper_coverage_report.md": "104ef3db2c9cfbc334ae50326f89bad4fd36294bcad4be43133841d996cd94b1",
+    "docs/public_preview_report.md": "9ccd738a19f6946a828fc608f607f9c69ffcb1872c2bb4fb38e11380b67683e9",
+    "scripts/candidate_identity.py": "2c5498a4204ad2709d3559d6eca238cafe3e8859c682bf5702af589f76fee3a6",
+    "scripts/curated_institutions.py": "39cd02f622e54a597a956e1f41965c92dd41b6a21f2cb5c4005615b49b078d34",
+    "scripts/export_public_preview.py": "40fd15e4767092cc4bacd0c7f16386655fbd4c2da3963f28004784e092bcf269",
+    "scripts/public_export_guard.py": "cca5ade393848b35a7fdc55b1c7ea3a293b3800936a331c953204e8d6ed704a5",
+    "scripts/validate_curated_database.py": "5ad60a1a2d802e507f3786a6aad880d69a9bdd40420e8393332336cd6b1d714c",
+    "tests/conftest.py": "c92ab39a0afc069955ae2b270379f24d9758c3237257589357e9f8b71de0766b",
+    "tests/seven_paper_live_expectations.py": "ca1183735e661873e4bf1aca119e77252ed6343b5177ac5e2451a6771af9f814",
+    "tests/test_frontend_keyword_suggestions.py": "ff765e2f84f754a6654216243013a9a90b5c96372da53f6e1c2c108e446486a4",
+    "tests/test_scoped_candidate_reviews.py": "b21e83531832bc887c7cb7dcf50f5763fedced2f16148bc4b979b1c9781c2302",
+    "tests/test_verified_affiliations.py": "eea9acf0df7ca25ec9e27ebc43009985a0ca82d9c27e171a682742d0d85c7d05",
+    "web/app.js": "789851ea7effd3fad411f7f0c2ce9001366e21b255dc266d8dbdfc4af1e41e1c",
+    "web/data/public_preview_map_data.json": "fad399928549c609e5514108167f9b73ff3af3e340a8eaee7c20033c50f3ebf9",
+    "web/data/public_preview_papers.json": "14a17603ae36fcff0787167484a44ef77162bda7136df0e638a80734857649ff",
+    "web/index.html": "41ae55c1ce21ce5fb9d8dbd60c28b1e750ac8ff2fd32e8b10b5238ed275fe9bf",
+    "web/keyword_suggestions.js": "90b3f0ef09a43d6f10a9d9d74ee6c7b04333003086f7ef5febbb47e1a643e30c",
+}
+# The institution and artwork releases share the Amity parent. The merged
+# header keeps the artwork and both institution script version references.
+INSTITUTION_RELEASE = "eb6b1b0945e82188cf6fbe1c1c8dfc6b0f4cb031"
+ARTWORK_FILES = {
+    "index.html": "1bba42964c47da90c270483e2972ca22692d8531f1cf153f8ddf926beefa2633",
+    "web/assets/mark-216.webp": "88583626523de450641db2e479811b7342d1ebb46b0107e2b1f7e4866018f6f4",
+    "web/assets/mark-96.webp": "bcb5ed863768c40fc78456c8e68a4630687954910cfd67d05da798b9aff5ba15",
+    "web/assets/synthetic-image-forensics-mark.png": "f5403766e6fb661a7c41aab18d4ec5c00ac5d9a8d059b7483926caf732ef44a0",
+    "web/index.html": "cb30a962251d91627870f56f4980276f848190492514b64f51a2aeaaa3afeb86",
+    "web/methodology.html": "1cba7328a8cdfc06cfeffaed77bbc2842dca9bddb765af304bd49277a7beabbb",
+    "web/style.css": "ac74dd45276de666c31887d6d20b9a544c630894aa5fb7f29e4ce0035c8f5ef8"
+}
+TARGETED_FILES = {
+    "data/curated/author_institution_mappings.csv": "214645e9add59ba90da6395b145f797d925950b0c6c70f62b6cc3108ea7b6f6d",
+    "data/curated/institution_locations.csv": "b1d4fa0cd243268a313a3ada40330a00d5235daa62529f5a9b72565870d15c29",
+    "data/curated/institutions.csv": "8e6a8c83b86a4aab156465edda1ae1ba5b6f8ad1e2e4b13fc6f5e97a588efe3f",
+    "data/curated/paper_exclusions.csv": "84335ae843d81931c08360c5ba90fe6c74a2beb91201a052f58b60a08e10ae67",
+    "data/curated/paper_taxonomy.csv": "f36591f07b3c917418d62ac664cd1ceb422a2d9ed65f5321773df3fdbd846118",
+    "data/curated/papers.csv": "9c4bc5960fcb1cfe77c91c11cb827e40bc7cdd6709da14fa663629a786a9570f",
+    "data/curated/publication_details.json": "7441f667e1c44bfaed72110f034db94a1d946bafa3ef31d196c285572b7a49cd",
+    "data/curated/review_decisions.csv": "a091308a2239431f49c7ac847138641fb1ad1b4efb5a0b0dffb6932a79cf5e34",
+    "docs/key_paper_coverage_report.md": "777eca28763da40560e01c34dd18791c80fa02887820fca1de1f4712aa88bdeb",
+    "docs/public_preview_report.md": "f926800e26429bc802bbe4cc2b9dab330deb6e0a5bb5c8be7f1709b2a19ada83",
+    "docs/targeted_literature_2026_12_23.md": "e5c7a33fbb5219a12fe4dcb463ec265896258894251f387562b385e7ada89749",
+    "tests/conftest.py": "1abe6fc77a550e673ab7f9775eee28e3ad12200d6afff199dc04f4fa68a4b5d8",
+    "tests/seven_paper_live_expectations.py": "7cb268ab53186a4b72f713970a805a958ba9d6a63f0faca892da7e2d6f7cc2b6",
+    "tests/test_release_candidate_successor.py": "0d92359d71d31e00e6d706786cab5f01f61d08da249eba5c3ed8ec90a2d6e95a",
+    "tests/test_scoped_candidate_reviews.py": "16bb65e96eab009405e6d2db07c29536f446541556243c1c37cd08a245dbb482",
+    "tests/test_targeted_literature.py": "d28617c453090fd0e0e601675b170d4dda147e1326e74ca9f95a911de80e7518",
+    "tests/test_verified_affiliations.py": "95326fefcbf1bd73efd1e4e656a9833bdc59d219ab0973262b4720dbe404ac6d",
+    "web/data/public_preview_map_data.json": "4540990c1e435f0edde1c40e206d898a1d2f924e7ffb57b52dc339625c537763",
+    "web/data/public_preview_papers.json": "24e8be65b4e711df4a636a0a103c6575fa31d736c3ace461a6632f7cbf5848e6"
+}
+COUNTRY_FILES = {**PHASE_4A_FILES, **IDENTITY_FILES, **AFFILIATION_FILES, **REDIRECT_FILES, **AMITY_FILES, **REVIEW_FILES, **TARGETED_FILES, "web/index.html": ARTWORK_FILES["web/index.html"]}
+PERFORMANCE_FILES = {**PHASE_35_FILES, **ARTWORK_FILES, **{name: COUNTRY_FILES[name] for name in
+                                       ("web/app.js", "web/index.html", "web/keyword_suggestions.js",
+                                        "tests/test_frontend_keyword_suggestions.py", "tests/test_frontend_url_state.py")}}
 
 
 @lru_cache(maxsize=None)
@@ -377,19 +435,25 @@ def verify_performance_scope(root, changed):
     phase_4b1 = {**phase_4a, **IDENTITY_FILES}
     phase_4b3a = {**phase_4b1, **AFFILIATION_FILES}
     sorbonne = {**phase_4b3a, **REDIRECT_FILES}
-    expected = {**sorbonne, **AMITY_FILES}
+    phase_4b3b = {**sorbonne, **AMITY_FILES}
+    reviewed = {**phase_4b3b, **REVIEW_FILES}
+    expected = {**reviewed, **ARTWORK_FILES, **TARGETED_FILES}
     for commit, files in ((PHASE_TWO, PHASE_TWO_FILES), (PHASE_THREE, PHASE_THREE_FILES),
                           (PHASE_35, PHASE_35_FILES), (PHASE_4A, phase_4a),
                           (PHASE_4B1, phase_4b1),
                           (PHASE_4B3A, phase_4b3a),
-                          (SORBONNE, sorbonne)):
+                          (SORBONNE, sorbonne),
+                          (PHASE_4B3B, phase_4b3b),
+                          (INSTITUTION_RELEASE, reviewed)):
         if changed == ALLOWED_CHANGED | files.keys():
             assert git(root, 'rev-parse', 'HEAD').decode().strip() == commit, (
                 'Unauthorized literature successor changed-file scope')
             expected = files
             break
     else:
-        git(root, 'merge-base', '--is-ancestor', SORBONNE, 'HEAD')
+        git(root, 'merge-base', '--is-ancestor', INSTITUTION_RELEASE, 'HEAD')
+        git(root, 'merge-base', '--is-ancestor', PHASE_4B3B, INSTITUTION_RELEASE)
+        git(root, 'merge-base', '--is-ancestor', SORBONNE, PHASE_4B3B)
         git(root, 'merge-base', '--is-ancestor', PHASE_4B3A, SORBONNE)
         git(root, 'merge-base', '--is-ancestor', PHASE_4B1, PHASE_4B3A)
         git(root, 'merge-base', '--is-ancestor', PHASE_4A, PHASE_4B1)

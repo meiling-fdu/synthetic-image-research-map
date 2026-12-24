@@ -84,3 +84,44 @@ CANONICAL_INSTITUTION_TYPE_TOTALS = plus(CANONICAL_INSTITUTION_TYPE_TOTALS, {"un
 ACTIVE_CANONICAL_INSTITUTION_TYPE_TOTALS = plus(
     ACTIVE_CANONICAL_INSTITUTION_TYPE_TOTALS, {"university": 1}
 )
+
+# Register three existing public IDs. Two redundant credits leave the map.
+CURRENT_REPOSITORY_BASELINE = plus(CURRENT_REPOSITORY_BASELINE, {
+    "total_institution_registry_rows": 3, "active_canonical_institutions": 3,
+    "public_paper_institution_relationships": -2, "institution_aliases": 4,
+})
+CURRENT_CORPUS_COUNTS = plus(CURRENT_CORPUS_COUNTS, {
+    "relationship_rows": -2, "unique_paper_institution_pairs": -2,
+})
+CANONICAL_INSTITUTION_STATUS_TOTALS = plus(CANONICAL_INSTITUTION_STATUS_TOTALS, {"active": 3})
+REGISTERED_TYPES = {"university": 1, "research_unit": 2}
+CANONICAL_INSTITUTION_TYPE_TOTALS = plus(CANONICAL_INSTITUTION_TYPE_TOTALS, REGISTERED_TYPES)
+ACTIVE_CANONICAL_INSTITUTION_TYPE_TOTALS = plus(
+    ACTIVE_CANONICAL_INSTITUTION_TYPE_TOTALS, REGISTERED_TYPES
+)
+PUBLIC_PAPER_INSTITUTION_TYPE_TOTALS = plus(
+    PUBLIC_PAPER_INSTITUTION_TYPE_TOTALS, {"research_unit": 1, "other": -2}
+)
+
+# Three published detection papers, 7 + 3 + 2 verified institutions.
+CURRENT_REPOSITORY_BASELINE = plus(CURRENT_REPOSITORY_BASELINE, {
+    "public_unique_papers": 3, "public_map_source_papers": 3,
+    "public_papers_with_map": 3, "public_paper_institution_relationships": 12,
+    "total_institution_registry_rows": 2, "active_canonical_institutions": 2,
+})
+CURRENT_CORPUS_COUNTS = plus(CURRENT_CORPUS_COUNTS, {
+    "public": 3, "formal": 3, "mapped": 3, "relationship_rows": 12,
+    "unique_paper_institution_pairs": 12,
+})
+PUBLICATION_TYPE_TOTALS = plus(PUBLICATION_TYPE_TOTALS, {"conference": 3})
+TASK_TOTALS = plus(TASK_TOTALS, {"detection": 3})
+STATUS_ADDITIONS = plus(STATUS_ADDITIONS, {"published": 3})
+PUBLIC_PAPER_INSTITUTION_TYPE_TOTALS = plus(
+    PUBLIC_PAPER_INSTITUTION_TYPE_TOTALS, {"university": 3, "company": 2, "research_unit": 1}
+)
+CANONICAL_INSTITUTION_STATUS_TOTALS = plus(CANONICAL_INSTITUTION_STATUS_TOTALS, {"active": 2})
+for_new_institutions = {"university": 1, "research_unit": 1}
+CANONICAL_INSTITUTION_TYPE_TOTALS = plus(CANONICAL_INSTITUTION_TYPE_TOTALS, for_new_institutions)
+ACTIVE_CANONICAL_INSTITUTION_TYPE_TOTALS = plus(
+    ACTIVE_CANONICAL_INSTITUTION_TYPE_TOTALS, for_new_institutions
+)

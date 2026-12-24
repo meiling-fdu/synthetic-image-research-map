@@ -81,9 +81,10 @@ try:
         DEFAULT_AUDIT_PATH,
         DEFAULT_INSTITUTIONS_PATH,
         load_institutions,
+        shared_institution_terms,
     )
     from .institution_types import classify_institution_type, resolve_public_institution_type
-    from .candidate_identity import candidate_scope
+    from .candidate_identity import candidate_scope, reviewed_candidate_scope
     from .country_normalization import normalize_country_region, public_location_display
     from .paper_exclusions import (
         exclusions_with_curated_identities,
@@ -202,9 +203,10 @@ except ImportError:  # Direct execution from the scripts directory.
         DEFAULT_AUDIT_PATH,
         DEFAULT_INSTITUTIONS_PATH,
         load_institutions,
+        shared_institution_terms,
     )
     from institution_types import classify_institution_type, resolve_public_institution_type
-    from candidate_identity import candidate_scope
+    from candidate_identity import candidate_scope, reviewed_candidate_scope
     from country_normalization import normalize_country_region, public_location_display
     from paper_exclusions import (
         exclusions_with_curated_identities,
@@ -3475,7 +3477,7 @@ def public_institution_aliases(
     targets_by_alias: Dict[str, set[str]] = defaultdict(set)
     for identity, row in active.items():
         for name in (row.get("canonical_name"), institution_display_name(row),
-                     row.get("abbreviation")):
+                     row.get("abbreviation"), *shared_institution_terms(identity)):
             if name:
                 targets_by_alias[normalize_institution_lookup(name)].add(identity)
     selected = {}
@@ -3532,7 +3534,8 @@ def public_canonical_institution_search_index(
     }
     names_by_id: Dict[str, List[str]] = {
         institution_id: [
-            institution["canonical_name"], institution.get("abbreviation", "")
+            institution["canonical_name"], institution.get("abbreviation", ""),
+            *shared_institution_terms(institution_id),
         ]
         for institution_id, institution in active.items()
     }
@@ -3828,6 +3831,103 @@ def preserve_equal_record_key_order(
     return reordered
 
 
+def preserve_candidate_source_names(records, previous_records):
+    """Retain source spelling when replaying an otherwise identical canonical pin."""
+    prior = {r["id"]: r for r in previous_records
+             if r.get("id") and r.get("institution_source") == "automatic_fallback"
+             and r.get("source_institution") and r.get("source_institution_names")}
+    for record in records:
+        old = prior.get(record.get("id"))
+        if old and "source_institution" not in record and "source_institution_names" not in record:
+            names = {k: old[k] for k in ("source_institution", "source_institution_names")}
+            if {**record, **names} == old:
+                record.update(names)
+
+
+def apply_candidate_reviews(papers, records, audits, locations):
+    """Apply narrow publisher decisions after preservation, before rebuilding details."""
+    sites = {r["location_id"]: r for r in locations if is_confirmed_location(r)}
+    seen = set()
+    for event in audits:
+        try:
+            scope = reviewed_candidate_scope(event)
+        except ValueError as exc:
+            raise PreviewExportError(str(exc)) from exc
+        if scope is None:
+            continue
+        key = event["mapping_id"]
+        if key in seen:
+            raise PreviewExportError(f"Conflicting candidate reviews: {key}")
+        seen.add(key)
+        paper_id = event["paper_id"]
+        old = event["previous_institution_id"]
+        previous = event["previous_authors"].split("; ")
+        matches = [r for r in records if r.get("id") == key]
+        if not matches:
+            continue
+        marker = matches[0]
+        siblings = [r for r in [*papers, *records] if r.get("paper_id") == paper_id]
+        if (len(matches) != 1 or marker.get("paper_id") != paper_id
+                or any(normalize_doi(r.get("doi")) != scope["doi"] for r in siblings)
+                or marker.get("institution_id") != old
+                or marker.get("institution_source") != "automatic_fallback"
+                or marker.get("mapping_id") or marker.get("source_institution_id")):
+            raise PreviewExportError(f"Automatic relationship scope mismatch: {key}")
+        site_id = event.get("location_id")
+        site = sites.get(site_id)
+        if site_id and (not site or site["institution_id"] != old
+                        or site["country_code"] != scope["country_code"]):
+            raise PreviewExportError(f"Unconfirmed candidate site: {key}")
+        expected = {k: scope[k] for k in ("institution", "country_code", "city",
+                                          "latitude", "longitude")}
+        if marker.get("location_id"):
+            if not site or marker["location_id"] != site_id:
+                raise PreviewExportError(f"Unexpected candidate site: {key}")
+            expected.update(city=site["city"], latitude=float(site["lat"]),
+                            longitude=float(site["lon"]))
+        if any(marker.get(k) != value for k, value in expected.items()):
+            raise PreviewExportError(f"Automatic relationship evidence changed: {key}")
+        names = marker.get("institution_authors")
+        if names != previous and "author_position" not in scope:
+            raise PreviewExportError(f"Automatic relationship authors changed: {key}")
+        if "retained_id" in scope:
+            retained = [r for r in siblings if r.get("id") == scope["retained_id"]]
+            if (len(retained) != 1 or retained[0].get("institution_id") == old
+                    or retained[0].get("institution_authors") != previous
+                    or any(r is not marker and r.get("institution_id") == old for r in siblings)):
+                raise PreviewExportError(f"Missing independent retained credit: {key}")
+            records.remove(marker)
+            # Preserve old index numbers until the detail builder remaps the
+            # surviving superscripts. Never drop a coauthor's separate credit.
+            for r in siblings:
+                for field in ("author_institution_affiliations", "affiliations"):
+                    for entry in list(r.get(field) or []):
+                        if not isinstance(entry, dict) or entry.get("institution_id") != old:
+                            continue
+                        if entry.get("authors") and entry["authors"] != previous:
+                            raise PreviewExportError(f"Additional author on removed credit: {key}")
+                        r[field].remove(entry)
+        elif site:
+            marker.update(location_id=site_id, city=site["city"], region=site["region"],
+                          latitude=float(site["lat"]), longitude=float(site["lon"]))
+        else:
+            updated = event["new_authors"].split("; ")
+            position = scope["author_position"] - 1
+            replacement = next(b for a, b in zip(previous, updated) if a != b)
+            roster = [r for r in papers if r.get("paper_id") == paper_id]
+            if (names not in (previous, updated) or len(roster) != 1
+                    or position >= len(_record_authors(roster[0]))
+                    or _record_authors(roster[0])[position] != replacement):
+                raise PreviewExportError(f"Publisher byline mismatch: {key}")
+            marker["institution_authors"] = updated
+            for r in siblings:
+                for entry in r.get("author_institution_affiliations", []):
+                    if entry.get("institution_id") == old:
+                        if entry.get("authors") not in (previous, updated):
+                            raise PreviewExportError(f"Unexpected candidate authors: {key}")
+                        entry["authors"] = updated
+
+
 def apply_candidate_identities(records, audits, institutions, locations=()):
     """Bind a reviewed candidate before name resolution, including preserved copies."""
     active = {row["institution_id"]: row for row in institutions
@@ -3933,6 +4033,8 @@ def canonicalize_public_institutions(
         add_resolver_name(canonical["name"], canonical)
         add_resolver_name(canonical.get("canonical_name"), canonical)
         add_resolver_name(canonical.get("abbreviation"), canonical)
+        for term in shared_institution_terms(canonical["id"]):
+            add_resolver_name(term, canonical)
     for alias in aliases:
         canonical_id = clean_text(alias.get("canonical_institution_id"))
         registered = canonical_by_id.get(canonical_id, {})
@@ -5058,6 +5160,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             confirmed_location_rows, institution_rows, exported_id_redirects,
         )
 
+        apply_candidate_reviews(integrated_papers, integrated_maps, institution_audit_rows,
+                                confirmed_location_rows)
+
         # Preservation can reintroduce older fallback markers after the first
         # integration pass. Synchronize at the final merged shape so those
         # relationships inherit the canonical paper's reviewed type instead
@@ -5185,6 +5290,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 + "; ".join(row["title"] for row in consistency["mismatches"])
             )
         preserve_equal_record_key_order(integrated_papers, previous_papers)
+        preserve_candidate_source_names(integrated_maps, previous_maps)
         preserve_equal_record_key_order(integrated_maps, previous_maps)
         assert_public_mapping_projection(integrated_maps, curated_mappings)
         assert_public_mapping_projection(integrated_papers, curated_mappings)

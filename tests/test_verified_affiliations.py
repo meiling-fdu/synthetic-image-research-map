@@ -57,7 +57,10 @@ def test_scope_and_replayed_candidate_precedence(corpus):
     # subsequent Amity split against the published affiliation release.
     amity = {"curated:33bd6349b5be2bb00bbd", "curated:5f78c98d7638d38894e9",
              "curated:e523c83dfd233af9e91c", "curated:616984c24ff3792431e6"}
-    for kind, (before, after) in zip(("papers", "map_data"), corpus):
+    for kind, (before, live) in zip(("papers", "map_data"), corpus):
+        after = records(kind, "f239a36389698de52459eee5875111a23d4350d4")
+        assert [r for r in live if r.get("paper_id") in amity] == [
+            r for r in after if r.get("paper_id") in amity]
         released = records(kind, "d4558ccc393ac06afedceda6000821285e8acbda")
         assert [r for r in before if r.get("doi") not in BYLINES] == [
             r for r in released if r.get("doi") not in BYLINES]
@@ -65,7 +68,8 @@ def test_scope_and_replayed_candidate_precedence(corpus):
         assert [r.get("id") for r in released] == [r.get("id") for r in after]
         assert {r.get("paper_id") for r, current in zip(released, after)
                 if r != current} == amity
-    assert [p.get("doi") for p in old] == [p.get("doi") for p in papers]
+    assert [p.get("doi") for p in old] == [
+        p.get("doi") for p in records("papers", "f239a36389698de52459eee5875111a23d4350d4")]
     # Replay the stale automatic evidence, including fragments and the city
     # homonym, through the same precedence gate as the incremental exporter.
     selected = [dict(p) for p in old if p.get("doi") in BYLINES]

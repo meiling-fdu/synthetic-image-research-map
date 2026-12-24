@@ -11,7 +11,7 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 | --- | --- |
 | dataset_type | mixed_candidate_and_curated_public_preview |
 | generated_from | OpenAlex candidate metadata and maintainer-confirmed curated mappings |
-| public_preview_generated_at | 2026-12-23T00:59:55Z |
+| public_preview_generated_at | 2026-12-24T02:04:18Z |
 | venue_type_order | ["conference", "journal", "preprint", "book"] |
 | warning | Contains automatically generated candidate records plus explicitly identified maintainer-confirmed curated markers. |
 
@@ -19,13 +19,13 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 
 | Metric | Count |
 | --- | ---: |
-| Map records | 1439 |
-| Unique mapped papers | 631 |
+| Map records | 1449 |
+| Unique mapped papers | 634 |
 | Unique institutions | 560 |
 | Countries | 44 |
-| arXiv/preprint records | 801 |
-| Records with DOI | 1135 |
-| Records with venue | 1435 |
+| arXiv/preprint records | 813 |
+| Records with DOI | 1138 |
+| Records with venue | 1445 |
 | Records missing venue | 4 |
 | Records missing paper URL | 0 |
 | Records missing institution | 0 |
@@ -36,7 +36,7 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 
 | Task | Records |
 | --- | ---: |
-| detection | 579 |
+| detection | 582 |
 | source_attribution | 84 |
 | localization | 37 |
 
@@ -45,9 +45,9 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 | Year | Records |
 | --- | ---: |
 | 2027 | 5 |
-| 2026 | 261 |
+| 2026 | 262 |
 | 2025 | 172 |
-| 2024 | 98 |
+| 2024 | 100 |
 | 2023 | 41 |
 | 2022 | 16 |
 | 2021 | 16 |
@@ -59,29 +59,29 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 
 | Venue | Records |
 | --- | ---: |
-| IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) | 53 |
+| IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) | 54 |
 | Advances in Neural Information Processing Systems (NeurIPS) | 28 |
 | International Conference on Machine Learning (ICML) | 28 |
 | AAAI Conference on Artificial Intelligence (AAAI) | 24 |
 | European Conference on Computer Vision (ECCV) | 19 |
 | ACM International Conference on Multimedia (ACM MM) | 18 |
 | International Conference on Learning Representations (ICLR) | 18 |
+| IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) · Workshop | 16 |
 | IEEE/CVF International Conference on Computer Vision (ICCV) | 16 |
-| IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) · Workshop | 15 |
 | IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP) | 13 |
 
 ## Top Countries
 
 | Country | Records |
 | --- | ---: |
-| China | 756 |
-| United States | 189 |
+| China | 759 |
+| United States | 196 |
 | Italy | 92 |
 | India | 56 |
 | Germany | 44 |
-| South Korea | 39 |
+| South Korea | 40 |
 | Singapore | 33 |
-| France | 31 |
+| France | 30 |
 | United Kingdom | 30 |
 | Australia | 25 |
 
@@ -104,7 +104,7 @@ Unique mapped papers are matched to `web/data/public_preview_papers.json` using 
 
 | Confidence | Records |
 | --- | ---: |
-| high | 1359 |
+| high | 1369 |
 | medium | 80 |
 
 ## Potential quality issues

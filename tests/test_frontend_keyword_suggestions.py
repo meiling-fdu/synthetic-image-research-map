@@ -51,8 +51,20 @@ key('ArrowDown'); key('Enter'); const selected=chosen[0];
 key('ArrowUp'); const last=input.attrs['aria-activedescendant'];
 key('Escape'); const escaped=list.hidden && !input.attrs['aria-activedescendant'];
 input.value=''; input.handlers.input({}); const cleared=list.hidden;
-console.log(JSON.stringify({freeText,selected,last,escaped,cleared}));
+controller.setEntries([
+ {type:'Institutions',id:'beijing',label:'Beijing Institute of Technology',exactTerms:['bit']},
+ {type:'Institutions',id:'mesra',label:'Birla (BIT)',exactTerms:['bit']},
+ {type:'Institutions',id:'other',label:'BITS Pilani'},
+]);
+input.value='BiT'; input.handlers.input({});
+const options=list.querySelectorAll();
+const labels=options.map(n=>n.textContent || n.children.map(c=>c.textContent || c).join(''));
+input.value='orbit'; input.handlers.input({});
+console.log(JSON.stringify({freeText,selected,last,escaped,cleared,labels,unrelated:list.hidden}));
 ''')
+        self.assertEqual(result.pop("labels"),
+                         ["Beijing Institute of Technology", "Birla (BIT)", "BITS Pilani"])
+        self.assertTrue(result.pop("unrelated"))
         self.assertEqual(result, dict(freeText=True, selected='a', last='keyword-suggestion-1', escaped=True, cleared=True))
 
     def test_routes_reuse_selection_and_keyword_pipeline(self):

@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from typing import DefaultDict, Dict, Iterable, List, Mapping, Sequence, Tuple
 
 try:
-    from .candidate_identity import candidate_scope
+    from .candidate_identity import candidate_scope, reviewed_candidate_scope
     from .country_normalization import country_identity_issue
     from .author_affiliation_reviews import ACTION as AUTHOR_REVIEW_ACTION, review_payload, review_mapping_conflicts
     from .curated_schema import (
@@ -59,7 +59,7 @@ try:
     from .curated_schema_migrations import migrate_obsolete_location_schema
     from .curated_mappings import canonical_institution_authors, paper_identity_keys
 except ImportError:  # Support direct execution from the repository root.
-    from candidate_identity import candidate_scope
+    from candidate_identity import candidate_scope, reviewed_candidate_scope
     from country_normalization import country_identity_issue
     from author_affiliation_reviews import ACTION as AUTHOR_REVIEW_ACTION, review_payload, review_mapping_conflicts
     from curated_schema import (
@@ -1202,13 +1202,15 @@ def validate_institution_entities(
         # Automatic candidates have no trusted mapping row. Authenticate their
         # separate scope here and require an exact source match during export.
         try:
-            candidate = candidate_scope(audit)
+            candidate = candidate_scope(audit) or reviewed_candidate_scope(audit)
         except ValueError as error:
             add_issue(issues, "ERROR", "institution_audit_log.csv", str(error), row_number)
             candidate = None
-        if candidate and (current_mapping or any(
+        requires_active = audit.get("action") != "mapping_removed"
+        inactive = any(
             ids.get(i, {}).get("institution_status") != "active" for i in (old_id, new_id)
-        )):
+        )
+        if candidate and (current_mapping or (requires_active and inactive)):
             add_issue(issues, "ERROR", "institution_audit_log.csv",
                       "Invalid candidate institution assignment", row_number)
         if not candidate and current_mapping is None and clean(audit.get("action")) != "mapping_removed":

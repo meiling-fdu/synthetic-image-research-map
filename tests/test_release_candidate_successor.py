@@ -84,6 +84,15 @@ def test_changed_historical_prefix_fails_immutability_guard(monkeypatch, relativ
     original = Path.read_bytes
     baseline = successor.baseline_bytes(str(ROOT), relative)
 
+    if relative == successor.EXCLUSIONS:
+        # DF40 was restored inside this prefix. Authenticate the exact live
+        # bytes before injecting corruption into the original final row.
+        from tests.seven_paper_candidate_endpoint import TARGETED_FILES, sha
+        assert sha(original(target)) == TARGETED_FILES[relative]
+        old = subprocess.check_output(["git", "show", "f239a36:" + relative], cwd=ROOT)
+        assert old.startswith(baseline)
+        baseline = b"".join(original(target).splitlines(True)[:len(baseline.splitlines())])
+
     def changed(path):
         raw = original(path)
         if Path(path).resolve() == target:
