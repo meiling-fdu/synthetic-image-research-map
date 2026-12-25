@@ -421,6 +421,51 @@ PERFORMANCE_FILES = {**PHASE_35_FILES, **ARTWORK_FILES, **{name: COUNTRY_FILES[n
                                         "tests/test_frontend_keyword_suggestions.py", "tests/test_frontend_url_state.py")}}
 
 
+# Phase 5A reviewed files and original normalized local gate digest.
+ROSTER_RELEASE = 'ceb3cf51ffeee116bbccd321b0398e59f2267e8c'
+VISITS_FILES = {
+    'tests/test_frontend_performance.py': '3ee3b744ff52d59ee14e2cd4c6725ead94c8524ca167439c8bec9ab7d7e75617',
+    'scripts/build_public_site.py': '14ee3943e05a682620c8ed984ac741514a772c7ce1fcdfb88d240186c7913530',
+    'web/index.html': '883001bed87fa6aa68fb08971af64fa4c2785eccea096d24d0223de24f0512d0',
+    'web/assets/research-map-visits.js': '1165af9adcfad83845f540b2f5a01bbc8c0e844ce0bffefd1d537813cb68383b',
+    'tests/map_visits.cjs': 'c4cbf3d13eca87beb23d1548b2e32ad561ab0ed337c46009d680d6647e69c1b0',
+    'tests/test_map_visits.py': 'cce27be007bae8bb25a0ef7691bdfb06cfc7944dfc1b506405da095ed6b3af50',
+}
+GATE = 'tests/seven_paper_candidate_endpoint.py'
+GATE_DIGEST = '6a795aaa883bf94c34e6bf20bd6442a4ea6a40d170a13ac29773e02d0b3c8d25'
+RELEASE_GATE_DIGEST = '0570e2bbf6ba00809d2854516a93b6253beff5463d1ffb4634a0cf0fea8d9389'
+PERFORMANCE_FILES = {**PERFORMANCE_FILES, **VISITS_FILES}
+
+
+def verify_visits_successor(root):
+    """Bind the direct release to its parent, complete delta and reviewed blobs."""
+    head = git(root, 'rev-parse', 'HEAD').decode().strip()
+    scope = VISITS_FILES.keys() | {GATE}
+    tracked = set(git(root, 'diff', '--name-only', 'HEAD').decode().splitlines())
+    new = set(git(root, 'ls-files', '--others', '--exclude-standard').decode().splitlines())
+    new -= verified_staging_paths(root) | {'ci-results/pytest.xml', 'ci-results/fr3-policy.json'}
+    assert not git(root, 'diff', '--cached', '--name-only')
+    gate = root / GATE
+    assert gate.resolve() == gate
+    raw = gate.read_bytes()
+    # Normalize only this release's self-reference. Keep the Phase 5A pin intact.
+    assert raw.count(RELEASE_GATE_DIGEST.encode()) == 1
+    assert sha(raw.replace(RELEASE_GATE_DIGEST.encode(), b'0' * 64)) == RELEASE_GATE_DIGEST
+    if head == ROSTER_RELEASE:
+        assert tracked | new == scope, 'Unauthorized visits changed-file scope'
+    else:
+        assert git(root, 'show', '-s', '--format=%P', head).decode().split() == [ROSTER_RELEASE]
+        assert not new, 'Unauthorized visits changed-file scope'
+        assert not tracked, 'Unauthorized current change: ' + str(sorted(tracked))
+        delta = git(root, 'diff', '--no-renames', '--name-only', ROSTER_RELEASE, head)
+        assert set(delta.decode().splitlines()) == scope, 'Unauthorized visits changed-file scope'
+        for name, digest in {**VISITS_FILES, GATE: sha(raw)}.items():
+            assert git(root, 'ls-tree', head, '--', name).startswith(b'100644 blob '), name
+            assert sha(git(root, 'show', head + ':' + name)) == digest, name
+    for name in ('scripts/build_public_site.py', 'web/index.html', 'tests/test_frontend_performance.py'):
+        assert sha(git(root, 'show', ROSTER_RELEASE + ':' + name)) == {**PHASE_35_FILES, **ARTWORK_FILES}[name]
+
+
 @lru_cache(maxsize=None)
 def phase_35_bytes(root, name):
     return git(root, 'show', PHASE_35 + ':' + name)
@@ -480,6 +525,9 @@ def verify_performance_scope(root, changed):
         git(root, 'merge-base', '--is-ancestor', PHASE_4A, PHASE_4B1)
         git(root, 'merge-base', '--is-ancestor', PHASE_35, PHASE_4A)
         git(root, 'merge-base', '--is-ancestor', PHASE_THREE, PHASE_35)
+    if 'web/assets/research-map-visits.js' in changed:
+        verify_visits_successor(root)
+        expected = {**expected, **VISITS_FILES}
     assert changed == ALLOWED_CHANGED | expected.keys(), (
         'Unauthorized literature successor changed-file scope')
     git(root, 'merge-base', '--is-ancestor', PHASE_TWO, 'HEAD')

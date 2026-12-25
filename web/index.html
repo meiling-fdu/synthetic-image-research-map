@@ -121,6 +121,10 @@
         <p id="data-updated" class="header-data-updated" aria-live="polite" hidden>
           Last updated: <time id="data-updated-time"></time>
         </p>
+        <details id="map-visits" class="header-data-updated" style="visibility:hidden; min-height:1.3em; white-space:normal; max-width:14em; overflow-wrap:anywhere">
+          <summary aria-describedby="visits-note" style="cursor:pointer; list-style:none; text-decoration:underline dotted"></summary>
+          <span id="visits-note">GoatCounter counts visits since <time></time> (UTC), once per session for this map. This periodically refreshed total excludes explicit preview and OpenAlex modes and does not measure unique people. No searches or filters are sent. Only an external referring origin may be shared.</span>
+        </details>
       </div>
       </div>
     </header>
@@ -599,5 +603,6 @@
       </span>
     </footer>
 
+    <script async fetchpriority="low" src="assets/research-map-visits.js?v=1165af9adcfad838"></script>
   </body>
 </html>

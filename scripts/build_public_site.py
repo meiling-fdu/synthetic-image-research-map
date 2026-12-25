@@ -33,6 +33,7 @@ PUBLIC_FILES = (
     "index.html", "CITATION.cff",
     "docs/data_collection.md", "docs/data_schema.md", "docs/public_preview_report.md",
     "web/index.html", "web/methodology.html", "web/style.css", "web/app.js",
+    "web/assets/research-map-visits.js",
     "web/assets/synthetic-image-forensics-mark.png",
     "web/assets/mark-96.webp", "web/assets/mark-216.webp",
     "web/vendor/leaflet-1.9.4/leaflet.css", "web/vendor/leaflet-1.9.4/leaflet.js",

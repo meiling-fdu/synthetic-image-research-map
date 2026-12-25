@@ -11,7 +11,12 @@ from tests.seven_paper_candidate_endpoint import verify
 
 
 def test_frontend_assets_are_current_and_allowlisted():
-    assert len(PUBLIC_FILES) == len(set(PUBLIC_FILES)) == 32
+    visits = "web/assets/research-map-visits.js"
+    legacy = [name for name in PUBLIC_FILES if name != visits]
+    assert len(legacy) == len(set(legacy)) == 32
+    assert sha256("\n".join(legacy).encode()).hexdigest() == (
+        "8e9511065ec8616948d3d762abf98395875b1396c89faac664932bd301cc1fec")
+    assert PUBLIC_FILES.count(visits) == 1
     for name in ("index.html", "methodology.html"):
         html = (WEB / name).read_text()
         assert versioned_html(html) == html
@@ -31,6 +36,7 @@ def test_frontend_assets_are_current_and_allowlisted():
 
 
 @pytest.mark.parametrize("name", ["web/app.js", "scripts/build_public_site.py",
+                                  "web/index.html", "web/assets/research-map-visits.js",
                                   "web/vendor/leaflet-1.9.4/leaflet.css"])
 def test_unapproved_performance_edits_rejected(name, monkeypatch):
     read = Path.read_bytes
