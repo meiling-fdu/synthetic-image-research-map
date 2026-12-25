@@ -57,7 +57,7 @@
     <script id="leaflet-script" async src="vendor/leaflet-1.9.4/leaflet.js"
       integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
       crossorigin="" onerror="this.dataset.failed='true'"></script>
-    <link rel="stylesheet" href="style.css?v=ac74dd45276de666">
+    <link rel="stylesheet" href="style.css?v=fdbe7f2d21e158ee">
     <script defer src="title_markup.js?v=2c79296b55f1473d"></script>
     <script defer src="paper_details_helpers.js?v=d780d59530ec69b6"></script>
     <script defer src="paper_link_helpers.js?v=c86261c05b557859"></script>
@@ -121,10 +121,6 @@
         <p id="data-updated" class="header-data-updated" aria-live="polite" hidden>
           Last updated: <time id="data-updated-time"></time>
         </p>
-        <details id="map-visits" class="header-data-updated" style="visibility:hidden; min-height:1.3em; white-space:normal; max-width:14em; overflow-wrap:anywhere">
-          <summary aria-describedby="visits-note" style="cursor:pointer; list-style:none; text-decoration:underline dotted"></summary>
-          <span id="visits-note">GoatCounter counts visits since <time></time> (UTC), once per session for this map. This periodically refreshed total excludes explicit preview and OpenAlex modes and does not measure unique people. No searches or filters are sent. Only an external referring origin may be shared.</span>
-        </details>
       </div>
       </div>
     </header>
@@ -343,8 +339,8 @@
       <div class="map-column">
         <section id="research-map" class="map-panel" aria-label="Research Map" tabindex="-1">
           <div class="map-summary">
-            <div class="dataset-overview" aria-label="Filtered data overview" aria-describedby="dataset-statistics-note">
-              <dl class="dataset-statistics" aria-live="polite">
+            <div class="dataset-overview">
+              <dl class="dataset-statistics" aria-live="polite" aria-label="Filtered data overview" aria-describedby="dataset-statistics-note">
                 <div>
                   <dt>Institution Records</dt>
                   <dd id="dataset-record-count">0</dd>
@@ -361,6 +357,13 @@
                   <dt>Countries</dt>
                   <dd id="dataset-country-count">0</dd>
                 </div>
+              </dl>
+              <dl class="map-views" id="map-visits" aria-label="Whole map">
+                <dt>
+                  <button type="button" id="map-views-label" aria-describedby="map-views-note">Map Views</button>
+                  <span id="map-views-note" role="tooltip">Cumulative page views of this research map. Updated periodically. Filters do not change this total.</span>
+                </dt>
+                <dd id="map-views-value" aria-live="polite" aria-atomic="true">—</dd>
               </dl>
             </div>
             <div class="map-status-row">
@@ -603,6 +606,6 @@
       </span>
     </footer>
 
-    <script async fetchpriority="low" src="assets/research-map-visits.js?v=1165af9adcfad838"></script>
+    <script async fetchpriority="low" src="assets/research-map-visits.js?v=3d3378c9378ee513"></script>
   </body>
 </html>

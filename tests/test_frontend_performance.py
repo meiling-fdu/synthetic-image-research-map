@@ -37,6 +37,8 @@ def test_frontend_assets_are_current_and_allowlisted():
 
 @pytest.mark.parametrize("name", ["web/app.js", "scripts/build_public_site.py",
                                   "web/index.html", "web/assets/research-map-visits.js",
+                                  "web/style.css", "web/methodology.html", "tests/map_visits.cjs",
+                                  "tests/test_map_visits.py", "tests/test_frontend_performance.py",
                                   "web/vendor/leaflet-1.9.4/leaflet.css"])
 def test_unapproved_performance_edits_rejected(name, monkeypatch):
     read = Path.read_bytes

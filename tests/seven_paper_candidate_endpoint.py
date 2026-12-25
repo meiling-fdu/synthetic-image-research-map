@@ -437,6 +437,44 @@ RELEASE_GATE_DIGEST = '0570e2bbf6ba00809d2854516a93b6253beff5463d1ffb4634a0cf0fe
 PERFORMANCE_FILES = {**PERFORMANCE_FILES, **VISITS_FILES}
 
 
+
+# Authenticate the Map Views candidate or its direct committed successor,
+# then replay the original visits release from its immutable Git objects.
+VISITS_RELEASE = '2780c872397d1b4eb36097a415389ca210c29229'
+VIEWS_FILES = {
+    'web/index.html': 'f509f0657072e5902804802018db5410061e0f911241d6522c299a6f1f6cbd38',
+    'web/style.css': 'fdbe7f2d21e158ee4508cf7a78d4f1f20a06b1e5ceb30aee5e23dce6a0997d90',
+    'web/methodology.html': '1f990a76ae528427efc331c7fc0961dcdeb756dd0ec3474430dc1a261c5860b2',
+    'web/assets/research-map-visits.js': '3d3378c9378ee513e6628cf34e591a3b1bf92f321698f04bde9960815242ef76',
+    'tests/map_visits.cjs': '891f093cd79a42e0785cdcbed24d3718d8a322b60bbdbe87d3c21ea593f4c217',
+    'tests/test_map_visits.py': '27cd69d445be1c68a0599aeb29390e02249d150539a24ea41aab0182d2663b4b',
+    'tests/test_frontend_performance.py': 'a52d37f0719ab744e7e7f1f566dd0b57000d6348620db2f1d1c3e369afd325e3',
+}
+VIEWS_GATE_DIGEST = 'ddbad856b79a008d26462b1c4b9a17394d52ce09a60f9b0ad1cc57ee137744b3'
+
+
+def verify_views_candidate(root, head, tracked, raw):
+    scope = VIEWS_FILES.keys() | {GATE}
+    if head == VISITS_RELEASE:
+        assert tracked == scope, 'Unauthorized visits changed-file scope'
+    else:
+        assert not tracked, 'Unauthorized current change: ' + str(sorted(tracked))
+        assert git(root, 'show', '-s', '--format=%P', head).decode().split() == [VISITS_RELEASE]
+        delta = git(root, 'diff', '--no-renames', '--name-only', VISITS_RELEASE, head)
+        assert set(delta.decode().splitlines()) == scope, 'Unauthorized visits changed-file scope'
+        for name, digest in {**VIEWS_FILES, GATE: sha(raw)}.items():
+            assert git(root, 'ls-tree', head, '--', name).startswith(b'100644 blob '), name
+            assert sha(git(root, 'show', head + ':' + name)) == digest, name
+    assert raw.count(VIEWS_GATE_DIGEST.encode()) == 1
+    assert sha(raw.replace(VIEWS_GATE_DIGEST.encode(), b'0' * 64)) == VIEWS_GATE_DIGEST
+    for name, digest in VIEWS_FILES.items():
+        path = root / name
+        assert path.resolve() == path and path.is_file() and sha(path.read_bytes()) == digest, (
+            'Unauthorized current change: ' + name)
+        assert sha(git(root, 'show', VISITS_RELEASE + ':' + name)) == PERFORMANCE_FILES[name], name
+    assert not git(root, 'diff', '--summary', 'HEAD'), 'Unexpected file mode change'
+
+
 def verify_visits_successor(root):
     """Bind the direct release to its parent, complete delta and reviewed blobs."""
     head = git(root, 'rev-parse', 'HEAD').decode().strip()
@@ -448,6 +486,11 @@ def verify_visits_successor(root):
     gate = root / GATE
     assert gate.resolve() == gate
     raw = gate.read_bytes()
+    views = (head == VISITS_RELEASE and GATE in tracked) or head not in (ROSTER_RELEASE, VISITS_RELEASE)
+    if views:
+        verify_views_candidate(root, head, tracked, raw)
+        head = VISITS_RELEASE
+        raw = git(root, 'show', head + ':' + GATE)
     # Normalize only this release's self-reference. Keep the Phase 5A pin intact.
     assert raw.count(RELEASE_GATE_DIGEST.encode()) == 1
     assert sha(raw.replace(RELEASE_GATE_DIGEST.encode(), b'0' * 64)) == RELEASE_GATE_DIGEST
@@ -456,7 +499,8 @@ def verify_visits_successor(root):
     else:
         assert git(root, 'show', '-s', '--format=%P', head).decode().split() == [ROSTER_RELEASE]
         assert not new, 'Unauthorized visits changed-file scope'
-        assert not tracked, 'Unauthorized current change: ' + str(sorted(tracked))
+        if not views:
+            assert not tracked, 'Unauthorized current change: ' + str(sorted(tracked))
         delta = git(root, 'diff', '--no-renames', '--name-only', ROSTER_RELEASE, head)
         assert set(delta.decode().splitlines()) == scope, 'Unauthorized visits changed-file scope'
         for name, digest in {**VISITS_FILES, GATE: sha(raw)}.items():
@@ -464,6 +508,7 @@ def verify_visits_successor(root):
             assert sha(git(root, 'show', head + ':' + name)) == digest, name
     for name in ('scripts/build_public_site.py', 'web/index.html', 'tests/test_frontend_performance.py'):
         assert sha(git(root, 'show', ROSTER_RELEASE + ':' + name)) == {**PHASE_35_FILES, **ARTWORK_FILES}[name]
+    return views
 
 
 @lru_cache(maxsize=None)
@@ -483,7 +528,11 @@ def performance_predecessor(root, relative):
     """Require the reviewed live file before replaying its original bytes."""
     path = Path(root) / relative
     assert path.is_file() and path.resolve() == path, relative
-    assert sha(path.read_bytes()) == PERFORMANCE_FILES[relative], (
+    expected = PERFORMANCE_FILES[relative]
+    if relative in VIEWS_FILES and sha(path.read_bytes()) != expected:
+        assert verify_visits_successor(root)
+        expected = VIEWS_FILES[relative]
+    assert sha(path.read_bytes()) == expected, (
         'Unauthorized current change: ' + relative)
     return git(root, 'show', PERFORMANCE_BASE + ':' + relative)
 
@@ -526,8 +575,10 @@ def verify_performance_scope(root, changed):
         git(root, 'merge-base', '--is-ancestor', PHASE_35, PHASE_4A)
         git(root, 'merge-base', '--is-ancestor', PHASE_THREE, PHASE_35)
     if 'web/assets/research-map-visits.js' in changed:
-        verify_visits_successor(root)
+        views = verify_visits_successor(root)
         expected = {**expected, **VISITS_FILES}
+        if views:
+            expected.update(VIEWS_FILES)
     assert changed == ALLOWED_CHANGED | expected.keys(), (
         'Unauthorized literature successor changed-file scope')
     git(root, 'merge-base', '--is-ancestor', PHASE_TWO, 'HEAD')
