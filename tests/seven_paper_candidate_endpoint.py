@@ -453,7 +453,7 @@ VIEWS_FILES = {
 VIEWS_GATE_DIGEST = 'ddbad856b79a008d26462b1c4b9a17394d52ce09a60f9b0ad1cc57ee137744b3'
 
 
-def verify_views_candidate(root, head, tracked, raw):
+def verify_views_candidate(root, head, tracked, raw, *, replay=False):
     scope = VIEWS_FILES.keys() | {GATE}
     if head == VISITS_RELEASE:
         assert tracked == scope, 'Unauthorized visits changed-file scope'
@@ -469,9 +469,49 @@ def verify_views_candidate(root, head, tracked, raw):
     assert sha(raw.replace(VIEWS_GATE_DIGEST.encode(), b'0' * 64)) == VIEWS_GATE_DIGEST
     for name, digest in VIEWS_FILES.items():
         path = root / name
+        if replay:
+            assert sha(git(root, 'show', head + ':' + name)) == digest, name
+        else:
+            assert path.resolve() == path and path.is_file() and sha(path.read_bytes()) == digest, (
+                'Unauthorized current change: ' + name)
+        assert sha(git(root, 'show', VISITS_RELEASE + ':' + name)) == PERFORMANCE_FILES[name], name
+    assert not git(root, 'diff', '--summary', 'HEAD'), 'Unexpected file mode change'
+
+
+# Phase 5D is a direct, byte-locked successor to the published Map Views release.
+# Previous releases are replayed from immutable Git objects, not re-pinned.
+VIEWS_RELEASE = '6ce7826b7bb29e0d2546447b6fd0c6af56b680f7'
+HEADER_VISITS_FILES = {
+    'web/index.html': 'b6d9f5aa22032d11f3199b1ddf84a88520f47a0e4e358e71cb27227faa2a7ffc',
+    'web/style.css': 'f9312c3a440f5c65ba3d08c31ededa7acb56eff5970165d4f5d700901a238d1e',
+    'web/methodology.html': '0139cd43724ade032b5b7de9a7320e5c92f63f9d38114ad5680022d4d5223872',
+    'web/assets/research-map-visits.js': '8fb3c126dea15b446e2fd5531b1a09a10dfb166f5b27ffe526df19131f41a626',
+    'tests/map_visits.cjs': '293eacde4f443f207e365bb7cbd12b99a5cc40bc1186fbc734c4aa54fac03513',
+    'tests/test_map_visits.py': 'f00389406fb9db5923d085404c82ef817dfa9465857ebea432b56fa1bb4494c4',
+}
+HEADER_VISITS_GATE_DIGEST = 'a76ef428d8fecd7a0500c0648e1767d1b35ee076f778ef2a0200e9dea06c4d83'
+
+
+def verify_header_visits_candidate(root, head, tracked, new, raw):
+    scope = HEADER_VISITS_FILES.keys() | {GATE}
+    assert not new, 'Unauthorized header visits changed-file scope'
+    if head == VIEWS_RELEASE:
+        assert tracked == scope, 'Unauthorized header visits changed-file scope'
+    else:
+        assert not tracked, 'Unauthorized current change: ' + str(sorted(tracked))
+        assert git(root, 'show', '-s', '--format=%P', head).decode().split() == [VIEWS_RELEASE]
+        delta = git(root, 'diff', '--no-renames', '--name-only', VIEWS_RELEASE, head)
+        assert set(delta.decode().splitlines()) == scope, 'Unauthorized header visits changed-file scope'
+        for name, digest in {**HEADER_VISITS_FILES, GATE: sha(raw)}.items():
+            assert git(root, 'ls-tree', head, '--', name).startswith(b'100644 blob '), name
+            assert sha(git(root, 'show', head + ':' + name)) == digest, name
+    assert raw.count(HEADER_VISITS_GATE_DIGEST.encode()) == 1
+    assert sha(raw.replace(HEADER_VISITS_GATE_DIGEST.encode(), b'0' * 64)) == HEADER_VISITS_GATE_DIGEST
+    for name, digest in HEADER_VISITS_FILES.items():
+        path = root / name
         assert path.resolve() == path and path.is_file() and sha(path.read_bytes()) == digest, (
             'Unauthorized current change: ' + name)
-        assert sha(git(root, 'show', VISITS_RELEASE + ':' + name)) == PERFORMANCE_FILES[name], name
+        assert sha(git(root, 'show', VIEWS_RELEASE + ':' + name)) == VIEWS_FILES[name], name
     assert not git(root, 'diff', '--summary', 'HEAD'), 'Unexpected file mode change'
 
 
@@ -486,9 +526,16 @@ def verify_visits_successor(root):
     gate = root / GATE
     assert gate.resolve() == gate
     raw = gate.read_bytes()
+    header_visits = (head == VIEWS_RELEASE and GATE in tracked) or head not in (
+        ROSTER_RELEASE, VISITS_RELEASE, VIEWS_RELEASE)
+    if header_visits:
+        verify_header_visits_candidate(root, head, tracked, new, raw)
+        head = VIEWS_RELEASE
+        raw = git(root, 'show', head + ':' + GATE)
+        tracked = set()
     views = (head == VISITS_RELEASE and GATE in tracked) or head not in (ROSTER_RELEASE, VISITS_RELEASE)
     if views:
-        verify_views_candidate(root, head, tracked, raw)
+        verify_views_candidate(root, head, tracked, raw, replay=header_visits)
         head = VISITS_RELEASE
         raw = git(root, 'show', head + ':' + GATE)
     # Normalize only this release's self-reference. Keep the Phase 5A pin intact.
@@ -508,7 +555,7 @@ def verify_visits_successor(root):
             assert sha(git(root, 'show', head + ':' + name)) == digest, name
     for name in ('scripts/build_public_site.py', 'web/index.html', 'tests/test_frontend_performance.py'):
         assert sha(git(root, 'show', ROSTER_RELEASE + ':' + name)) == {**PHASE_35_FILES, **ARTWORK_FILES}[name]
-    return views
+    return 2 if header_visits else views
 
 
 @lru_cache(maxsize=None)
@@ -530,8 +577,10 @@ def performance_predecessor(root, relative):
     assert path.is_file() and path.resolve() == path, relative
     expected = PERFORMANCE_FILES[relative]
     if relative in VIEWS_FILES and sha(path.read_bytes()) != expected:
-        assert verify_visits_successor(root)
-        expected = VIEWS_FILES[relative]
+        version = verify_visits_successor(root)
+        assert version
+        expected = (HEADER_VISITS_FILES.get(relative, VIEWS_FILES[relative])
+                    if version == 2 else VIEWS_FILES[relative])
     assert sha(path.read_bytes()) == expected, (
         'Unauthorized current change: ' + relative)
     return git(root, 'show', PERFORMANCE_BASE + ':' + relative)
@@ -579,6 +628,8 @@ def verify_performance_scope(root, changed):
         expected = {**expected, **VISITS_FILES}
         if views:
             expected.update(VIEWS_FILES)
+        if views == 2:
+            expected.update(HEADER_VISITS_FILES)
     assert changed == ALLOWED_CHANGED | expected.keys(), (
         'Unauthorized literature successor changed-file scope')
     git(root, 'merge-base', '--is-ancestor', PHASE_TWO, 'HEAD')

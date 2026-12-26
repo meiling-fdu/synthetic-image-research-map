@@ -11,8 +11,8 @@ if (vendor) assert.equal('sha384-' + require('node:crypto').createHash('sha384')
 
 function run({origin=host, pathname=path+'/', search='', navigator={}, frame=false, hidden=false,
               referrer='', skip=false, data={count:1,start:'2020-01-01'}, status=200, fail=false}={}) {
-  const calls = [], scripts = [], hooks = {}, value = {textContent:'—'}, note = {};
-  const slot = {dataset:{},querySelector:s=>s==='dd'?value:s==='button'?{addEventListener(){}}:note};
+  const calls = [], scripts = [], hooks = {}, value = {textContent:'—'}, note = {}, fetches = [];
+  const slot = {hidden:true,dataset:{},querySelector:s=>s==='#map-views-value'?value:s==='button'?{addEventListener(){}}:note};
   const document = {
     referrer, visibilityState:hidden?'hidden':'visible', prerendering:hidden,
     getElementById:()=>slot, querySelector:s=>s.includes('data-goatcounter')?scripts[0]:null,
@@ -24,6 +24,7 @@ function run({origin=host, pathname=path+'/', search='', navigator={}, frame=fal
   const ctx = vm.createContext({document,location,navigator,URL,URLSearchParams,AbortSignal,
     screen:{width:1234,height:678},localStorage:{getItem:key=>key==='skipgc'&&skip?'t':null},
     fetch:async (url,opts)=>{
+      fetches.push(url);
       assert.equal(url,'/assets/data/research-map-visits.json');
       assert.equal(opts.credentials,'omit');
       assert.equal(opts.referrerPolicy,'no-referrer');
@@ -52,7 +53,7 @@ function run({origin=host, pathname=path+'/', search='', navigator={}, frame=fal
   };
   vm.runInContext(code,ctx);
   vm.runInContext(code,ctx);
-  if(hidden) {
+  if(hidden && hooks.visibilitychange) {
     assert.equal(scripts.length,0);
     document.visibilityState='visible';
     hooks.visibilitychange();
@@ -62,15 +63,17 @@ function run({origin=host, pathname=path+'/', search='', navigator={}, frame=fal
   }
   location.search='?keyword=private';
   for(const k of ['click','auxclick','visibilitychange','popstate','visibilitychange','hashchange']) hooks[k]?.();
-  return {calls,scripts,value,note};
+  return {calls,scripts,value,note,slot,fetches};
 }
 let captured=0;
 for(const pathname of [base,path+'/',base+'index.html',path+'/index.html']) {
   for(const referrer of ['',host+'/', 'https://github.com/example/repo','https://google.com/search?q=private',
                          'https://bing.com/search?q=private','https://share.example/private#id']) {
-    for(const search of ['','?view=papers&published_only=1','?paper=private&utm_source=private&keyword=secret']) {
+    for(const search of ['','?dataset=preview&view=papers','?view=papers&published_only=1','?paper=private&utm_source=private&keyword=secret']) {
       for(let load=0;load<2;load++) {
-        const {calls,scripts}=run({pathname,search,referrer,hidden:load===0});
+        const {calls,scripts,slot,fetches}=run({pathname,search,referrer,hidden:load===0});
+        assert.equal(slot.hidden,false);
+        assert.equal(fetches.length,1);
         assert.equal(calls.length,1);
         assert.equal(scripts.length,1);
         const [s]=scripts;
@@ -93,9 +96,15 @@ for(const pathname of [base,path+'/',base+'index.html',path+'/index.html']) {
     }
   }
 }
-for(const opts of [{frame:true},{origin:'http://localhost'},{origin:'https://staging.invalid'},
-  ...['preview','openalex'].map(v=>({search:'?dataset='+v})),
-  ...['admin/','methodology.html','data/public_preview_map_data.json'].map(v=>({pathname:path+'/'+v})),
+for(const opts of [{origin:'http://localhost'},{origin:'http://127.0.0.1'},{origin:'https://staging.invalid'},
+  ...['openalex','OPENALEX','preview&dataset=openalex'].map(v=>({search:'?dataset='+v})),
+  ...['admin/','methodology.html','data/public_preview_map_data.json'].map(v=>({pathname:path+'/'+v}))]) {
+  const result=run(opts);
+  assert.equal(result.scripts.length,0);
+  assert.equal(result.fetches.length,0);
+  assert.equal(result.slot.hidden,true);
+}
+for(const opts of [{frame:true},
   ...[{webdriver:true},{userAgent:'Googlebot/2.1'},{doNotTrack:'yes'},{doNotTrack:'1'},{globalPrivacyControl:true}].map(navigator=>({navigator}))])
   assert.equal(run(opts).scripts.length,0);
 assert.equal(run({skip:true}).calls.length,0);
@@ -108,6 +117,7 @@ setImmediate(()=>{
   for(const [count,entry] of good) {
     assert.equal(entry.value.textContent,count.toLocaleString('en-US'));
     assert.match(entry.note.textContent,/January 1, 2020/);
+    assert.match(entry.note.textContent,/including repeat loads; not unique people or session-deduplicated visits/);
   }
   for(const x of bad) assert.equal(x.value.textContent,'—');
   console.log(captured, vendor?'SRI-verified v5 URLs':'offline protocol fixtures','passed');

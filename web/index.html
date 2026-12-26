@@ -57,7 +57,7 @@
     <script id="leaflet-script" async src="vendor/leaflet-1.9.4/leaflet.js"
       integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
       crossorigin="" onerror="this.dataset.failed='true'"></script>
-    <link rel="stylesheet" href="style.css?v=fdbe7f2d21e158ee">
+    <link rel="stylesheet" href="style.css?v=f9312c3a440f5c65">
     <script defer src="title_markup.js?v=2c79296b55f1473d"></script>
     <script defer src="paper_details_helpers.js?v=d780d59530ec69b6"></script>
     <script defer src="paper_link_helpers.js?v=c86261c05b557859"></script>
@@ -120,6 +120,11 @@
         <p class="header-maintainer">Maintained by Meiling Li</p>
         <p id="data-updated" class="header-data-updated" aria-live="polite" hidden>
           Last updated: <time id="data-updated-time"></time>
+        </p>
+        <p id="map-visits" class="header-data-updated map-visits" hidden>
+          <button type="button" id="map-views-label" aria-describedby="map-views-note">Map visits:</button>
+          <span id="map-views-value" aria-live="polite" aria-atomic="true">—</span>
+          <span id="map-views-note" role="tooltip">Eligible page loads of this research map, including repeat loads; not unique people or session-deduplicated visits. Updated periodically. Filters do not change this total.</span>
         </p>
       </div>
       </div>
@@ -357,13 +362,6 @@
                   <dt>Countries</dt>
                   <dd id="dataset-country-count">0</dd>
                 </div>
-              </dl>
-              <dl class="map-views" id="map-visits" aria-label="Whole map">
-                <dt>
-                  <button type="button" id="map-views-label" aria-describedby="map-views-note">Map Views</button>
-                  <span id="map-views-note" role="tooltip">Cumulative page views of this research map. Updated periodically. Filters do not change this total.</span>
-                </dt>
-                <dd id="map-views-value" aria-live="polite" aria-atomic="true">—</dd>
               </dl>
             </div>
             <div class="map-status-row">
@@ -606,6 +604,6 @@
       </span>
     </footer>
 
-    <script async fetchpriority="low" src="assets/research-map-visits.js?v=3d3378c9378ee513"></script>
+    <script async fetchpriority="low" src="assets/research-map-visits.js?v=8fb3c126dea15b44"></script>
   </body>
 </html>

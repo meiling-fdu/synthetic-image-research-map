@@ -1,4 +1,4 @@
-// The default public_preview files are production data. Only explicit modes opt out.
+// The default and explicit preview alias use the same approved public data.
 (() => {
   const base = '/synthetic-image-research-map/';
   const path = base + 'web';
@@ -13,11 +13,12 @@
     if (event.key === 'Escape') slot.classList.add('dismissed');
   });
 
-  // The aggregate is independent of tracking consent. Never track a local preview.
+  // The aggregate is independent of tracking consent, but public routes only.
   const production = location.origin === 'https://meiling-fdu.github.io';
-  if ((!production && !['localhost', '127.0.0.1'].includes(location.hostname)) ||
+  if (!production ||
       ![base, base + 'index.html', path + '/', path + '/index.html'].includes(location.pathname) ||
-      new URLSearchParams(location.search).getAll('dataset').some(v => /^(preview|openalex)$/i.test(v))) return;
+      new URLSearchParams(location.search).getAll('dataset').some(v => /^openalex$/i.test(v))) return;
+  slot.hidden = false;
   async function display() {
     const response = await fetch('/assets/data/research-map-visits.json', {
       credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer',
@@ -34,12 +35,11 @@
       month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC'
     });
     slot.querySelector('[role="tooltip"]').textContent =
-      'Cumulative page views of this research map since ' + date +
-      '. Updated periodically. Filters do not change this total.';
-    slot.querySelector('dd').textContent = data.count.toLocaleString('en-US');
+      'Eligible page loads of this research map since ' + date +
+      ', including repeat loads; not unique people or session-deduplicated visits. Updated periodically. Filters do not change this total.';
+    slot.querySelector('#map-views-value').textContent = data.count.toLocaleString('en-US');
   }
   display().catch(() => {});
-  if (!production) return;
 
   function eligible() {
     return window.top === window && !navigator.webdriver &&
